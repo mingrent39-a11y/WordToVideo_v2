@@ -1,0 +1,58 @@
+{
+  "logline": "Miss White 介绍来自澳大利亚的新同学 Oliver。Mike 和 Zhang Peng 询问他的外貌和运动能力，老师认为他可能擅长足球。Zhang Peng 答应帮助不会说中文的 Oliver。",
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "3d动漫风",
+    "details": "用户指定温暖3D动画，整体色调温暖亲和。"
+  },
+  "characters": [
+    {
+      "id": "miss_white",
+      "name": "Miss White",
+      "role": "老师",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    },
+    {
+      "id": "mike",
+      "name": "Mike",
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    },
+    {
+      "id": "zhang_peng",
+      "name": "Zhang Peng",
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    }
+  ],
+  "props": [
+    {
+      "id": "football",
+      "name": "足球",
+      "story_function": "课前 Zhang Peng 和 Mike 传来传去的球；得知新同学高大强壮后，Zhang Peng 把它要到手里，问老师他是否擅长足球，最后把它放在空桌的新书旁，作为留给 Oliver 的见面礼。",
+      "appearance": null
+    },
+    {
+      "id": "new_english_book",
+      "name": "崭新的英语书",
+      "story_function": "Miss White 抱进教室、放在空座位桌上的新书，引出她介绍新同学；结尾与足球摆在一起，成为 Zhang Peng 和 Mike 为 Oliver 准备好的座位。",
+      "appearance": null
+    }
+  ],
+  "locations": [
+    {
+      "id": "classroom",
+      "name": "教室"
+    }
+  ],
+  "scene_001": {
+    "script": "快上课了，Zhang Peng 在教室后排把足球传给 Mike，Mike 停住球又传回去，来回好几趟都只有他们两个人。Miss White 抱着一本崭新的英语书走进教室，径直走到 Zhang Peng 旁边那张空桌子前，把书端端正正放在桌面上。Mike 抱起足球停下手，Zhang Peng 也盯着那本书看。\n\nMiss White: Hi, class. You'll have a new classmate.He's from Australia. His name is Oliver.\n\nMike 把足球夹在腋下，回头打量那张空桌子和上面的新书。\n\nMike: What's he like?\n\nMiss White: He's tall and strong.\n\nZhang Peng 一听就伸出手，从 Mike 怀里把足球要了过来。\n\nZhang Peng: Is he good at football?\n\nMiss White: Yes, I think he is. He can run very fast.\n\nZhang Peng 抱着足球走到 Miss White 面前。\n\nZhang Peng: Great! Our football team needs more players.\n\nMiss White 没有接着说球队的事，她走到空桌边，把那本新书摆正。\n\nMiss White: Oliver can't speak Chinese. Would you like to help him, Zhang Peng?\n\nZhang Peng 看看怀里的足球，再看看桌上给新同学准备的书，把球抱紧了一点。\n\nZhang Peng: Sure！\n\n说完，Zhang Peng 把足球放在新书旁边，当作留给 Oliver 的见面礼，又把自己的椅子搬到空桌旁边，打算在 Oliver 入学第一天坐在他身旁。\n\nMike: I can help, too.\n\nMike 把空桌前的椅子拉出来摆好，Zhang Peng 顺手把足球往新书那边推了推，让球停在书边。Miss White 看着这张摆好了书和足球的桌子，点了点头，走回讲台开始上课。",
+    "estimated_duration_sec": 55
+  }
+}

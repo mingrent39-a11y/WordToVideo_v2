@@ -1,0 +1,10 @@
+{
+  "style_id": "3d_animation",
+  "locations": [
+    {
+      "id": "living_room",
+      "name": "家里客厅",
+      "type": "living_room"
+    }
+  ]
+}

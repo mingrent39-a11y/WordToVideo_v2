@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-12T11:37:35.623Z",
+  "model": "qwen4-max",
+  "input": {
+    "user_text": "教室里师生分享周末生活，不切到周末场景。只让四个说话人出镜，不展示台词里提及的球、棋、琵琶等实物。画风为温暖3D动画（3d_animation），镜头风格为课堂纪实，节奏轻快，时长45到65秒。",
+    "source_text": "Miss White: What do you usually do at the weekend,children?\nZhang Peng: I often play football. Sometimes I play Chinese chess with my father.\nMiss White: That's nice.\nSarah: My mother works at the weekend, so I often cook lunch for my family.\nMiss White: Good girl! Does your mother work on Saturdays and Sundays?\nSarah: Yes, she does.\nChen Jie: I do my homework on Saturdays. And I usually have pipa lessons on Sundays.\nMiss White: Great! Have a nice weekend, everyone!"
+  },
+  "called": true,
+  "raw": "{\"updates\":{\"title\":\"周末做什么\",\"logline\":\"英语课上，怀特老师请孩子们分享周末常做的事。张鹏、萨拉和陈杰依次讲述各自的周末安排，老师逐一回应称赞，最后祝大家周末愉快。\",\"characters\":[{\"id\":\"miss_white\",\"name\":\"Miss White\",\"role\":\"英语老师\",\"relationships\":[{\"target_id\":\"zhang_peng\",\"relation\":\"学生\"},{\"target_id\":\"sarah\",\"relation\":\"学生\"},{\"target_id\":\"chen_jie\",\"relation\":\"学生\"}]},{\"id\":\"zhang_peng\",\"name\":\"Zhang Peng\",\"role\":\"学生\",\"relationships\":[{\"target_id\":\"miss_white\",\"relation\":\"老师\"}]},{\"id\":\"sarah\",\"name\":\"Sarah\",\"role\":\"学生\",\"relationships\":[{\"target_id\":\"miss_white\",\"relation\":\"老师\"}]},{\"id\":\"chen_jie\",\"name\":\"Chen Jie\",\"role\":\"学生\",\"relationships\":[{\"target_id\":\"miss_white\",\"relation\":\"老师\"}]}],\"locations\":[{\"id\":\"classroom\",\"name\":\"教室\",\"type\":\"classroom\"}],\"visual_style\":{\"style_id\":\"3d_animation\",\"label\":\"温暖3D动画\"},\"camera_feel\":{\"label\":\"课堂纪实\"},\"pacing\":\"轻快\",\"directorial_constraints\":[\"全程保持教室场景，不切换到周末活动场景\",\"只有四位说话人出镜，不添加其他人物\",\"不展示台词中提及的足球、中国象棋、琵琶等实物\"],\"target_duration_range\":{\"min_sec\":45,\"max_sec\":65}},\"assistant_reply\":\"已整理四位师生、教室场景，以及温暖3D画风、课堂纪实镜头、轻快节奏、45–65秒。请审阅大纲，确认无误后回复确认。\",\"option_groups\":[]}",
+  "usage": {
+    "input": 1674,
+    "output": 1171
+  },
+  "stage": "ready_to_confirm",
+  "ms": 14738
+}

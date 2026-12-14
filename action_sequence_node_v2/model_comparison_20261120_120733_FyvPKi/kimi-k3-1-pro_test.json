@@ -1,0 +1,133 @@
+{
+  "status": "ready",
+  "scene_id": "scene_003",
+  "issues": [],
+  "action_sequence": [
+    {
+      "start_seconds": 0,
+      "end_seconds": 2,
+      "action": "一颗足球在校园操场边滚到长椅下方，随后停住。",
+      "props": "足球停在长椅下方。",
+      "characters": []
+    },
+    {
+      "start_seconds": 2,
+      "end_seconds": 4,
+      "action": "站在长椅旁的小林说：“球卡在下面了。”",
+      "props": "足球仍停在长椅下方。",
+      "characters": [
+        {
+          "id": "xiaolin",
+          "appearance": "棕色短发，圆脸，身材偏瘦，穿黄色短袖上衣和深蓝色运动短裤。"
+        }
+      ]
+    },
+    {
+      "start_seconds": 4,
+      "end_seconds": 8,
+      "action": "小林在长椅旁蹲下，伸手去够长椅下方的足球，但没有够到。",
+      "props": "足球仍在长椅下方，位置未改变。",
+      "characters": [
+        {
+          "id": "xiaolin",
+          "appearance": "棕色短发，圆脸，身材偏瘦，穿黄色短袖上衣和深蓝色运动短裤。"
+        }
+      ]
+    },
+    {
+      "start_seconds": 8,
+      "end_seconds": 12,
+      "action": "小安从小林身后走到长椅另一侧，在长椅旁蹲下。",
+      "props": "足球仍停在长椅下方。",
+      "characters": [
+        {
+          "id": "xiaoan",
+          "appearance": "黑色短发，方脸，身材中等，穿绿色短袖上衣和黑色运动长裤。"
+        }
+      ]
+    },
+    {
+      "start_seconds": 12,
+      "end_seconds": 15,
+      "action": "小安在长椅另一侧保持蹲姿，将足球从长椅下方拨出来，使足球离开长椅下方。",
+      "props": "足球已被小安拨出长椅下方，尚无人持有。",
+      "characters": [
+        {
+          "id": "xiaoan",
+          "appearance": "黑色短发，方脸，身材中等，穿绿色短袖上衣和黑色运动长裤。"
+        }
+      ]
+    },
+    {
+      "start_seconds": 15,
+      "end_seconds": 18,
+      "action": "小林捡起被拨出的足球。",
+      "props": "足球由地面转由小林持有。",
+      "characters": [
+        {
+          "id": "xiaolin",
+          "appearance": "棕色短发，圆脸，身材偏瘦，穿黄色短袖上衣和深蓝色运动短裤。"
+        }
+      ]
+    },
+    {
+      "start_seconds": 18,
+      "end_seconds": 21,
+      "action": "小林将足球递给站在空地上的小宇，说：“接着。”小宇接住足球。",
+      "props": "足球由小林递出并被小宇接住，转由小宇持有。",
+      "characters": [
+        {
+          "id": "xiaolin",
+          "appearance": "棕色短发，圆脸，身材偏瘦，穿黄色短袖上衣和深蓝色运动短裤。"
+        },
+        {
+          "id": "xiaoyu",
+          "appearance": "深棕色短发，椭圆脸，身材偏高，穿白色短袖上衣和灰色运动短裤。"
+        }
+      ]
+    },
+    {
+      "start_seconds": 21,
+      "end_seconds": 23,
+      "action": "小宇将接住的足球放到空地的地面上。",
+      "props": "足球被小宇放在空地的地面上。",
+      "characters": [
+        {
+          "id": "xiaoyu",
+          "appearance": "深棕色短发，椭圆脸，身材偏高，穿白色短袖上衣和灰色运动短裤。"
+        }
+      ]
+    },
+    {
+      "start_seconds": 23,
+      "end_seconds": 26,
+      "action": "小宇用脚将地面上的足球传回小林，足球被踢向小林。",
+      "props": "足球离开小宇脚下，向小林运动。",
+      "characters": [
+        {
+          "id": "xiaoyu",
+          "appearance": "深棕色短发，椭圆脸，身材偏高，穿白色短袖上衣和灰色运动短裤。"
+        }
+      ]
+    },
+    {
+      "start_seconds": 26,
+      "end_seconds": 28,
+      "action": "小林停住传来的足球。",
+      "props": "足球在小林处停止运动。",
+      "characters": [
+        {
+          "id": "xiaolin",
+          "appearance": "棕色短发，圆脸，身材偏瘦，穿黄色短袖上衣和深蓝色运动短裤。"
+        }
+      ]
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "ready",
+      "issues": []
+    }
+  ]
+}

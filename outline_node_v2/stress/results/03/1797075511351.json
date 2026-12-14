@@ -1,0 +1,30 @@
+{
+  "time": "2026-12-12T11:38:31.351Z",
+  "model": "qwen4-max",
+  "input": {
+    "manual_outline_patch": {
+      "visual_style": {
+        "style_id": "3d_animation",
+        "label": "温暖3D动画"
+      },
+      "locations": [
+        {
+          "id": "school_hallway",
+          "name": "学校走廊",
+          "type": "corridor"
+        }
+      ],
+      "directorial_constraints": [
+        "Chen Jie 只被提及，不出镜"
+      ]
+    }
+  },
+  "called": true,
+  "raw": "{\"updates\":{},\"assistant_reply\":\"人物关系、走廊场景、温暖3D风格与时长都已齐备。请审阅现有大纲，确认可以定稿，或告诉我需要调整的地方。\",\"option_groups\":[]}",
+  "usage": {
+    "input": 1660,
+    "output": 163
+  },
+  "stage": "ready_to_confirm",
+  "ms": 4521
+}

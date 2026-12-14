@@ -1,0 +1,138 @@
+{
+  "scene_001_shot_001": {
+    "location_id": "classroom",
+    "reference_view_id": "classroom-right",
+    "shot_size": "中景",
+    "composition": {
+      "description": "机位略高于桌面，画面中下部是一张学生课桌的侧面，桌面横贯画面，椅子在课桌右侧即靠过道一侧；Zhang Peng 坐在桌后面向画面左（黑板方向）。课桌右侧的纵向过道贯穿画面，右后方露出长柜与几何装饰画的局部，左后方只余黑板下缘一角。",
+      "must_include": [
+        "摊着足球队名单的整张桌面",
+        "课桌右侧的纵向过道"
+      ],
+      "must_exclude": [
+        "蓝门与门上的玻璃窗",
+        "窗户全景"
+      ],
+      "reserved_space": "课桌右侧过道保留一人从画面右后方走近并俯身看桌面的全程空间；名单上方留出两人低头的高度。"
+    }
+  },
+  "scene_001_shot_002": {
+    "location_id": "classroom",
+    "reference_view_id": "classroom-right",
+    "shot_size": "中全景",
+    "composition": {
+      "description": "画面左侧是黑板下缘与整扇蓝门，门朝室内开；中景为成排课桌的侧面，Zhang Peng 的课桌与站在其右后方的 Mike 位于画面中右；右侧背景是长柜和几何装饰画的下半部分。地面从门边一直延伸到前景课桌脚下。",
+      "must_include": [
+        "完整的蓝门与门前空地",
+        "Zhang Peng 和 Mike 所在的课桌"
+      ],
+      "must_exclude": [
+        "窗墙正面"
+      ],
+      "reserved_space": "蓝门内侧到讲桌之间留出 Miss White 走进、停步并抬起手的空间；她与两张课桌之间保留一段距离，便于她同时面向全班。"
+    }
+  },
+  "scene_001_shot_003": {
+    "location_id": "classroom",
+    "reference_view_id": "classroom-right",
+    "shot_size": "中近景",
+    "composition": {
+      "description": "过 Mike 的肩背拍 Miss White：画面右前景是 Mike 的肩与后脑局部，画面中部偏左是 Miss White 的上半身和面部，身体略朝画面右；背景是黑板下缘与书架一角。",
+      "must_include": [
+        "Miss White 面部与上半身",
+        "Mike 的肩背轮廓"
+      ],
+      "must_exclude": [
+        "蓝门",
+        "窗户"
+      ],
+      "reserved_space": "Miss White 头部上方留出她抬眼的余量，画面右侧留出 Mike 抬头提问时的头部空间。"
+    }
+  },
+  "scene_001_shot_004": {
+    "location_id": "classroom",
+    "reference_view_id": "classroom-right",
+    "shot_size": "近景",
+    "composition": {
+      "description": "机位略低于纸面，画面中部偏右是 Zhang Peng 举起的名单，纸面斜向镜头、朝画面左；画面左侧是 Miss White 的上身与脸，略俯身向纸看；画面右缘露出 Zhang Peng 的手臂和侧脸。背景只剩黑板下缘一线。",
+      "must_include": [
+        "名单末尾的两个空行",
+        "Zhang Peng 指点空行的手指",
+        "Miss White 的面部"
+      ],
+      "must_exclude": [
+        "窗户",
+        "几何装饰画"
+      ],
+      "reserved_space": "纸面上方留出 Miss White 低头看纸的空间，纸面左侧留出她的视线落点。"
+    }
+  },
+  "scene_001_shot_005": {
+    "location_id": "classroom",
+    "reference_view_id": "classroom-right",
+    "shot_size": "近景",
+    "composition": {
+      "description": "俯视桌面，名单平摊占画面中下部，纸面正对镜头，末尾两个空行压在纸的下半；画面左上是 Zhang Peng 的侧脸与握笔的右手，画面右缘是 Mike 探头时露出的头与肩。背景是桌沿与地面的一小块。",
+      "must_include": [
+        "平摊的名单与末尾两个空行",
+        "铅笔笔尖",
+        "Zhang Peng 与 Mike 的头部"
+      ],
+      "must_exclude": [
+        "蓝门"
+      ],
+      "reserved_space": "名单第一个空行周围留出笔尖书写与两人头部靠近的空间，纸上缘留出 Mike 探头的位置。"
+    }
+  },
+  "scene_001_shot_006": {
+    "location_id": "classroom",
+    "reference_view_id": "classroom-right",
+    "shot_size": "中景",
+    "composition": {
+      "description": "画面左侧是 Miss White 站立的侧前方身形，画面右侧是坐在课桌后的 Zhang Peng，两人隔着课桌一角相对；两人之间的空白是视线通道，背景为长柜与几何装饰画的局部。",
+      "must_include": [
+        "Miss White 与 Zhang Peng 的面部",
+        "写有 Oliver 的名单一角"
+      ],
+      "must_exclude": [
+        "蓝门"
+      ],
+      "reserved_space": "两人头部之间留出对看的空间，画面右缘留出 Mike 半身入画的余地。"
+    }
+  },
+  "scene_001_shot_007": {
+    "location_id": "classroom",
+    "reference_view_id": "classroom-left",
+    "shot_size": "近景",
+    "composition": {
+      "description": "改从窗侧拍摄，画面左右随之翻转：黑板方向在画面右，窗户在画面左后方并带窗外树影与逆光。桌面横贯画面中下部，一张空白卡片放在桌面中央，Zhang Peng 坐在桌后朝向画面右，Mike 从画面右侧探身过来。",
+      "must_include": [
+        "桌面中央的空白卡片",
+        "握笔的手与笔尖",
+        "Zhang Peng 侧脸与 Mike 探入的头部"
+      ],
+      "must_exclude": [
+        "蓝门",
+        "长柜与几何装饰画"
+      ],
+      "reserved_space": "卡片四周留出写字与两人手部交叠的空间，画面右侧留出 Mike 俯身的肩线。"
+    }
+  },
+  "scene_001_shot_008": {
+    "location_id": "classroom",
+    "reference_view_id": "classroom-right",
+    "shot_size": "特写",
+    "composition": {
+      "description": "俯视课桌一角：画面中下部是摊开的书包口，左侧并排放着写有 Oliver 的足球队名单和写着中文问候的卡片，右侧是 Zhang Peng 的双手。背景只留桌沿与过道地面。",
+      "must_include": [
+        "写有 Oliver 的足球队名单",
+        "写好的中文问候卡片",
+        "张开的书包口"
+      ],
+      "must_exclude": [
+        "人物面部"
+      ],
+      "reserved_space": "书包口上方留出手把两张纸送进去的空间。"
+    }
+  }
+}

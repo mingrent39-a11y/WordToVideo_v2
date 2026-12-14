@@ -1,0 +1,11 @@
+{
+  "name": "camera-setup-node-v2",
+  "private": true,
+  "type": "module",
+  "exports": "./node.mjs",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "test": "node test.mjs && node workflow.test.mjs",
+    "stress": "cd .. && node camera_setup_node_v2/stress.mjs --mock"
+  }
+}

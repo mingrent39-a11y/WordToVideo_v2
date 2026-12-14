@@ -1,0 +1,4 @@
+interface:
+  display_name: "分镜导演"
+  short_description: "根据场次动作与机位图规划切点、人物走位及每镜起止状态"
+  default_prompt: "请用 $shot-planning 根据场次动作与机位图规划切点、人物走位及每镜起止状态。"

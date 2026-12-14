@@ -1,0 +1,127 @@
+{
+  "logline": "John 因和 Mike 对项目的想法不同而烦恼，在走廊向 Miss White 倾诉。Mike 道歉并提议两个项目都做，还说 Chen Jie 可以和他们一起做。John 表示赞同。",
+  "characters": [
+    {
+      "role": "老师",
+      "age": null,
+      "gender": "女",
+      "appearance": null,
+      "costume": null,
+      "accessories": [],
+      "visibility": "on_screen",
+      "id": "miss_white",
+      "name": "Miss White"
+    },
+    {
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null,
+      "costume": null,
+      "accessories": [],
+      "visibility": "on_screen",
+      "id": "john",
+      "name": "John"
+    },
+    {
+      "role": "学生",
+      "age": null,
+      "gender": "男",
+      "appearance": null,
+      "costume": null,
+      "accessories": [],
+      "visibility": "on_screen",
+      "id": "mike",
+      "name": "Mike"
+    },
+    {
+      "role": null,
+      "age": null,
+      "gender": null,
+      "appearance": null,
+      "costume": null,
+      "accessories": [],
+      "visibility": "mentioned_only",
+      "id": "chen_jie",
+      "name": "Chen Jie"
+    }
+  ],
+  "relationships": [
+    {
+      "subject_id": "miss_white",
+      "relation": "teacher_of",
+      "object_id": "john"
+    },
+    {
+      "subject_id": "miss_white",
+      "relation": "teacher_of",
+      "object_id": "mike"
+    },
+    {
+      "subject_id": "john",
+      "relation": "classmate_of",
+      "object_id": "mike"
+    }
+  ],
+  "locations": [
+    {
+      "time_of_day": null,
+      "type": "corridor",
+      "requirements": [],
+      "visibility": "on_screen",
+      "id": "school_corridor",
+      "name": "学校走廊"
+    }
+  ],
+  "props": [],
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "3d动漫风",
+    "details": null
+  },
+  "locked_dialogue": [
+    {
+      "id": "L01",
+      "speaker": "miss_white",
+      "text": "What's the matter, John? You look worried."
+    },
+    {
+      "id": "L02",
+      "speaker": "john",
+      "text": "It's about our project. Mike and I want to do different things."
+    },
+    {
+      "id": "L03",
+      "speaker": "miss_white",
+      "text": "I see. It's important to listen to each other."
+    },
+    {
+      "id": "L04",
+      "speaker": "john",
+      "text": "Yes, Miss White. I need to talk to Mike.But I'm afraid he's angry with me."
+    },
+    {
+      "id": "L05",
+      "speaker": "miss_white",
+      "text": "Look, here he comes. You can talk to him now."
+    },
+    {
+      "id": "L06",
+      "speaker": "mike",
+      "text": "John, I'm sorry. Let's do both projects!Chen Jie can work with us."
+    },
+    {
+      "id": "L07",
+      "speaker": "john",
+      "text": "That's great!"
+    }
+  ],
+  "target_duration_range": {
+    "min_sec": 50,
+    "max_sec": 70
+  },
+  "directorial_constraints": [
+    "场景只用学校走廊",
+    "Chen Jie 只被提到，不出镜"
+  ]
+}

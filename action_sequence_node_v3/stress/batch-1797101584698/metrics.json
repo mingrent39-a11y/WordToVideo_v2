@@ -1,0 +1,301 @@
+[
+  {
+    "case": 1,
+    "scene": "scene_001",
+    "official": false,
+    "expected": 56,
+    "lines": 10,
+    "times": [
+      [
+        6,
+        0
+      ],
+      [
+        11,
+        7.0
+      ],
+      [
+        4,
+        3.5
+      ],
+      [
+        11,
+        7.5
+      ],
+      [
+        10,
+        3.5
+      ],
+      [
+        10,
+        8.5
+      ],
+      [
+        10,
+        3.5
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "issues": [],
+    "model": "qwen4-max",
+    "start": 1,
+    "ms": 24557,
+    "usage": {
+      "input": 2354,
+      "output": 2347
+    }
+  },
+  {
+    "case": 2,
+    "scene": "scene_001",
+    "official": false,
+    "expected": 62,
+    "lines": 11,
+    "times": [
+      [
+        11,
+        4.5
+      ],
+      [
+        12,
+        6.5
+      ],
+      [
+        12,
+        8.0
+      ],
+      [
+        8,
+        3.5
+      ],
+      [
+        11,
+        1.5
+      ],
+      [
+        12,
+        4.0
+      ],
+      [
+        9,
+        2.5
+      ]
+    ],
+    "issues": [],
+    "model": "qwen4-max",
+    "start": 22,
+    "ms": 37695,
+    "usage": {
+      "input": 2426,
+      "output": 4161
+    }
+  },
+  {
+    "case": 3,
+    "scene": "scene_001",
+    "official": false,
+    "expected": 31,
+    "lines": 4,
+    "times": [
+      [
+        9,
+        3.5
+      ],
+      [
+        10,
+        6.0
+      ],
+      [
+        6,
+        4.5
+      ],
+      [
+        13,
+        8.0
+      ]
+    ],
+    "issues": [],
+    "model": "qwen4-max",
+    "start": 22,
+    "ms": 29877,
+    "usage": {
+      "input": 2222,
+      "output": 3044
+    }
+  },
+  {
+    "case": 3,
+    "scene": "scene_002",
+    "official": false,
+    "expected": 28,
+    "lines": 4,
+    "times": [
+      [
+        6,
+        5.0
+      ],
+      [
+        9,
+        6.5
+      ],
+      [
+        6,
+        3.5
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "issues": [],
+    "model": "qwen4-max",
+    "start": 24559,
+    "ms": 25232,
+    "usage": {
+      "input": 2209,
+      "output": 2375
+    }
+  },
+  {
+    "case": 4,
+    "scene": "scene_001",
+    "official": true,
+    "expected": 45,
+    "lines": 6,
+    "times": [
+      [
+        7,
+        4.0
+      ],
+      [
+        11,
+        10.5
+      ],
+      [
+        13,
+        11.5
+      ],
+      [
+        9,
+        5.5
+      ],
+      [
+        10,
+        2.0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "issues": [],
+    "model": "qwen4-max",
+    "start": 29900,
+    "ms": 18817,
+    "usage": {
+      "input": 2363,
+      "output": 1895
+    }
+  },
+  {
+    "case": 5,
+    "scene": "scene_001",
+    "official": true,
+    "expected": 78,
+    "lines": 14,
+    "times": [
+      [
+        8,
+        3.0
+      ],
+      [
+        11,
+        7.0
+      ],
+      [
+        11,
+        9.5
+      ],
+      [
+        10,
+        8.5
+      ],
+      [
+        11,
+        6.0
+      ],
+      [
+        13,
+        4.0
+      ],
+      [
+        10,
+        0
+      ],
+      [
+        9,
+        5.0
+      ],
+      [
+        7,
+        0
+      ]
+    ],
+    "issues": [],
+    "model": "qwen4-max",
+    "start": 37718,
+    "ms": 22757,
+    "usage": {
+      "input": 2460,
+      "output": 2383
+    }
+  },
+  {
+    "case": 6,
+    "scene": "scene_001",
+    "official": true,
+    "expected": 60,
+    "lines": 9,
+    "times": [
+      [
+        8,
+        4.5
+      ],
+      [
+        13,
+        7.0
+      ],
+      [
+        14,
+        12.0
+      ],
+      [
+        9,
+        4.0
+      ],
+      [
+        12,
+        7.0
+      ],
+      [
+        12,
+        3.0
+      ]
+    ],
+    "issues": [],
+    "model": "qwen4-max",
+    "start": 48718,
+    "ms": 15432,
+    "usage": {
+      "input": 2394,
+      "output": 1720
+    }
+  }
+]

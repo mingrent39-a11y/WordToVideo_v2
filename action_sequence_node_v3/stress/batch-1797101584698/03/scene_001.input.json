@@ -1,0 +1,7 @@
+{
+  "logline": "John 因和 Mike 对项目的想法不同而烦恼，在走廊向 Miss White 倾诉。Mike 道歉并提议两个项目都做，还说 Chen Jie 可以和他们一起做。John 表示赞同。",
+  "scene_001": {
+    "script": "学校走廊上，John 拿着自己的项目计划来回走了两步，把计划折起来又展开，没有去找 Mike。Miss White 经过时停在他面前。\n\n[D01] Miss White: What's the matter, John? You look worried.\n\nJohn 把项目计划交给 Miss White，说明他和 Mike 各有一份计划，谁也不肯换成对方的那个。\n\n[D02] John: It's about our project. Mike and I want to do different things.\n\nMiss White 看完计划，把它还给 John，提醒他刚才没有听 Mike 把想法说完。\n\n[D03] Miss White: I see. It's important to listen to each other.\n\n[D04] John: Yes, Miss White. I need to talk to Mike.But I'm afraid he's angry with me.\n\nJohn 把计划重新展开，承认自己当时转身就走开了。Miss White 陪他留在走廊上，等 Mike 过来。",
+    "estimated_duration_sec": 31
+  }
+}

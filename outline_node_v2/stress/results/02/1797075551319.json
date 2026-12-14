@@ -1,0 +1,18 @@
+{
+  "time": "2026-12-12T11:39:11.319Z",
+  "model": "qwen4-max",
+  "input": {
+    "selected_options": {
+      "camera_feel": 1,
+      "target_duration_range": 0
+    }
+  },
+  "called": true,
+  "raw": "{\"updates\":{},\"assistant_reply\":\"三位同学、教室场景、温暖3D风格与50–70秒时长都已就绪。请审阅当前大纲，确认无误后即可进入下一步。\",\"option_groups\":[]}",
+  "usage": {
+    "input": 1586,
+    "output": 122
+  },
+  "stage": "ready_to_confirm",
+  "ms": 2646
+}

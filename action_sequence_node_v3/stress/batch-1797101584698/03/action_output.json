@@ -1,0 +1,111 @@
+{
+  "scene_001": {
+    "action_sequence": [
+      {
+        "action_id": "action_001",
+        "duration_sec": 9,
+        "action": "学校走廊上，John 拿着自己的项目计划来回走了两步，把计划折起来又展开，没有去找 Mike。Miss White 经过时停在他面前问道[D01]。",
+        "dialogues": [
+          {
+            "id": "D01",
+            "speaker": "Miss White",
+            "line": "What's the matter, John? You look worried."
+          }
+        ]
+      },
+      {
+        "action_id": "action_002",
+        "duration_sec": 10,
+        "action": "John 把项目计划交给 Miss White，说明他和 Mike 各有一份计划，谁也不肯换成对方的那个[D02]。Miss White 低头看完这份计划。",
+        "dialogues": [
+          {
+            "id": "D02",
+            "speaker": "John",
+            "line": "It's about our project. Mike and I want to do different things."
+          }
+        ]
+      },
+      {
+        "action_id": "action_003",
+        "duration_sec": 6,
+        "action": "Miss White 把计划还给 John，提醒他刚才没有听 Mike 把想法说完[D03]。",
+        "dialogues": [
+          {
+            "id": "D03",
+            "speaker": "Miss White",
+            "line": "I see. It's important to listen to each other."
+          }
+        ]
+      },
+      {
+        "action_id": "action_004",
+        "duration_sec": 13,
+        "action": "John 接过计划后回应[D04]，随即把计划重新展开，承认自己当时转身就走开了。Miss White 陪他留在走廊上，一起等 Mike 过来。",
+        "dialogues": [
+          {
+            "id": "D04",
+            "speaker": "John",
+            "line": "Yes, Miss White. I need to talk to Mike.But I'm afraid he's angry with me."
+          }
+        ]
+      }
+    ]
+  },
+  "scene_002": {
+    "action_sequence": [
+      {
+        "action_id": "action_001",
+        "duration_sec": 6,
+        "action": "Mike 拿着自己的项目计划从走廊另一头走过来，停在 John 和 Miss White 面前。Miss White 在他走近时提醒 John[D01]。",
+        "dialogues": [
+          {
+            "id": "D01",
+            "speaker": "Miss White",
+            "line": "Look, here he comes. You can talk to him now."
+          }
+        ]
+      },
+      {
+        "action_id": "action_002",
+        "duration_sec": 9,
+        "action": "Mike 先把计划举到 John 面前，表明自己不是来争的，随后向 John 道歉并提出建议[D02]。",
+        "dialogues": [
+          {
+            "id": "D02",
+            "speaker": "Mike",
+            "line": "John, I'm sorry. Let's do both projects!Chen Jie can work with us."
+          }
+        ]
+      },
+      {
+        "action_id": "action_003",
+        "duration_sec": 6,
+        "action": "John 把自己的计划和 Mike 的计划并排放在一起，两份都留下了，高兴地回应[D03]，接着提议[D04]。",
+        "dialogues": [
+          {
+            "id": "D03",
+            "speaker": "John",
+            "line": "That's great!"
+          },
+          {
+            "id": "D04",
+            "speaker": "John",
+            "line": "Let's ask Chen Jie tomorrow."
+          }
+        ]
+      },
+      {
+        "action_id": "action_004",
+        "duration_sec": 8,
+        "action": "Mike 点头同意，两人把两份计划合成一份，指着合好的计划商定明天先把两个项目一起讲给 Chen Jie 听，再分工。Miss White 点头认可了这个安排。",
+        "dialogues": []
+      },
+      {
+        "action_id": "action_005",
+        "duration_sec": 5,
+        "action": "John 眉头舒展，不再为选哪个项目发愁，和 Mike 一起拿着合好的计划离开走廊。",
+        "dialogues": []
+      }
+    ]
+  }
+}

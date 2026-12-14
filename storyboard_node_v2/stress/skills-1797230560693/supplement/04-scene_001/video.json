@@ -1,0 +1,126 @@
+{
+  "scene_001_shot_001": {
+    "scene_layout": "教室右侧靠窗，一张学生课桌横贯画面中下部，桌后并排两把蓝色椅子，Mike 坐在右侧，左侧椅子空着，左侧留出课桌间的过道与桌角。",
+    "camera_movement": "固定中景，稳住左侧过道与空椅的完整空间，Chen Jie 从入画到坐下始终不出画，Mike 抬头时两人同时留在框内。",
+    "characters": [
+      {
+        "id": "mike"
+      },
+      {
+        "id": "chen_jie"
+      }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_001",
+        "performance_direction": "起幅 Mike 保持前倾低头，视线落在纸上，手不动笔。Chen Jie 先从画面左侧过道走入，绕过桌角，走到左侧空椅旁侧身坐下，坐下后上身转向 Mike。她开口 [D01] 时 Mike 才抬头，视线从纸面沿桌面移到她脸上，双手仍搭在桌沿。"
+      }
+    ],
+    "continuity_locks": [
+      "项目计划表始终留在 Mike 面前的桌面上，没有离桌或被翻面。"
+    ]
+  },
+  "scene_001_shot_002": {
+    "scene_layout": "课桌桌面占画面下三分之一，项目计划表在桌面偏右靠 Mike 一侧，Mike 在画面右、Chen Jie 在画面左，肩部以上入画，背景为虚化的长柜与窗光。",
+    "camera_movement": "固定中近景，略俯，纸面与两只手全程同框，指尖从第一项移到第二项时不被手臂遮住。",
+    "characters": [
+      {
+        "id": "mike"
+      },
+      {
+        "id": "chen_jie"
+      }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_002",
+        "performance_direction": "Mike 右手从桌沿抬起，掌心贴住纸的右缘，把计划表沿桌面平推到两人中间，推到位后食指落下按住第一项安排。Chen Jie 上身随之凑近，视线跟着他的指尖。指尖沿纸面滑到第二项时 Mike 抬头看 Chen Jie，[D02] 的说明与指尖移动同步，说完食指仍停在第二项旁。"
+      }
+    ],
+    "continuity_locks": [
+      "纸面始终朝上，两项安排并排可见，全程没有新增笔迹。"
+    ]
+  },
+  "scene_001_shot_003": {
+    "scene_layout": "两人上半身分列画面左右，Chen Jie 在左、Mike 在右，桌面与计划表只露出下沿，背景是虚化的窗光与长柜。",
+    "camera_movement": "固定近景，略平视，两人面部与中间视线交汇的间隙始终保持，不做推拉。",
+    "characters": [
+      {
+        "id": "chen_jie"
+      },
+      {
+        "id": "mike"
+      }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_003",
+        "performance_direction": "Chen Jie 先从下沿的纸面抬起眼，直视 Mike 问出 [D03]，问完保持注视不点头。Mike 迎着她的视线点一下头作为回应，随即 [D04] 说到期限时视线落回纸面空行，眉心收紧、双肩下沉，右手从纸旁收回桌沿。"
+      }
+    ],
+    "continuity_locks": [
+      "计划表停在原位，纸面始终只有原有两项安排。"
+    ]
+  },
+  "scene_001_shot_004": {
+    "scene_layout": "桌面横贯画面下部，项目计划表在正中正对镜头，笔横躺在纸的右侧，Mike 的手从画面右下伸入，Chen Jie 的手从画面左上伸入，两人仅下半张脸入画。",
+    "camera_movement": "固定中近景，略俯，笔尖、纸面与两只手同时可见，拦截动作完整发生在画面内。",
+    "characters": [
+      {
+        "id": "mike"
+      },
+      {
+        "id": "chen_jie"
+      }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_004",
+        "performance_direction": "Mike 右手伸到纸右侧抓起笔，握稳后把笔尖移到第一项安排上方，尚未落下。Chen Jie 的左手随即从左侧横入，掌心落在他的手腕上按住，笔停在半空。她说完 [D05] 手仍搭在腕上不松，Mike 转头看她，笔尖始终没碰到纸。"
+      }
+    ],
+    "continuity_locks": [
+      "纸面保持完整，两项安排都在，全程没有划掉的痕迹。"
+    ]
+  },
+  "scene_001_shot_005": {
+    "scene_layout": "俯视桌面，计划表几乎占满画面，纸面中部大片留白，Mike 的右手从右上、左掌从左下伸入，Chen Jie 的手已退出画面下沿。",
+    "camera_movement": "固定俯视近景，机位略高不遮挡，笔迹从竖线到两行标题连续落在可见范围内。",
+    "characters": [
+      {
+        "id": "mike"
+      }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_005",
+        "performance_direction": "Mike 先说 [D06]，笔在纸上轻顿一下。随后笔尖落在纸面中部，自上而下画一道竖线把纸分成上下两栏；停一拍，再在右栏顶端写下第一行小标题，移到左栏顶端写下第二行。写完笔停在右栏末尾，左掌始终压住纸的左上角。"
+      }
+    ],
+    "continuity_locks": [
+      "左掌压住纸的左上角，纸张不发生位移或转动。"
+    ]
+  },
+  "scene_001_shot_006": {
+    "scene_layout": "桌面横贯画面下部，已分两栏的计划表在正中，笔放在纸右侧，Chen Jie 在左、Mike 在右，Chen Jie 身侧椅背上挂着敞开的书包。",
+    "camera_movement": "固定中近景，同时容纳纸面书写与右下角书包，折纸入包的过程不出画。",
+    "characters": [
+      {
+        "id": "chen_jie"
+      },
+      {
+        "id": "mike"
+      }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_006",
+        "performance_direction": "Chen Jie 右手先拿起纸右侧的笔，俯身在两栏下方的两件事后各写一次自己的名字，写完把笔转向 Mike 递出；Mike 握住笔身，她才松手。Mike 接着在每一项后面补写周一前的准备，逐行填满空行，写完把笔放回桌面。随后他双手把纸沿中线折起，转身将折好的纸塞进椅边敞开的书包，拉上拉链，双手离开桌面，回头看向 Chen Jie。"
+      }
+    ],
+    "continuity_locks": [
+      "递笔时 Mike 握稳后 Chen Jie 才松手，笔全程不落地。",
+      "折纸与入包始终是同一份写满的计划表，书包保持在椅边原位。"
+    ]
+  }
+}

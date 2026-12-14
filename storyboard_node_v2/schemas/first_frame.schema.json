@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "first_frame",
+  "type": "object",
+  "properties": {
+    "content": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "pose": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "position": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "name",
+          "pose",
+          "position"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "state": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "item",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "content",
+    "characters",
+    "props"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,74 @@
+{
+  "scene_001_shot_001": {
+    "scene_layout": "走廊中段，John 站在带竖窗的木门前，门右侧是绿色公告板，画面左三分之一是空出来的走廊地面与纵深，圆形吊灯在画面上缘，地板上横过格状光影。",
+    "camera_movement": "固定中全景，机位保持在走廊同一侧不跟移，门、公告板与画面左端的走廊纵深全程留在画内；John 的两步往返和 Miss White 从深处走近都靠人物走位完成，不推拉不摇。",
+    "characters": [
+      { "id": "john" },
+      { "id": "miss_white" }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_001",
+        "performance_direction": "John 先向画面左迈出两步，边走边把胸前的计划对折合上，指尖压住折线；走到第二步落点时转身折回门边，顺手把纸抖开、纸面朝上托回胸前，收住脚步抬头。Miss White 在他折纸时已从画面左端走廊深处入画，匀速走近，在他左前方约一步处停住，抬头看他的脸，尾音落下才开口 [D01]；John 保持抬头对视，不再走动。"
+      }
+    ],
+    "continuity_locks": [
+      "计划全程在 John 双手间，镜末回到完全展开、纸面朝上的状态。",
+      "John 最后停在中间木门前，Miss White 停在画面左侧他左前方约一步处。"
+    ]
+  },
+  "scene_001_shot_002": {
+    "scene_layout": "两人站位不变：John 在画面中部偏右站在木门前，Miss White 在画面左侧约一步远、双手垂在身侧，画面中部偏下留出两人手部与整张纸的位置。",
+    "camera_movement": "固定中近景，与上一镜同侧略收，构图稳住，保证交接的双手、纸面和 Miss White 低头阅读的脸同时可见，不移动机位。",
+    "characters": [
+      { "id": "john" },
+      { "id": "miss_white" }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_002",
+        "performance_direction": "John 双手托着纸向画面左下递到 Miss White 胸前，Miss White 双手从下方接住纸的左右两缘，握稳后 John 才松开手指；她把纸举到胸前低头阅读，John 趁她低头时右手在半空比划一下又放下，同时开口 [D02]，视线落在她脸上。她把纸对折合上、纸边朝外，抬眼看他，John 的双手停在胸前。"
+      }
+    ],
+    "continuity_locks": [
+      "交接过程中纸始终有手托住，不脱手、不落到地面。",
+      "折好的纸在镜末夹在 Miss White 双手之间，停在胸前。"
+    ]
+  },
+  "scene_001_shot_003": {
+    "scene_layout": "近景内两人面对面，Miss White 在画面左侧偏前，John 在画面右侧站在门板前，折好的纸压在 Miss White 胸前，两人之间只隔一步。",
+    "camera_movement": "固定近景，同侧拍摄不移动，构图保留纸从 Miss White 胸前横向移到 John 右手的那段空间，以及两人的面部高度。",
+    "characters": [
+      { "id": "miss_white" },
+      { "id": "john" }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_003",
+        "performance_direction": "Miss White 双手把折好的纸向前递到两人之间，John 抬右手从下方捏住纸边，握稳后她才松开双手收回身侧；她仍看着他的脸说话 [D03]，语句中间不作停顿。John 握着纸低头看一眼又抬眼对上她的视线，纸停在胸前不动。"
+      }
+    ],
+    "continuity_locks": [
+      "交接完成后纸只由 John 右手捏住，停在胸前。",
+      "Miss White 双手收回身侧，不再触碰纸。"
+    ]
+  },
+  "scene_001_shot_004": {
+    "scene_layout": "中景内 John 在画面右站在木门前，Miss White 在画面左偏前约一步，画面左端留出一段空走廊与地面反光，作为两人共同望去的方向。",
+    "camera_movement": "起幅固定中景，在 D04 说到一半时开始缓慢平稳推近至中近景，推近过程中左端走廊纵深始终留在画内，不甩镜不切。",
+    "characters": [
+      { "id": "john" },
+      { "id": "miss_white" }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_004",
+        "performance_direction": "John 先点头应下前一句 [D04]，接着双手把右手里折好的纸重新展开摊在胸前，低头看一眼纸面，说到要找 Mike 时抬起头；Miss White 不离开也不插话，只把身体略转向画面左，视线从他脸上移向走廊深处。两人一起望向画面左端的空走廊，John 的双手托着展开的纸保持不动，画面停在这一拍。"
+      }
+    ],
+    "continuity_locks": [
+      "展开后的纸始终在 John 双手之间、纸面朝上，不再合上。",
+      "Mike 本镜不入画，两人的视线停在空走廊上。"
+    ]
+  }
+}

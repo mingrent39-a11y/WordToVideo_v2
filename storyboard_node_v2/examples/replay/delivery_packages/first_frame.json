@@ -1,0 +1,151 @@
+{
+  "scene_001_shot_001": {
+    "content": "Mike 独坐画面左侧，右侧座位空着。",
+    "characters": [
+      {
+        "position": "左侧课桌后，膝部以上入画。",
+        "name": "mike",
+        "pose": "坐着，双手靠桌沿，眉头蹙起。看计划表的留白。"
+      }
+    ],
+    "props": [
+      {
+        "item": "项目计划表",
+        "state": "Mike 面前的桌上。纸张摊开，两项安排后留白。"
+      },
+      {
+        "item": "笔",
+        "state": "Mike 右手旁的桌面。平放，未被拿起。"
+      }
+    ]
+  },
+  "scene_001_shot_002": {
+    "content": "两人并排坐，计划表仍在左侧 Mike 面前。",
+    "characters": [
+      {
+        "position": "画面左侧，腰部以上可见。",
+        "name": "mike",
+        "pose": "坐姿，双手靠近纸边。低头看纸面。"
+      },
+      {
+        "position": "画面右侧，腰部以上可见。",
+        "name": "chen_jie",
+        "pose": "已坐好，头转向左侧。看着 Mike。"
+      }
+    ],
+    "props": [
+      {
+        "item": "项目计划表",
+        "state": "Mike 面前的桌上。纸张摊开，两项安排后留白。"
+      },
+      {
+        "item": "笔",
+        "state": "Mike 右手旁的桌面。平放，未被拿起。"
+      }
+    ]
+  },
+  "scene_001_shot_003": {
+    "content": "Mike 在左，Chen Jie 在右，计划表在中间。",
+    "characters": [
+      {
+        "position": "画面左侧，腰部以上可见。",
+        "name": "mike",
+        "pose": "坐姿，手指停在纸边。看着纸面。"
+      },
+      {
+        "position": "画面右侧，腰部以上可见。",
+        "name": "chen_jie",
+        "pose": "坐姿，头微低。看向两项安排。"
+      }
+    ],
+    "props": [
+      {
+        "item": "项目计划表",
+        "state": "两人中间的桌面。纸面朝上，两个安排并列。"
+      },
+      {
+        "item": "笔",
+        "state": "Mike 右手旁的桌面。平放，未被拿起。"
+      }
+    ]
+  },
+  "scene_001_shot_004": {
+    "content": "Mike 在左，Chen Jie 在右，画面下部露出计划表和笔。",
+    "characters": [
+      {
+        "position": "左侧胸部以上和右手可见。",
+        "name": "mike",
+        "pose": "眉头紧锁，右手靠近笔。看向计划表。"
+      },
+      {
+        "position": "右侧胸部以上和左手可见。",
+        "name": "chen_jie",
+        "pose": "身体略向左转。看 Mike 的手。"
+      }
+    ],
+    "props": [
+      {
+        "item": "项目计划表",
+        "state": "两人中间的桌面。纸面朝上，两个安排并列。"
+      },
+      {
+        "item": "笔",
+        "state": "Mike 右手旁的桌面。平放，未被拿起。"
+      }
+    ]
+  },
+  "scene_001_shot_005": {
+    "content": "两人并排坐在纸张两侧，Mike 的右手悬在计划表上方。",
+    "characters": [
+      {
+        "position": "画面左侧，腰部以上可见。",
+        "name": "mike",
+        "pose": "右手握笔，手腕停住。看向 Chen Jie。"
+      },
+      {
+        "position": "画面右侧，腰部以上可见。",
+        "name": "chen_jie",
+        "pose": "左手伸在 Mike 的手腕旁。注视 Mike。"
+      }
+    ],
+    "props": [
+      {
+        "item": "项目计划表",
+        "state": "两人中间的桌面。纸面朝上，两个安排并列。"
+      },
+      {
+        "item": "笔",
+        "state": "计划表上方。由 Mike 右手握住。"
+      }
+    ]
+  },
+  "scene_001_shot_006": {
+    "content": "Mike 坐在左边，Chen Jie 坐在右边，计划表在两人之间，书包在 Mike 身旁。",
+    "characters": [
+      {
+        "position": "左侧课桌后，膝部以上入画。",
+        "name": "mike",
+        "pose": "右手刚写完第二栏。看第二栏末尾。"
+      },
+      {
+        "position": "右侧座位，膝部以上入画。",
+        "name": "chen_jie",
+        "pose": "身体略向左倾。看纸上的两栏。"
+      }
+    ],
+    "props": [
+      {
+        "item": "项目计划表",
+        "state": "两人之间。两栏均已写好。"
+      },
+      {
+        "item": "笔",
+        "state": "下栏旁。Mike 右手握持。"
+      },
+      {
+        "item": "书包",
+        "state": "Mike 左侧座位旁。靠在椅侧。"
+      }
+    ]
+  }
+}

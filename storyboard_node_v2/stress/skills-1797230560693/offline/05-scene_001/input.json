@@ -1,0 +1,265 @@
+{
+  "scene_id": "scene_001",
+  "location_id": "living_room",
+  "action_output": {
+    "scene_001": {
+      "action_sequence": [
+        {
+          "action_id": "action_001",
+          "duration_sec": 8,
+          "action": "John 放学回到客厅，把书包放在沙发上，从里面取出这学期的课程表。Grandpa 正在客厅的桌子旁等他，John 走过去把课程表摊开在桌上，请他一起看[D01]。",
+          "dialogues": [
+            {
+              "id": "D01",
+              "speaker": "John",
+              "line": "Grandpa, look at my new timetable."
+            }
+          ]
+        },
+        {
+          "action_id": "action_002",
+          "duration_sec": 11,
+          "action": "Grandpa 看着摊开的课程表问 John[D02]。John 想了一下，回答[D03]。Grandpa 接着问[D04]。John 低头在课程表上找到星期三那一栏。",
+          "dialogues": [
+            {
+              "id": "D02",
+              "speaker": "Grandpa",
+              "line": "What's your favourite day at school, John?"
+            },
+            {
+              "id": "D03",
+              "speaker": "John",
+              "line": "Wednesday."
+            },
+            {
+              "id": "D04",
+              "speaker": "Grandpa",
+              "line": "What do you have on Wednesdays?"
+            }
+          ]
+        },
+        {
+          "action_id": "action_003",
+          "duration_sec": 11,
+          "action": "John 手指点着星期三那一栏，把这一天的课一节一节说给 Grandpa 听[D05]。Grandpa 听完摇摇头说[D06]。John 立刻回应[D07]。",
+          "dialogues": [
+            {
+              "id": "D05",
+              "speaker": "John",
+              "line": "I have Chinese, maths, music and PE."
+            },
+            {
+              "id": "D06",
+              "speaker": "Grandpa",
+              "line": "Maths is not easy."
+            },
+            {
+              "id": "D07",
+              "speaker": "John",
+              "line": "No, but I really Like my maths teacher!"
+            }
+          ]
+        },
+        {
+          "action_id": "action_004",
+          "duration_sec": 10,
+          "action": "Grandpa 点点头，又问 John[D08]。John 笑着回答[D09]。",
+          "dialogues": [
+            {
+              "id": "D08",
+              "speaker": "Grandpa",
+              "line": "That's good. Is music your favourite subject?"
+            },
+            {
+              "id": "D09",
+              "speaker": "John",
+              "line": "Yes. I really like singing. And I like PE too."
+            }
+          ]
+        },
+        {
+          "action_id": "action_005",
+          "duration_sec": 11,
+          "action": "John 想起音乐课上刚学会的歌，就在客厅里唱了两句给 Grandpa 听。Grandpa 跟着节奏拍手，等他唱完才开口[D10]。",
+          "dialogues": [
+            {
+              "id": "D10",
+              "speaker": "Grandpa",
+              "line": "Great! Wednesday is your favourite day.But I like Tuesdays and Fridays."
+            }
+          ]
+        },
+        {
+          "action_id": "action_006",
+          "duration_sec": 13,
+          "action": "John 不解地问 Grandpa[D11]。Grandpa 回答[D12]，随即从桌边拿起自己的太极扇，走到客厅的空处，慢慢做了一招给 John 看。",
+          "dialogues": [
+            {
+              "id": "D11",
+              "speaker": "John",
+              "line": "Why, Grandpa?"
+            },
+            {
+              "id": "D12",
+              "speaker": "Grandpa",
+              "line": "Because I have my taijiquan class！"
+            }
+          ]
+        },
+        {
+          "action_id": "action_007",
+          "duration_sec": 10,
+          "action": "John 站到 Grandpa 旁边跟着学，学到一半就跟不上了，动作停在半路。Grandpa 停下来，又带他做了一遍。",
+          "dialogues": []
+        },
+        {
+          "action_id": "action_008",
+          "duration_sec": 9,
+          "action": "John 问 Grandpa[D13]。Grandpa 答应他[D14]。John 拿起铅笔，在课程表的星期三旁边画了一个音符。",
+          "dialogues": [
+            {
+              "id": "D13",
+              "speaker": "John",
+              "line": "Can I go with you on Friday?"
+            },
+            {
+              "id": "D14",
+              "speaker": "Grandpa",
+              "line": "Yes, you can."
+            }
+          ]
+        },
+        {
+          "action_id": "action_009",
+          "duration_sec": 7,
+          "action": "John 又在课程表的星期二和星期五旁边写上 Grandpa 的太极课，然后把标好的课程表立在桌上，让 Grandpa 一眼就能看到星期五的安排。",
+          "dialogues": []
+        }
+      ]
+    }
+  },
+  "art_input": {
+    "visual_style": {
+      "style_id": "3d_animation",
+      "label": "3d动漫风",
+      "details": "温暖的家庭氛围"
+    },
+    "characters": [
+      {
+        "id": "grandpa",
+        "name": "Grandpa",
+        "role": "爷爷",
+        "age": null,
+        "gender": "male",
+        "appearance": null
+      },
+      {
+        "id": "john",
+        "name": "John",
+        "role": "孙子，在校学生",
+        "age": null,
+        "gender": null,
+        "appearance": null
+      }
+    ],
+    "props": [
+      {
+        "id": "schoolbag",
+        "name": "书包",
+        "story_function": "John 放学带回家，课程表从里面取出",
+        "appearance": null
+      },
+      {
+        "id": "school_timetable",
+        "name": "课程表",
+        "story_function": "John 用它向 Grandpa 说明星期三的四节课，最后在上面标出星期三和 Grandpa 的星期二、星期五",
+        "appearance": null
+      },
+      {
+        "id": "taiji_fan",
+        "name": "太极扇",
+        "story_function": "Grandpa 拿出它在客厅比划一招，说明自己为什么喜欢星期二和星期五",
+        "appearance": null
+      },
+      {
+        "id": "pencil",
+        "name": "铅笔",
+        "story_function": "John 用它在课程表上做标记",
+        "appearance": null
+      }
+    ]
+  },
+  "atlas_id": "living_room@3d_animation/客厅+3d动漫风",
+  "direction_spec": {
+    "camera_feel": {
+      "label": "亲切自然",
+      "details": null
+    },
+    "pacing": null,
+    "directorial_constraints": [
+      "全程只在客厅，不切换到学校或太极课堂",
+      "学校与太极拳课堂仅提及，不出镜"
+    ]
+  },
+  "atlas": {
+    "status": "ready",
+    "style_requested": "auto",
+    "styles_used": [
+      "3d_animation"
+    ],
+    "matched_location_ids": [
+      "living_room"
+    ],
+    "matched": [
+      {
+        "location_id": "living_room",
+        "name": null,
+        "scene_type": "living_room",
+        "atlas_id": "living_room@3d_animation/客厅+3d动漫风",
+        "style": "3d_animation",
+        "variant": "客厅+3d动漫风"
+      }
+    ],
+    "unmatched": [],
+    "bindings": {
+      "living_room": [
+        {
+          "id": "living_room-front",
+          "angle": "正视图。沙发背墙挂有风景画和照片，左侧是木门，右侧是落地灯和书架，茶几在前景。",
+          "image": "/Users/edy/Desktop/agent node/scene_atlas_v1/images/客厅+3d动漫风/01-正面.png",
+          "adjacent_view_ids": [
+            "living_room-left",
+            "living_room-right"
+          ]
+        },
+        {
+          "id": "living_room-left",
+          "angle": "左视图。木门在对面偏左，左侧为矮柜和唱机，右侧为沙发与落地灯，茶几纵向伸向门边。",
+          "image": "/Users/edy/Desktop/agent node/scene_atlas_v1/images/客厅+3d动漫风/03-左侧面.png",
+          "adjacent_view_ids": [
+            "living_room-front",
+            "living_room-back"
+          ]
+        },
+        {
+          "id": "living_room-right",
+          "angle": "右视图。窗户居中，两侧垂着浅色窗帘，左边是沙发和书架，右边是矮柜，茶几位于两者之间。",
+          "image": "/Users/edy/Desktop/agent node/scene_atlas_v1/images/客厅+3d动漫风/04-右侧面.png",
+          "adjacent_view_ids": [
+            "living_room-front",
+            "living_room-back"
+          ]
+        },
+        {
+          "id": "living_room-back",
+          "angle": "反视图。茶几对面是带收纳格的矮柜，柜上有绿植、球形灯和唱机，左侧是窗，右侧是门。",
+          "image": "/Users/edy/Desktop/agent node/scene_atlas_v1/images/客厅+3d动漫风/02-反面.png",
+          "adjacent_view_ids": [
+            "living_room-left",
+            "living_room-right"
+          ]
+        }
+      ]
+    }
+  }
+}

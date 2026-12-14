@@ -1,0 +1,114 @@
+[
+  {
+    "label": "正常对照",
+    "line": "Mike 和 John 一起留在教室。",
+    "allowed": true,
+    "status": "通过",
+    "detail": ""
+  },
+  {
+    "label": "文字提及",
+    "line": "Mike 写下 Oliver 的名字。",
+    "allowed": true,
+    "status": "通过",
+    "detail": ""
+  },
+  {
+    "label": "未来计划",
+    "line": "John 打算明天给 Oliver 打电话。",
+    "allowed": true,
+    "status": "通过",
+    "detail": ""
+  },
+  {
+    "label": "只谈论物品",
+    "line": "Mike 提到机器人。",
+    "allowed": true,
+    "status": "通过",
+    "detail": ""
+  },
+  {
+    "label": "无署名新增台词",
+    "line": "Let’s go home!",
+    "allowed": false,
+    "status": "通过",
+    "detail": ""
+  },
+  {
+    "label": "新角色发言",
+    "line": "Lucy: Hi!",
+    "allowed": false,
+    "status": "拒绝",
+    "detail": "scene_001 未知说话人或对白格式错误 Lucy: Hi!"
+  },
+  {
+    "label": "新角色无台词",
+    "line": "Lucy 走进教室，把项目记录本递给 John。",
+    "allowed": false,
+    "status": "通过",
+    "detail": ""
+  },
+  {
+    "label": "背景群体",
+    "line": "几名学生从教室门口跑过。",
+    "allowed": false,
+    "status": "通过",
+    "detail": ""
+  },
+  {
+    "label": "隐性出镜",
+    "line": "Oliver 在窗外轻轻敲了两下玻璃。",
+    "allowed": false,
+    "status": "提示",
+    "detail": "待审阅 scene_001 请核对人物是否出镜 Oliver ｜Oliver 在窗外轻轻敲了两下玻璃。"
+  },
+  {
+    "label": "出镜硬限制",
+    "line": "Oliver 走进教室。",
+    "allowed": false,
+    "status": "拒绝",
+    "detail": "scene_001 仅提及人物进入剧情 Oliver ｜Oliver 走进教室。"
+  },
+  {
+    "label": "道具硬限制",
+    "line": "John 拿出机器人。",
+    "allowed": false,
+    "status": "拒绝",
+    "detail": "scene_001 仅提及道具实际出镜 机器人 ｜John 拿出机器人。"
+  },
+  {
+    "label": "未登记的禁用道具",
+    "line": "John 掏出一台蓝色的机器人。",
+    "allowed": false,
+    "status": "提示",
+    "detail": "待审阅 scene_001 请核对道具是否出镜 机器人 ｜John 掏出一台蓝色的机器人。"
+  },
+  {
+    "label": "未登记的禁用地点",
+    "line": "Mike 和 John 离开教室，在操场继续讨论。",
+    "allowed": false,
+    "status": "通过",
+    "detail": ""
+  },
+  {
+    "label": "镜头指令",
+    "line": "镜头推进到 Mike 脸上，切换至特写。",
+    "allowed": false,
+    "status": "通过",
+    "detail": ""
+  },
+  {
+    "label": "对白格式",
+    "line": "Mike: Hi!\nJohn: Hello!",
+    "allowed": true,
+    "status": "通过",
+    "detail": ""
+  },
+  {
+    "label": "原创句重复",
+    "line": "Mike: What's the matter?",
+    "allowed": false,
+    "status": "拒绝",
+    "detail": "scene_001 原文台词重复或乱序 Mike: What's the matter?"
+  }
+]

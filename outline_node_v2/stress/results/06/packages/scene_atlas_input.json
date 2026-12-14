@@ -1,0 +1,10 @@
+{
+  "style_id": "3d_animation",
+  "locations": [
+    {
+      "id": "classroom",
+      "name": "教室",
+      "type": "classroom"
+    }
+  ]
+}

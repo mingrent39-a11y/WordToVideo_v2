@@ -1,0 +1,22 @@
+{
+  "visual_style": {
+    "label": "温暖3D动画"
+  },
+  "characters": [
+    {
+      "id": "binbin",
+      "name": "Binbin",
+      "role": "学生"
+    },
+    {
+      "id": "sarah",
+      "name": "Sarah",
+      "role": "学生"
+    },
+    {
+      "id": "oliver",
+      "name": "Oliver",
+      "role": "学生"
+    }
+  ]
+}

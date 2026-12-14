@@ -1,0 +1,551 @@
+{
+  "scene_id": "scene_001",
+  "shots": [
+    {
+      "shot_id": "scene_001_shot_001",
+      "opening_camera": {
+        "location_id": "classroom",
+        "reference_view_id": "classroom-left",
+        "shot_size": "中全景",
+        "composition": {
+          "description": "画面右缘切在讲桌右前角与黑板左边框之间，保留整张讲桌、教师椅和桌旁站立区；左缘带到第三排课桌的左沿，三排课桌由右向左纵深排开，背景是整面窗户与窗下矮柜。",
+          "must_include": [
+            "讲桌与教师椅",
+            "三排学生课桌和中间过道",
+            "整面窗户与窗下矮柜"
+          ],
+          "must_exclude": [
+            "蓝门",
+            "其他学生",
+            "足球、中国象棋、琵琶等实物"
+          ],
+          "reserved_space": "讲桌左侧留出教师站立和双手举表的高度；三排课桌后各留一名学生坐姿空间；教师视线到第三排课桌之间不被桌椅遮挡。"
+        }
+      },
+      "first_frame": {
+        "content": "Miss White 站在讲桌左前侧，双手在胸前举起一张空白表格，纸面正对课桌方向；三排课桌由画面右向左纵深排开，三名学生分坐在各自的课桌后抬头看她。",
+        "characters": [
+          {
+            "name": "miss_white",
+            "position": "画面右区讲桌左前侧，全身入画至小腿，身后是教师椅，左侧留出讲桌前往过道的空间。",
+            "pose": "身体侧对镜头朝画面左，双手在胸口高度捏住表格左右两边缘，表格竖直；头部正面朝学生，视线落在前排课桌。"
+          },
+          {
+            "name": "zhang_peng",
+            "position": "画面中右的前排课桌后，腰部以上入画，桌子前沿挡住他下身，椅子朝画面右。",
+            "pose": "上身正对画面右，双手平放在桌面靠近桌沿处，头抬起，视线朝向画面右的教师。"
+          },
+          {
+            "name": "sarah",
+            "position": "画面中左的第二排课桌后，上身入画，前方可见前排课桌的椅背。",
+            "pose": "身体朝画面右，双手交叠放在桌面中央，肩上身微正，抬头看向教师。"
+          },
+          {
+            "name": "chen_jie",
+            "position": "画面左的第三排课桌后，上身入画，桌沿挡住腰线以下。",
+            "pose": "身体朝画面右，右手搭在桌沿靠近镜头的一角，左手放在桌面，头抬起看教师。"
+          }
+        ],
+        "props": [
+          {
+            "item": "周末计划表",
+            "state": "被 Miss White 双手举在胸前，纸面朝向学生，表格行线可见但全部空白。"
+          },
+          {
+            "item": "学生笔记本",
+            "state": "三本合拢，分别放在三张学生课桌的右上桌角。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "放学前的教室，讲桌在画面右，Miss White 站在讲桌左侧；三排学生课桌由画面右向左纵深排开，前排 Zhang Peng、第二排 Sarah、第三排 Chen Jie 各坐一人，课桌与讲桌之间留出一条贯通过道。",
+        "camera_movement": "固定中全景，机位全程不动；稳住讲桌、三排课桌与四人同框的构图，教师举表与视线移动都在画内，不推近。",
+        "characters": [
+          {
+            "id": "miss_white",
+            "appearance": "测试占位 miss_white"
+          },
+          {
+            "id": "zhang_peng",
+            "appearance": "测试占位 zhang_peng"
+          },
+          {
+            "id": "sarah",
+            "appearance": "测试占位 sarah"
+          },
+          {
+            "id": "chen_jie",
+            "appearance": "测试占位 chen_jie"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_001",
+            "performance_direction": "举表的双手保持不动，纸面始终朝向课桌；视线先从纸面抬到 Zhang Peng，略停一拍，移到 Sarah，最后落在中间的 Chen Jie 课桌方向，坐实后才开口 [D01]。三名学生只把下巴抬起回看教师，手留在桌面不动。",
+            "start_sec": 0,
+            "end_sec": 8,
+            "action": "放学前的教室里，Miss White 拿出一张空白的周末计划表，向学生展示表格，想在放假前记下每个人周末常做的事。她先看向 Zhang Peng、Sarah 和 Chen Jie，开口询问[D01]。",
+            "dialogues": [
+              {
+                "id": "D01",
+                "speaker": "Miss White",
+                "line": "What do you usually do at the weekend,children?"
+              }
+            ]
+          }
+        ],
+        "continuity_locks": [
+          "计划表竖直举在胸前，纸面朝学生，表格全程空白。"
+        ],
+        "duration_sec": 8
+      },
+      "transition_to_next": "cut"
+    },
+    {
+      "shot_id": "scene_001_shot_002",
+      "opening_camera": {
+        "location_id": "classroom",
+        "reference_view_id": "classroom-left",
+        "shot_size": "中景",
+        "composition": {
+          "description": "画面右缘切在讲桌中线，保留讲桌、教师椅和桌后站立区；左缘切到前排学生课桌的左沿，完整带入一张学生课桌与椅子，中间过道留在画面下部；背景只见窗下墙面和矮柜上沿。",
+          "must_include": [
+            "一张完整的前排学生课桌与椅子",
+            "讲桌桌面和桌后站立区",
+            "两桌之间的过道"
+          ],
+          "must_exclude": [
+            "后排课桌",
+            "其他学生",
+            "足球、中国象棋、琵琶等实物"
+          ],
+          "reserved_space": "课桌右侧留出学生起身站立的高度；讲桌左侧留出教师低头书写和抬头的空间；桌面中央留出平铺计划表的位置。"
+        }
+      },
+      "first_frame": {
+        "content": "讲桌后，Miss White 把计划表端在桌面上方、右手握笔准备落笔；画面左侧唯一一张前排课桌后，Zhang Peng 右手已抬离桌面停在胸前，上身向前压。",
+        "characters": [
+          {
+            "name": "miss_white",
+            "position": "画面右区讲桌后，胸部以上入画，讲桌前沿挡住腰线，椅子在她身后偏右。",
+            "pose": "身体朝画面左，双手在桌面上方端着计划表，左手托住纸张下缘，右手握笔、笔尖悬在纸面上方；头微低，视线落在纸面。"
+          },
+          {
+            "name": "zhang_peng",
+            "position": "画面左侧前排课桌后，坐姿，胸部以上入画，桌子前沿挡住下身，椅子朝画面右。",
+            "pose": "上身向画面右前方倾，右前臂离开桌面、右手垂在胸前与桌沿之间，左手撑在桌面上；头微抬，视线朝画面右。"
+          }
+        ],
+        "props": [
+          {
+            "item": "周末计划表",
+            "state": "被教师双手端在讲桌桌面上方，纸面朝上，表格空白，笔尖尚未接触纸面。"
+          },
+          {
+            "item": "学生笔记本",
+            "state": "合拢，放在前排课桌右前角。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "讲桌在画面右，Miss White 站在桌后；画面左侧一张前排课桌，Zhang Peng 坐在桌后，课桌右侧与讲桌之间是过道。Sarah 与 Chen Jie 在画面左外。",
+        "camera_movement": "固定中景，保留 Zhang Peng 站起后的头肩高度与讲桌书写面；笔尖落纸、抬头都在画内，不跟随人物移动。",
+        "characters": [
+          {
+            "id": "miss_white",
+            "appearance": "测试占位 miss_white"
+          },
+          {
+            "id": "zhang_peng",
+            "appearance": "测试占位 zhang_peng"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_002",
+            "performance_direction": "Zhang Peng 顺着已经抬到胸前的右手把手臂举到肩侧，同时左手撑桌起身，横挪一步站进课桌右侧过道，说话时手仍举着，[D02] 说到 'Chinese chess' 才放下手臂。Miss White 在他起身的同时把表平铺到桌面，低头用笔在第一行写两段短痕，第一段赶在 'play football' 之后，第二段跟着 'Chinese chess' 落笔，笔停在行末，抬头看 Zhang Peng，[D03] 说完仍看着他。",
+            "start_sec": 0,
+            "end_sec": 13,
+            "action": "Zhang Peng 第一个举手起身，说出自己的周末安排[D02]。Miss White 一边听一边在计划表的第一行写下踢足球和与爸爸下中国象棋这两项活动，写完后抬头对 Zhang Peng 赞许道[D03]。",
+            "dialogues": [
+              {
+                "id": "D02",
+                "speaker": "Zhang Peng",
+                "line": "I often play football. Sometimes I play Chinese chess with my father."
+              },
+              {
+                "id": "D03",
+                "speaker": "Miss White",
+                "line": "That's nice."
+              }
+            ]
+          }
+        ],
+        "continuity_locks": [
+          "计划表始终平铺在讲桌桌面，纸面朝上。",
+          "Zhang Peng 站定后不再挪位，椅子留在他身后的课桌后。"
+        ],
+        "duration_sec": 13
+      },
+      "transition_to_next": "cut"
+    },
+    {
+      "shot_id": "scene_001_shot_003",
+      "opening_camera": {
+        "location_id": "classroom",
+        "reference_view_id": "classroom-left",
+        "shot_size": "中景",
+        "composition": {
+          "description": "画面右缘切在讲桌右半，保留教师站立区；左缘切到第二排学生课桌的右沿，带入一张完整课桌和椅子；前景下缘可带前排空课桌的一角，背景是窗下矮柜。",
+          "must_include": [
+            "第二排学生课桌与椅子",
+            "讲桌桌面和教师站立区",
+            "桌面上的计划表位置"
+          ],
+          "must_exclude": [
+            "第三排课桌",
+            "其他学生",
+            "足球、中国象棋、琵琶等实物"
+          ],
+          "reserved_space": "第二排课桌后留出学生坐姿与说话的上身空间；讲桌左侧留出教师停笔、转头的高度；桌面留出计划表与书写手位。"
+        }
+      },
+      "first_frame": {
+        "content": "画面左的第二排课桌后，Sarah 双唇微启；画面右讲桌后，Miss White 的笔尖压在计划表第二行开头，视线从纸面抬起转向左侧。",
+        "characters": [
+          {
+            "name": "sarah",
+            "position": "画面左的第二排课桌后，坐姿，腰部以上入画，桌沿横过她身前，身后可见窗下矮柜上沿。",
+            "pose": "身体朝画面右，双手平放在桌面靠近桌沿处，双唇微启，头抬起，视线朝画面右的教师。"
+          },
+          {
+            "name": "miss_white",
+            "position": "画面右区讲桌后，胸部以上入画，讲桌桌面横在画面右下，身后是教师椅。",
+            "pose": "上身朝画面左，右手握笔、笔尖压在纸面第二行开头，左手食指按在纸张左上缘；头抬起，视线朝画面左。"
+          }
+        ],
+        "props": [
+          {
+            "item": "周末计划表",
+            "state": "平铺在讲桌桌面上，纸面朝上，第一行已有字迹，第二行只在开头有一个落笔点，第三行空白。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "讲桌在画面右，Miss White 站在桌后，右手持笔；第二排课桌在画面左，Sarah 坐在桌后，两桌之间是过道，画面下缘前景带前排空课桌的一角。",
+        "camera_movement": "固定中景，Sarah 与教师同框；教师停笔、转头不被前景课桌角遮挡，不推近。",
+        "characters": [
+          {
+            "id": "sarah",
+            "appearance": "测试占位 sarah"
+          },
+          {
+            "id": "miss_white",
+            "appearance": "测试占位 miss_white"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_003",
+            "performance_direction": "Sarah 双手不离桌面，说完 'cook lunch for my family' 后仍看着教师。Miss White 听前半句时笔尖停在第二行开头不动，听到 'my mother works' 时笔尖抬离纸面，头转向画面左，眉毛抬起，等 Sarah 说完才接 [D05]，问句尾音上扬时上身略朝她倾。",
+            "start_sec": 0,
+            "end_sec": 14,
+            "action": "Sarah 接着讲自己的周末[D04]。Miss White 停下笔，想弄清 Sarah 的妈妈究竟哪几天上班，才能把安排写准确，于是先夸奖再追问[D05]。",
+            "dialogues": [
+              {
+                "id": "D04",
+                "speaker": "Sarah",
+                "line": "My mother works at the weekend, so I often cook lunch for my family."
+              },
+              {
+                "id": "D05",
+                "speaker": "Miss White",
+                "line": "Good girl! Does your mother work on Saturdays and Sundays?"
+              }
+            ]
+          }
+        ],
+        "continuity_locks": [
+          "教师右手笔不再落纸，笔尖悬在第二行上方。",
+          "Sarah 双手始终放在桌面，不抬离。"
+        ],
+        "duration_sec": 14
+      },
+      "transition_to_next": "cut"
+    },
+    {
+      "shot_id": "scene_001_shot_004",
+      "opening_camera": {
+        "location_id": "classroom",
+        "reference_view_id": "classroom-left",
+        "shot_size": "中近景",
+        "composition": {
+          "description": "画面右缘切在教师右肩之后，左缘切到画面左侧学生的肩线外，取教师上半身、桌面上的计划表和左侧学生的头肩；背景压到窗下墙与矮柜上沿。",
+          "must_include": [
+            "计划表与持笔的手",
+            "教师头肩",
+            "画面左侧学生的头肩"
+          ],
+          "must_exclude": [
+            "后排课桌",
+            "其他学生",
+            "足球、中国象棋、琵琶等实物"
+          ],
+          "reserved_space": "计划表上方留出笔尖移动和教师抬眼的范围；画面左侧留出学生点头时下巴与肩线的位移；教师转头方向留出视线空间。"
+        }
+      },
+      "first_frame": {
+        "content": "近处只取教师上半身和桌面上的计划表，画面左侧是 Sarah 的头肩；她的下巴刚开始往下点，眼睛仍看着教师，教师前倾，笔尖停在第二行开头。",
+        "characters": [
+          {
+            "name": "sarah",
+            "position": "画面左侧，只入画头与肩，侧对镜头，肩线在下缘被裁切。",
+            "pose": "身体朝画面右，头微低、下巴刚开始向下，视线向上斜看向教师。"
+          },
+          {
+            "name": "miss_white",
+            "position": "画面右区，取头肩与右臂，上半身在画面中右偏上，身后是窗下墙面与矮柜上沿。",
+            "pose": "上身略向画面左前倾，右手握笔、笔尖压在纸面第二行开头，左手撑在桌面；头抬起，视线朝画面左。"
+          }
+        ],
+        "props": [
+          {
+            "item": "周末计划表",
+            "state": "平铺在讲桌上、位于画面下方中部，纸面朝上，第一行有字迹，第二行只起了一笔，第三行空白。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "计划表平铺在画面下中部的讲桌桌面上，Miss White 站在桌后偏右，Sarah 在画面左侧，两人之间只隔一条过道；Chen Jie 在画面左外。",
+        "camera_movement": "固定中近景，计划表与 Sarah 的点头同框；教师向左转头后视线指向画外，机位不跟移，纸面不被裁掉。",
+        "characters": [
+          {
+            "id": "sarah",
+            "appearance": "测试占位 sarah"
+          },
+          {
+            "id": "miss_white",
+            "appearance": "测试占位 miss_white"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_004",
+            "performance_direction": "Sarah 下巴往下点一次 [D06]，点完坐直，视线不离开教师。Miss White 等她点完才低头，笔尖落纸写完第二行，随后抬笔离开纸面，目光先扫过第三行空白，头转向画面左外，[D07] 出口时视线已经落在画外的 Chen Jie 身上。",
+            "start_sec": 0,
+            "end_sec": 9,
+            "action": "Sarah 点头确认[D06]。Miss White 在 Sarah 的名字后面写下做午饭，随后发现表上还空着 Chen Jie 那一行，便把目光转向 Chen Jie，请他也讲讲[D07]。",
+            "dialogues": [
+              {
+                "id": "D06",
+                "speaker": "Sarah",
+                "line": "Yes, she does."
+              },
+              {
+                "id": "D07",
+                "speaker": "Miss White",
+                "line": "What about you, Chen Jie?"
+              }
+            ]
+          }
+        ],
+        "continuity_locks": [
+          "点头只做一次，点完不再重复。",
+          "计划表留在桌面原位，前两行有字迹，第三行保持空白。"
+        ],
+        "duration_sec": 9
+      },
+      "transition_to_next": "cut"
+    },
+    {
+      "shot_id": "scene_001_shot_005",
+      "opening_camera": {
+        "location_id": "classroom",
+        "reference_view_id": "classroom-left",
+        "shot_size": "中景",
+        "composition": {
+          "description": "画面右缘切在讲桌右半，保留教师站立与书写区；左缘取第三排学生课桌的左沿；中景带入第二排课桌与椅子，位于教师与第三排课桌之间的纵深位置；背景是窗下矮柜与部分窗框。",
+          "must_include": [
+            "讲桌与计划表",
+            "第三排学生课桌与椅子",
+            "第二排学生课桌与椅子"
+          ],
+          "must_exclude": [
+            "前排课桌",
+            "其他学生",
+            "足球、中国象棋、琵琶等实物"
+          ],
+          "reserved_space": "两张学生课桌后各留一名学生坐姿空间；讲桌左侧留出教师连续书写的臂展；桌面留出计划表三行的位置。"
+        }
+      },
+      "first_frame": {
+        "content": "画面左第三排课桌后，Chen Jie 张口说话，双手放在桌面；中右前景的 Sarah 侧对镜头听着；Miss White 的持笔手悬在计划表第三行上方，头转向画面左。",
+        "characters": [
+          {
+            "name": "chen_jie",
+            "position": "画面左的第三排课桌后，坐姿，腰部以上入画，桌沿横过身前，身后是窗下矮柜。",
+            "pose": "身体朝画面右，双手平放在桌面，头朝画面右偏，嘴张开正在说话，视线朝画面右的教师。"
+          },
+          {
+            "name": "sarah",
+            "position": "画面中右的前景，第二排课桌后，肩以上入画，侧对镜头，前景课程桌角挡住下半身。",
+            "pose": "身体朝画面右，侧脸朝画面左后方，双手放在膝上，头略偏向画面左。"
+          },
+          {
+            "name": "miss_white",
+            "position": "画面右区讲桌后，胸部以上入画，讲桌桌面横在画面下缘。",
+            "pose": "上身朝画面左，右手握笔悬在纸面上方尚未落下，左手按在纸张左缘；头侧向画面左，视线朝第三排课桌。"
+          }
+        ],
+        "props": [
+          {
+            "item": "周末计划表",
+            "state": "平铺在讲桌桌面，纸面朝上，前两行有字迹，第三行仍然空白，笔尖悬在上方。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "讲桌在画面右，Miss White 站在桌后；第二排课桌在画面中右前景，Sarah 侧对镜头坐着；第三排课桌在画面左，Chen Jie 坐在桌后，两张学生课桌前后错开，中间是过道。",
+        "camera_movement": "固定中景，教师、Sarah 与 Chen Jie 分层同框；第三行书写与低头看表在同一画面内完成，不切不推。",
+        "characters": [
+          {
+            "id": "chen_jie",
+            "appearance": "测试占位 chen_jie"
+          },
+          {
+            "id": "sarah",
+            "appearance": "测试占位 sarah"
+          },
+          {
+            "id": "miss_white",
+            "appearance": "测试占位 miss_white"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_005",
+            "performance_direction": "Chen Jie 双手留在桌面，说 'Saturdays' 与 'Sundays' 时下巴略点。Miss White 在他一开口就低头，笔在第三行写第一段短痕，跟到 'pipa lessons' 收笔写第二段，笔尖离纸后双手撑到桌沿，低头从头到尾把表看一遍。Sarah 只把视线从教师移到纸面，不出声、不转头。",
+            "start_sec": 0,
+            "end_sec": 12,
+            "action": "Chen Jie 说出自己周六和周日的安排[D08]。Miss White 把 Chen Jie 的两项安排补进表里，三个人的周末都记满了，她低头看了一遍填满的计划表。",
+            "dialogues": [
+              {
+                "id": "D08",
+                "speaker": "Chen Jie",
+                "line": "I do my homework on Saturdays. And I usually have pipa lessons on Sundays."
+              }
+            ]
+          }
+        ],
+        "continuity_locks": [
+          "教师写第三行时笔不离纸，写完抬笔后不再落笔。",
+          "计划表始终平铺桌面，纸面朝上。"
+        ],
+        "duration_sec": 12
+      },
+      "transition_to_next": "cut"
+    },
+    {
+      "shot_id": "scene_001_shot_006",
+      "opening_camera": {
+        "location_id": "classroom",
+        "reference_view_id": "classroom-left",
+        "shot_size": "中全景",
+        "composition": {
+          "description": "画面右缘保留讲桌与教师站立区，左缘带到第三排课桌左沿；三排课桌由右向左排开，前景下缘留出桌面与笔记本位置，背景是整面窗户和窗下矮柜。",
+          "must_include": [
+            "讲桌与教师站立区",
+            "三排学生课桌",
+            "三本可摊开的笔记本位置",
+            "整面窗户"
+          ],
+          "must_exclude": [
+            "蓝门",
+            "其他学生",
+            "足球、中国象棋、琵琶等实物"
+          ],
+          "reserved_space": "讲桌左侧留出教师双手举表的高度与宽度；三排课桌后各留一名学生坐姿或站姿空间；前景桌面留出三本摊开的笔记本和书写手位。"
+        }
+      },
+      "first_frame": {
+        "content": "Miss White 在讲桌左侧双手捏住计划表两侧，纸面转向自己；三张课桌上笔记本都已摊开，三名学生握笔抬头，等她转表。",
+        "characters": [
+          {
+            "name": "miss_white",
+            "position": "画面右区讲桌左前侧，全身入画至小腿，身后偏右是教师椅。",
+            "pose": "身体略朝画面左，双手在胸前高度捏住计划表左右两边缘，纸面朝向自己；头抬平，视线扫过三排课桌。"
+          },
+          {
+            "name": "zhang_peng",
+            "position": "画面中右的前排课桌右侧，站姿，膝以上入画，身后是椅子。",
+            "pose": "身体朝画面右，右手握笔垂在桌面摊开的本子上方，左手扶着桌沿；头抬起，视线朝画面右的教师。"
+          },
+          {
+            "name": "sarah",
+            "position": "画面中左的第二排课桌后，坐姿，腰部以上入画。",
+            "pose": "身体朝画面右，右手握笔停在摊开的页面上，左手按住纸页；头抬起，视线朝画面右。"
+          },
+          {
+            "name": "chen_jie",
+            "position": "画面左的第三排课桌后，坐姿，腰部以上入画。",
+            "pose": "身体朝画面右，右手握笔点在页面左上，左手放在桌沿；头抬起，视线朝画面右。"
+          }
+        ],
+        "props": [
+          {
+            "item": "周末计划表",
+            "state": "被教师双手拿住竖在胸前，纸面朝向教师、背面朝向学生，表格三行已写满。"
+          },
+          {
+            "item": "学生笔记本",
+            "state": "三本分别在各自桌面摊开，页面空白，每本右侧各有一支笔握在学生右手中。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "讲桌在画面右，Miss White 站在讲桌左侧；三排课桌由画面右向左排开，Zhang Peng 站在前排课桌右侧，Sarah 坐第二排，Chen Jie 坐第三排，三本笔记本各摊在自己桌面上。",
+        "camera_movement": "固定中全景，机位全程不动；教师举表、三本摊开的笔记本和三次点头都留在同一画面内，不切碎动作。",
+        "characters": [
+          {
+            "id": "miss_white",
+            "appearance": "测试占位 miss_white"
+          },
+          {
+            "id": "zhang_peng",
+            "appearance": "测试占位 zhang_peng"
+          },
+          {
+            "id": "sarah",
+            "appearance": "测试占位 sarah"
+          },
+          {
+            "id": "chen_jie",
+            "appearance": "测试占位 chen_jie"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_006",
+            "performance_direction": "Miss White 捏住表的两边，把纸面从朝向自己转到朝向学生，手臂停在原位不放下，转到位后笑着说 [D09]。三人几乎同时低头落笔，各抄一行；Zhang Peng 先写完抬头，Sarah 随后写完抬头，Chen Jie 最后抬头，三人按这个先后各点一次头，幅度都小，不离开各自位置。",
+            "start_sec": 0,
+            "end_sec": 12,
+            "action": "Miss White 把计划表转过来给 Zhang Peng、Sarah 和 Chen Jie 看，笑着对大家说[D09]。三人各自把表上属于自己的安排抄进笔记本，互相点头约好照着过这个周末。",
+            "dialogues": [
+              {
+                "id": "D09",
+                "speaker": "Miss White",
+                "line": "Great! Have a nice weekend, everyone!"
+              }
+            ]
+          }
+        ],
+        "continuity_locks": [
+          "计划表转为纸面朝学生后不再转回，也不放下。",
+          "Zhang Peng 保持站姿，Sarah 与 Chen Jie 保持坐姿。"
+        ],
+        "duration_sec": 12
+      },
+      "transition_to_next": "scene_end"
+    }
+  ]
+}

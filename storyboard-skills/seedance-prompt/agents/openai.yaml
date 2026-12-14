@@ -1,0 +1,4 @@
+interface:
+  display_name: "Seedance 视频提示词"
+  short_description: "保留结构化字段，细化表演节奏、台词配合与摄影机运动"
+  default_prompt: "请用 $seedance-prompt 保留结构化字段，细化表演节奏、台词配合与摄影机运动。"

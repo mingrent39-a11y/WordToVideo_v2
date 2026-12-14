@@ -1,0 +1,19 @@
+{
+  "time": "2026-12-12T13:36:35.739Z",
+  "model": "qwen4-max",
+  "input": {
+    "selected_options": {
+      "locations": 0,
+      "target_duration_range": 0
+    },
+    "user_text": "画风我自定义为温暖3D动画，style_id 用 3d_animation。三人都是学生。请让我选择镜头气质。"
+  },
+  "called": true,
+  "raw": "{\"updates\":{\"visual_style\":{\"style_id\":\"3d_animation\",\"label\":\"温暖3D动画\",\"details\":null},\"characters\":[{\"id\":\"binbin\",\"name\":\"Binbin\",\"role\":\"学生\",\"visibility\":\"on_screen\",\"age\":null,\"gender\":null,\"appearance\":null,\"costume\":null,\"accessories\":[]},{\"id\":\"sarah\",\"name\":\"Sarah\",\"role\":\"学生\",\"visibility\":\"on_screen\",\"age\":null,\"gender\":null,\"appearance\":null,\"costume\":null,\"accessories\":[]},{\"id\":\"oliver\",\"name\":\"Oliver\",\"role\":\"学生\",\"visibility\":\"on_screen\",\"age\":null,\"gender\":null,\"appearance\":null,\"costume\":null,\"accessories\":[]}]},\"assistant_reply\":\"已采用温暖3D动画，三位人物身份记为学生。请选择镜头气质。\",\"option_groups\":[{\"field\":\"camera_feel\",\"title\":\"希望镜头呈现什么气质？\",\"options\":[{\"label\":\"平稳温和\",\"value\":{\"label\":\"平稳温和\",\"details\":\"以稳定平视视角为主，画面安静亲切，贴近日常课堂交流感\"}},{\"label\":\"轻快灵动\",\"value\":{\"label\":\"轻快灵动\",\"details\":\"视角略带活泼变化，节奏轻盈，突出同学间讨论的热闹劲儿\"}},{\"label\":\"明亮纪录片感\",\"value\":{\"label\":\"明亮纪录片感\",\"details\":\"自然观察式视角，光线明亮通透，像旁观一段真实的校园对话\"}}]}]}",
+  "usage": {
+    "input": 2301,
+    "output": 485
+  },
+  "stage": "collecting",
+  "ms": 6238
+}

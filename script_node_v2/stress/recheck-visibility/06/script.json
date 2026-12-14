@@ -1,0 +1,66 @@
+{
+  "logline": "怀特老师在教室里问孩子们周末常做什么。张鹏说常踢足球、有时和爸爸下中国象棋；萨拉的妈妈周末上班，她常为家人做午饭；陈杰周六写作业、周日上琵琶课。老师最后祝大家周末愉快。",
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "3d动漫风",
+    "details": "温暖的3D动画质感"
+  },
+  "characters": [
+    {
+      "id": "miss_white",
+      "name": "Miss White",
+      "role": "老师",
+      "age": null,
+      "gender": "female",
+      "appearance": null
+    },
+    {
+      "id": "zhang_peng",
+      "name": "Zhang Peng",
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    },
+    {
+      "id": "sarah",
+      "name": "Sarah",
+      "role": "学生",
+      "age": null,
+      "gender": "female",
+      "appearance": null
+    },
+    {
+      "id": "chen_jie",
+      "name": "Chen Jie",
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    }
+  ],
+  "props": [
+    {
+      "id": "weekend_plan_chart",
+      "name": "周末计划表",
+      "story_function": "Miss White 用来逐个记下三名学生周末常做的事，最后被填满",
+      "appearance": null
+    },
+    {
+      "id": "student_notebooks",
+      "name": "学生笔记本",
+      "story_function": "Zhang Peng、Sarah 和 Chen Jie 把表上属于自己的周末安排抄下来带走",
+      "appearance": null
+    }
+  ],
+  "locations": [
+    {
+      "id": "classroom",
+      "name": "教室"
+    }
+  ],
+  "scene_001": {
+    "script": "放学前的教室里，Miss White 拿出一张空白的周末计划表，想在放假前记下每个学生周末常做的事。她先问 Zhang Peng、Sarah 和 Chen Jie。\n\nMiss White: What do you usually do at the weekend,children?\n\nZhang Peng 第一个说出自己的周末安排。\n\nZhang Peng: I often play football. Sometimes I play Chinese chess with my father.\n\nMiss White 把 Zhang Peng 说的两项活动写进计划表的第一行。\n\nMiss White: That's nice.\n\nSarah 接着讲自己的周末。\n\nSarah: My mother works at the weekend, so I often cook lunch for my family.\n\nMiss White 想弄清 Sarah 的妈妈究竟哪几天上班，才能把她的安排写准确。\n\nMiss White: Good girl! Does your mother work on Saturdays and Sundays?\n\nSarah: Yes, she does.\n\nMiss White 在 Sarah 的名字后面写下做午饭。表上还空着 Chen Jie 那一行，她便请 Chen Jie 也讲讲。\n\nMiss White: What about you, Chen Jie?\n\nChen Jie: I do my homework on Saturdays. And I usually have pipa lessons on Sundays.\n\nMiss White 把 Chen Jie 的两项安排补上，三个人的周末都记满了，她把计划表转过来给三人看。\n\nMiss White: Great! Have a nice weekend, everyone!\n\nZhang Peng、Sarah 和 Chen Jie 各自把表上属于自己的安排抄进笔记本，约好照着过这个周末。",
+    "estimated_duration_sec": 60
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "D01",
+    "speaker": "Miss White",
+    "line": "Look, here he comes. You can talk to him now."
+  },
+  {
+    "id": "D02",
+    "speaker": "Mike",
+    "line": "John, I'm sorry. Let's do both projects!Chen Jie can work with us."
+  },
+  {
+    "id": "D03",
+    "speaker": "John",
+    "line": "That's great!"
+  },
+  {
+    "id": "D04",
+    "speaker": "John",
+    "line": "Let's ask Chen Jie tomorrow."
+  }
+]

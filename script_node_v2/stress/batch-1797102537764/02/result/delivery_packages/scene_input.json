@@ -1,0 +1,13 @@
+{
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "温暖3D动画",
+    "details": null
+  },
+  "locations": [
+    {
+      "id": "classroom",
+      "name": "教室"
+    }
+  ]
+}

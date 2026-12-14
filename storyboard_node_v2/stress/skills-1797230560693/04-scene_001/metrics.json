@@ -1,0 +1,44 @@
+{
+  "label": "04-scene_001",
+  "official": true,
+  "model": "claude-fable-5-2",
+  "attempts": [
+    {
+      "stage": 0,
+      "start": 1797230707058,
+      "http": 200,
+      "tokens": 16414,
+      "invalid": "Expected ',' or ']' after array element in JSON at position 934 (line 1 column 935)",
+      "ms": 60205
+    },
+    {
+      "stage": 0,
+      "start": 1797230767264,
+      "feedback": "Expected ',' or ']' after array element in JSON at position 934 (line 1 column 935)",
+      "http": 200,
+      "tokens": 20789,
+      "valid": true,
+      "ms": 45022
+    },
+    {
+      "stage": 1,
+      "start": 1797230812289,
+      "http": 200,
+      "tokens": 8526,
+      "invalid": "Bad control character in string literal in JSON at position 440 (line 14 column 79)",
+      "ms": 23672
+    },
+    {
+      "stage": 1,
+      "start": 1797230835961,
+      "feedback": "Bad control character in string literal in JSON at position 440 (line 14 column 79)",
+      "http": 200,
+      "tokens": 11034,
+      "invalid": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n-   'chen_jie',\n    'mike'\n  ]\n",
+      "ms": 22502
+    }
+  ],
+  "start": 1797230707045,
+  "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n-   'chen_jie',\n    'mike'\n  ]\n ",
+  "ms": 151419
+}

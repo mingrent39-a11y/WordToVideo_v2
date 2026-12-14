@@ -1,0 +1,11 @@
+{
+  "id": "02",
+  "model": "qwen4-max",
+  "start": 13,
+  "error": "scene_001 原文台词重复或乱序 Sarah: No, I can't.",
+  "ms": 40612,
+  "usage": {
+    "input": 2304,
+    "output": 2810
+  }
+}

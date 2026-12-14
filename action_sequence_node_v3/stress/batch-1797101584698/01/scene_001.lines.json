@@ -1,0 +1,52 @@
+[
+  {
+    "id": "D01",
+    "speaker": "Miss White",
+    "line": "Hi, class. You'll have a new classmate.He's from Australia. His name is Oliver."
+  },
+  {
+    "id": "D02",
+    "speaker": "Mike",
+    "line": "What's he like?"
+  },
+  {
+    "id": "D03",
+    "speaker": "Miss White",
+    "line": "He's tall and strong."
+  },
+  {
+    "id": "D04",
+    "speaker": "Zhang Peng",
+    "line": "Is he good at football?"
+  },
+  {
+    "id": "D05",
+    "speaker": "Miss White",
+    "line": "Yes, I think he is. He can run very fast."
+  },
+  {
+    "id": "D06",
+    "speaker": "Zhang Peng",
+    "line": "Great! Our football team needs more players."
+  },
+  {
+    "id": "D07",
+    "speaker": "Miss White",
+    "line": "He will come tomorrow."
+  },
+  {
+    "id": "D08",
+    "speaker": "Miss White",
+    "line": "Oliver can't speak Chinese. Would you like to help him, Zhang Peng?"
+  },
+  {
+    "id": "D09",
+    "speaker": "Zhang Peng",
+    "line": "Sure！"
+  },
+  {
+    "id": "D10",
+    "speaker": "Mike",
+    "line": "I can play football with him, too."
+  }
+]

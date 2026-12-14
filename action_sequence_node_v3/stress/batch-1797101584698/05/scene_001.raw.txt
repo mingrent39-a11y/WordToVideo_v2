@@ -1,0 +1,11 @@
+[
+  {"duration_sec": 8, "action": "John 放学回到客厅，把书包放在沙发上，从里面取出这学期的课程表。Grandpa 正在客厅的桌子旁等他，John 走过去把课程表摊开在桌上，请他一起看[D01]。"},
+  {"duration_sec": 11, "action": "Grandpa 看着摊开的课程表问 John[D02]。John 想了一下，回答[D03]。Grandpa 接着问[D04]。John 低头在课程表上找到星期三那一栏。"},
+  {"duration_sec": 11, "action": "John 手指点着星期三那一栏，把这一天的课一节一节说给 Grandpa 听[D05]。Grandpa 听完摇摇头说[D06]。John 立刻回应[D07]。"},
+  {"duration_sec": 10, "action": "Grandpa 点点头，又问 John[D08]。John 笑着回答[D09]。"},
+  {"duration_sec": 11, "action": "John 想起音乐课上刚学会的歌，就在客厅里唱了两句给 Grandpa 听。Grandpa 跟着节奏拍手，等他唱完才开口[D10]。"},
+  {"duration_sec": 13, "action": "John 不解地问 Grandpa[D11]。Grandpa 回答[D12]，随即从桌边拿起自己的太极扇，走到客厅的空处，慢慢做了一招给 John 看。"},
+  {"duration_sec": 10, "action": "John 站到 Grandpa 旁边跟着学，学到一半就跟不上了，动作停在半路。Grandpa 停下来，又带他做了一遍。"},
+  {"duration_sec": 9, "action": "John 问 Grandpa[D13]。Grandpa 答应他[D14]。John 拿起铅笔，在课程表的星期三旁边画了一个音符。"},
+  {"duration_sec": 7, "action": "John 又在课程表的星期二和星期五旁边写上 Grandpa 的太极课，然后把标好的课程表立在桌上，让 Grandpa 一眼就能看到星期五的安排。"}
+]

@@ -1,0 +1,41 @@
+{
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "3d动漫风",
+    "details": "用户指定温暖3D动画，整体色调温暖亲和。"
+  },
+  "characters": [
+    {
+      "id": "miss_white",
+      "name": "Miss White",
+      "role": "老师",
+      "age": 29,
+      "gender": "女",
+      "appearance": "栗棕色齐肩微卷发，偏分刘海，鹅蛋脸，眉眼柔和，身材修长。穿米白色衬衫、浅杏色针织开衫和深棕色过膝半身裙，搭配棕色平底鞋。"
+    },
+    {
+      "id": "mike",
+      "name": "Mike",
+      "role": "学生",
+      "age": 10,
+      "gender": "男",
+      "appearance": "浅金色短卷发，圆脸，鼻梁两侧有浅浅的雀斑，体型中等。穿天蓝色短袖翻领衫、深灰色短裤和白色运动鞋。"
+    },
+    {
+      "id": "zhang_peng",
+      "name": "Zhang Peng",
+      "role": "学生",
+      "age": 10,
+      "gender": "男",
+      "appearance": "黑色短直发，额前碎发略向上翘，方圆脸，浓眉，个子较高，体格结实。穿橙黄色短袖运动衫、藏蓝色运动长裤和黑白运动鞋。"
+    }
+  ],
+  "props": [
+    {
+      "id": "football",
+      "name": "足球",
+      "story_function": "Zhang Peng 和 Mike 商量足球队训练时使用的足球。Zhang Peng 暂时把球放在身旁的空座位上，答应帮助 Oliver 后主动腾出座位。",
+      "appearance": null
+    }
+  ]
+}

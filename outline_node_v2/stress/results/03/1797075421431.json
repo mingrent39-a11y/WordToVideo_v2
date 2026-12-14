@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-12T11:37:01.431Z",
+  "model": "qwen4-max",
+  "input": {
+    "user_text": "场景只用学校走廊，人物身份为老师和学生。Chen Jie 只被提到。用二维动画，镜头风格平稳，整片50至70秒。",
+    "source_text": "Miss White: What's the matter, John? You look worried.\nJohn: It's about our project. Mike and I want to do different things.\nMiss White: I see. It's important to listen to each other.\nJohn: Yes, Miss White. I need to talk to Mike.But I'm afraid he's angry with me.\nMiss White: Look, here he comes. You can talk to him now.\nMike: John, I'm sorry. Let's do both projects!Chen Jie can work with us.\nJohn: That's great!"
+  },
+  "called": true,
+  "raw": "{\"updates\":{\"title\":\"走廊上的和解\",\"logline\":\"John 因与 Mike 的项目分歧而苦恼，在走廊向 Miss White 求助。Miss White 提醒他倾听对方。Mike 走来主动道歉，提议两个项目都做，John 欣然同意。\",\"characters\":[{\"id\":\"miss_white\",\"name\":\"Miss White\",\"role\":\"老师\",\"relationships\":[{\"target_id\":\"john\",\"relation\":\"学生\"},{\"target_id\":\"mike\",\"relation\":\"学生\"}]},{\"id\":\"john\",\"name\":\"John\",\"role\":\"学生\",\"relationships\":[{\"target_id\":\"miss_white\",\"relation\":\"老师\"},{\"target_id\":\"mike\",\"relation\":\"项目搭档\"}]},{\"id\":\"mike\",\"name\":\"Mike\",\"role\":\"学生\",\"relationships\":[{\"target_id\":\"miss_white\",\"relation\":\"老师\"},{\"target_id\":\"john\",\"relation\":\"项目搭档\"}]}],\"locations\":[{\"id\":\"school_hallway\",\"name\":\"学校走廊\",\"type\":\"hallway\"}],\"visual_style\":{\"style_id\":\"2d_animation\",\"label\":\"二维动画\"},\"camera_feel\":{\"label\":\"平稳\"},\"target_duration_range\":{\"min_sec\":50,\"max_sec\":70}},\"assistant_reply\":\"已按学校走廊、老师与两名学生整理好故事，Chen Jie 仅被提及不出镜。请审阅并确认，或告诉我需要调整之处。\",\"option_groups\":[]}",
+  "usage": {
+    "input": 1641,
+    "output": 973
+  },
+  "stage": "ready_to_confirm",
+  "ms": 12297
+}

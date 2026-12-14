@@ -1,0 +1,33 @@
+{
+  "characters": [
+    {
+      "id": "miss_white",
+      "age": 32,
+      "gender": "女",
+      "appearance": "深棕色齐肩直发，椭圆脸，身材修长，穿浅蓝色衬衫、深灰色长裤和黑色平底鞋。"
+    },
+    {
+      "id": "john",
+      "age": 11,
+      "gender": "男",
+      "appearance": "黑色短发，额前有一小簇翘发，圆脸，体型偏瘦，穿绿色短袖上衣、深蓝色长裤和白色运动鞋。"
+    },
+    {
+      "id": "mike",
+      "age": 11,
+      "gender": "男",
+      "appearance": "浅棕色短卷发，方圆脸，体型结实，穿橙色短袖上衣、灰色长裤和蓝色运动鞋。"
+    }
+  ],
+  "locations": [
+    {
+      "id": "school_corridor",
+      "name": "学校走廊"
+    }
+  ],
+  "props": [],
+  "scene_001": {
+    "script": "学校走廊里，John走到Miss White身旁，想开口又迟疑着停住。Miss White停下脚步，等John说话。\n\nMiss White: What's the matter, John? You look worried.\n\nJohn: It's about our project. Mike and I want to do different things.\n\nMiss White: I see. It's important to listen to each other.\n\nJohn: Yes, Miss White. I need to talk to Mike.But I'm afraid he's angry with me.\n\nMike出现在走廊另一端，正朝John走来。John发现Mike，往Miss White身旁退了半步。\n\nMiss White: Look, here he comes. You can talk to him now.\n\nJohn没有离开，留在原地等Mike走近。Mike来到John面前，主动开口。\n\nMike: John, I'm sorry. Let's do both projects!Chen Jie can work with us.\n\nJohn: That's great!\n\nJohn主动走到Mike身边。Miss White让出通道，John和Mike并肩沿走廊往前走。走出几步，John回身向Miss White挥手，随后跟上等着他的Mike。",
+    "estimated_duration_sec": 62
+  }
+}

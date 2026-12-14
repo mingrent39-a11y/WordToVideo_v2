@@ -1,0 +1,97 @@
+{
+  "logline": "John 因与 Mike 的项目分歧而苦恼，在走廊向 Miss White 求助。Miss White 提醒他倾听对方。Mike 走来主动道歉，提议两个项目都做，John 欣然同意。",
+  "characters": [
+    {
+      "id": "miss_white",
+      "name": "Miss White",
+      "role": "老师",
+      "relationships": [
+        {
+          "target_id": "john",
+          "relation": "学生"
+        },
+        {
+          "target_id": "mike",
+          "relation": "学生"
+        }
+      ]
+    },
+    {
+      "id": "john",
+      "name": "John",
+      "role": "学生",
+      "relationships": [
+        {
+          "target_id": "miss_white",
+          "relation": "老师"
+        },
+        {
+          "target_id": "mike",
+          "relation": "项目搭档"
+        }
+      ]
+    },
+    {
+      "id": "mike",
+      "name": "Mike",
+      "role": "学生",
+      "relationships": [
+        {
+          "target_id": "miss_white",
+          "relation": "老师"
+        },
+        {
+          "target_id": "john",
+          "relation": "项目搭档"
+        }
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "school_hallway",
+      "name": "学校走廊"
+    }
+  ],
+  "locked_dialogue": [
+    {
+      "id": "L01",
+      "speaker": "miss_white",
+      "text": "What's the matter, John? You look worried."
+    },
+    {
+      "id": "L02",
+      "speaker": "john",
+      "text": "It's about our project. Mike and I want to do different things."
+    },
+    {
+      "id": "L03",
+      "speaker": "miss_white",
+      "text": "I see. It's important to listen to each other."
+    },
+    {
+      "id": "L04",
+      "speaker": "john",
+      "text": "Yes, Miss White. I need to talk to Mike.But I'm afraid he's angry with me."
+    },
+    {
+      "id": "L05",
+      "speaker": "miss_white",
+      "text": "Look, here he comes. You can talk to him now."
+    },
+    {
+      "id": "L06",
+      "speaker": "mike",
+      "text": "John, I'm sorry. Let's do both projects!Chen Jie can work with us."
+    },
+    {
+      "id": "L07",
+      "speaker": "john",
+      "text": "That's great!"
+    }
+  ],
+  "target_duration_range": {
+    "min_sec": 50,
+    "max_sec": 70
+  }
+}

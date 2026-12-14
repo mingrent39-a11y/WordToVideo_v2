@@ -1,0 +1,47 @@
+{
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "温暖3D动画",
+    "details": null
+  },
+  "characters": [
+    {
+      "id": "binbin",
+      "name": "Binbin",
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    },
+    {
+      "id": "sarah",
+      "name": "Sarah",
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    },
+    {
+      "id": "oliver",
+      "name": "Oliver",
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    }
+  ],
+  "props": [
+    {
+      "id": "festival_plan_sheet",
+      "name": "科技艺术节计划表",
+      "story_function": "三人用来登记各自能为艺术节做的事：Binbin 和 Oliver 在做机器人一行写下名字，Sarah 在另一行写下跳舞，最后被贴到教室墙上",
+      "appearance": null
+    },
+    {
+      "id": "marker_pen",
+      "name": "记号笔",
+      "story_function": "由 Binbin 递给 Oliver、再由 Oliver 递给 Sarah，三人在计划表上轮流写下自己的节目和名字",
+      "appearance": null
+    }
+  ]
+}

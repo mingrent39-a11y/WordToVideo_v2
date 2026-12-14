@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-12T11:37:35.626Z",
+  "model": "qwen4-max",
+  "input": {
+    "user_text": "爷孙在家里客厅对话，不切换到学校或太极课堂。用温暖3D动画（3d_animation），镜头亲切自然。暂不指定时长，请给我候选。",
+    "source_text": "Grandpa: What's your favourite day at school, John?\nJohn: Wednesday.\nGrandpa: What do you have on Wednesdays?\nJohn: I have Chinese, maths, music and PE.\nGrandpa: Maths is not easy.\nJohn: No, but I really Like my maths teacher!\nGrandpa: That's good. Is music your favourite subject?\nJohn: Yes. I really like singing. And I like PE too.\nGrandpa: Great! Wednesday is your favourite day.But I like Tuesdays and Fridays.\nJohn: Why, Grandpa?\nGrandpa: Because I have my taijiquan class！"
+  },
+  "called": true,
+  "raw": "{\"updates\":{\"title\":\"最喜欢的一天\",\"logline\":\"爷爷和孙子John在家客厅聊学校的一天。John最喜欢星期三，因为那天有音乐和体育，他也很喜欢数学老师；爷爷偏爱星期二和星期五，因为要上太极拳课。\",\"characters\":[{\"id\":\"grandpa\",\"name\":\"Grandpa\",\"role\":\"爷爷\",\"relationships\":[{\"target_id\":\"john\",\"relation\":\"孙子\"}]},{\"id\":\"john\",\"name\":\"John\",\"role\":\"小学生孙子\",\"relationships\":[{\"target_id\":\"grandpa\",\"relation\":\"爷爷\"}]}],\"locations\":[{\"id\":\"living_room\",\"name\":\"家里客厅\",\"type\":\"living_room\"}],\"visual_style\":{\"style_id\":\"3d_animation\",\"label\":\"温暖3D动画\"},\"camera_feel\":{\"label\":\"亲切自然\"},\"directorial_constraints\":[\"全程在家里客厅，不切换到学校或太极课堂\"]},\"assistant_reply\":\"已设定爷孙在客厅对话，温暖3D动画、镜头亲切自然，全程不切场景。请选择整体时长。\",\"option_groups\":[{\"field\":\"target_duration_range\",\"title\":\"整体时长大约多久？\",\"options\":[{\"label\":\"约1分钟（紧凑）\",\"value\":{\"min_sec\":50,\"max_sec\":70}},{\"label\":\"约1分半（从容）\",\"value\":{\"min_sec\":80,\"max_sec\":100}},{\"label\":\"约2分钟（舒缓）\",\"value\":{\"min_sec\":110,\"max_sec\":130}}]}]}",
+  "usage": {
+    "input": 1692,
+    "output": 875
+  },
+  "stage": "collecting",
+  "ms": 10062
+}

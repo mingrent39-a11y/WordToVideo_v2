@@ -1,0 +1,4 @@
+interface:
+  display_name: "首帧提示词"
+  short_description: "从镜头第零秒的状态编写静态画面并检查动作是否提前发生"
+  default_prompt: "请用 $first-frame-prompt 从镜头第零秒的状态编写静态画面并检查动作是否提前发生。"

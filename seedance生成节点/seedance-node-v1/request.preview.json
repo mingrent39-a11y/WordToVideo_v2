@@ -1,0 +1,30 @@
+{
+  "status": "preview_only",
+  "resources_checked": false,
+  "request": {
+    "model": "REPLACE_WITH_ACTUAL_MODEL_ID",
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"scene_layout\": \"教室讲台与黑板在画左，中排课桌在画右，角落静置一只足球\",\n  \"camera_movement\": \"固定机位，中景稳定拍摄\",\n  \"music\": false,\n  \"shot\": {\n    \"duration_seconds\": 6,\n    \"characters\": [\n      {\n        \"id\": \"miss_white\",\n        \"appearance\": \"棕色齐肩卷发、戴细框眼镜、穿米色针织开衫的女老师\"\n      },\n      {\n        \"id\": \"mike\",\n        \"appearance\": \"黑色短发、穿藏蓝白条纹运动校服外套的男孩\"\n      }\n    ],\n    \"action_sequence\": [\n      {\n        \"start_seconds\": 0,\n        \"end_seconds\": 2,\n        \"action\": \"Mike 身体前倾举手望向讲台开口提问\",\n        \"speaker\": \"mike\",\n        \"line\": \"What's he like?\"\n      },\n      {\n        \"start_seconds\": 2,\n        \"end_seconds\": 6,\n        \"action\": \"Miss White 抱稳英语课本，抬手比划身高并屈臂展示力量，微笑回答\",\n        \"speaker\": \"miss_white\",\n        \"line\": \"He's tall and strong.\",\n        \"props\": \"英语课本抱在 Miss White 胸前\"\n      }\n    ],\n    \"continuity_locks\": [\n      \"画面中仅出现 Miss White 与 Mike 两位具名角色及背景同学，人数与外观保持不变\",\n      \"英语课本始终由 Miss White 持有，不穿模不消失\",\n      \"全程一镜到底，无切镜\"\n    ]\n  }\n}"
+      },
+      {
+        "type": "image_url",
+        "image_url": {
+          "url": "[首帧将在资源检查后填入]"
+        },
+        "role": "first_frame"
+      },
+      {
+        "type": "image_url",
+        "image_url": {
+          "url": "[尾帧将在资源检查后填入]"
+        },
+        "role": "last_frame"
+      }
+    ],
+    "duration": 6,
+    "ratio": "16:9",
+    "generate_audio": true
+  }
+}

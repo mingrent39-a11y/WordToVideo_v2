@@ -1,0 +1,22 @@
+[
+  {
+    "id": "D01",
+    "speaker": "Miss White",
+    "line": "What's the matter, John? You look worried."
+  },
+  {
+    "id": "D02",
+    "speaker": "John",
+    "line": "It's about our project. Mike and I want to do different things."
+  },
+  {
+    "id": "D03",
+    "speaker": "Miss White",
+    "line": "I see. It's important to listen to each other."
+  },
+  {
+    "id": "D04",
+    "speaker": "John",
+    "line": "Yes, Miss White. I need to talk to Mike.But I'm afraid he's angry with me."
+  }
+]

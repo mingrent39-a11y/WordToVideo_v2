@@ -1,0 +1,63 @@
+{
+  "session_id": "outline-v2-5a085e74-04ad-4f53-b25c-5aff8c5f51a9",
+  "source_text": "Chen Jie: Hi, Mike. You look sad. What's the matter?\nMike: It's about our school project. John wants to go to the children's centre, but I want to clean up the park.\nChen Jie: I see. So you don't agree with each other?\nMike: That's right. And we have to finish our project by Monday. I'm so worried!\nChen Jie: Why not do both? I can help. We can work together.\nMike: That's a good idea",
+  "turn_number": 2,
+  "stage": "confirmed",
+  "draft": {
+    "title": "校园项目的小分歧",
+    "logline": "Chen Jie 发现 Mike 为学校项目发愁：John 想去儿童中心，Mike 想清理公园，两人意见不一致，而项目周一前就要完成。Chen Jie 建议两件事都做，并提出一起帮忙，Mike 认可这个主意。",
+    "characters": [
+      {
+        "id": "chen_jie",
+        "name": "Chen Jie",
+        "role": "学生",
+        "relationships": [
+          {
+            "target_id": "mike",
+            "relation": "同学"
+          }
+        ]
+      },
+      {
+        "id": "mike",
+        "name": "Mike",
+        "role": "学生",
+        "relationships": [
+          {
+            "target_id": "chen_jie",
+            "relation": "同学"
+          }
+        ]
+      }
+    ],
+    "locations": [
+      {
+        "id": "classroom",
+        "name": "教室",
+        "type": "classroom"
+      }
+    ],
+    "visual_style": {
+      "style_id": "3d_animation",
+      "label": "温暖3D动画"
+    },
+    "camera_feel": {
+      "label": "自然平稳"
+    },
+    "target_duration_range": {
+      "min_sec": 35,
+      "max_sec": 50
+    }
+  },
+  "provenance": {
+    "title": "confirmed",
+    "logline": "confirmed",
+    "characters": "confirmed",
+    "locations": "confirmed",
+    "visual_style": "confirmed",
+    "camera_feel": "confirmed",
+    "target_duration_range": "confirmed"
+  },
+  "option_groups": [],
+  "assistant_reply": "大纲已定稿，已生成四份交付包。"
+}

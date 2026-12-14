@@ -1,0 +1,261 @@
+{
+  "status": "ready",
+  "issues": [],
+  "shots": [
+    {
+      "shot_id": "scene_001_shot_001",
+      "opening_camera": {
+        "location_id": "school_corridor",
+        "reference_view_id": "school_corridor-right",
+        "shot_size": "中全景",
+        "composition": {
+          "description": "取右侧走廊中段，画面中部是一扇带竖窗的木门，右侧接绿色公告板，左侧留出走廊纵深和地面；圆形吊灯出现在画面上缘，地板上的格状光影横过前景。",
+          "must_include": [
+            "中间带竖窗的木门",
+            "木门右侧的绿色公告板",
+            "画面左三分之一处的走廊地面"
+          ],
+          "must_exclude": [
+            "左侧窗与盆栽占据画面主体",
+            "走廊尽头的拱窗与蓝色坐垫"
+          ],
+          "reserved_space": "画面左三分之一留出 John 横向来回两步的空间，以及 Miss White 从走廊深处走入并停在他面前的位置；两人头部上方留出半身高度。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "john": "站在中间教室门前，身体朝画面左，双手把项目计划摊在胸前，视线落在纸面上。"
+        },
+        "offscreen": {
+          "miss_white": "在画面左端走廊深处，正朝 John 走来。",
+          "mike": "不在走廊内。"
+        },
+        "props": {
+          "John 的项目计划": "在 John 双手间展开，纸面朝上。",
+          "Mike 的项目计划": "未入画，仍在 Mike 处。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_001",
+          "change": "John 向画面左走两步再折回，边走边把计划对折又抖开；Miss White 从画面左端走廊深处入画，走到他面前停住，抬头看他的脸。John 在门边收住脚步，双手把计划摊在胸前，抬头对上她的视线。",
+          "duration_sec": 9,
+          "action": "学校走廊上，John 拿着自己的项目计划来回走了两步，把计划折起来又展开，没有去找 Mike。Miss White 经过时停在他面前问道[D01]。",
+          "dialogues": [
+            {
+              "id": "D01",
+              "speaker": "Miss White",
+              "line": "What's the matter, John? You look worried."
+            }
+          ]
+        }
+      ],
+      "end_state": {
+        "visible": {
+          "john": "停在中间教室门前，身体朝画面左，双手把计划摊在胸前，抬头看向 Miss White。",
+          "miss_white": "站在 John 左前方约一步，面向他，视线落在他脸上。"
+        },
+        "offscreen": {
+          "mike": "不在走廊内。"
+        },
+        "props": {
+          "John 的项目计划": "在 John 双手间完全展开，纸面朝上。",
+          "Mike 的项目计划": "未入画，仍在 Mike 处。"
+        }
+      },
+      "camera_intent": "固定中全景，机位保持在走廊同一侧；John 的两步往返和 Miss White 从走廊深处走近都完整留在画内，不跟移，靠人物走位完成相遇。",
+      "transition_to_next": "cut：切至同一侧更近的中近景，接住 D01 之后的递计划动作。"
+    },
+    {
+      "shot_id": "scene_001_shot_002",
+      "opening_camera": {
+        "location_id": "school_corridor",
+        "reference_view_id": "school_corridor-right",
+        "shot_size": "中近景",
+        "composition": {
+          "description": "以中间木门与右侧公告板的交界为背景，取门板中段高度，画面下部是两人站立处的地面与走廊侧光。",
+          "must_include": [
+            "中间木门的门板与竖窗",
+            "右侧绿色公告板的下缘"
+          ],
+          "must_exclude": [
+            "走廊尽头",
+            "左侧窗与盆栽"
+          ],
+          "reserved_space": "画面中部偏下留出两人手部与一张展开纸张的高度和宽度，确保交接、翻阅和折纸全程不被裁切；两人头部上方留出少量背景。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "john": "站在中间教室门前，面向画面左，双手把计划摊在胸前，抬头看 Miss White。",
+          "miss_white": "站在 John 左前方约一步，面向他，视线在他脸上和纸面之间。"
+        },
+        "offscreen": {
+          "mike": "不在走廊内。"
+        },
+        "props": {
+          "John 的项目计划": "在 John 双手间完全展开，纸面朝上。",
+          "Mike 的项目计划": "未入画，仍在 Mike 处。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_002",
+          "change": "John 双手把计划递出，Miss White 双手接过举到胸前低头阅读，随后把纸对折合上；John 的手在半空比划一下才放下。",
+          "duration_sec": 10,
+          "action": "John 把项目计划交给 Miss White，说明他和 Mike 各有一份计划，谁也不肯换成对方的那个[D02]。Miss White 低头看完这份计划。",
+          "dialogues": [
+            {
+              "id": "D02",
+              "speaker": "John",
+              "line": "It's about our project. Mike and I want to do different things."
+            }
+          ]
+        }
+      ],
+      "end_state": {
+        "visible": {
+          "john": "站在门边，面向画面左，双手垂在胸前，看着 Miss White。",
+          "miss_white": "站在 John 左前方，双手把折好的计划压在胸前，抬眼看他。"
+        },
+        "offscreen": {
+          "mike": "不在走廊内。"
+        },
+        "props": {
+          "John 的项目计划": "已对折合上，夹在 Miss White 双手间，纸边朝外。",
+          "Mike 的项目计划": "未入画，仍在 Mike 处。"
+        }
+      },
+      "camera_intent": "固定中近景，与上一镜同侧略收，保证交接的双手、纸面和 Miss White 低头阅读的表情同时可见。",
+      "transition_to_next": "cut：保持同侧，收紧至近景，接住还计划与说话。"
+    },
+    {
+      "shot_id": "scene_001_shot_003",
+      "opening_camera": {
+        "location_id": "school_corridor",
+        "reference_view_id": "school_corridor-right",
+        "shot_size": "近景",
+        "composition": {
+          "description": "取两人胸部以上，背景压缩到中间木门下半与公告板下缘，画面左缘留一线走廊纵深。",
+          "must_include": [
+            "Miss White 的双手与折好的计划",
+            "John 的右手与胸前空间",
+            "中间木门的门板局部"
+          ],
+          "must_exclude": [
+            "走廊深处的门与窗",
+            "地板大面积光影"
+          ],
+          "reserved_space": "画面中部留出计划从 Miss White 胸前移到 John 手中的横向路径，以及两人面部的高度。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "john": "站在门边，面向画面左，双手垂在胸前，看着 Miss White。",
+          "miss_white": "站在 John 左前方，双手把折好的计划压在胸前，看着他。"
+        },
+        "offscreen": {
+          "mike": "不在走廊内。"
+        },
+        "props": {
+          "John 的项目计划": "对折合上，在 Miss White 双手间，纸边朝外。",
+          "Mike 的项目计划": "未入画，仍在 Mike 处。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_003",
+          "change": "Miss White 把折好的计划递向 John，John 伸出右手接住；她收回手，仍看着他说话，他低头看手里的纸又抬眼。",
+          "duration_sec": 6,
+          "action": "Miss White 把计划还给 John，提醒他刚才没有听 Mike 把想法说完[D03]。",
+          "dialogues": [
+            {
+              "id": "D03",
+              "speaker": "Miss White",
+              "line": "I see. It's important to listen to each other."
+            }
+          ]
+        }
+      ],
+      "end_state": {
+        "visible": {
+          "john": "面向画面左，右手捏着折好的计划停在胸前，抬眼看向 Miss White。",
+          "miss_white": "站在 John 左前方，双手收回身侧，视线留在他脸上。"
+        },
+        "offscreen": {
+          "mike": "不在走廊内。"
+        },
+        "props": {
+          "John 的项目计划": "对折合上，由 John 右手捏住，停在胸前。",
+          "Mike 的项目计划": "未入画，仍在 Mike 处。"
+        }
+      },
+      "camera_intent": "固定近景，同侧拍摄，让还纸的手部动作和两人对视同时清楚；不移动机位，避免破坏轴线。",
+      "transition_to_next": "cut：同侧退回中景，容纳 John 重新展开计划与两人一起等待。"
+    },
+    {
+      "shot_id": "scene_001_shot_004",
+      "opening_camera": {
+        "location_id": "school_corridor",
+        "reference_view_id": "school_corridor-right",
+        "shot_size": "中景",
+        "composition": {
+          "description": "以中间木门和右侧公告板为背景，取两人腰部以上；画面左端保留一段走廊纵深和地面反光，作为望向 Mike 来处的方向。",
+          "must_include": [
+            "John 与 Miss White 的站位关系",
+            "John 手中的项目计划",
+            "画面左端的走廊纵深"
+          ],
+          "must_exclude": [
+            "左侧窗与盆栽占据前景",
+            "走廊尽头拱窗"
+          ],
+          "reserved_space": "画面中部留出计划展开后的整张纸面，左侧留出两人共同望去的走廊空间，两人头部上方留出吊灯高度。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "john": "面向画面左，右手捏着折好的计划停在胸前，看着 Miss White。",
+          "miss_white": "站在 John 左前方，双手在身侧，视线留在他脸上。"
+        },
+        "offscreen": {
+          "mike": "在画面左端走廊外的来路上，尚未出现。"
+        },
+        "props": {
+          "John 的项目计划": "对折合上，由 John 右手捏住，停在胸前。",
+          "Mike 的项目计划": "未入画，仍在 Mike 处。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_004",
+          "change": "John 点头回应，双手把计划重新展开在胸前，低头看一眼又抬头；Miss White 没有离开，两人一起望向画面左端走廊深处，等 Mike 过来。",
+          "duration_sec": 13,
+          "action": "John 接过计划后回应[D04]，随即把计划重新展开，承认自己当时转身就走开了。Miss White 陪他留在走廊上，一起等 Mike 过来。",
+          "dialogues": [
+            {
+              "id": "D04",
+              "speaker": "John",
+              "line": "Yes, Miss White. I need to talk to Mike.But I'm afraid he's angry with me."
+            }
+          ]
+        }
+      ],
+      "end_state": {
+        "visible": {
+          "john": "站在门边，双手把计划展开在胸前，头转向画面左，望向走廊深处。",
+          "miss_white": "站在 John 左前方，身体略朝画面左，和他一起望向走廊深处。"
+        },
+        "offscreen": {
+          "mike": "仍在画面左端走廊外的来路上，尚未入画。"
+        },
+        "props": {
+          "John 的项目计划": "在 John 双手间重新展开，纸面朝上。",
+          "Mike 的项目计划": "未入画，仍在 Mike 处。"
+        }
+      },
+      "camera_intent": "固定中景起幅，随对白缓慢平稳推近至中近景，保持两人和展开的计划同框，画面左端始终留出走廊深处。",
+      "transition_to_next": "scene_end"
+    }
+  ]
+}

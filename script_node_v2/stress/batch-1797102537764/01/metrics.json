@@ -1,0 +1,14 @@
+{
+  "id": "01",
+  "model": "qwen4-max",
+  "start": 1,
+  "seconds": 52,
+  "warnings": [
+    "待审阅 scene_001 请核对人物是否出镜 Oliver ｜Miss White 把那个位置定为 Oliver 的座位。Mike 帮着把空桌推近，让足球正好摆在两张桌子中间，等于把下午训练的一个名额留给了 Oliver。Zhang Peng 打算一下课就带 Oliver 去球场，先从中文的“加油”教起。"
+  ],
+  "ms": 39278,
+  "usage": {
+    "input": 2504,
+    "output": 2996
+  }
+}

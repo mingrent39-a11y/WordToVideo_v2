@@ -1,0 +1,77 @@
+[
+  {
+    "d": "01-scene_001",
+    "p": "01-scene_001/result",
+    "shots": 8,
+    "count": 8,
+    "lines": 10,
+    "multi": 3,
+    "seconds": 65,
+    "unmarked": []
+  },
+  {
+    "d": "02-scene_001",
+    "p": "review/normalized-02",
+    "shots": 7,
+    "count": 7,
+    "lines": 11,
+    "multi": 4,
+    "seconds": 75,
+    "unmarked": []
+  },
+  {
+    "d": "03-scene_001",
+    "p": "review/normalized-03-1",
+    "shots": 4,
+    "count": 4,
+    "lines": 4,
+    "multi": 0,
+    "seconds": 38,
+    "unmarked": []
+  },
+  {
+    "d": "03-scene_002",
+    "p": "03-scene_002/result",
+    "shots": 5,
+    "count": 5,
+    "lines": 4,
+    "multi": 1,
+    "seconds": 34,
+    "unmarked": [
+      "D02"
+    ]
+  },
+  {
+    "d": "04-scene_001",
+    "p": "supplement/04-scene_001/result",
+    "shots": 6,
+    "count": 6,
+    "lines": 6,
+    "multi": 1,
+    "seconds": 60,
+    "unmarked": []
+  },
+  {
+    "d": "05-scene_001",
+    "p": "supplement/05-scene_001/result",
+    "shots": 9,
+    "count": 9,
+    "lines": 14,
+    "multi": 5,
+    "seconds": 90,
+    "unmarked": []
+  },
+  {
+    "d": "06-scene_001",
+    "p": "06-scene_001/result",
+    "shots": 6,
+    "count": 6,
+    "lines": 9,
+    "multi": 3,
+    "seconds": 68,
+    "unmarked": [
+      "D04",
+      "D08"
+    ]
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "logline": "John 因和 Mike 对项目的想法不同而烦恼，在走廊向 Miss White 倾诉。Mike 道歉并提议两个项目都做，还说 Chen Jie 可以和他们一起做。John 表示赞同。",
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "3d动漫风",
+    "details": null
+  },
+  "characters": [
+    {
+      "id": "miss_white",
+      "name": "Miss White",
+      "role": "老师",
+      "age": null,
+      "gender": "女",
+      "appearance": null
+    },
+    {
+      "id": "john",
+      "name": "John",
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    },
+    {
+      "id": "mike",
+      "name": "Mike",
+      "role": "学生",
+      "age": null,
+      "gender": "男",
+      "appearance": null
+    }
+  ],
+  "props": [
+    {
+      "id": "john_animal_drawing",
+      "name": "John 的动物画草稿",
+      "story_function": "John 想做的项目实物，他先藏起来，后来给 Miss White 看，最后和 Mike 的海报纸并排摆在窗台上",
+      "appearance": "一张画着几种动物的画纸"
+    },
+    {
+      "id": "mike_poster_paper",
+      "name": "Mike 的海报纸",
+      "story_function": "Mike 想做的项目实物，他卷着带来，展开后压在 John 的画纸旁边，表示两个项目都做",
+      "appearance": null
+    }
+  ],
+  "locations": [
+    {
+      "id": "school_corridor",
+      "name": "学校走廊"
+    }
+  ],
+  "scene_001": {
+    "script": "学校走廊的窗台边，John 把那张动物画草稿摊开又合上，最后捏在手里。Miss White 走到他面前停下。\n\nMiss White: What's the matter, John? You look worried.\n\nJohn 把捏皱的画纸抹平，递到 Miss White 面前，让她看清上面画的动物。\n\nJohn: It's about our project. Mike and I want to do different things.\n\nMiss White 看完画纸，把它交回 John 手里。\n\nMiss White: I see. It's important to listen to each other.\n\nJohn: Yes, Miss White. I need to talk to Mike.But I'm afraid he's angry with me.\n\n走廊另一头，Mike 夹着一张卷起来的海报纸朝窗台这边走来。Miss White 往旁边让开半步，把窗台前的位置留给 John。\n\nMiss White: Look, here he comes. You can talk to him now.\n\nMike 在 John 面前停下，把海报纸展开，压在窗台上 John 的画纸旁边。\n\nMike: John, I'm sorry. Let's do both projects!Chen Jie can work with us.\n\nJohn 看看自己的画纸，又看看 Mike 的海报纸，把画纸摆正，和海报纸并排靠在一起。\n\nJohn: That's great!\n\nJohn: Let's ask Chen Jie tomorrow.\n\nMike 点头，伸手压平海报纸翘起的一角，John 也松开一直捏着画纸的手。两张纸并排留在窗台上，谁也没有把自己的那张收回去。Miss White 看着并排的两张纸点了点头。",
+    "estimated_duration_sec": 60
+  }
+}

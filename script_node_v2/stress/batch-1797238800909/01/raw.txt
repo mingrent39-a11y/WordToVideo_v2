@@ -1,0 +1,40 @@
+{
+  "characters": [
+    {
+      "id": "miss_white",
+      "age": 29,
+      "gender": "女",
+      "appearance": "栗棕色齐肩微卷发，偏分刘海，鹅蛋脸，眉眼柔和，身材修长。穿米白色衬衫、浅杏色针织开衫和深棕色过膝半身裙，搭配棕色平底鞋。"
+    },
+    {
+      "id": "mike",
+      "age": 10,
+      "gender": "男",
+      "appearance": "浅金色短卷发，圆脸，鼻梁两侧有浅浅的雀斑，体型中等。穿天蓝色短袖翻领衫、深灰色短裤和白色运动鞋。"
+    },
+    {
+      "id": "zhang_peng",
+      "age": 10,
+      "gender": "男",
+      "appearance": "黑色短直发，额前碎发略向上翘，方圆脸，浓眉，个子较高，体格结实。穿橙黄色短袖运动衫、藏蓝色运动长裤和黑白运动鞋。"
+    }
+  ],
+  "locations": [
+    {
+      "id": "classroom",
+      "name": "教室"
+    }
+  ],
+  "props": [
+    {
+      "id": "football",
+      "name": "足球",
+      "story_function": "Zhang Peng 和 Mike 商量足球队训练时使用的足球。Zhang Peng 暂时把球放在身旁的空座位上，答应帮助 Oliver 后主动腾出座位。",
+      "appearance": null
+    }
+  ],
+  "scene_001": {
+    "script": "教室里，Zhang Peng 抱着足球，正和 Mike 商量放学后的足球训练。Miss White 走进教室，Zhang Peng 把足球搁在自己身旁的空座位上，和 Mike 一起听老师讲话。\n\nMiss White: Hi, class. You'll have a new classmate.He's from Australia. His name is Oliver.\n\nMike: What's he like?\n\nMiss White: He's tall and strong.\n\nZhang Peng 看了看身旁的足球，想到了一个合适的队员人选。\n\nZhang Peng: Is he good at football?\n\nMiss White: Yes, I think he is. He can run very fast.\n\nZhang Peng 兴奋地和 Mike 击掌。\n\nZhang Peng: Great! Our football team needs more players.\n\nMiss White 见 Zhang Peng 这么盼着 Oliver 加入球队，便把一件还需要帮忙的事告诉他。\n\nMiss White: Oliver can't speak Chinese. Would you like to help him, Zhang Peng?\n\nZhang Peng: Sure！\n\nZhang Peng 把足球从身旁的空座位上抱回怀里，向 Miss White 提议。\n\nZhang Peng: He can sit next to me. I can teach him Chinese.\n\nMiss White 笑着点头。Zhang Peng 把足球收在自己的课桌下，把身旁的座位留给 Oliver。",
+    "estimated_duration_sec": 53
+  }
+}

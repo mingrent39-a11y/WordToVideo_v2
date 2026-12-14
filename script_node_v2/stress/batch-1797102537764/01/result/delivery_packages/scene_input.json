@@ -1,0 +1,13 @@
+{
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "3d动漫风",
+    "details": "用户指定温暖3D动画，整体色调温暖亲和。"
+  },
+  "locations": [
+    {
+      "id": "classroom",
+      "name": "教室"
+    }
+  ]
+}

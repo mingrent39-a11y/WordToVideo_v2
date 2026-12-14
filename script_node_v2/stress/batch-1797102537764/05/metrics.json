@@ -1,0 +1,12 @@
+{
+  "id": "05",
+  "model": "qwen4-max",
+  "start": 39279,
+  "seconds": 80,
+  "warnings": [],
+  "ms": 28275,
+  "usage": {
+    "input": 2455,
+    "output": 2103
+  }
+}

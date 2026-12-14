@@ -1,0 +1,90 @@
+{
+  "session_id": "outline-v2-d0c3911d-247c-443a-97f1-bff58e883a24",
+  "source_text": "Miss White: What's the matter, John? You look worried.\nJohn: It's about our project. Mike and I want to do different things.\nMiss White: I see. It's important to listen to each other.\nJohn: Yes, Miss White. I need to talk to Mike.But I'm afraid he's angry with me.\nMiss White: Look, here he comes. You can talk to him now.\nMike: John, I'm sorry. Let's do both projects!Chen Jie can work with us.\nJohn: That's great!",
+  "turn_number": 3,
+  "stage": "confirmed",
+  "draft": {
+    "title": "走廊上的和解",
+    "logline": "John 因与 Mike 的项目分歧而苦恼，在走廊向 Miss White 求助。Miss White 提醒他倾听对方。Mike 走来主动道歉，提议两个项目都做，John 欣然同意。",
+    "characters": [
+      {
+        "id": "miss_white",
+        "name": "Miss White",
+        "role": "老师",
+        "relationships": [
+          {
+            "target_id": "john",
+            "relation": "学生"
+          },
+          {
+            "target_id": "mike",
+            "relation": "学生"
+          }
+        ]
+      },
+      {
+        "id": "john",
+        "name": "John",
+        "role": "学生",
+        "relationships": [
+          {
+            "target_id": "miss_white",
+            "relation": "老师"
+          },
+          {
+            "target_id": "mike",
+            "relation": "项目搭档"
+          }
+        ]
+      },
+      {
+        "id": "mike",
+        "name": "Mike",
+        "role": "学生",
+        "relationships": [
+          {
+            "target_id": "miss_white",
+            "relation": "老师"
+          },
+          {
+            "target_id": "john",
+            "relation": "项目搭档"
+          }
+        ]
+      }
+    ],
+    "locations": [
+      {
+        "id": "school_hallway",
+        "name": "学校走廊",
+        "type": "corridor"
+      }
+    ],
+    "visual_style": {
+      "style_id": "3d_animation",
+      "label": "温暖3D动画"
+    },
+    "camera_feel": {
+      "label": "平稳"
+    },
+    "target_duration_range": {
+      "min_sec": 50,
+      "max_sec": 70
+    },
+    "directorial_constraints": [
+      "Chen Jie 只被提及，不出镜"
+    ]
+  },
+  "provenance": {
+    "title": "confirmed",
+    "logline": "confirmed",
+    "characters": "confirmed",
+    "locations": "user",
+    "visual_style": "user",
+    "camera_feel": "confirmed",
+    "target_duration_range": "confirmed",
+    "directorial_constraints": "user"
+  },
+  "option_groups": [],
+  "assistant_reply": "大纲已定稿，已生成四份交付包。"
+}

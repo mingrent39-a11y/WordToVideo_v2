@@ -1,0 +1,11 @@
+{
+  "time": "2026-12-12T13:37:16.937Z",
+  "model": "qwen4-max",
+  "input": {
+    "selected_options": {
+      "target_duration_range": 1
+    }
+  },
+  "stage": "ready_to_confirm",
+  "ms": 4
+}

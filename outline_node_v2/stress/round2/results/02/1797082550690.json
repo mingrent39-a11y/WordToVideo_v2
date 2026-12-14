@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-12T13:35:50.690Z",
+  "model": "qwen4-max",
+  "input": {
+    "source_text": "Binbin: The Science and Art Festival is in two weeks.\nSarah: Yes. What can you do for the festival?\nBinbin: I can make a robot.\nOliver: Oh! I like making robots too.We can work together.\nBinbin: Great! Can you make robots,Sarah?\nSarah: No, I can't.\nOliver: What can you do?\nSarah: I can dance.\nOliver: That's great!"
+  },
+  "called": true,
+  "raw": "{\"updates\":{\"title\":\"为科技艺术节做准备\",\"logline\":\"科技艺术节将在两周后举行。宾宾打算做机器人，奥利弗也喜欢做机器人并提出合作；莎拉不会做机器人，但会跳舞，受到大家称赞。\",\"characters\":[{\"id\":\"binbin\",\"name\":\"Binbin\",\"role\":null,\"visibility\":\"on_screen\",\"age\":null,\"gender\":null,\"appearance\":null,\"costume\":null,\"accessories\":[]},{\"id\":\"sarah\",\"name\":\"Sarah\",\"role\":null,\"visibility\":\"on_screen\",\"age\":null,\"gender\":null,\"appearance\":null,\"costume\":null,\"accessories\":[]},{\"id\":\"oliver\",\"name\":\"Oliver\",\"role\":null,\"visibility\":\"on_screen\",\"age\":null,\"gender\":null,\"appearance\":null,\"costume\":null,\"accessories\":[]}],\"props\":[{\"id\":\"robot\",\"name\":\"机器人\",\"story_function\":\"宾宾和奥利弗计划为科技艺术节制作的作品，对话中仅被提及\",\"appearance\":null,\"needs_reference_image\":null,\"visibility\":\"mentioned_only\"}]},\"assistant_reply\":\"已整理三位人物，机器人暂记为仅提及。这段对话发生在哪里？片长希望多长？\",\"option_groups\":[{\"field\":\"locations\",\"title\":\"对话发生在哪里？\",\"options\":[{\"label\":\"教室\",\"value\":[{\"id\":\"classroom\",\"name\":\"教室\",\"type\":\"classroom\",\"time_of_day\":null,\"requirements\":[],\"visibility\":\"on_screen\"}]},{\"label\":\"走廊\",\"value\":[{\"id\":\"corridor\",\"name\":\"走廊\",\"type\":\"corridor\",\"time_of_day\":null,\"requirements\":[],\"visibility\":\"on_screen\"}]},{\"label\":\"操场\",\"value\":[{\"id\":\"playground\",\"name\":\"操场\",\"type\":\"playground\",\"time_of_day\":null,\"requirements\":[],\"visibility\":\"on_screen\"}]}]},{\"field\":\"target_duration_range\",\"title\":\"成片总时长大约多少？\",\"options\":[{\"label\":\"约60秒\",\"value\":{\"min_sec\":50,\"max_sec\":70}},{\"label\":\"约90秒\",\"value\":{\"min_sec\":80,\"max_sec\":100}},{\"label\":\"约120秒\",\"value\":{\"min_sec\":110,\"max_sec\":130}}]}]}",
+  "usage": {
+    "input": 2219,
+    "output": 1176
+  },
+  "stage": "collecting",
+  "ms": 14410
+}

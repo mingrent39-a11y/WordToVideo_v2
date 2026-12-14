@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "opening_camera",
+  "type": "object",
+  "properties": {
+    "location_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "reference_view_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "shot_size": {
+      "type": "string",
+      "enum": [
+        "大远景",
+        "远景",
+        "全景",
+        "中全景",
+        "中景",
+        "中近景",
+        "近景",
+        "特写"
+      ]
+    },
+    "composition": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "must_include": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        },
+        "must_exclude": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        },
+        "reserved_space": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "description",
+        "must_include",
+        "must_exclude",
+        "reserved_space"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "location_id",
+    "reference_view_id",
+    "shot_size",
+    "composition"
+  ],
+  "additionalProperties": false
+}

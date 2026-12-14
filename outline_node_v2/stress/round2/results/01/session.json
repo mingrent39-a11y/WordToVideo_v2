@@ -1,0 +1,126 @@
+{
+  "session_id": "outline-v2-4b9f667a-0c4c-40f5-94b1-78d4d38f6872",
+  "source_text": "Miss White: Hi, class. You'll have a new classmate.He's from Australia. His name is Oliver.\nMike: What's he like?\nMiss White: He's tall and strong.\nZhang Peng: Is he good at football?\nMiss White: Yes, I think he is. He can run very fast.\nZhang Peng: Great! Our football team needs more players.\nMiss White: Oliver can't speak Chinese. Would you like to help him, Zhang Peng?\nZhang Peng: Sure！",
+  "turn_number": 3,
+  "stage": "confirmed",
+  "schema_version": 2,
+  "draft": {
+    "title": "新同学奥利弗",
+    "logline": "Miss White 介绍来自澳大利亚的新同学 Oliver。Mike 和 Zhang Peng 询问他的外貌和运动能力，老师认为他可能擅长足球。Zhang Peng 答应帮助不会说中文的 Oliver。",
+    "characters": [
+      {
+        "role": "老师",
+        "age": null,
+        "gender": null,
+        "appearance": null,
+        "costume": null,
+        "accessories": [],
+        "visibility": "on_screen",
+        "id": "miss_white",
+        "name": "Miss White"
+      },
+      {
+        "role": "学生",
+        "age": null,
+        "gender": null,
+        "appearance": null,
+        "costume": null,
+        "accessories": [],
+        "visibility": "on_screen",
+        "id": "mike",
+        "name": "Mike"
+      },
+      {
+        "role": "学生",
+        "age": null,
+        "gender": null,
+        "appearance": null,
+        "costume": null,
+        "accessories": [],
+        "visibility": "on_screen",
+        "id": "zhang_peng",
+        "name": "Zhang Peng"
+      },
+      {
+        "role": "来自澳大利亚的新同学",
+        "age": null,
+        "gender": "男",
+        "appearance": "高大强壮（原文描述）",
+        "costume": null,
+        "accessories": [],
+        "visibility": "mentioned_only",
+        "id": "oliver",
+        "name": "Oliver"
+      }
+    ],
+    "relationships": [
+      {
+        "subject_id": "miss_white",
+        "relation": "teacher_of",
+        "object_id": "mike"
+      },
+      {
+        "subject_id": "miss_white",
+        "relation": "teacher_of",
+        "object_id": "zhang_peng"
+      },
+      {
+        "subject_id": "mike",
+        "relation": "classmate_of",
+        "object_id": "zhang_peng"
+      },
+      {
+        "subject_id": "oliver",
+        "relation": "classmate_of",
+        "object_id": "mike"
+      },
+      {
+        "subject_id": "oliver",
+        "relation": "classmate_of",
+        "object_id": "zhang_peng"
+      }
+    ],
+    "locations": [
+      {
+        "time_of_day": null,
+        "type": "classroom",
+        "requirements": [],
+        "visibility": "on_screen",
+        "id": "classroom",
+        "name": "教室"
+      }
+    ],
+    "props": [],
+    "visual_style": {
+      "style_id": "3d_animation",
+      "label": "3d动漫风",
+      "details": "用户指定温暖3D动画，整体色调温暖亲和。"
+    },
+    "camera_feel": {
+      "label": "自然纪实",
+      "details": "整体镜头气质自然、贴近真实观察，不做夸张炫技。"
+    },
+    "pacing": null,
+    "directorial_constraints": [
+      "Oliver 仅被提及，不出镜"
+    ],
+    "target_duration_range": {
+      "min_sec": 45,
+      "max_sec": 60
+    },
+    "bindings": []
+  },
+  "provenance": {
+    "title": "confirmed",
+    "logline": "user",
+    "characters": "confirmed",
+    "relationships": "confirmed",
+    "visual_style": "confirmed",
+    "camera_feel": "confirmed",
+    "directorial_constraints": "user",
+    "target_duration_range": "confirmed",
+    "locations": "user"
+  },
+  "option_groups": [],
+  "assistant_reply": "大纲已定稿，已生成剧本和导演两份交付包。"
+}

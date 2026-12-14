@@ -1,0 +1,94 @@
+{
+  "logline": "老师介绍来自澳大利亚的新同学 Oliver。Mike 和 Zhang Peng 询问他的外貌和足球能力，Zhang Peng 答应帮助不会说中文的 Oliver。",
+  "characters": [
+    {
+      "id": "miss_white",
+      "name": "Miss White",
+      "role": "老师",
+      "relationships": [
+        {
+          "target_id": "mike",
+          "relation": "学生"
+        },
+        {
+          "target_id": "zhang_peng",
+          "relation": "学生"
+        }
+      ]
+    },
+    {
+      "id": "mike",
+      "name": "Mike",
+      "role": "学生",
+      "relationships": [
+        {
+          "target_id": "zhang_peng",
+          "relation": "同班同学"
+        }
+      ]
+    },
+    {
+      "id": "zhang_peng",
+      "name": "Zhang Peng",
+      "role": "学生",
+      "relationships": [
+        {
+          "target_id": "mike",
+          "relation": "同班同学"
+        }
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "classroom",
+      "name": "教室"
+    }
+  ],
+  "locked_dialogue": [
+    {
+      "id": "L01",
+      "speaker": "miss_white",
+      "text": "Hi, class. You'll have a new classmate.He's from Australia. His name is Oliver."
+    },
+    {
+      "id": "L02",
+      "speaker": "mike",
+      "text": "What's he like?"
+    },
+    {
+      "id": "L03",
+      "speaker": "miss_white",
+      "text": "He's tall and strong."
+    },
+    {
+      "id": "L04",
+      "speaker": "zhang_peng",
+      "text": "Is he good at football?"
+    },
+    {
+      "id": "L05",
+      "speaker": "miss_white",
+      "text": "Yes, I think he is. He can run very fast."
+    },
+    {
+      "id": "L06",
+      "speaker": "zhang_peng",
+      "text": "Great! Our football team needs more players."
+    },
+    {
+      "id": "L07",
+      "speaker": "miss_white",
+      "text": "Oliver can't speak Chinese. Would you like to help him, Zhang Peng?"
+    },
+    {
+      "id": "L08",
+      "speaker": "zhang_peng",
+      "text": "Sure！"
+    }
+  ],
+  "target_duration_range": {
+    "min_sec": 45,
+    "max_sec": 60
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "style_id": "3d_animation",
+  "locations": [
+    {
+      "id": "school_hallway",
+      "name": "学校走廊",
+      "type": "corridor"
+    }
+  ]
+}

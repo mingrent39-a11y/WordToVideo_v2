@@ -1,0 +1,44 @@
+{
+  "id": "scene_002",
+  "location": {
+    "id": "playground",
+    "name": "校园操场"
+  },
+  "script": "放学后的校园操场，阳光柔和地铺在草地上。Mike 怀里抱着黑白足球，和 Chen Jie 以及同学们在草地边排成一列，正压腿、活动手腕热身。\n\n不远处，Mr Zhao 穿着亮橙配深蓝运动套装，面带笑容朝队伍小跑过来。他跑到队伍前方，抬起手掌依次和同学们击掌，声音洪亮地打招呼：“Hello, everyone! Ready to play?”\n\n同学们笑着点头。Mike 将怀里的黑白足球放到脚边，向前一推，把球传到 Mr Zhao 脚边，随后和 Chen Jie 一起举起手臂欢呼。Mike 大声回应：“Yes! Let's play football!”\n\nMr Zhao 抬起脚稳稳停住黑白足球，球停在脚边。他笑着点头，向草地中央一挥手，带领大家跑向场地开始踢球。Mike、Chen Jie 和同学们跟着跑开，操场上响起轻快的脚步声和笑声。",
+  "spatial_context": "校园操场草地边，学生们排成一列进行热身；Mike 抱着黑白足球位于队伍中，Chen Jie 在他旁边；Mr Zhao 从操场另一侧小跑靠近队伍前方。草地中央是随后开始踢球的区域。",
+  "characters": [
+    {
+      "id": "mike",
+      "appearance": "黑色短发、穿藏蓝白条纹运动校服外套的男孩"
+    },
+    {
+      "id": "chen_jie",
+      "appearance": "扎双马尾、穿浅粉色长袖卫衣和深蓝校服裤的女孩"
+    },
+    {
+      "id": "mr_zhao",
+      "appearance": "身材高大健壮、黑色短发、穿亮橙配深蓝运动套装的男体育老师"
+    }
+  ],
+  "props": [
+    {
+      "id": "football",
+      "name": "黑白足球",
+      "appearance": "黑白相间的标准足球，球面有轻微使用痕迹"
+    }
+  ],
+  "locked_dialogue": [
+    {
+      "speaker": "mr_zhao",
+      "line": "Hello, everyone! Ready to play?"
+    },
+    {
+      "speaker": "mike",
+      "line": "Yes! Let's play football!"
+    }
+  ],
+  "target_duration_range": {
+    "min_sec": 25,
+    "max_sec": 35
+  }
+}

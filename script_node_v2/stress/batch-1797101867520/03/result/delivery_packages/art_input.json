@@ -1,0 +1,47 @@
+{
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "3d动漫风",
+    "details": null
+  },
+  "characters": [
+    {
+      "id": "miss_white",
+      "name": "Miss White",
+      "role": "老师",
+      "age": null,
+      "gender": "女",
+      "appearance": null
+    },
+    {
+      "id": "john",
+      "name": "John",
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    },
+    {
+      "id": "mike",
+      "name": "Mike",
+      "role": "学生",
+      "age": null,
+      "gender": "男",
+      "appearance": null
+    }
+  ],
+  "props": [
+    {
+      "id": "john_animal_drawing",
+      "name": "John 的动物画",
+      "story_function": "John 为项目画好的动物画，他一直带在身上；他先展开给 Miss White 看，最后铺在窗台上和 Mike 的机器人凑成一组展示，离开时交给 Mike 拿着。",
+      "appearance": "一张大画纸，上面画着熊猫和猴子，平时卷成一卷"
+    },
+    {
+      "id": "mike_paper_robot",
+      "name": "Mike 的纸盒机器人",
+      "story_function": "Mike 为项目做的机器人半成品，他抱着它来到走廊向 John 道歉，把它放在窗台上；John 帮它装回垂下的手臂，最后由 John 抱着。",
+      "appearance": "用纸盒和纸筒拼成的机器人，一只手臂松脱垂着"
+    }
+  ]
+}

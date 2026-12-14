@@ -1,0 +1,26 @@
+{
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "3d动漫风",
+    "details": "温暖的家庭氛围"
+  },
+  "characters": [
+    {
+      "id": "grandpa",
+      "name": "Grandpa",
+      "role": "爷爷",
+      "age": 66,
+      "gender": "male",
+      "appearance": "银灰色短发，长方脸，体态匀称，穿浅灰色针织开衫、白色上衣和深蓝色长裤。"
+    },
+    {
+      "id": "john",
+      "name": "John",
+      "role": "孙子，在校学生",
+      "age": 10,
+      "gender": "男",
+      "appearance": "黑色短发，圆脸，身形偏瘦，穿黄色卫衣、深蓝色运动长裤和白色运动鞋。"
+    }
+  ],
+  "props": []
+}

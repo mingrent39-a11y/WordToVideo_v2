@@ -1,0 +1,62 @@
+{
+  "status": "ready",
+  "scene_id": "scene_001",
+  "issues": [],
+  "action_sequence": [
+    {
+      "start_seconds": 0,
+      "end_seconds": 3,
+      "action": "棕发男孩手持一根接力棒沿跑道向前跑，接近前方的黄色跨栏；黑发男孩在跨栏前方等待接棒。",
+      "props": "一根接力棒由棕发男孩手持；一个黄色跨栏位于棕发男孩前方的跑道上。",
+      "characters": [
+        {
+          "id": "boy_brown",
+          "appearance": "棕色短发、圆脸，身材偏瘦，穿白色运动上衣和蓝色运动短裤。"
+        },
+        {
+          "id": "boy_black",
+          "appearance": "黑色短发、椭圆脸，身材中等，穿红色运动上衣和黑色运动短裤。"
+        }
+      ]
+    },
+    {
+      "start_seconds": 3,
+      "end_seconds": 4,
+      "action": "棕发男孩手持接力棒起跳，跨过黄色跨栏后落地；黑发男孩仍在跨栏前方等待。",
+      "props": "一根接力棒仍由棕发男孩手持；一个黄色跨栏在动作完成时已被棕发男孩跨过。",
+      "characters": [
+        {
+          "id": "boy_brown",
+          "appearance": "棕色短发、圆脸，身材偏瘦，穿白色运动上衣和蓝色运动短裤。"
+        },
+        {
+          "id": "boy_black",
+          "appearance": "黑色短发、椭圆脸，身材中等，穿红色运动上衣和黑色运动短裤。"
+        }
+      ]
+    },
+    {
+      "start_seconds": 4,
+      "end_seconds": 7,
+      "action": "棕发男孩跨栏后继续向前，来到黑发男孩处，将接力棒递给黑发男孩；黑发男孩接过接力棒，完成交接。",
+      "props": "交接前一根接力棒由棕发男孩持有，交接完成后转由黑发男孩持有；黄色跨栏已被棕发男孩跨过。",
+      "characters": [
+        {
+          "id": "boy_brown",
+          "appearance": "棕色短发、圆脸，身材偏瘦，穿白色运动上衣和蓝色运动短裤。"
+        },
+        {
+          "id": "boy_black",
+          "appearance": "黑色短发、椭圆脸，身材中等，穿红色运动上衣和黑色运动短裤。"
+        }
+      ]
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "ready",
+      "issues": []
+    }
+  ]
+}

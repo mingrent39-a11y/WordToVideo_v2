@@ -1,0 +1,18 @@
+[
+  {
+    "duration_sec": 9,
+    "action": "学校走廊上，John 拿着自己的项目计划来回走了两步，把计划折起来又展开，没有去找 Mike。Miss White 经过时停在他面前问道[D01]。"
+  },
+  {
+    "duration_sec": 10,
+    "action": "John 把项目计划交给 Miss White，说明他和 Mike 各有一份计划，谁也不肯换成对方的那个[D02]。Miss White 低头看完这份计划。"
+  },
+  {
+    "duration_sec": 6,
+    "action": "Miss White 把计划还给 John，提醒他刚才没有听 Mike 把想法说完[D03]。"
+  },
+  {
+    "duration_sec": 13,
+    "action": "John 接过计划后回应[D04]，随即把计划重新展开，承认自己当时转身就走开了。Miss White 陪他留在走廊上，一起等 Mike 过来。"
+  }
+]

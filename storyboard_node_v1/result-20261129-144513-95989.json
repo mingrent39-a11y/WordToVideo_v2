@@ -1,0 +1,1142 @@
+{
+  "status": "ready",
+  "issues": [],
+  "shots": [
+    {
+      "shot_id": "s1_sh01",
+      "source_action_indices": [
+        0
+      ],
+      "grouping_reason": "空镜交代窗光与墙角足球，同时承载画外问候；下一镜切讲台，机位跨度大，标 cut。",
+      "transition_to_next": "cut",
+      "opening_camera": {
+        "location_id": "classroom",
+        "angle": "机位位于教室左前侧采光窗边，朝墙角地板平视偏低取景",
+        "shot_size": "近景",
+        "composition": "左侧大窗下沿与墙角地板入画，黑白足球位于画面中心偏左下，窗光光斑覆盖足球；右侧保留地板净空",
+        "reference_view_id": "classroom-window-left"
+      },
+      "first_frame": {
+        "frame_layout": "与开场机位一致：左侧大窗下沿和墙角地板占画面，黑白足球静置于画面中心偏左下的窗光光斑中，右侧为地板净空",
+        "characters": [],
+        "props": [
+          {
+            "item": "黑白足球",
+            "appearance": "黑白相间足球",
+            "state": "静置在左侧窗边墙角地板上"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "教室左前侧采光窗边，大窗下沿与墙角地板构成前景，黑白足球静置在墙角地面，右侧为过道地板净空，无人物入画",
+        "camera_movement": "固定机位，近景稳定拍摄墙角足球与微微晃动的窗光",
+        "shot": {
+          "duration_seconds": 4,
+          "characters": [],
+          "action_sequence": [
+            {
+              "start_seconds": 0,
+              "end_seconds": 4,
+              "action": "上午阳光透过大窗斜洒在教室墙角的黑白足球上，光斑微微晃动",
+              "speaker": "miss_white",
+              "line": "Good morning, class!",
+              "props": "黑白足球静置在左侧窗边墙角地板上"
+            }
+          ],
+          "continuity_locks": [
+            "画面保持空镜，无人物入画",
+            "黑白足球位置与数量不变，始终静置在左侧窗边墙角",
+            "窗光光斑覆盖足球的关系稳定",
+            "全程一镜到底，无切镜"
+          ]
+        }
+      }
+    },
+    {
+      "shot_id": "s1_sh02",
+      "source_action_indices": [
+        1,
+        2
+      ],
+      "grouping_reason": "同一讲台空间连续完成入场与宣布，合为一个中全景；下一镜切中排反应，标 cut。",
+      "transition_to_next": "cut",
+      "opening_camera": {
+        "location_id": "classroom",
+        "angle": "机位位于教室后排中央，平视前方讲台与绿黑板",
+        "shot_size": "中全景",
+        "composition": "讲台位于画面中央偏下，绿黑板横贯后方，前门在讲台右侧画面右缘；讲台桌面留空，讲台右侧留出入场净空",
+        "reference_view_id": "classroom-front"
+      },
+      "first_frame": {
+        "frame_layout": "从教室后排中央看去，绿黑板与讲台位于画面中央，前门在画面右侧；Miss White 站在讲台右侧、靠近前门处，双手抱蓝色英语课本于胸前，面向学生方向",
+        "characters": [
+          {
+            "id": "miss_white",
+            "state": "站在讲台右侧近前门处，双手抱蓝色英语课本于胸前，身体朝向讲台与学生方向，双脚未迈出"
+          }
+        ],
+        "props": [
+          {
+            "item": "蓝色英语课本",
+            "appearance": "蓝色英语课本",
+            "state": "抱在 Miss White 胸前"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "教室前方绿黑板横贯后方，木质讲台位于画面中央偏下，前门在讲台右侧；Miss White 初始位于讲台右侧近前门处，讲台桌面空出",
+        "camera_movement": "固定中全景，稳定拍摄 Miss White 从讲台右侧走上讲台、放书并面向全班宣布",
+        "shot": {
+          "duration_seconds": 9,
+          "characters": [
+            {
+              "id": "miss_white",
+              "appearance": "棕色齐肩卷发、戴细框眼镜、穿米色针织开衫的女老师"
+            }
+          ],
+          "action_sequence": [
+            {
+              "start_seconds": 0,
+              "end_seconds": 4.5,
+              "action": "Miss White 抱着蓝色英语课本步履轻快地走上木质讲台，面向全班站定微笑",
+              "speaker": "",
+              "line": "",
+              "props": "蓝色英语课本抱在 Miss White 胸前"
+            },
+            {
+              "start_seconds": 4.5,
+              "end_seconds": 9,
+              "action": "Miss White 将英语课本轻放于讲台桌面，双手微张开心地向全班宣布消息",
+              "speaker": "miss_white",
+              "line": "We have a new PE teacher today!",
+              "props": "蓝色英语课本平放在讲台桌面上"
+            }
+          ],
+          "continuity_locks": [
+            "Miss White 身份、发型与米色针织开衫保持稳定",
+            "蓝色英语课本始终归属 Miss White，从胸前到讲台桌面不穿模",
+            "讲台、绿黑板与前门的左右方位保持一致",
+            "全程一镜到底，无切镜"
+          ]
+        }
+      }
+    },
+    {
+      "shot_id": "s1_sh03",
+      "source_action_indices": [
+        3,
+        4,
+        5
+      ],
+      "grouping_reason": "Mike 举手与 Chen 转头为重叠反应，必须同镜；Mike 随即发问，合为双人中景，下一镜切回讲台正反打。",
+      "transition_to_next": "cut",
+      "opening_camera": {
+        "location_id": "classroom",
+        "angle": "机位位于右侧过道，斜向中排靠窗双人座位平视",
+        "shot_size": "中景",
+        "composition": "中排靠窗第二桌与右侧同桌课桌位于画面中央，靠窗座位在画面左、同桌座位在画面右；左侧窗光入画，右侧保留过道净空",
+        "reference_view_id": "classroom-door-right"
+      },
+      "first_frame": {
+        "frame_layout": "与开场机位一致：Mike 坐在画面左的靠窗课桌前，Chen 坐在画面右的同桌位置；两人均面向讲台，双手放在课桌桌面，桌面无遮挡",
+        "characters": [
+          {
+            "id": "mike",
+            "state": "坐在画面左的靠窗课桌前，面向讲台，双手放在桌面，尚未举手"
+          },
+          {
+            "id": "chen_jie",
+            "state": "坐在画面右的同桌位置，面向讲台，双手放在桌面，尚未转头"
+          }
+        ],
+        "props": []
+      },
+      "shot_spec": {
+        "scene_layout": "中排靠窗第二桌在画面左，右侧同桌课桌在画面右，两桌并排面向讲台；左侧大窗光从画面左入画，右侧过道留空",
+        "camera_movement": "固定中景，稳定拍摄 Mike 举手、Chen 转头附和与 Mike 前倾发问",
+        "shot": {
+          "duration_seconds": 8,
+          "characters": [
+            {
+              "id": "mike",
+              "appearance": "黑色短发、穿藏蓝白条纹运动校服外套的男孩"
+            },
+            {
+              "id": "chen_jie",
+              "appearance": "扎双马尾、穿浅粉色长袖卫衣和深蓝校服裤的女孩"
+            }
+          ],
+          "action_sequence": [
+            {
+              "start_seconds": 0,
+              "end_seconds": 3.5,
+              "action": "Mike 在中排课桌前惊喜地睁大眼睛，迅速坐直并高高举起右手",
+              "speaker": "",
+              "line": "",
+              "props": ""
+            },
+            {
+              "start_seconds": 0.5,
+              "end_seconds": 4.5,
+              "action": "Chen Jie 在右侧座位微侧身转向 Mike，眼中满是好奇并轻声附和点头",
+              "speaker": "",
+              "line": "",
+              "props": ""
+            },
+            {
+              "start_seconds": 4.5,
+              "end_seconds": 8,
+              "action": "Mike 身体前倾望向讲台，迫不及待地开口发问",
+              "speaker": "mike",
+              "line": "Really? Who is he?",
+              "props": ""
+            }
+          ],
+          "continuity_locks": [
+            "Mike 与 Chen 身份、服装和两人同框人数保持不变",
+            "Mike 始终在画面左靠窗座位，Chen 始终在画面右同桌座位",
+            "Mike 举手反应与 Chen 转头反应在镜头前段同时可见，不互相遮挡",
+            "全程一镜到底，无切镜"
+          ]
+        }
+      }
+    },
+    {
+      "shot_id": "s1_sh04",
+      "source_action_indices": [
+        6,
+        7
+      ],
+      "grouping_reason": "Miss White 连续拿起并展示照片卡片介绍新老师，同机位中景完整呈现；下一镜切 Chen 追问，标 cut。",
+      "transition_to_next": "cut",
+      "opening_camera": {
+        "location_id": "classroom",
+        "angle": "机位位于教室中后排中央，平视前方讲台与绿黑板",
+        "shot_size": "中景",
+        "composition": "讲台位于画面中央，绿黑板在后方，讲台桌面中央留出照片卡片位置；讲台后中央留出站位，画面下缘保留讲台桌面",
+        "reference_view_id": "classroom-front"
+      },
+      "first_frame": {
+        "frame_layout": "从教室中后排看去，Miss White 站在讲台后中央，照片卡片平放在讲台桌面中央，绿黑板在后方；卡片位于她身前桌面，尚未拿起",
+        "characters": [
+          {
+            "id": "miss_white",
+            "state": "站在讲台后中央，面向全班，右手自然伸向讲台桌面上的照片卡片，卡片尚未拿起"
+          }
+        ],
+        "props": [
+          {
+            "item": "人物照片卡片",
+            "appearance": "",
+            "state": "平放在讲台桌面中央"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "讲台位于画面中央，绿黑板在后方；Miss White 站在讲台后中央，照片卡片初始平放在讲台桌面中央",
+        "camera_movement": "固定中景，在展示卡片时极轻缓推近至中近景，保持 Miss White 与卡片在画面中央",
+        "shot": {
+          "duration_seconds": 9,
+          "characters": [
+            {
+              "id": "miss_white",
+              "appearance": "棕色齐肩卷发、戴细框眼镜、穿米色针织开衫的女老师"
+            }
+          ],
+          "action_sequence": [
+            {
+              "start_seconds": 0,
+              "end_seconds": 3.5,
+              "action": "Miss White 微笑着从讲台桌上拿起一张人物照片卡片，双手举在胸前朝向全班展示",
+              "speaker": "",
+              "line": "",
+              "props": "人物照片卡片由 Miss White 双手举在胸前展示"
+            },
+            {
+              "start_seconds": 3.5,
+              "end_seconds": 9,
+              "action": "Miss White 微微侧移照片卡片让左右两侧同学看清，微笑介绍新老师身份",
+              "speaker": "miss_white",
+              "line": "He's Mr Zhao, a great football player.",
+              "props": "人物照片卡片随 Miss White 展示微微左右转动"
+            }
+          ],
+          "continuity_locks": [
+            "Miss White 身份、发型、眼镜与米色针织开衫保持稳定",
+            "人物照片卡片始终由 Miss White 双手持有展示，不穿模、不消失",
+            "讲台与绿黑板的左右方位保持一致",
+            "全程一镜到底，无切镜"
+          ]
+        }
+      }
+    },
+    {
+      "shot_id": "s1_sh05",
+      "source_action_indices": [
+        8
+      ],
+      "grouping_reason": "Chen 追问需要看清表情与口型，单独切中景正打；下一镜切回讲台示范，标 cut。",
+      "transition_to_next": "cut",
+      "opening_camera": {
+        "location_id": "classroom",
+        "angle": "机位位于讲台前方，反打中排右侧座位，平视",
+        "shot_size": "中景",
+        "composition": "中排右侧课桌位于画面中央，左侧可见相邻课桌，背景为教室后方；桌面与座位周围留出动作净空",
+        "reference_view_id": "classroom-podium-back",
+        "support_view_id": "classroom-door-right",
+        "support_view_detail": "右侧前门与过道位于画面右缘，靠窗中排课桌在画面中央偏左"
+      },
+      "first_frame": {
+        "frame_layout": "从讲台方向反打，Chen 的课桌位于画面中央；Chen 坐在桌后，面向讲台方向，双手搭在课桌前缘，尚未探身举手；左侧可见相邻课桌，右侧背景通向后排",
+        "characters": [
+          {
+            "id": "chen_jie",
+            "state": "坐在中排右侧课桌后，面向讲台方向，双手搭在课桌前缘，身体尚未前倾"
+          }
+        ],
+        "props": []
+      },
+      "shot_spec": {
+        "scene_layout": "讲台前方反打学生区，中排右侧 Chen 的课桌位于画面中央，左侧相邻课桌可见，背景为教室后方与右侧过道",
+        "camera_movement": "固定中景，稳定拍摄 Chen 前倾探身、举手并望向讲台追问",
+        "shot": {
+          "duration_seconds": 4,
+          "characters": [
+            {
+              "id": "chen_jie",
+              "appearance": "扎双马尾、穿浅粉色长袖卫衣和深蓝校服裤的女孩"
+            }
+          ],
+          "action_sequence": [
+            {
+              "start_seconds": 0,
+              "end_seconds": 4,
+              "action": "Chen Jie 双手搭在课桌前缘兴奋地向前探身，举手望向讲台追问",
+              "speaker": "chen_jie",
+              "line": "What's he like?",
+              "props": ""
+            }
+          ],
+          "continuity_locks": [
+            "Chen Jie 身份、双马尾与浅粉色卫衣保持稳定",
+            "Chen 始终位于中排右侧课桌后，课桌位置不变",
+            "提问时双手与课桌前缘的接触自然，不穿模",
+            "全程一镜到底，无切镜"
+          ]
+        }
+      }
+    },
+    {
+      "shot_id": "s1_sh06",
+      "source_action_indices": [
+        9,
+        10,
+        11
+      ],
+      "grouping_reason": "Miss White 放回卡片后连续完成身高、力量与性格说明，动作连贯且同属讲台示范，合为12秒中景；下一镜切回学生反应，标 cut。",
+      "transition_to_next": "cut",
+      "opening_camera": {
+        "location_id": "classroom",
+        "angle": "机位位于教室后排中央，平视讲台与绿黑板",
+        "shot_size": "中景",
+        "composition": "讲台位于画面中央偏下，绿黑板横贯后方，讲台前方保留完整示范净空；讲台桌面可见照片卡片放置区",
+        "reference_view_id": "classroom-front"
+      },
+      "first_frame": {
+        "frame_layout": "从教室后排中央看去，Miss White 站在讲台后，双手持人物照片卡片于胸前，面向全班；讲台在画面中央偏下，绿黑板在后方",
+        "characters": [
+          {
+            "id": "miss_white",
+            "state": "站在讲台后，双手持人物照片卡片于胸前，面向全班，准备将卡片放回桌面"
+          }
+        ],
+        "props": [
+          {
+            "item": "人物照片卡片",
+            "appearance": "",
+            "state": "由 Miss White 双手持在胸前"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "讲台位于画面中央偏下，绿黑板在后方；Miss White 站在讲台后，讲台前方留出示范空间，照片卡片初始在她手中",
+        "camera_movement": "固定中景，完整拍摄放回卡片、迈步比身高与屈臂展示力量，最后轻缓推近至中近景呈现温暖笑容",
+        "shot": {
+          "duration_seconds": 12,
+          "characters": [
+            {
+              "id": "miss_white",
+              "appearance": "棕色齐肩卷发、戴细框眼镜、穿米色针织开衫的女老师"
+            }
+          ],
+          "action_sequence": [
+            {
+              "start_seconds": 0,
+              "end_seconds": 3,
+              "action": "Miss White 将照片卡片放回讲台桌面，笑着向前迈半步准备示范",
+              "speaker": "",
+              "line": "",
+              "props": "人物照片卡片放回讲台桌面上"
+            },
+            {
+              "start_seconds": 3,
+              "end_seconds": 8,
+              "action": "Miss White 抬起右手高高比划出高大身材，随后双手屈臂做出强壮的示范动作",
+              "speaker": "miss_white",
+              "line": "He's tall and strong.",
+              "props": ""
+            },
+            {
+              "start_seconds": 8,
+              "end_seconds": 12,
+              "action": "Miss White 收回手臂，双手交叠轻贴胸口，露出温暖亲切的笑容继续补充",
+              "speaker": "miss_white",
+              "line": "And he's very kind.",
+              "props": ""
+            }
+          ],
+          "continuity_locks": [
+            "Miss White 身份、发型、眼镜与米色针织开衫保持稳定",
+            "人物照片卡片放回讲台后不再被拿起，位置固定",
+            "身高比划与屈臂示范过程中人物始终在讲台前方净空内，不遮挡黑板板书区",
+            "全程一镜到底，无切镜"
+          ]
+        }
+      }
+    },
+    {
+      "shot_id": "s1_sh07",
+      "source_action_indices": [
+        12,
+        13
+      ],
+      "grouping_reason": "Mike 与 Chen 交换眼神后 Mike 追问 strict，同属双人反应与发问，合为中景；下一镜切回讲台板书，标 cut。",
+      "transition_to_next": "cut",
+      "opening_camera": {
+        "location_id": "classroom",
+        "angle": "机位位于右侧过道，斜向中排靠窗双人座位平视",
+        "shot_size": "中景",
+        "composition": "中排靠窗双人课桌位于画面中央，靠窗座位在画面左、同桌座位在画面右；左侧窗光入画，右侧过道留空",
+        "reference_view_id": "classroom-door-right"
+      },
+      "first_frame": {
+        "frame_layout": "Mike 坐在画面左的靠窗课桌前，面向讲台，双手放在桌面；Chen 坐在画面右的同桌位置，身体朝前；两人尚未交换眼神",
+        "characters": [
+          {
+            "id": "mike",
+            "state": "坐在画面左的靠窗课桌前，面向讲台，双手放在桌面，尚未托下巴"
+          },
+          {
+            "id": "chen_jie",
+            "state": "坐在画面右的同桌位置，身体朝前，双手放在桌面"
+          }
+        ],
+        "props": []
+      },
+      "shot_spec": {
+        "scene_layout": "中排靠窗双人课桌位于画面中央，Mike 在左、Chen 在右，两桌并排面向讲台；左侧窗光入画，右侧过道留空",
+        "camera_movement": "固定中景，稳定拍摄 Mike 托下巴挑眉与 Chen 交换眼神，随后 Mike 举手发问",
+        "shot": {
+          "duration_seconds": 7,
+          "characters": [
+            {
+              "id": "mike",
+              "appearance": "黑色短发、穿藏蓝白条纹运动校服外套的男孩"
+            },
+            {
+              "id": "chen_jie",
+              "appearance": "扎双马尾、穿浅粉色长袖卫衣和深蓝校服裤的女孩"
+            }
+          ],
+          "action_sequence": [
+            {
+              "start_seconds": 0,
+              "end_seconds": 3.5,
+              "action": "Mike 眨了眨眼，托着下巴若有所思地朝 Chen Jie 挑了挑眉",
+              "speaker": "",
+              "line": "",
+              "props": ""
+            },
+            {
+              "start_seconds": 3.5,
+              "end_seconds": 7,
+              "action": "Mike 再次举起右手，带着一点调皮的好奇望向讲台发问",
+              "speaker": "mike",
+              "line": "Is he strict?",
+              "props": ""
+            }
+          ],
+          "continuity_locks": [
+            "Mike 与 Chen 身份、服装和两人同框人数保持不变",
+            "Mike 始终在画面左靠窗座位，Chen 始终在画面右同桌座位",
+            "Mike 托下巴与挑眉动作清晰可见，不遮挡 Chen 的脸部反应",
+            "全程一镜到底，无切镜"
+          ]
+        }
+      }
+    },
+    {
+      "shot_id": "s1_sh08",
+      "source_action_indices": [
+        14,
+        15
+      ],
+      "grouping_reason": "Miss White 连续转身板书四个关键词，动作完整且同属黑板前，合为中景；下一镜同机位接她转身回答，标 continuous。",
+      "transition_to_next": "continuous",
+      "opening_camera": {
+        "location_id": "classroom",
+        "angle": "机位位于教室后排中央，平视绿黑板与讲台",
+        "shot_size": "中景",
+        "composition": "绿黑板横贯画面后方，中央留出板书区域，粉笔槽在黑板下沿，讲台位于画面下缘；黑板前保留站位净空",
+        "reference_view_id": "classroom-front"
+      },
+      "first_frame": {
+        "frame_layout": "从教室后排中央看去，绿黑板横贯画面后方，Miss White 站在黑板前中央偏右，身体侧向黑板，右手伸向黑板下沿粉笔槽；讲台在画面下缘",
+        "characters": [
+          {
+            "id": "miss_white",
+            "state": "站在黑板前中央偏右，身体侧向黑板，右手伸向粉笔槽，粉笔尚在槽内"
+          }
+        ],
+        "props": [
+          {
+            "item": "白色粉笔",
+            "appearance": "白色粉笔",
+            "state": "放在黑板下沿粉笔槽内"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "绿黑板横贯画面后方，中央为板书区，粉笔槽在黑板下沿；Miss White 站在黑板前中央偏右，讲台在画面下缘",
+        "camera_movement": "固定中景，稳定拍摄 Miss White 取粉笔、转身在黑板中央书写，结尾停在她写完并轻点 strict、身体侧向黑板持粉笔的构图",
+        "shot": {
+          "duration_seconds": 9,
+          "characters": [
+            {
+              "id": "miss_white",
+              "appearance": "棕色齐肩卷发、戴细框眼镜、穿米色针织开衫的女老师"
+            }
+          ],
+          "action_sequence": [
+            {
+              "start_seconds": 0,
+              "end_seconds": 4.5,
+              "action": "Miss White 从粉笔槽拿起一根白色粉笔，转身在绿黑板中央写下 tall 和 strong",
+              "speaker": "",
+              "line": "",
+              "props": "白色粉笔握在 Miss White 右手中，绿黑板上出现清晰板书 tall、strong"
+            },
+            {
+              "start_seconds": 4.5,
+              "end_seconds": 9,
+              "action": "Miss White 继续在绿黑板上工整写下 kind 和 strict，并用粉笔轻点 strict 一词",
+              "speaker": "",
+              "line": "",
+              "props": "绿黑板上补全板书 kind、strict"
+            }
+          ],
+          "continuity_locks": [
+            "Miss White 身份、发型、眼镜与米色针织开衫保持稳定",
+            "白色粉笔始终在她右手中，板书 tall、strong、kind、strict 按顺序出现不重复",
+            "黑板、粉笔槽与讲台的相对位置保持一致",
+            "全程一镜到底，无切镜"
+          ]
+        }
+      }
+    },
+    {
+      "shot_id": "s1_sh09",
+      "source_action_indices": [
+        16
+      ],
+      "grouping_reason": "紧接板书后 Miss White 转身眨眼回答，需看清表情与口型，同机位中景单独成镜；下一镜切学生抄写，标 cut。",
+      "transition_to_next": "cut",
+      "opening_camera": {
+        "location_id": "classroom",
+        "angle": "机位位于教室后排中央，平视绿黑板与讲台",
+        "shot_size": "中景",
+        "composition": "绿黑板横贯画面后方，完整板书位于黑板中央；黑板前中央偏右保留站位，讲台在画面下缘",
+        "reference_view_id": "classroom-front"
+      },
+      "first_frame": {
+        "frame_layout": "绿黑板横贯画面后方，板书 tall、strong、kind、strict 完整位于黑板中央；Miss White 站在黑板前中央偏右，身体侧向黑板，右手持白色粉笔，准备转身",
+        "characters": [
+          {
+            "id": "miss_white",
+            "state": "站在黑板前中央偏右，身体侧向黑板，右手持白色粉笔，准备转身面向学生"
+          }
+        ],
+        "props": [
+          {
+            "item": "白色粉笔",
+            "appearance": "白色粉笔",
+            "state": "捏在 Miss White 右手中"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "绿黑板横贯画面后方，完整板书位于黑板中央；Miss White 在黑板前中央偏右，讲台在画面下缘",
+        "camera_movement": "固定中景，稳定拍摄 Miss White 转身、竖起食指俏皮眨眼，随后摆出认真提醒手势回答",
+        "shot": {
+          "duration_seconds": 6,
+          "characters": [
+            {
+              "id": "miss_white",
+              "appearance": "棕色齐肩卷发、戴细框眼镜、穿米色针织开衫的女老师"
+            }
+          ],
+          "action_sequence": [
+            {
+              "start_seconds": 0,
+              "end_seconds": 6,
+              "action": "Miss White 转回身面对学生，先竖起食指俏皮眨眼，随即摆出认真提醒的手势回答",
+              "speaker": "miss_white",
+              "line": "Sometimes! When you don't warm up, he is strict.",
+              "props": "白色粉笔仍捏在 Miss White 右手中"
+            }
+          ],
+          "continuity_locks": [
+            "Miss White 身份、发型、眼镜与米色针织开衫保持稳定",
+            "白色粉笔始终捏在右手中，板书四词保持完整不变",
+            "转身前后人物始终在黑板前中央偏右，不越轴",
+            "全程一镜到底，无切镜"
+          ]
+        }
+      }
+    },
+    {
+      "shot_id": "s1_sh10",
+      "source_action_indices": [
+        17,
+        18,
+        19
+      ],
+      "grouping_reason": "Mike 与 Chen 抄写为重叠动作必须同镜，Chen 随即抬头提问，合为中近景双人；下一镜切回讲台，标 cut。",
+      "transition_to_next": "cut",
+      "opening_camera": {
+        "location_id": "classroom",
+        "angle": "机位位于右侧过道，斜向中排双人课桌，略俯视桌面",
+        "shot_size": "中近景",
+        "composition": "中排靠窗双人课桌并排位于画面中央，靠窗座位桌面在画面左、同桌座位桌面在画面右；两本打开的英语笔记本与铅笔在桌面上，背景可见绿黑板下缘",
+        "reference_view_id": "classroom-door-right",
+        "support_view_id": "classroom-front",
+        "support_view_detail": "中排靠窗第二桌与右侧同桌桌面正对讲台，绿黑板下缘位于画面上方"
+      },
+      "first_frame": {
+        "frame_layout": "与开场机位一致：Mike 坐在画面左课桌前，Chen 坐在画面右课桌前；两本打开的英语笔记本分别放在各自桌面中央，铅笔在笔记本旁，两人尚未低头",
+        "characters": [
+          {
+            "id": "mike",
+            "state": "坐在画面左课桌前，面向桌面，右手放在铅笔旁，尚未低头抄写"
+          },
+          {
+            "id": "chen_jie",
+            "state": "坐在画面右课桌前，面向桌面，右手放在铅笔旁，尚未开始记录"
+          }
+        ],
+        "props": [
+          {
+            "item": "铅笔",
+            "appearance": "",
+            "state": "放在 Mike 课桌上的英语笔记本旁"
+          },
+          {
+            "item": "打开的英语笔记本",
+            "appearance": "",
+            "state": "放在 Mike 课桌桌面中央"
+          },
+          {
+            "item": "铅笔",
+            "appearance": "",
+            "state": "放在 Chen 课桌上的英语笔记本旁"
+          },
+          {
+            "item": "打开的英语笔记本",
+            "appearance": "",
+            "state": "放在 Chen 课桌桌面中央"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "中排靠窗双人课桌并排位于画面中央，Mike 在画面左、Chen 在画面右，两本打开的英语笔记本与铅笔分别在各自桌面；背景可见绿黑板下缘",
+        "camera_movement": "固定中近景，稳定拍摄两人低头抄写、小声跟读，随后 Chen 放下铅笔抬头提问",
+        "shot": {
+          "duration_seconds": 10,
+          "characters": [
+            {
+              "id": "mike",
+              "appearance": "黑色短发、穿藏蓝白条纹运动校服外套的男孩"
+            },
+            {
+              "id": "chen_jie",
+              "appearance": "扎双马尾、穿浅粉色长袖卫衣和深蓝校服裤的女孩"
+            }
+          ],
+          "action_sequence": [
+            {
+              "start_seconds": 0,
+              "end_seconds": 5.5,
+              "action": "Mike 低头握笔在打开的英语笔记本上认真抄写黑板上的四个单词，嘴里小声跟读",
+              "speaker": "",
+              "line": "",
+              "props": "铅笔与打开的英语笔记本放在 Mike 课桌上"
+            },
+            {
+              "start_seconds": 1,
+              "end_seconds": 6,
+              "action": "Chen Jie 一边抬头核对黑板板书一边用笔在笔记本上快速记录，神情专注",
+              "speaker": "",
+              "line": "",
+              "props": "铅笔与打开的英语笔记本放在 Chen Jie 课桌上"
+            },
+            {
+              "start_seconds": 6,
+              "end_seconds": 10,
+              "action": "Chen Jie 放下铅笔抬头微笑望向讲台，充满期待地提问",
+              "speaker": "chen_jie",
+              "line": "Is he funny, too?",
+              "props": "铅笔轻放在 Chen Jie 的笔记本旁"
+            }
+          ],
+          "continuity_locks": [
+            "Mike 与 Chen 身份、服装和两人同框人数保持不变",
+            "两本英语笔记本与铅笔分别归属各自课桌，不交换、不穿模",
+            "Mike 在画面左、Chen 在画面右的座位关系保持不变",
+            "全程一镜到底，无切镜"
+          ]
+        }
+      }
+    },
+    {
+      "shot_id": "s1_sh11",
+      "source_action_indices": [
+        20,
+        21
+      ],
+      "grouping_reason": "Miss White 放粉笔后连续做出吹哨起跑模仿并回答，动作完整且同属讲台前，合为中景；下一镜切学生大笑，标 cut。",
+      "transition_to_next": "cut",
+      "opening_camera": {
+        "location_id": "classroom",
+        "angle": "机位位于教室后排中央，平视讲台前方与绿黑板",
+        "shot_size": "中景",
+        "composition": "绿黑板在后方，讲台位于画面下缘，讲台前方留出完整模仿动作净空；粉笔槽在黑板下沿",
+        "reference_view_id": "classroom-front"
+      },
+      "first_frame": {
+        "frame_layout": "Miss White 站在黑板前中央偏右，右手持白色粉笔，身体侧向粉笔槽，准备放回粉笔；绿黑板与讲台在后方和画面下缘",
+        "characters": [
+          {
+            "id": "miss_white",
+            "state": "站在黑板前中央偏右，右手持白色粉笔，身体侧向粉笔槽，准备放回粉笔"
+          }
+        ],
+        "props": [
+          {
+            "item": "白色粉笔",
+            "appearance": "白色粉笔",
+            "state": "捏在 Miss White 右手中"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "绿黑板在后方，讲台位于画面下缘，讲台前方留出模仿动作净空；Miss White 站在黑板前中央偏右",
+        "camera_movement": "固定中景，完整拍摄 Miss White 放回粉笔、拍掉粉笔灰，再做原地抬腿小跑和吹哨的幽默模仿",
+        "shot": {
+          "duration_seconds": 9,
+          "characters": [
+            {
+              "id": "miss_white",
+              "appearance": "棕色齐肩卷发、戴细框眼镜、穿米色针织开衫的女老师"
+            }
+          ],
+          "action_sequence": [
+            {
+              "start_seconds": 0,
+              "end_seconds": 3.5,
+              "action": "Miss White 将白色粉笔放回粉笔槽并轻轻拍掉手上的粉笔灰，眉眼弯起",
+              "speaker": "",
+              "line": "",
+              "props": "白色粉笔放回黑板粉笔槽内"
+            },
+            {
+              "start_seconds": 3.5,
+              "end_seconds": 9,
+              "action": "Miss White 夸张地摆出原地抬腿小跑和吹哨的幽默模仿动作，笑着回答",
+              "speaker": "miss_white",
+              "line": "Yes, he's very funny!",
+              "props": ""
+            }
+          ],
+          "continuity_locks": [
+            "Miss White 身份、发型、眼镜与米色针织开衫保持稳定",
+            "白色粉笔放回粉笔槽后不再出现在手中",
+            "模仿动作始终在讲台前方净空内，不遮挡黑板完整板书",
+            "全程一镜到底，无切镜"
+          ]
+        }
+      }
+    },
+    {
+      "shot_id": "s1_sh12",
+      "source_action_indices": [
+        22,
+        23
+      ],
+      "grouping_reason": "Mike 与 Chen 大笑反应同框，Mike 随即回头瞥足球并高声询问，动作连贯，合为中景；下一镜切回讲台拿口哨，标 cut。",
+      "transition_to_next": "cut",
+      "opening_camera": {
+        "location_id": "classroom",
+        "angle": "机位位于右侧过道，斜向中排靠窗双人座位平视",
+        "shot_size": "中景",
+        "composition": "中排双人课桌位于画面中央，靠窗座位在画面左、同桌座位在画面右；画面左侧后景保留左侧窗边墙角足球的位置，右侧过道留空",
+        "reference_view_id": "classroom-door-right"
+      },
+      "first_frame": {
+        "frame_layout": "Mike 坐在画面左的靠窗课桌前，Chen 坐在画面右的同桌位置；两人面带笑意，Mike 右手在桌沿，Chen 右手抬至胸前；画面左侧后景可见墙角黑白足球静置",
+        "characters": [
+          {
+            "id": "mike",
+            "state": "坐在画面左靠窗课桌前，面带笑意，右手放在桌沿，尚未拍桌大笑"
+          },
+          {
+            "id": "chen_jie",
+            "state": "坐在画面右同桌位置，面带笑意，右手抬至胸前，尚未掩嘴"
+          }
+        ],
+        "props": [
+          {
+            "item": "黑白足球",
+            "appearance": "黑白相间足球",
+            "state": "静置在画面左侧后景的窗边墙角"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "中排双人课桌位于画面中央，Mike 在画面左、Chen 在画面右；左侧后景可见窗边墙角与静置的黑白足球，右侧过道留空",
+        "camera_movement": "固定中景，稳定拍摄两人大笑，随后 Mike 收笑回头瞥向左侧后景足球并举手高声询问",
+        "shot": {
+          "duration_seconds": 9,
+          "characters": [
+            {
+              "id": "mike",
+              "appearance": "黑色短发、穿藏蓝白条纹运动校服外套的男孩"
+            },
+            {
+              "id": "chen_jie",
+              "appearance": "扎双马尾、穿浅粉色长袖卫衣和深蓝校服裤的女孩"
+            }
+          ],
+          "action_sequence": [
+            {
+              "start_seconds": 0,
+              "end_seconds": 3.5,
+              "action": "Mike 被逗得哈哈大笑，抬手拍了一下桌沿，Chen Jie 也掩嘴轻笑",
+              "speaker": "",
+              "line": "",
+              "props": ""
+            },
+            {
+              "start_seconds": 3.5,
+              "end_seconds": 9,
+              "action": "Mike 收住笑声眼睛发亮，回头瞥了一眼窗边墙角的足球后举手高声询问",
+              "speaker": "mike",
+              "line": "Can he play football with us after class?",
+              "props": "黑白足球仍在左侧窗边墙角静置"
+            }
+          ],
+          "continuity_locks": [
+            "Mike 与 Chen 身份、服装和两人同框人数保持不变",
+            "黑白足球始终静置在左侧后景窗边墙角，不被提前拿起",
+            "Mike 在左、Chen 在右的座位关系保持不变",
+            "全程一镜到底，无切镜"
+          ]
+        }
+      }
+    },
+    {
+      "shot_id": "s1_sh13",
+      "source_action_indices": [
+        24
+      ],
+      "grouping_reason": "Miss White 拿口哨晃动作答是出发前的关键交代，需看清口哨，单独中近景；下一镜切 Mike 起身抱球，标 cut。",
+      "transition_to_next": "cut",
+      "opening_camera": {
+        "location_id": "classroom",
+        "angle": "机位位于教室中后排中央，平视讲台与讲台旁站位",
+        "shot_size": "中近景",
+        "composition": "讲台位于画面中央偏下，绿黑板在后方；讲台桌面中央留出口哨位置，讲台旁留出站位，画面下缘保留桌面",
+        "reference_view_id": "classroom-front"
+      },
+      "first_frame": {
+        "frame_layout": "Miss White 站在讲台旁，右手伸向讲台桌面；挂着蓝绳的银色口哨平放在桌面中央，尚未拿起；绿黑板在后方",
+        "characters": [
+          {
+            "id": "miss_white",
+            "state": "站在讲台旁，面向全班，右手伸向讲台桌面上的银色口哨，口哨尚未拿起"
+          }
+        ],
+        "props": [
+          {
+            "item": "带蓝绳的银色口哨",
+            "appearance": "银色口哨，挂蓝色绳子",
+            "state": "平放在讲台桌面中央"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "讲台位于画面中央偏下，绿黑板在后方；Miss White 站在讲台旁，带蓝绳的银色口哨初始平放在讲台桌面中央",
+        "camera_movement": "固定中近景，稳定拍摄 Miss White 从讲台拿起口哨轻轻晃动并笑着点头答复",
+        "shot": {
+          "duration_seconds": 6,
+          "characters": [
+            {
+              "id": "miss_white",
+              "appearance": "棕色齐肩卷发、戴细框眼镜、穿米色针织开衫的女老师"
+            }
+          ],
+          "action_sequence": [
+            {
+              "start_seconds": 0,
+              "end_seconds": 6,
+              "action": "Miss White 从讲台拿起挂着蓝绳的银色口哨轻轻晃了晃，笑着点头答复全班",
+              "speaker": "miss_white",
+              "line": "Yes, of course! Let's go to the playground soon.",
+              "props": "带蓝绳的银色口哨提在 Miss White 右手中轻轻晃动"
+            }
+          ],
+          "continuity_locks": [
+            "Miss White 身份、发型、眼镜与米色针织开衫保持稳定",
+            "带蓝绳的银色口哨始终由 Miss White 右手持有，蓝绳自然垂落不穿模",
+            "讲台与绿黑板的相对位置保持一致",
+            "全程一镜到底，无切镜"
+          ]
+        }
+      }
+    },
+    {
+      "shot_id": "s1_sh14",
+      "source_action_indices": [
+        25
+      ],
+      "grouping_reason": "Mike 离座奔向墙角抱球是空间转移动作，需跟拍呈现座位到墙角的路径；下一镜同空间接他夹球转身，标 continuous。",
+      "transition_to_next": "continuous",
+      "opening_camera": {
+        "location_id": "classroom",
+        "angle": "机位位于右侧过道外侧，朝左侧窗边墙角与中排靠窗座位平视",
+        "shot_size": "中全景",
+        "composition": "画面左侧为左侧采光大窗与墙角地面，黑白足球静置在墙角；画面右中为中排靠窗课桌与过道，中间保留通行路径",
+        "reference_view_id": "classroom-door-right"
+      },
+      "first_frame": {
+        "frame_layout": "Mike 坐在画面右中的中排靠窗课桌前，椅子正常摆放，双手在桌面；画面左侧窗边墙角地板上静置黑白足球；过道连接两者",
+        "characters": [
+          {
+            "id": "mike",
+            "state": "坐在画面右中的中排靠窗课桌前，面向讲台，双手放在桌面，椅子未推开"
+          }
+        ],
+        "props": [
+          {
+            "item": "黑白足球",
+            "appearance": "黑白相间足球",
+            "state": "静置在画面左侧窗边墙角地板上"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "画面左侧为左侧采光大窗与墙角地面，黑白足球静置墙角；画面右中为中排靠窗课桌与过道，中间为通行路径",
+        "camera_movement": "镜头在右侧过道外侧随 Mike 向左平行跟拍，停稳在墙角，结尾停在 Mike 弯腰抱起足球、准备直身的构图",
+        "shot": {
+          "duration_seconds": 5,
+          "characters": [
+            {
+              "id": "mike",
+              "appearance": "黑色短发、穿藏蓝白条纹运动校服外套的男孩"
+            }
+          ],
+          "action_sequence": [
+            {
+              "start_seconds": 0,
+              "end_seconds": 5,
+              "action": "Mike 兴高采烈地推开椅子站起身，快步走向左侧窗边墙角弯腰抱起黑白足球",
+              "speaker": "",
+              "line": "",
+              "props": "黑白足球从墙角地面被 Mike 双手抱入怀中"
+            }
+          ],
+          "continuity_locks": [
+            "Mike 身份、黑色短发与藏蓝白条纹运动校服保持稳定",
+            "黑白足球始终在左侧窗边墙角，直到被 Mike 双手抱起，不提前移动",
+            "从座位到墙角的路线与过道空间保持一致，不穿桌",
+            "全程一镜到底，无切镜"
+          ]
+        }
+      }
+    },
+    {
+      "shot_id": "s1_sh15",
+      "source_action_indices": [
+        26,
+        27
+      ],
+      "grouping_reason": "Mike 夹球回到过道与 Chen 起身迎上，随后击掌欢呼，动作连续同空间，合为中全景；下一镜切讲台前门出发，标 cut。",
+      "transition_to_next": "cut",
+      "opening_camera": {
+        "location_id": "classroom",
+        "angle": "机位位于左侧窗边斜向中央过道与中排课桌平视",
+        "shot_size": "中全景",
+        "composition": "画面左侧为窗边墙角，中央为过道，右侧为中排课桌；过道留出相向站定的空间，墙角足球位置可见",
+        "reference_view_id": "classroom-window-left"
+      },
+      "first_frame": {
+        "frame_layout": "Mike 在画面左侧墙角直身，左臂夹黑白足球，身体准备转向中央过道；Chen 在画面右中座位旁，双手撑桌缘准备起身；中央过道空出",
+        "characters": [
+          {
+            "id": "mike",
+            "state": "在画面左侧墙角直身，左臂夹黑白足球于腰侧，双脚准备转向中央过道"
+          },
+          {
+            "id": "chen_jie",
+            "state": "在画面右中座位旁，双手撑桌缘，身体准备起身"
+          }
+        ],
+        "props": [
+          {
+            "item": "黑白足球",
+            "appearance": "黑白相间足球",
+            "state": "由 Mike 左臂夹在腰侧"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "画面左侧为窗边墙角，中央为过道，右侧为中排课桌；Mike 初始在左侧墙角，Chen 初始在右侧座位旁，中央过道为两人相会空间",
+        "camera_movement": "固定中全景，稳定拍摄 Mike 夹球小跑回过道、Chen 起身迎上，两人在过道击掌",
+        "shot": {
+          "duration_seconds": 9,
+          "characters": [
+            {
+              "id": "mike",
+              "appearance": "黑色短发、穿藏蓝白条纹运动校服外套的男孩"
+            },
+            {
+              "id": "chen_jie",
+              "appearance": "扎双马尾、穿浅粉色长袖卫衣和深蓝校服裤的女孩"
+            }
+          ],
+          "action_sequence": [
+            {
+              "start_seconds": 0,
+              "end_seconds": 4,
+              "action": "Mike 单手夹紧足球转身小跑回到过道，Chen Jie 同步起身迎上前站定",
+              "speaker": "",
+              "line": "",
+              "props": "黑白足球由 Mike 左臂稳稳夹在腰侧"
+            },
+            {
+              "start_seconds": 4,
+              "end_seconds": 9,
+              "action": "Mike 与 Chen Jie 在过道中伸出右手清脆击掌，两人满脸笑容一起欢呼",
+              "speaker": "chen_jie",
+              "line": "Hooray!",
+              "props": "黑白足球仍由 Mike 左臂夹持"
+            }
+          ],
+          "continuity_locks": [
+            "Mike 与 Chen 身份、服装和两人同框人数保持不变",
+            "黑白足球始终由 Mike 左臂夹持，击掌时右手空出且不碰落足球",
+            "两人始终在中央过道相会，不穿过课桌",
+            "全程一镜到底，无切镜"
+          ]
+        }
+      }
+    },
+    {
+      "shot_id": "s1_sh16",
+      "source_action_indices": [
+        28
+      ],
+      "grouping_reason": "最后全班出发的收束动作包含 Miss White 指门与 Mike/Chen 迈步，信息量大且需同框交代，合为中全景；本场结束标 scene_end。",
+      "transition_to_next": "scene_end",
+      "opening_camera": {
+        "location_id": "classroom",
+        "angle": "机位位于右侧前门与过道一侧，斜向讲台与教室前门平视",
+        "shot_size": "中全景",
+        "composition": "讲台位于画面左中，绿黑板在后方，教室前门位于画面右缘；讲台旁与前门之间留出出发路径净空，过道通向画面右",
+        "reference_view_id": "classroom-door-right"
+      },
+      "first_frame": {
+        "frame_layout": "Miss White 站在画面左中的讲台旁，蓝色英语课本抱在怀中，右臂自然下垂准备抬起；Mike 在画面右中过道，左臂夹黑白足球，Chen 在旁，两人面朝画面右的前门方向准备迈步",
+        "characters": [
+          {
+            "id": "miss_white",
+            "state": "站在画面左中的讲台旁，蓝色英语课本抱在怀中，面向学生方向，右臂自然下垂准备抬起"
+          },
+          {
+            "id": "mike",
+            "state": "在画面右中过道，左臂夹黑白足球于腰侧，面朝画面右的前门方向，准备迈步"
+          },
+          {
+            "id": "chen_jie",
+            "state": "在画面右中过道、Mike 旁，面朝画面右的前门方向，准备迈步"
+          }
+        ],
+        "props": [
+          {
+            "item": "蓝色英语课本",
+            "appearance": "蓝色英语课本",
+            "state": "抱在 Miss White 怀中"
+          },
+          {
+            "item": "黑白足球",
+            "appearance": "黑白相间足球",
+            "state": "由 Mike 左臂夹在腰侧"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "讲台位于画面左中，绿黑板在后方，教室前门位于画面右缘；过道从画面中右通向前门；Miss White 在讲台旁，Mike 与 Chen 在过道",
+        "camera_movement": "固定中全景，稳定拍摄 Miss White 抬起右手指向前门，Mike 抱球与 Chen 朝前门迈步",
+        "shot": {
+          "duration_seconds": 7,
+          "characters": [
+            {
+              "id": "miss_white",
+              "appearance": "棕色齐肩卷发、戴细框眼镜、穿米色针织开衫的女老师"
+            },
+            {
+              "id": "mike",
+              "appearance": "黑色短发、穿藏蓝白条纹运动校服外套的男孩"
+            },
+            {
+              "id": "chen_jie",
+              "appearance": "扎双马尾、穿浅粉色长袖卫衣和深蓝校服裤的女孩"
+            }
+          ],
+          "action_sequence": [
+            {
+              "start_seconds": 0,
+              "end_seconds": 7,
+              "action": "Miss White 重新抱起蓝色英语课本站在讲台旁，笑着抬起右手指向教室前门示意大家集合出发，Mike 抱着足球与 Chen Jie 朝前门迈步",
+              "speaker": "",
+              "line": "",
+              "props": "蓝色英语课本抱在 Miss White 怀中；黑白足球抱在 Mike 怀中"
+            }
+          ],
+          "continuity_locks": [
+            "Miss White、Mike 与 Chen 三人身份、服装和同框人数保持不变",
+            "蓝色英语课本始终在 Miss White 怀中，黑白足球始终由 Mike 抱持，不交换不穿模",
+            "讲台、前门与过道的左右方位保持一致，三人朝前门方向移动不越轴",
+            "全程一镜到底，无切镜"
+          ]
+        }
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "ready",
+      "issues": []
+    }
+  ]
+}

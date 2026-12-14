@@ -1,0 +1,67 @@
+{
+  "session_id": "outline-v2-aa52a9e5-c83f-4bc0-b52e-90b055a186e2",
+  "source_text": "Grandpa: What's your favourite day at school, John?\nJohn: Wednesday.\nGrandpa: What do you have on Wednesdays?\nJohn: I have Chinese, maths, music and PE.\nGrandpa: Maths is not easy.\nJohn: No, but I really Like my maths teacher!\nGrandpa: That's good. Is music your favourite subject?\nJohn: Yes. I really like singing. And I like PE too.\nGrandpa: Great! Wednesday is your favourite day.But I like Tuesdays and Fridays.\nJohn: Why, Grandpa?\nGrandpa: Because I have my taijiquan class！",
+  "turn_number": 3,
+  "stage": "confirmed",
+  "draft": {
+    "title": "最喜欢的一天",
+    "logline": "爷爷和孙子John在家客厅聊学校的一天。John最喜欢星期三，因为那天有音乐和体育，他也很喜欢数学老师；爷爷偏爱星期二和星期五，因为要上太极拳课。",
+    "characters": [
+      {
+        "id": "grandpa",
+        "name": "Grandpa",
+        "role": "爷爷",
+        "relationships": [
+          {
+            "target_id": "john",
+            "relation": "孙子"
+          }
+        ]
+      },
+      {
+        "id": "john",
+        "name": "John",
+        "role": "孙子",
+        "relationships": [
+          {
+            "target_id": "grandpa",
+            "relation": "爷爷"
+          }
+        ]
+      }
+    ],
+    "locations": [
+      {
+        "id": "living_room",
+        "name": "家里客厅",
+        "type": "living_room"
+      }
+    ],
+    "visual_style": {
+      "style_id": "3d_animation",
+      "label": "温暖3D动画"
+    },
+    "camera_feel": {
+      "label": "亲切自然"
+    },
+    "directorial_constraints": [
+      "全程在家里客厅，不切换到学校或太极课堂"
+    ],
+    "target_duration_range": {
+      "min_sec": 50,
+      "max_sec": 70
+    }
+  },
+  "provenance": {
+    "title": "confirmed",
+    "logline": "confirmed",
+    "characters": "user",
+    "locations": "confirmed",
+    "visual_style": "confirmed",
+    "camera_feel": "confirmed",
+    "directorial_constraints": "confirmed",
+    "target_duration_range": "user"
+  },
+  "option_groups": [],
+  "assistant_reply": "大纲已定稿，已生成四份交付包。"
+}

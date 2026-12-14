@@ -1,0 +1,116 @@
+{
+  "logline": "科技艺术节将在两周后举行。Binbin 会做机器人，Oliver 提议两人一起做。Sarah 不会做机器人，但会跳舞，Oliver 对此表示称赞。",
+  "characters": [
+    {
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null,
+      "costume": null,
+      "accessories": [],
+      "visibility": "on_screen",
+      "id": "binbin",
+      "name": "Binbin"
+    },
+    {
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null,
+      "costume": null,
+      "accessories": [],
+      "visibility": "on_screen",
+      "id": "sarah",
+      "name": "Sarah"
+    },
+    {
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null,
+      "costume": null,
+      "accessories": [],
+      "visibility": "on_screen",
+      "id": "oliver",
+      "name": "Oliver"
+    }
+  ],
+  "relationships": [],
+  "locations": [
+    {
+      "time_of_day": null,
+      "type": "classroom",
+      "requirements": [],
+      "visibility": "on_screen",
+      "id": "classroom",
+      "name": "教室"
+    }
+  ],
+  "props": [
+    {
+      "story_function": "宾宾和奥利弗计划为科技艺术节制作的作品，对话中仅被提及",
+      "appearance": null,
+      "needs_reference_image": null,
+      "visibility": "mentioned_only",
+      "id": "robot",
+      "name": "机器人"
+    }
+  ],
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "温暖3D动画",
+    "details": null
+  },
+  "locked_dialogue": [
+    {
+      "id": "L01",
+      "speaker": "binbin",
+      "text": "The Science and Art Festival is in two weeks."
+    },
+    {
+      "id": "L02",
+      "speaker": "sarah",
+      "text": "Yes. What can you do for the festival?"
+    },
+    {
+      "id": "L03",
+      "speaker": "binbin",
+      "text": "I can make a robot."
+    },
+    {
+      "id": "L04",
+      "speaker": "oliver",
+      "text": "Oh! I like making robots too.We can work together."
+    },
+    {
+      "id": "L05",
+      "speaker": "binbin",
+      "text": "Great! Can you make robots,Sarah?"
+    },
+    {
+      "id": "L06",
+      "speaker": "sarah",
+      "text": "No, I can't."
+    },
+    {
+      "id": "L07",
+      "speaker": "oliver",
+      "text": "What can you do?"
+    },
+    {
+      "id": "L08",
+      "speaker": "sarah",
+      "text": "I can dance."
+    },
+    {
+      "id": "L09",
+      "speaker": "oliver",
+      "text": "That's great!"
+    }
+  ],
+  "target_duration_range": {
+    "min_sec": 50,
+    "max_sec": 70
+  },
+  "directorial_constraints": []
+}

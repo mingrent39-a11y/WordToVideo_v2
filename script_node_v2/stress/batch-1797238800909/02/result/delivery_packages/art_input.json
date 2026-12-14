@@ -1,0 +1,34 @@
+{
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "温暖3D动画",
+    "details": null
+  },
+  "characters": [
+    {
+      "id": "binbin",
+      "name": "Binbin",
+      "role": "学生",
+      "age": 10,
+      "gender": "男",
+      "appearance": "黑色短发，额前留着整齐的碎刘海，圆脸，眉毛略粗，身材匀称。穿天蓝色连帽卫衣、深蓝色长裤和白色运动鞋。"
+    },
+    {
+      "id": "sarah",
+      "name": "Sarah",
+      "role": "学生",
+      "age": 10,
+      "gender": "女",
+      "appearance": "栗棕色长发扎成高马尾，鹅蛋脸，鼻梁两侧有几颗浅浅的雀斑，身形轻巧。穿珊瑚粉色长袖上衣、米白色运动长裤和粉白色运动鞋。"
+    },
+    {
+      "id": "oliver",
+      "name": "Oliver",
+      "role": "学生",
+      "age": 10,
+      "gender": "男",
+      "appearance": "浅金棕色短卷发，方圆脸，浅棕色眉毛，个子稍高。穿芥末黄色圆领卫衣、深灰色运动长裤和棕白色运动鞋。"
+    }
+  ],
+  "props": []
+}

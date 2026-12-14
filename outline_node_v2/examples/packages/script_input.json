@@ -1,0 +1,67 @@
+{
+  "logline": "Mike 询问 John 遇到了什么问题，John 表示自己正为学校项目担忧。",
+  "characters": [
+    {
+      "role": null,
+      "age": null,
+      "gender": null,
+      "appearance": null,
+      "costume": null,
+      "accessories": [],
+      "visibility": "on_screen",
+      "id": "mike",
+      "name": "Mike"
+    },
+    {
+      "role": null,
+      "age": null,
+      "gender": null,
+      "appearance": null,
+      "costume": null,
+      "accessories": [],
+      "visibility": "on_screen",
+      "id": "john",
+      "name": "John"
+    }
+  ],
+  "relationships": [
+    {
+      "subject_id": "mike",
+      "relation": "classmate_of",
+      "object_id": "john"
+    }
+  ],
+  "locations": [
+    {
+      "time_of_day": null,
+      "type": "classroom",
+      "requirements": [],
+      "visibility": "on_screen",
+      "id": "classroom",
+      "name": "教室"
+    }
+  ],
+  "props": [],
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "温暖3D",
+    "details": null
+  },
+  "locked_dialogue": [
+    {
+      "id": "L01",
+      "speaker": "mike",
+      "text": "What's the matter?"
+    },
+    {
+      "id": "L02",
+      "speaker": "john",
+      "text": "I'm worried about our school project."
+    }
+  ],
+  "target_duration_range": {
+    "min_sec": 15,
+    "max_sec": 25
+  },
+  "directorial_constraints": []
+}

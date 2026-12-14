@@ -1,0 +1,7 @@
+{
+  "logline": "怀特老师在教室里问孩子们周末常做什么。张鹏说常踢足球、有时和爸爸下中国象棋；萨拉的妈妈周末上班，她常为家人做午饭；陈杰周六写作业、周日上琵琶课。老师最后祝大家周末愉快。",
+  "scene_001": {
+    "script": "放学前的教室里，Miss White 拿出一张空白的周末计划表，想在放假前记下每个学生周末常做的事。她先问 Zhang Peng、Sarah 和 Chen Jie。\n\n[D01] Miss White: What do you usually do at the weekend,children?\n\nZhang Peng 第一个说出自己的周末安排。\n\n[D02] Zhang Peng: I often play football. Sometimes I play Chinese chess with my father.\n\nMiss White 把 Zhang Peng 说的两项活动写进计划表的第一行。\n\n[D03] Miss White: That's nice.\n\nSarah 接着讲自己的周末。\n\n[D04] Sarah: My mother works at the weekend, so I often cook lunch for my family.\n\nMiss White 想弄清 Sarah 的妈妈究竟哪几天上班，才能把她的安排写准确。\n\n[D05] Miss White: Good girl! Does your mother work on Saturdays and Sundays?\n\n[D06] Sarah: Yes, she does.\n\nMiss White 在 Sarah 的名字后面写下做午饭。表上还空着 Chen Jie 那一行，她便请 Chen Jie 也讲讲。\n\n[D07] Miss White: What about you, Chen Jie?\n\n[D08] Chen Jie: I do my homework on Saturdays. And I usually have pipa lessons on Sundays.\n\nMiss White 把 Chen Jie 的两项安排补上，三个人的周末都记满了，她把计划表转过来给三人看。\n\n[D09] Miss White: Great! Have a nice weekend, everyone!\n\nZhang Peng、Sarah 和 Chen Jie 各自把表上属于自己的安排抄进笔记本，约好照着过这个周末。",
+    "estimated_duration_sec": 60
+  }
+}

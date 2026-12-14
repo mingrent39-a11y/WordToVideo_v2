@@ -1,0 +1,11 @@
+{
+  "id": "01",
+  "model": "qwen4-max",
+  "start": 1,
+  "error": "scene_001 仅提及人物进入剧情 Oliver",
+  "ms": 23439,
+  "usage": {
+    "input": 2323,
+    "output": 1740
+  }
+}

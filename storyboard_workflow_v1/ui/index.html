@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Node · 视频生产工作台</title>
+  <style>
+:root{--bg:#f4f6fb;--surface:#fff;--surface-soft:#f8fafc;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--primary:#2563eb;--primary-hover:#1d4ed8;--primary-soft:#eff6ff;--green:#15803d;--green-soft:#dcfce7;--amber:#b45309;--amber-soft:#fef3c7;--purple:#6d28d9;--purple-soft:#f3e8ff;--red:#b91c1c;--red-soft:#fee2e2;--radius:12px;--shadow:0 2px 10px rgba(15,23,42,.05)}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);height:100vh;display:flex;flex-direction:column;overflow:hidden;font-size:14px}
+header{height:58px;padding:0 18px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0}
+.brand{display:flex;flex-direction:column;line-height:1.15;font-weight:700;font-size:14px}
+.brand-sub{font-size:11px;font-weight:500;color:var(--muted)}
+.stepper{display:flex;gap:4px;background:var(--surface-soft);border:1px solid var(--border);padding:4px;border-radius:10px}
+.step-tab{border:none;background:transparent;color:var(--muted);padding:6px 11px;border-radius:7px;font-size:12.5px;font-weight:500;cursor:pointer;white-space:nowrap}
+.step-tab.active{background:var(--surface);color:var(--primary);font-weight:600;box-shadow:0 1px 4px rgba(15,23,42,.08)}
+.step-tab.done{color:var(--green)}
+.step-tab:disabled{opacity:.4;cursor:not-allowed}
+.header-actions{display:flex;align-items:center;gap:8px}
+button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;padding:7px 12px;font-size:13px;transition:all .15s}
+button:hover:not(:disabled){border-color:#cbd5e1;background:var(--surface-soft)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:500}
+.btn-primary:hover:not(:disabled){background:var(--primary-hover);border-color:var(--primary-hover)}
+.btn-success{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
+.btn-success:hover:not(:disabled){background:#166534}
+main{flex:1;min-height:0;overflow:hidden}
+.view{height:100%;display:none}
+.view.active{display:grid;grid-template-columns:42% 58%}
+#viewReview.active{display:block;overflow-y:auto;padding:22px 26px 40px}
+#viewCut.active{display:block;overflow-y:auto;padding:22px 26px 40px}
+.cut-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+.cut-note{font-size:12px;color:var(--muted);margin:0}
+.cut-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(430px,1fr));gap:14px}
+.cut-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.cut-card-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cut-shot{font-family:ui-monospace,monospace;font-weight:700;font-size:14px}
+.cut-badge{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--border);color:var(--muted);white-space:nowrap}
+.cut-badge.continuous{background:#eef3ff;border-color:#c7d7ff;color:#294a99}
+.cut-badge.cut{background:var(--primary-soft);border-color:#bfe0cf;color:var(--primary)}
+.cut-status{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap}
+.cut-media{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:10px;align-items:start}
+.cut-frame{margin:0;display:flex;flex-direction:column;gap:4px}
+.cut-frame img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--border)}
+.cut-frame figcaption{font-size:10.5px;color:var(--muted);text-align:center}
+.cut-video video{display:block;width:100%;height:auto;border-radius:8px;background:#000}
+.cut-empty{border:1px dashed var(--border);border-radius:8px;min-height:148px;display:grid;place-items:center;color:var(--muted);font-size:12.5px;background:var(--surface-soft)}
+@media(max-width:720px){.cut-grid{grid-template-columns:1fr}.cut-media{grid-template-columns:1fr}}
+.pane{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.pane-left{border-right:1px solid var(--border);background:var(--surface)}
+.pane-right{background:var(--bg)}
+.pane-header{padding:10px 16px;border-bottom:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+.pane-title{font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:8px}
+.pane-body{flex:1;overflow-y:auto;padding:16px}
+.pane-tabs{display:flex;gap:4px}
+.tab-btn{padding:4px 10px;font-size:12px;border-radius:6px}
+.tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.badge{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.badge-muted{background:#f1f5f9;color:#475569}
+.badge-stage{background:var(--purple-soft);color:var(--purple)}
+.badge-node{background:#e0e7ff;color:#3730a3;font-family:ui-monospace,monospace}
+.badge-warn{background:var(--amber-soft);color:var(--amber)}
+.badge-ok{background:var(--green-soft);color:var(--green)}
+.badge-err{background:var(--red-soft);color:var(--red)}
+.start-card{background:var(--surface-soft);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.start-card h2{margin:0 0 6px;font-size:15px}
+.start-card p{margin:0 0 12px;color:var(--muted);font-size:12.5px;line-height:1.55}
+.field-label{display:block;font-size:12px;font-weight:600;margin-bottom:6px;color:#334155}
+textarea,input[type=text],input[type=password],input[type=number]{width:100%;font:inherit;font-size:13px;line-height:1.55;padding:8px 11px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:var(--text);outline:none}
+textarea:focus,input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.start-actions{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
+.chat-list{display:flex;flex-direction:column;gap:12px}
+.msg{display:flex;flex-direction:column;gap:4px;max-width:94%}
+.msg-user{align-self:flex-end;align-items:flex-end}
+.msg-assistant{align-self:flex-start;align-items:flex-start}
+.msg-meta{font-size:11px;color:var(--muted)}
+.bubble{padding:9px 13px;border-radius:12px;font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.msg-user .bubble{background:var(--primary);color:#fff;border-bottom-right-radius:4px}
+.msg-assistant .bubble{background:var(--surface-soft);border:1px solid var(--border);border-bottom-left-radius:4px}
+.selected-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:4px}
+.selected-chip{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.22);color:#fff}
+.notice-box{font-size:12px;line-height:1.5;padding:7px 10px;border-radius:8px;background:var(--amber-soft);color:var(--amber);border:1px solid #fde68a;margin-top:5px}
+.change-box{font-size:12px;padding:6px 10px;border-radius:8px;background:var(--green-soft);color:var(--green);margin-top:5px}
+.options-panel{margin-top:14px;display:flex;flex-direction:column;gap:11px}
+.option-group{background:var(--surface-soft);border:1px solid var(--border);border-radius:var(--radius);padding:11px 13px}
+.option-group-title{font-size:12.5px;font-weight:600;margin-bottom:8px;display:flex;justify-content:space-between}
+.option-group-sub{font-size:11px;font-weight:400;color:var(--muted)}
+.option-grid{display:grid;gap:7px}
+.option-card{text-align:left;padding:9px 11px;border-radius:9px;border:1.5px solid var(--border);background:#fff;display:flex;flex-direction:column;gap:3px;cursor:pointer}
+.option-card:hover{border-color:#93c5fd;background:#f8fbff}
+.option-card.selected{border-color:var(--primary);background:var(--primary-soft);box-shadow:0 0 0 2px rgba(37,99,235,.12)}
+.option-label{font-size:12.5px;font-weight:600;display:flex;justify-content:space-between}
+.option-card.selected .option-label::after{content:"✓";font-size:11px;color:var(--primary)}
+.option-desc{font-size:11.5px;color:var(--muted);line-height:1.45}
+.composer{border-top:1px solid var(--border);padding:10px 14px;background:var(--surface);display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+.composer-row{display:flex;gap:8px;align-items:flex-end}
+.composer textarea{min-height:42px;max-height:110px;resize:none}
+.composer-actions{display:flex;justify-content:flex-end;margin-top:4px}
+.status-line{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;min-height:17px}
+.error-banner{padding:8px 11px;border-radius:8px;background:var(--red-soft);color:var(--red);font-size:12.5px;margin-bottom:10px;display:none}
+.loading-card{display:none;margin-top:12px;padding:11px 13px;border-radius:10px;background:var(--primary-soft);border:1px solid #bfdbfe;color:#1e40af;font-size:13px;line-height:1.5;align-items:center;gap:10px}
+.loading-card.show{display:flex}
+.loading-sub{font-size:12px;color:#3b82f6;margin-top:2px}
+.spinner{width:18px;height:18px;border:2.5px solid #bfdbfe;border-top-color:var(--primary);border-radius:50%;animation:spin .75s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.info-card{background:var(--surface-soft);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
+.info-card h3{margin:0 0 6px;font-size:14px}
+.info-card p{margin:0 0 10px;color:var(--muted);font-size:12.5px;line-height:1.55}
+.kv-list{display:flex;flex-direction:column;gap:5px;font-size:12.5px;margin-bottom:12px}
+.kv-list strong{color:#334155}
+.action-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.log-card{margin-top:12px;background:#0f172a;color:#e2e8f0;border-radius:8px;padding:12px;font-family:ui-monospace,monospace;font-size:11.5px;line-height:1.6;max-height:260px;overflow-y:auto}
+.log-line{display:flex;gap:8px}
+.log-time{color:#94a3b8;flex-shrink:0}
+.fields-panel{display:flex;flex-direction:column;gap:10px;font-size:12.5px}
+.field-row{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 11px}
+.field-key{font-weight:600;color:#334155;font-size:12px;font-family:ui-monospace,monospace}
+.field-val{color:var(--text);font-size:12.5px;line-height:1.5;word-break:break-word;white-space:pre-wrap;margin-top:2px}
+.field-val.muted{color:var(--muted);font-style:italic}
+.field-array{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.field-array-item{background:var(--surface-soft);border:1px solid var(--border);border-radius:6px;padding:7px 10px;font-size:12px}
+.field-object{display:flex;flex-direction:column;gap:5px;margin-top:6px;padding-left:10px;border-left:2px solid var(--border)}
+.field-tag{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:4px;background:#e0e7ff;color:#3730a3;font-family:ui-monospace,monospace;margin-right:4px}
+.info-card details{margin-top:12px;min-width:0}.info-card details pre{max-height:300px;white-space:pre-wrap;overflow-wrap:anywhere}
+.json-panel{margin:0;padding:12px;background:#0f172a;color:#e2e8f0;border-radius:8px;font-family:ui-monospace,monospace;font-size:11.5px;line-height:1.55;overflow:auto;height:100%}
+.empty-state{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--muted);padding:30px;gap:8px;font-size:13px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:99}
+.modal-backdrop.show{display:flex}
+.modal{background:#fff;border-radius:14px;width:min(560px,100%);max-height:85vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.modal-head{padding:13px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.modal-body{padding:14px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:11px;font-size:13px}
+.setting-row{display:flex;flex-direction:column;gap:6px;padding:10px 12px;background:var(--surface-soft);border:1px solid var(--border);border-radius:10px}
+.setting-sub{font-size:11.5px;color:var(--muted)}
+.advanced-config summary{cursor:pointer;font-size:12.5px;font-weight:600;color:#334155;padding:4px 0}
+.kv-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.kv-grid-2 label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--muted)}
+.modal-actions{display:flex;justify-content:flex-end;margin-top:4px}
+.config-status{font-size:12px;padding:8px 11px;border-radius:8px;display:none}
+.config-status.ok{display:block;background:var(--green-soft);color:var(--green)}
+.config-status.err{display:block;background:var(--red-soft);color:var(--red)}
+.review-container{width:min(1360px,100%);margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.review-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.review-card h3{margin:0 0 10px;font-size:14px}
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.kpi-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px}
+.kpi-label{font-size:11px;color:var(--muted);margin-bottom:3px}
+.visual-images{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.visual-images img,.shot-image{display:block;width:100%;max-width:240px;height:auto;border-radius:5px}.visual-images figure{margin:0 0 10px}.shot-image{margin:6px 0}
+.kpi-val{font-size:15px;font-weight:700}
+.scene-block{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.scene-head{padding:11px 16px;background:var(--surface-soft);border-bottom:1px solid var(--border);font-size:13px}
+table.sb-table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.5}
+table.sb-table th{text-align:left;padding:8px 10px;background:#f8fafc;border-bottom:1px solid var(--border);color:#475569;font-weight:600;white-space:nowrap}
+table.sb-table td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+table.sb-table tr:last-child td{border-bottom:none}
+.shot-id-pill{display:inline-block;font-family:ui-monospace,monospace;font-weight:700;font-size:11.5px;padding:2px 7px;border-radius:5px;background:var(--primary-soft);color:var(--primary);margin-bottom:3px}
+.act-time{display:inline-block;font-family:ui-monospace,monospace;font-size:10.5px;padding:1px 5px;border-radius:3px;background:#e2e8f0;color:#1e293b;margin-right:4px}
+.act-line{margin-bottom:4px}
+.check-row{display:flex;align-items:center;gap:6px;font-size:12.5px;padding:6px 10px;border-radius:6px}
+.check-row.ok{background:var(--green-soft);color:var(--green)}
+.check-row.err{background:var(--red-soft);color:var(--red)}
+.check-row.warn{background:var(--amber-soft);color:var(--amber)}
+@media(max-width:1024px){.view.active{grid-template-columns:1fr;overflow-y:auto}body{height:auto;overflow:auto}.kpi-grid,.kv-grid-2{grid-template-columns:1fr}}
+</style>
+  <link rel="stylesheet" href="/workbench.css">
+</head>
+<body>
+  <header>
+    <button class="brand" data-view="overview" type="button" aria-label="Agent Node 流程总览">
+      <span class="brand-mark" aria-hidden="true">◇</span> Agent Node
+    </button>
+    <span class="header-location project-name" id="headerLocation">视频生产流程</span>
+    <div class="header-actions">
+      <a class="project-list-link" href="/">← 项目列表</a>
+      <a class="project-list-link" href="/art-library">美术图集</a>
+      <span id="configBadge" class="badge badge-warn">未配置</span>
+      <button id="btnConfig" type="button">模型配置</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="viewOverview">
+      <div class="overview-intro">
+        <h1>视频生产流程</h1>
+        <p><span id="workflowProjectName" hidden></span></p>
+      </div>
+      <section class="execution">
+        <div>
+          <h2>当前执行顺序</h2>
+          <p id="currentExecution"></p>
+          <p>分镜和机位直接使用所选图集。人物与道具可并行生成，首帧需要机位底图和美术资产都就绪。</p>
+        </div>
+        <label class="mode-toggle"><input id="includeVisual" type="checkbox" checked> 生成画面</label>
+      </section>
+      <section class="flow" aria-label="交付包依赖流程图">
+        <div class="flow-heading">
+          <h2>交付包依赖</h2>
+          <div class="flow-legend">
+            <span data-status="running">执行中</span>
+            <span data-status="completed">已完成</span>
+            <span data-status="failed">执行失败</span>
+            <span><i class="legend-line"></i>已接入</span>
+            <span><i class="legend-line planned"></i>待接入</span>
+          </div>
+        </div>
+        <div class="flow-canvas" id="flowCanvas"></div>
+        <div class="flow-foot">
+          <span>场景图集 → 分镜与机位　·　机位底图 + 美术资产 → 首帧</span>
+          <button type="button" data-view="review" id="btnReviewFlow" disabled>查看汇总分镜表 →</button>
+          <button type="button" data-view="cut" id="btnCutFlow">看成片 →</button>
+        </div>
+      </section>
+    </section>
+    <div class="workbench-heading" id="workspaceHeading" hidden>
+      <button class="back-link" data-view="overview" type="button">← 流程总览</button>
+      <h1 id="workspaceTitle" tabindex="-1"></h1>
+      <p id="workspaceSubtitle"></p>
+    </div>
+    <section id="viewInteraction" class="view">
+      <div class="pane pane-left">
+        <div class="pane-header">
+          <div class="pane-title">
+            <span>导演交互对话</span>
+            <span id="turnBadge" class="badge badge-muted">未开始</span>
+          </div>
+          <span id="stageBadge" class="badge badge-stage">等待课文</span>
+        </div>
+        <div class="pane-body" id="leftBody">
+          <div id="errorBanner" class="error-banner"></div>
+          <button id="btnResumeOutline" type="button" hidden>继续本轮大纲</button>
+          <div id="startCard" class="start-card">
+            <h2>输入英语课文，开启多轮导演共创</h2>
+            <p>确认画面风格、镜头感、时长和剧情。每轮的输入和输出会出现在右侧。</p>
+            <label class="field-label" for="sourceTextInput">原英语课文（约 60 词，3~4 个角色）</label>
+            <textarea id="sourceTextInput" rows="6" placeholder="粘贴一段英语课文..."></textarea>
+            <label class="field-label" for="initialNoteInput" style="margin-top:12px;">首轮补充偏好（可选）</label>
+            <input id="initialNoteInput" type="text" placeholder="留空也可，AI 会先生成初稿并通过快捷选项引导你" />
+            <div class="start-actions">
+              <button id="btnLoadExample" type="button">载入示例课文</button>
+              <button id="btnStart" class="btn-primary" type="button">开始生成大纲初稿</button>
+            </div>
+            <div id="startLoadingCard" class="loading-card">
+              <div class="spinner"></div>
+              <div>
+                <strong id="startLoadingTitle">正在解析英语课文并生成大纲初稿...</strong>
+                <div id="startLoadingSub" class="loading-sub">大纲 Node 需先执行 Step 1（state_updater）再执行 Step 2（director_guide），通常 15~35 秒</div>
+              </div>
+            </div>
+          </div>
+          <div id="chatStream" class="chat-list" style="display:none;"></div>
+          <div id="turnLoadingCard" class="loading-card" style="margin-top:12px;">
+            <div class="spinner"></div>
+            <div>
+              <strong id="turnLoadingTitle">正在更新大纲并生成下一轮引导...</strong>
+              <div id="turnLoadingSub" class="loading-sub">请稍候，通常 10~25 秒</div>
+            </div>
+          </div>
+          <div id="optionsPanel" class="options-panel" style="display:none;"></div>
+        </div>
+        <div class="composer" id="composer" style="display:none;">
+          <div class="status-line">
+            <span id="selectionHint">点选上方快捷按钮，或直接输入想法</span>
+            <span id="loadingText"></span>
+          </div>
+          <div class="composer-row">
+            <textarea id="userInput" rows="2" placeholder="点选上方快捷按钮，或直接打字告诉我你的想法..."></textarea>
+            <button id="btnSend" class="btn-primary" type="button">发送</button>
+          </div>
+          <div class="composer-actions">
+            <button data-view="outline" type="button">查看大纲 →</button>
+          </div>
+        </div>
+      </div>
+      <div class="pane pane-right"></div>
+    </section>
+
+    <section id="viewOutline" class="view">
+      <div class="pane pane-left">
+        <div class="pane-header"><div class="pane-title">大纲审阅</div><span id="outlineReviewBadge" class="badge badge-muted">等待草稿</span></div>
+        <div class="pane-body">
+          <div id="outlineError" class="error-banner" role="alert"></div>
+          <div id="outlineWorkspace"></div>
+          <div class="action-row stage-actions">
+            <button id="btnConfirmOutline" class="btn-primary" type="button" hidden>确认定稿</button>
+            <button id="btnRunWorkflow" class="btn-primary" type="button" hidden>生成分镜</button>
+          </div>
+        </div>
+      </div>
+      <div class="pane pane-right"></div>
+    </section>
+
+    <section id="viewScript" class="view">
+      <div class="pane pane-left">
+        <div class="pane-header">
+          <div class="pane-title"><span>剧本 Node 调用</span><span class="badge badge-node">script_node_v2</span></div>
+          <span id="scriptStatusBadge" class="badge badge-muted">未运行</span>
+        </div>
+        <div class="pane-body" id="scriptLeftBody">
+          <div class="info-card">
+
+            <div class="kv-list">
+
+              <div><strong>模型：</strong><span id="scriptModelLabel">—</span></div>
+              <div><strong>耗时：</strong><span id="scriptDurationLabel">—</span></div>
+              <div><strong>场次数：</strong><span id="scriptSceneCountLabel">—</span></div>
+            </div>
+            <div class="action-row">
+              <button id="btnRunScript" class="btn-primary" type="button" disabled>运行剧本 Node</button>
+              <button id="btnGotoAction" class="btn-success" type="button" disabled>进入 Action Node →</button>
+            </div>
+
+            <div id="scriptLogCard" class="log-card" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pane pane-right"></div>
+    </section>
+
+    <section id="viewAction" class="view">
+      <div class="pane pane-left">
+        <div class="pane-header">
+          <div class="pane-title"><span>Action Node 调用</span><span class="badge badge-node">action_sequence_node_v3</span></div>
+          <span id="actionStatusBadge" class="badge badge-muted">未运行</span>
+        </div>
+        <div class="pane-body" id="actionLeftBody">
+          <div class="info-card">
+
+            <div class="kv-list">
+
+              <div><strong>模型：</strong><span id="actionModelLabel">—</span></div>
+              <div><strong>耗时：</strong><span id="actionDurationLabel">—</span></div>
+              <div><strong>动作总数：</strong><span id="actionCountLabel">—</span></div>
+              <div><strong>就绪状态：</strong><span id="actionReadyLabel">—</span></div>
+            </div>
+            <div class="action-row">
+              <button id="btnRunAction" class="btn-primary" type="button" disabled>运行 Action Node</button>
+              <button id="btnGotoStoryboard" class="btn-success" type="button" disabled>进入分镜 Node →</button>
+            </div>
+
+            <div id="actionLogCard" class="log-card" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pane pane-right"></div>
+    </section>
+
+    <section id="viewStoryboard" class="view">
+      <div class="pane pane-left">
+        <div class="pane-header">
+          <div class="pane-title"><span>分镜 Node 调用</span><span class="badge badge-node">storyboard_node_v2</span></div>
+          <span id="storyboardStatusBadge" class="badge badge-muted">未运行</span>
+        </div>
+        <div class="pane-body" id="storyboardLeftBody">
+          <div class="info-card">
+
+            <div class="kv-list">
+
+              <div><strong>模型：</strong><span id="storyboardModelLabel">—</span></div>
+              <div><strong>耗时：</strong><span id="storyboardDurationLabel">—</span></div>
+              <div><strong>镜头总数：</strong><span id="storyboardShotCountLabel">—</span></div>
+              <div><strong>就绪状态：</strong><span id="storyboardReadyLabel">—</span></div>
+            </div>
+            <div class="action-row">
+              <button id="btnRunStoryboard" class="btn-primary" type="button" disabled>运行分镜 Node</button>
+              <button id="btnGotoReview" class="btn-success" type="button" disabled>下一步 →</button>
+            </div>
+
+            <div id="storyboardLogCard" class="log-card" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pane pane-right"></div>
+    </section>
+
+    <template id="visualStageTemplate">
+      <section class="view">
+        <div class="pane pane-left">
+          <div class="pane-header"><div class="pane-title"></div><span class="badge badge-muted" data-field="StatusBadge">等待上游</span></div>
+          <div class="pane-body">
+            <div class="info-card">
+
+              <div class="kv-list">
+                <div><strong>生图模型：</strong><span data-field="ModelLabel">—</span></div>
+                <div><strong>耗时：</strong><span data-field="DurationLabel">—</span></div>
+              </div>
+              <div class="action-row">
+                <button data-run class="btn-primary" type="button" disabled>继续运行</button>
+                <button data-next class="btn-success" type="button" disabled>下一步 →</button>
+              </div>
+
+              <div data-field="LogCard" class="log-card" style="display:none"></div>
+            </div>
+          </div>
+        </div>
+        <div class="pane pane-right"></div>
+      </section>
+    </template>
+
+    <section id="viewCut" class="view">
+      <div class="review-container" id="cutContainer">
+        <div class="empty-state">生成视频后，这里会按镜号排列每一镜的视频，附上视频模式和首帧图；没有生成的镜头留空位。</div>
+      </div>
+    </section>
+
+    <section id="viewReview" class="view">
+      <div class="review-container" id="reviewContainer">
+        <div class="empty-state">完成分镜 Node 后，将在此处呈现完整分镜表与字段校验报告，便于你直接判断是否符合预期。</div>
+      </div>
+    </section>
+  </main>
+
+  <aside id="taskDrawer" aria-label="生产任务栏">
+    <button type="button" id="taskHandle" aria-controls="taskPanel" aria-expanded="false" aria-label="展开任务栏">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg>
+      <span>任务栏</span>
+    </button>
+    <div id="taskPanel" inert>
+      <div class="task-heading">
+        <h2>生产任务</h2>
+        <button type="button" id="taskClose" aria-label="收起任务栏">×</button>
+      </div>
+      <div class="flow-legend">
+        <span data-status="idle">未执行</span>
+        <span data-status="running">执行中</span>
+        <span data-status="completed">已完成</span>
+        <span data-status="failed">失败</span>
+      </div>
+      <form id="taskInput" hidden>
+        <textarea id="taskText" rows="3" aria-label="导演交互内容" required></textarea>
+        <div class="action-row">
+          <button type="button" id="taskCancel">取消</button>
+          <button class="btn-primary" id="taskSubmit" type="submit"></button>
+        </div>
+      </form>
+      <div class="task-scroll">
+        <div id="taskGraph" role="group" aria-label="点击节点运行">
+          <svg viewBox="0 0 300 576" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M150 24V552"/>
+            <path class="visual-only" d="M50 222V189H250V387H150 M50 222V255H150"/>
+          </svg>
+        </div>
+      </div>
+      <p id="taskHint" role="status"></p>
+    </div>
+  </aside>
+
+  <div id="configModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <span>模型与网关配置（仅当前会话生效，不落盘）</span>
+        <button id="btnCloseConfig" type="button">关闭</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-row">
+          <div>
+            <strong>网关 API Key</strong>
+            <div class="setting-sub">优先使用环境变量；留空则回退到环境变量</div>
+          </div>
+          <input id="cfgApiKey" type="password" placeholder="留空使用环境变量" />
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>网关地址（HTTPS）</strong>
+            <div class="setting-sub">默认 https://newapi.yuaiweiwu.com/v1/chat/completions</div>
+          </div>
+          <input id="cfgApiUrl" type="text" placeholder="https://.../v1/chat/completions" />
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>默认模型 ID</strong>
+            <div class="setting-sub">未单独配置的节点将使用此模型</div>
+          </div>
+          <input id="cfgModel" type="text" placeholder="如 gpt-4o-mini 或 glm-4.6" />
+        </div>
+        <div class="setting-row">
+          <strong>生图配置</strong>
+          <input id="cfgImageApiKey" type="password" aria-label="生图 API Key" placeholder="生图 API Key（也可通过环境变量设置）">
+          <input id="cfgImageApiUrl" type="url" aria-label="生图地址" placeholder="https://.../images/generations">
+          <input id="cfgImageModel" type="text" aria-label="生图模型 ID" placeholder="生图模型 ID">
+        </div>
+        <details class="advanced-config">
+          <summary>按节点单独覆盖模型（可选）</summary>
+          <div class="kv-grid-2">
+            <label>大纲 state_updater<input id="cfgOutlineUpdater" type="text" placeholder="留空使用默认" /></label>
+            <label>大纲 director_guide<input id="cfgOutlineGuide" type="text" placeholder="留空使用默认" /></label>
+            <label>剧本 script_node<input id="cfgScript" type="text" placeholder="留空使用默认" /></label>
+            <label>Action node<input id="cfgAction" type="text" placeholder="留空使用默认" /></label>
+            <label>分镜 storyboard_node<input id="cfgStoryboard" type="text" placeholder="留空使用默认" /></label>
+          </div>
+        </details>
+        <div class="modal-actions">
+          <button id="btnSaveConfig" class="btn-primary" type="button">保存配置</button>
+        </div>
+        <div id="configStatusBox" class="config-status"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/workbench.js"></script>
+  <script>
+const state = {
+  activeView: 'overview',
+  session: null,
+  latestTurn: null,
+  messages: [],
+  selectedMap: new Map(),
+  busy: false,
+  busyTimer: null,
+  busyStartMs: 0,
+  modelConfig: {},
+  configStatus: null,
+  scriptJob: null,
+  actionJob: null,
+  storyboardJob: null,
+  scriptResult: null,
+  actionResult: null,
+  storyboardResult: null,
+  atlasResult: null,
+  artResult: null,
+  artJob: null,
+  artTask: null,
+  chainRunning: false,
+  nodeErrors: {},
+  interruptedStage: null,
+  pendingOutline: null,
+};
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const projectSessionId = params.get('session');
+const taskFrame = params.get('view') === 'tasks' && window.frameElement;
+if (taskFrame) document.documentElement.classList.add('tasks-only');
+const visualPreferenceKey = 'workflow-include-visual:'+projectSessionId;
+const STAGE_LABELS = { init:'等待课文', collecting:'完善大纲', collecting_direction:'定调中（画风/时长）', refining_outline:'打磨中（镜头/初稿）', ready_to_confirm:'待最终确认', confirmed:'已定稿 ✓' };
+const STATUS_LABELS = { pending:['待定','badge-muted'], proposed:['AI暂拟','badge-warn'], confirmed:['已确认','badge-ok'] };
+
+function escapeHtml(s){return String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
+function statusBadgeHtml(s){const [l,c]=STATUS_LABELS[s]||['未知','badge-muted'];return `<span class="badge ${c}">${l}</span>`}
+function fmtDuration(ms){if(!ms||ms<0)return '—';return ms<1000?ms+'ms':(ms/1000).toFixed(1)+'s'}
+function fmtJson(obj){try{return JSON.stringify(obj,null,2)}catch{return String(obj)}}
+function showToast(btn, text, ms=1600){const old=btn.textContent;btn.textContent=text;setTimeout(()=>{btn.textContent=old},ms)}
+
+function viewFromHash() {
+  const key = location.hash.slice(1);
+  return Object.hasOwn(workflowNodes,key) ? key : 'overview';
+}
+function switchView(view,{ historyMode = 'replace', focus = false } = {}) {
+  if (view !== 'overview' && !Object.hasOwn(workflowNodes,view)) return;
+  const changed = state.activeView !== view;
+  state.activeView = view;
+  $('viewOverview').hidden = view !== 'overview';
+  $('workspaceHeading').hidden = view === 'overview';
+  for (const key of Object.keys(workflowNodes)) $('view' + cap(key)).classList.toggle('active',key === view);
+  const node = workflowNodes[view];
+  $('workspaceTitle').textContent = node?.title || '';
+  $('workspaceSubtitle').textContent = node?.summary || '';
+  if (historyMode !== 'none') {
+    const url = new URL(location.href);
+    url.hash = view === 'overview' ? '' : view;
+    if (url.href !== location.href) history[historyMode + 'State'](null,'',url.href);
+  }
+  workbench.open(view);
+  if (changed) {
+    window.scrollTo(0,0);
+    if (focus && node) $('workspaceTitle').focus({ preventScroll:true });
+  }
+}
+
+function showError(message) {
+  for (const id of ['errorBanner','outlineError']) {
+    const box = $(id);
+    box.textContent = message ? '出错了：' + message : '';
+    box.style.display = message ? 'block' : 'none';
+  }
+}
+function setBusy(busy,label=''){
+  state.busy=busy;
+  renderStages();
+  const unavailable=!state.session && !state.pendingOutline;
+  $('btnStart').disabled=busy || unavailable;$('btnSend').disabled=busy;$('btnLoadExample').disabled=busy || unavailable;
+  $('btnStart').textContent=busy?'生成中...':'开始生成大纲初稿';
+  $('btnSend').textContent=busy?'处理中...':'发送';
+  if(state.busyTimer){clearInterval(state.busyTimer);state.busyTimer=null}
+  const isStart=$('startCard').style.display!=='none';
+  $('startLoadingCard').classList.toggle('show',busy&&isStart);
+  $('turnLoadingCard').classList.toggle('show',busy&&!isStart);
+  if(busy){
+    state.busyStartMs=Date.now();
+    const title=label||'大纲 Node：Step1 状态更新 → 护栏校验 → Step2 导演引导';
+    const update=()=>{const s=Math.floor((Date.now()-state.busyStartMs)/1000);const suf=s>0?`（已等待 ${s} 秒）`:'';$('loadingText').textContent=title+suf;$('startLoadingTitle').textContent=title+suf;$('turnLoadingTitle').textContent=title+suf};
+    update();state.busyTimer=setInterval(update,1000);
+  }else{$('loadingText').textContent=''}
+}
+
+function getSelectedOptionsArray(){
+  const list=[];
+  for(const [gid,optMap] of state.selectedMap.entries()){for(const opt of optMap.values())list.push({group_id:gid,option_id:opt.option_id,label:opt.label,payload:opt.payload})}
+  return list;
+}
+function updateSelectionHint(){
+  const c=getSelectedOptionsArray().length;
+  if(state.latestTurn?.stage==='confirmed'){$('selectionHint').textContent='大纲已定稿，可继续生成剧本、动作序列和分镜。';return}
+  $('selectionHint').textContent=c>0?`已选 ${c} 项快捷按钮，点「发送」或补充文字后一起提交`:'点选上方快捷按钮（支持多组一起选），或直接输入想法';
+}
+
+// ---------- 模型配置 ----------
+async function refreshConfigBadge(){
+  try{
+    const r=await fetch('/api/health');const d=await r.json();
+    state.configStatus=d;
+    const b=$('configBadge');
+    if(d.configured){b.textContent=d.models.image_configured?'文本与生图已配置':'文本已配置 · 生图待配置';b.className='badge badge-ok'}
+    else{b.textContent='未配置';b.className='badge badge-warn'}
+  }catch{state.configStatus=null}
+}
+function openConfig(){
+  const s=state.configStatus||{};
+  $('cfgApiKey').value='';$('cfgApiUrl').value=s.api_url||'';$('cfgModel').value=s.default_model||'';
+  $('cfgOutlineUpdater').value='';$('cfgOutlineGuide').value='';$('cfgScript').value='';$('cfgAction').value='';$('cfgStoryboard').value='';
+  $('cfgImageApiKey').value='';
+  $('cfgImageApiUrl').value=state.modelConfig.image_api_url||'';
+  $('cfgImageModel').value=state.modelConfig.image_model||'';
+  $('configModal').classList.add('show');
+}
+async function saveConfig(){
+  const cfg={};
+  const v=id=>$(id).value.trim();
+  if(v('cfgApiKey'))cfg.api_key=v('cfgApiKey');
+  if(v('cfgApiUrl'))cfg.api_url=v('cfgApiUrl');
+  if(v('cfgModel'))cfg.model=v('cfgModel');
+  if(v('cfgOutlineUpdater'))cfg.outline_updater_model=v('cfgOutlineUpdater');
+  if(v('cfgOutlineGuide'))cfg.outline_guide_model=v('cfgOutlineGuide');
+  if(v('cfgScript'))cfg.script_model=v('cfgScript');
+  if(v('cfgAction'))cfg.action_model=v('cfgAction');
+  if(v('cfgStoryboard'))cfg.storyboard_model=v('cfgStoryboard');
+  if(v('cfgImageApiKey'))cfg.image_api_key=v('cfgImageApiKey');
+  if(v('cfgImageApiUrl'))cfg.image_api_url=v('cfgImageApiUrl');
+  if(v('cfgImageModel'))cfg.image_model=v('cfgImageModel');
+  state.modelConfig=cfg;
+  try{
+    const r=await fetch('/api/config',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(cfg)});
+    const d=await r.json();state.configStatus=d;refreshConfigBadge();
+    const box=$('configStatusBox');
+    if(d.configured){box.textContent='✓ 配置已生效：'+d.models.storyboard;box.className='config-status ok'}else{box.textContent='✗ '+d.error;box.className='config-status err'}
+  }catch(e){const box=$('configStatusBox');box.textContent='✗ '+e.message;box.className='config-status err'}
+}
+
+// ---------- 通用节点轮询 ----------
+function renderLogCard(el, events){
+  if(!events||!events.length){el.style.display='none';return}
+  el.style.display='block';
+  el.innerHTML=events.map(ev=>`<div class="log-line"><span class="log-time">${(ev.timestamp||'').slice(11,19)}</span><span>${escapeHtml(ev.message||ev.type)}</span></div>`).join('');
+  el.scrollTop=el.scrollHeight;
+}
+
+$('btnConfig').addEventListener('click',openConfig);
+$('btnCloseConfig').addEventListener('click',()=>{$('configModal').classList.remove('show')});
+$('btnSaveConfig').addEventListener('click',saveConfig);
+
+// ---------- 大纲 Node：对话与字段渲染 ----------
+function renderChat(){
+  $('chatStream').innerHTML=state.messages.map(m=>{
+    if(m.role==='user'){
+      const chips=(m.selected_options||[]).map(o=>`<span class="selected-chip">${escapeHtml(o.label)}</span>`).join('');
+      return `<div class="msg msg-user"><div class="msg-meta">你 · 第 ${m.turn} 轮</div><div class="bubble">${chips?`<div class="selected-chips">${chips}</div>`:''}${escapeHtml(m.text||'')}</div></div>`;
+    }
+    const chg=m.change_summary?`<div class="change-box">✓ 已同步大纲：${escapeHtml(m.change_summary)}</div>`:'';
+    const gd=(m.guardrail_notes||[]).length?`<div class="notice-box">提示：${m.guardrail_notes.map(escapeHtml).join('；')}</div>`:'';
+    return `<div class="msg msg-assistant"><div class="msg-meta">导演搭档 · 第 ${m.turn} 轮</div><div class="bubble">${escapeHtml(m.reply)}</div>${chg}${gd}</div>`;
+  }).join('');
+  $('leftBody').scrollTop=$('leftBody').scrollHeight;
+}
+function renderOptionGroups(){
+  const panel=$('optionsPanel');const groups=state.latestTurn?.option_groups||[];
+  if(!groups.length){panel.style.display='none';panel.innerHTML='';return}
+  panel.style.display='flex';
+  panel.innerHTML=groups.map(g=>{
+    const sel=state.selectedMap.get(g.group_id)||new Map();
+    const cards=g.options.map(o=>{
+      const isSel=sel.has(o.option_id);
+      return `<button type="button" class="option-card ${isSel?'selected':''}" data-group="${escapeHtml(g.group_id)}" data-opt="${escapeHtml(o.option_id)}"><div class="option-label">${escapeHtml(o.label)}</div><div class="option-desc">${escapeHtml(o.description)}</div></button>`;
+    }).join('');
+    return `<div class="option-group"><div class="option-group-title"><span>${escapeHtml(g.title)}</span><span class="option-group-sub">${g.selection_mode==='multiple'?'可多选':'单选'}${g.allow_custom?' · 支持下方打字补充':''}</span></div><div class="option-grid">${cards}</div></div>`;
+  }).join('');
+  panel.querySelectorAll('.option-card').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(state.busy)return;
+      const gid=btn.dataset.group,oid=btn.dataset.opt;
+      const g=groups.find(x=>x.group_id===gid),o=g?.options.find(x=>x.option_id===oid);
+      if(!g||!o)return;
+      if(!state.selectedMap.has(gid))state.selectedMap.set(gid,new Map());
+      const m=state.selectedMap.get(gid);
+      if(m.has(oid))m.delete(oid);else{if(g.selection_mode!=='multiple')m.clear();m.set(oid,o)}
+      renderOptionGroups();updateSelectionHint();
+    });
+  });
+}
+function renderOutlineInspector() {
+  const t=state.latestTurn;
+  if(!t)return;
+  $('turnBadge').textContent=`第 ${t.turn_number} 轮`;
+  $('stageBadge').textContent=STAGE_LABELS[t.stage] || t.stage;
+  $('outlineReviewBadge').textContent=STAGE_LABELS[t.stage] || t.stage;
+  $('btnConfirmOutline').hidden=t.stage!=='ready_to_confirm';
+  $('btnRunWorkflow').hidden=t.stage!=='confirmed';
+  updateConfirmLabel();
+  workbench.render();
+}
+async function loadExample(){
+  showError('');
+  try{const r=await fetch('/api/example');const d=await r.json();$('sourceTextInput').value=d.source_text||'';$('initialNoteInput').value=d.initial_user_text||''}catch(e){showError(e.message)}
+}
+async function startOutlineSession(){
+  if(state.busy || state.chainRunning || state.artJob || (!state.session && !state.pendingOutline))return;
+  const src=$('sourceTextInput').value.trim(),note=$('initialNoteInput').value.trim();
+  if(!src){showError('请先粘贴英语课文，或点击「载入示例课文」。');return}
+  return submitOutline({session_id:projectSessionId,turn_number:1,source_text:src,initial_user_text:note});
+}
+async function sendOutlineTurn(explicitText){
+  if(!state.session||state.busy||state.chainRunning||state.artJob)return;
+  const sel=getSelectedOptionsArray(),txt=typeof explicitText==='string'?explicitText:$('userInput').value.trim();
+  if(!sel.length&&!txt){showError('请先点选快捷按钮或输入你的想法。');return}
+  return submitOutline({session_id:state.session.session_id,turn_number:state.session.turn_count+1,
+    turn_input:{selected_options:sel,user_text:txt}});
+}
+function showSession(session,latestTurn){
+  state.session=session;
+  state.latestTurn=latestTurn;
+  if(!latestTurn || taskFrame)return;
+  state.messages=session.history.map(m=>m.role==='user'
+    ? {turn:m.turn,role:m.role,text:[m.source_text,m.user_text].filter(Boolean).join('\n'),selected_options:m.selected_options}
+    : {turn:m.turn,role:m.role,reply:m.assistant_reply,change_summary:m.change_summary,
+      guardrail_notes:m.turn===latestTurn.turn_number ? latestTurn.guardrail_notes : []});
+  $('startCard').style.display='none';$('chatStream').style.display='flex';$('composer').style.display='flex';
+  $('userInput').placeholder=latestTurn.ui_hints?.input_placeholder||'输入修改意见';
+  renderChat();renderOptionGroups();renderOutlineInspector();updateSelectionHint();
+}
+async function submitOutline(payload){
+  const sid=payload.session_id;
+  const first=!payload.turn_input;
+  state.pendingOutline=payload;
+  sessionStorage.setItem('workflow-outline:'+sid,JSON.stringify(payload));
+  $('btnResumeOutline').hidden=true;
+  showError('');
+  setBusy(true);
+  try{
+    const d=await requestJson('/api/session/'+(first?'start':'turn'),{method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify({...payload,model_config:state.modelConfig})});
+    sessionStorage.removeItem('workflow-outline:'+sid);
+    state.pendingOutline=null;
+    state.selectedMap.clear();
+    $('userInput').value='';
+    showSession(d.session,d);
+    state.seedanceResult=null;
+    delete state.nodeErrors.seedance;
+    clearDownstream();
+    return d;
+  }catch(e){$('btnResumeOutline').hidden=false;showError(e.message)}finally{setBusy(false)}
+}
+$('btnResumeOutline').addEventListener('click',()=>{
+  if(!state.busy && !state.chainRunning && state.pendingOutline)submitOutline(state.pendingOutline);
+});
+$('btnLoadExample').addEventListener('click',loadExample);
+$('btnStart').addEventListener('click',startOutlineSession);
+$('btnSend').addEventListener('click',sendOutlineTurn);
+$('btnConfirmOutline').addEventListener('click',async()=>{
+  if(state.busy || state.chainRunning)return;
+  if(state.latestTurn?.stage==='ready_to_confirm'){
+    const turn=await sendOutlineTurn($('userInput').value.trim() || '确认最终定稿');
+    if(turn?.stage!=='confirmed')return;
+  }
+});
+$('userInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendOutlineTurn()}});
+$('btnRunWorkflow').addEventListener('click',()=>continueChain());
+
+// ---------- 定稿后的节点 ----------
+const stages = [
+  {key:'script', name:'剧本', nextButton:'btnGotoAction'},
+  {key:'action', name:'动作序列', nextButton:'btnGotoStoryboard'},
+  {key:'art', name:'美术资产', nextButton:'btnGotoArtNext', description:'生成人物三视图和独立道具参考图，供首帧使用。'},
+  {key:'storyboard', name:'分镜', nextButton:'btnGotoReview'},
+  {key:'camera_fallback', name:'架设机位', nextButton:'btnGotoCameraFallbackNext', description:'从已有四视图选图，按景别和必需地标裁剪。'},
+  {key:'keyframe', name:'首帧', nextButton:'btnGotoKeyframeNext', description:'在机位底图上，按分镜安排第 0 秒的人物姿态和道具状态。'},
+];
+const cap = key => key[0].toUpperCase()+key.slice(1);
+// 美术独立轮询，主线只在首帧前等待它。
+const enabledStages = () => stages.filter(stage => stage.key !== 'art' && ($('includeVisual').checked || !stage.description));
+for(const {key, name, nextButton} of stages.filter(stage => stage.description)){
+  const section=$('visualStageTemplate').content.firstElementChild.cloneNode(true);
+  section.id='view'+cap(key);
+  section.querySelector('.pane-title').textContent=name;
+  section.querySelector('[data-run]').id='btnRun'+cap(key);
+  section.querySelector('[data-next]').id=nextButton;
+  for(const el of section.querySelectorAll('[data-field]')) el.id=key+el.dataset.field;
+  if(key==='camera_fallback')section.querySelector('.kv-list strong').textContent='处理方式';
+  $('viewReview').before(section);
+}
+$('includeVisual').checked=sessionStorage.getItem(visualPreferenceKey)!=='false';
+$('includeVisual').addEventListener('change',()=>{
+  sessionStorage.setItem(visualPreferenceKey,String($('includeVisual').checked));
+  updateConfirmLabel();
+  renderStages();
+});
+function updateConfirmLabel(){
+  const goal=$('includeVisual').checked?'首帧':'分镜';
+  $('btnRunWorkflow').textContent='生成至'+goal+' →';
+}
+function needsAtlas(){return Boolean(state.scriptResult?.script?.packages) || $('includeVisual').checked}
+function stageInput(key,shotId){
+  const turn=state.latestTurn;
+  const art=state.artResult;
+  if(key==='script')return turn?.stage==='confirmed' && turn.script_input
+    ? {script_input:turn.script_input, direction_spec:turn.direction_spec} : null;
+  if(key==='action')return state.scriptResult?.action_inputs?.length
+    ? {action_inputs:state.scriptResult.action_inputs} : null;
+  const artPacket=state.scriptResult?.script?.packages?.art_input ?? turn?.art_input;
+  if(key==='art')return turn?.stage==='confirmed' && artPacket && state.scriptResult?.script?.scenes?.length
+    ? {art_input:artPacket} : null;
+  if(key==='storyboard'){
+    if(!state.actionResult?.all_ready)return null;
+    return {action_inputs:state.actionResult.action_inputs, action_results:state.actionResult.action_results,
+      direction_spec:state.scriptResult?.direction_spec, shot_constraints:{max_duration_seconds:15},
+      use_atlas:needsAtlas()};
+  }
+  const shots=state.storyboardResult?.storyboard_sheet?.shots;
+  if(!state.atlasResult?.all_ready || !state.storyboardResult?.uses_atlas || !state.storyboardResult.all_ready || !shots?.length)return null;
+  if(key==='camera_fallback')return {scene_views_by_location:state.atlasResult.bindings,
+    shots:shots.map(({shot_id,opening_camera,first_frame})=>({shot_id,opening_camera,first_frame}))};
+  const camera=state.camera_fallbackResult;
+  if(!art?.all_ready || state.artJob || !camera || (!shotId && !camera.all_ready))return null;
+  const bases=new Map(camera.results.filter(shot=>shot.status==='succeeded').map(shot=>[shot.shot_id,shot.camera_base_image]));
+  if(shotId && (!bases.get(shotId) || !shots.some(shot=>shot.shot_id===shotId)))return null;
+  return {camera_source:'camera_fallback', visual_style:art.visual_style, character_images:art.downstream_bindings.character_images,
+    prop_images:art.downstream_bindings.prop_images, shots:shots.filter(shot=>!shotId || shot.shot_id===shotId).map(({shot_id,first_frame})=>
+      ({shot_id,first_frame,camera_base_image:bases.get(shot_id)}))};
+}
+function mediaUrl(path){return '/api/media?path='+encodeURIComponent(path)}
+function renderStages(){
+  const busy=state.chainRunning;
+  const locked=busy || state.busy || Boolean(state.artJob);
+  $('btnConfirmOutline').disabled=locked;
+  $('btnRunWorkflow').disabled=busy || state.busy;
+  $('btnSend').disabled=locked;
+  $('includeVisual').disabled=locked;
+  for(const {key,name,nextButton,description} of stages){
+    const input=stageInput(key), result=state[key+'Result'], job=state[key+'Job'], error=state.nodeErrors[key];
+    const complete=Boolean(result && result.all_ready!==false);
+    const partial=key==='keyframe' && result?.all_ready===false && result.failed_shots?.length===0;
+    const enabled=$('includeVisual').checked || !description;
+    const run=$('btnRun'+cap(key));
+    const blocked=key==='art' ? state.artJob || state.scriptJob || state.seedanceJob || state.keyframeJob
+      : busy || (key==='script' && state.artJob);
+    run.disabled=Boolean(blocked || state.busy || !input || !enabled);
+    run.textContent=key==='keyframe' ? '批量生成首帧' : (state.interruptedStage===key?'继续运行':complete?'重新运行':'运行')+name;
+    $(nextButton).disabled=!complete;
+    $(key+'ModelLabel').textContent=result?.model || state.configStatus?.models?.[key] ||
+      (key==='camera_fallback' ? (state.scriptResult?.script?.packages ? '视觉取景与裁剪' : '本地选图与裁剪') : '—');
+    $(key+'DurationLabel').textContent=fmtDuration(result?.duration_ms);
+    const badge=$(key+'StatusBadge');
+    badge.textContent=key==='storyboard' && error && complete ? '重跑失败 · 已保留上一版' :
+      job ? '运行中…' : error ? '请检查结果' : partial ? '部分已生成' : result?.all_ready===false ? '请检查结果' : complete ? '已完成' :
+      !enabled ? '画面模式已关闭' : input ? '输入已就绪' : '等待上游';
+    badge.className='badge '+(job?'badge-warn':error || (result?.all_ready===false && !partial)?'badge-err':complete?'badge-ok':'badge-muted');
+  }
+  $('scriptSceneCountLabel').textContent=state.scriptResult?.script?.scenes?.length??'—';
+  $('actionCountLabel').textContent=state.actionResult?.action_results?.reduce((n,r)=>n+(r.action_sequence?.length||0),0)??'—';
+  $('storyboardShotCountLabel').textContent=state.storyboardResult?.storyboard_results?.reduce((n,r)=>n+(r.shots?.length||0),0)??'—';
+  for(const key of ['action','storyboard']){
+    const r=state[key+'Result'];
+    $(key+'ReadyLabel').textContent=r?(r.all_ready?'全部就绪':'存在未就绪'):'—';
+  }
+  workbench.render();
+}
+function clearDownstream(from=0){
+  if(from===0)state.atlasResult=null;
+  for(const {key} of stages.slice(from)){
+    if(key==='art' && from>0)continue;
+    if(state.interruptedStage===key)state.interruptedStage=null;
+    state[key+'Result']=null;
+    state[key+'Job']=null;
+    delete state.nodeErrors[key];
+    renderLogCard($(key+'LogCard'),[]);
+  }
+  renderStages();
+  renderReview();
+}
+async function requestJson(path, options){
+  const res=await fetch(path,options), data=await res.json();
+  if(!res.ok)throw Object.assign(new Error(data.error || '请求失败'),{status:res.status});
+  return data;
+}
+function jobStorageKey(){return 'workflow-job:'+state.session.session_id;}
+function readStored(key){
+  try{return JSON.parse(sessionStorage.getItem(key) || 'null');}
+  catch{return null;}
+}
+async function runStage(key,pending){
+  const log=$(key+'LogCard');
+  const shotIds=key==='keyframe' ? (pending.shotIds ?? (pending.shotId ? [pending.shotId] : [])) : [];
+  const shotId=shotIds[0];
+  let jobId=pending.jobId;
+  if(!jobId){
+    const input=stageInput(key,shotId);
+    if(!input)throw new Error('缺少本轮上游输入');
+    const payload=key==='storyboard' ?
+      {shot_constraints:input.shot_constraints,use_atlas:input.use_atlas} : key==='script' ? input :
+        key==='keyframe' ? {camera_source:input.camera_source,
+          ...(shotIds.length && {shot_id:shotId}), ...(shotIds.length>1 && {shot_ids:shotIds})} : {};
+    const route=shotIds.length ? '/api/node/keyframe/shot' : '/api/node/'+key;
+    const job=await requestJson(route,{method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify({session_id:state.session.session_id,request_id:pending.requestId,include_visual:$('includeVisual').checked,
+        model_config:state.modelConfig,...payload})}).catch(error=>{
+      if(shotIds.length && error.status===404)throw new Error('请重启本地工作台以启用单镜首帧生成');
+      throw error;
+    });
+    jobId=job.job_id;
+    pending.jobId=jobId;
+    if(key!=='art')sessionStorage.setItem(jobStorageKey(),JSON.stringify(pending));
+  }
+  state[key+'Job']=jobId;
+  for(;;){
+    const query=new URLSearchParams({job_id:jobId,session_id:state.session.session_id});
+    const job=await requestJson('/api/node/status?'+query);
+    renderLogCard(log,job.events);
+    if(job.status!=='running'){
+      const batch=shotIds.length>0;
+      const attempts=job.result?.shot_attempts ?? (job.result?.shot_attempt ? [job.result.shot_attempt] : null);
+      const incomplete=batch
+        ? !attempts?.length || attempts.some(attempt=>attempt?.status!=='succeeded')
+        : !shotId && job.result?.all_ready===false;
+      if(job.status!=='completed' || !job.result || incomplete){
+        if(job.result && (key!=='storyboard' || !state.storyboardResult?.all_ready))state[key+'Result']=job.result;
+        if(job.status==='interrupted')state.interruptedStage=key;
+        throw new Error(job.error || '节点未就绪');
+      }
+      state[key+'Result']=job.result;
+      if(key==='storyboard')clearDownstream(stages.findIndex(stage=>stage.key==='storyboard')+1);
+      return;
+    }
+    await new Promise(resolve=>setTimeout(resolve,800));
+  }
+}
+function startArt(existingJobId){
+  if(state.artTask)return state.artTask;
+  if(!existingJobId && (!stageInput('art') || state.busy || state.scriptJob || state.keyframeJob || state.seedanceJob))return;
+  showError('');
+  state.artResult=null;
+  state.artJob=existingJobId || 'submitting';
+  delete state.nodeErrors.art;
+  renderLogCard($('artLogCard'),[]);
+  clearDownstream(stages.findIndex(stage=>stage.key==='keyframe'));
+  const task={key:'art',jobId:existingJobId,requestId:crypto.randomUUID()};
+  state.artTask=runStage('art',task).catch(error=>{
+    state.nodeErrors.art=error.message;
+    renderLogCard($('artLogCard'),[{message:error.message}]);
+  }).finally(()=>{
+    state.artJob=null;
+    state.artTask=null;
+    renderStages();
+  });
+  return state.artTask;
+}
+
+async function continueChain(startKey,{single=false,shotId,stay=false}={}){
+  const navigate=key=>{if(!stay)switchView(key);};
+  if(startKey==='art')return startArt();
+  if(workbench.matchingAtlas()){showError('正在匹配场景图集，请稍后再试。');return;}
+  if(state.chainRunning || state.busy || state.latestTurn?.stage!=='confirmed')return;
+  let pending=readStored(jobStorageKey());
+  if(pending && (pending.turn!==state.latestTurn.turn_number || !stages.some(stage=>stage.key===pending.key))){
+    sessionStorage.removeItem(jobStorageKey());
+    pending=null;
+  }
+  if(stay && pending && (pending.key!==startKey || !pending.single)){
+    $('taskHint').textContent='有任务等待恢复，请刷新页面继续运行。';
+    return;
+  }
+  if(shotId && pending && pending.shotId!==shotId){
+    showError('有一个任务等待恢复，请先继续该任务');
+    return;
+  }
+  const targetShot=pending?.shotIds?.[0] ?? pending?.shotId ?? shotId;
+  if(pending)single=pending.single;
+  const chain=enabledStages();
+  let index=chain.findIndex(({key})=>key===(pending?.key || startKey));
+  if(index<0 && stay)return;
+  if(index<0)index=chain.findIndex(({key})=>{
+    const result=state[key+'Result'];
+    return !result || result.all_ready===false ||
+      (key==='storyboard' && needsAtlas() !== Boolean(result.uses_atlas));
+  });
+  if(index<0){switchView('review');renderReview();return;}
+  const first=chain[index].key;
+  if(first==='script' && state.artJob)return;
+  if(!pending?.jobId && !stageInput(first,targetShot) && !(first==='keyframe' && !single))return;
+  state.chainRunning=true;
+  state.keyframeRunningShot=pending?.shotIds?.length>1 ? 'batch' : targetShot;
+  if(first==='storyboard' || targetShot){
+    state.interruptedStage=null;
+    delete state.nodeErrors[first];
+    renderLogCard($(first+'LogCard'),[]);
+  }else{
+    clearDownstream(stages.findIndex(({key})=>key===first));
+  }
+  let artStarted=Boolean(state.artTask || (pending && state.nodeErrors.art));
+  try{
+    for(const {key} of chain.slice(index,single ? index+1 : undefined)){
+      if(!single && $('includeVisual').checked && key!=='script' && !artStarted && !state.artResult?.all_ready){
+        artStarted=true;
+        startArt();
+      }
+      const resuming=pending?.key===key && pending.jobId;
+      if(key==='storyboard' && needsAtlas() && !resuming && !(await workbench.ensureAtlas())){
+        sessionStorage.removeItem(jobStorageKey());
+        navigate('atlas');
+        return;
+      }
+      if(key==='keyframe' && !resuming){
+        if(state.artJob)navigate('overview');
+        await state.artTask;
+        if(!state.artResult?.all_ready){
+          sessionStorage.removeItem(jobStorageKey());
+          showError('分镜和机位已保留，请先完成美术资产，再生成首帧。');
+          navigate('art');
+          return;
+        }
+      }
+      const task=pending?.key===key ? pending :
+        {key,requestId:crypto.randomUUID(),turn:state.latestTurn.turn_number,single,...(targetShot && {shotId:targetShot})};
+      sessionStorage.setItem(jobStorageKey(),JSON.stringify(task));
+      navigate(key);
+      state[key+'Job']='submitting';
+      renderStages();
+      try{await runStage(key,task);}
+      catch(e){
+        // A request interrupted by a connection error can still be running on the server.
+        if(!(e instanceof TypeError))sessionStorage.removeItem(jobStorageKey());
+        state.nodeErrors[key]=e.message;
+        const log=$(key+'LogCard');
+        log.style.display='block';
+        const line=document.createElement('div');line.textContent='错误：'+e.message;log.append(line);
+        navigate(key);
+        return;
+      }finally{
+        state[key+'Job']=null;
+      }
+    }
+    sessionStorage.removeItem(jobStorageKey());
+    renderReview();if(!single)switchView('review');
+  }finally{state.keyframeRunningShot=null;state.chainRunning=false;renderStages();}
+}
+async function runKeyframeShots(shotIds){
+  if(state.chainRunning || state.busy || state.latestTurn?.stage!=='confirmed')return;
+  const known=new Set(state.storyboardResult?.storyboard_sheet?.shots?.map(shot=>shot.shot_id));
+  const ids=[...new Set(shotIds)].filter(id=>known.has(id));
+  if(!ids.length)return;
+  if(!state.artResult?.all_ready || state.artJob){
+    showError('请先完成美术资产，再生成首帧');
+    return;
+  }
+  if(!ids.every(id=>stageInput('keyframe',id))){
+    showError('所选镜头缺少机位底图，请先运行架设机位');
+    return;
+  }
+  state.interruptedStage=null;
+  delete state.nodeErrors.keyframe;
+  renderLogCard($('keyframeLogCard'),[]);
+  const task={key:'keyframe',requestId:crypto.randomUUID(),turn:state.latestTurn.turn_number,
+    single:true,shotIds:ids};
+  state.chainRunning=true;
+  state.keyframeRunningShot=ids.length===1?ids[0]:'batch';
+  sessionStorage.setItem(jobStorageKey(),JSON.stringify(task));
+  switchView('keyframe');
+  state.keyframeJob='submitting';
+  renderStages();
+  try{
+    await runStage('keyframe',task);
+    sessionStorage.removeItem(jobStorageKey());
+    renderReview();
+  }catch(e){
+    // A request interrupted by a connection error can still be running on the server.
+    if(!(e instanceof TypeError))sessionStorage.removeItem(jobStorageKey());
+    state.nodeErrors.keyframe=e.message;
+    const log=$('keyframeLogCard');
+    log.style.display='block';
+    const line=document.createElement('div');line.textContent='错误：'+e.message;log.append(line);
+    switchView('keyframe');
+  }finally{
+    state.keyframeJob=null;
+    state.keyframeRunningShot=null;
+    state.chainRunning=false;
+    renderStages();
+  }
+}
+// 多镜视频：一次提交多镜，服务端并行生成；每镜完成就进 stream_results，轮询时立刻刷新展示。
+async function runSeedanceShots(shotIds,{existingJobId,stay=false}={}){
+  if(state.chainRunning || state.busy || state.artJob || state.seedanceJob || state.latestTurn?.stage!=='confirmed')return;
+  const ids=[...new Set((shotIds||[]).filter(id=>typeof id==='string'&&id))];
+  if(!ids.length && !existingJobId)return;
+  delete state.nodeErrors.seedance;
+  state.seedanceEvents=[];
+  state.chainRunning=true;
+  state.seedanceJob=existingJobId || 'submitting';
+  if(!existingJobId && !stay)switchView('seedance');
+  renderStages();
+  try{
+    if(!existingJobId){
+      const job=await requestJson('/api/node/seedance',{method:'POST',headers:{'content-type':'application/json'},
+        body:JSON.stringify({session_id:state.session.session_id,request_id:crypto.randomUUID(),shot_ids:ids})});
+      state.seedanceJob=job.job_id;
+    }
+    for(;;){
+      const jobState=await requestJson('/api/node/status?'+new URLSearchParams({job_id:state.seedanceJob,session_id:state.session.session_id}));
+      state.seedanceEvents=jobState.events||[];
+      if(Array.isArray(jobState.stream_results))
+        state.seedanceResult={...(state.seedanceResult||{}),results:jobState.stream_results};
+      renderStages();
+      if(jobState.status!=='running'){
+        state.seedanceResult=jobState.result;
+        if(jobState.status!=='completed' || !jobState.result)throw new Error(jobState.error||'视频生成未完成');
+        break;
+      }
+      await new Promise(resolve=>setTimeout(resolve,1500));
+    }
+  }catch(e){
+    state.nodeErrors.seedance=e.message;
+    showError('视频任务：'+e.message);
+  }finally{
+    state.seedanceJob=null;
+    state.chainRunning=false;
+    renderStages();
+  }
+}
+function runSeedanceShot(shotId){return runSeedanceShots([shotId]);}
+for(const {key,nextButton} of stages){
+  $('btnRun'+cap(key)).addEventListener('click',()=>continueChain(key,{single:true}));
+  $(nextButton).addEventListener('click',()=>{
+    const chain=enabledStages();
+    switchView(key==='art' ? 'keyframe' : chain[chain.findIndex(stage=>stage.key===key)+1]?.key || 'review');
+  });
+}
+// ---------- 分镜审阅 ----------
+function validateStoryboardSheet(sheet){
+  const checks=[];
+  if(!sheet){checks.push({ok:false,msg:'分镜表为空'});return checks}
+  const m=sheet.meta||{};
+  checks.push({ok:Boolean(m.total_scenes),msg:'meta.total_scenes = '+(m.total_scenes??'缺失')});
+  checks.push({ok:Boolean(m.total_shots),msg:'meta.total_shots = '+(m.total_shots??'缺失')});
+  checks.push({ok:Number.isFinite(m.estimated_total_duration_seconds),msg:'meta.estimated_total_duration_seconds = '+(m.estimated_total_duration_seconds??'缺失')+' 秒'});
+  checks.push({ok:Boolean(m.visual_style?.label),msg:'meta.visual_style.label = '+(m.visual_style?.label||'缺失')});
+  checks.push({ok:Boolean(m.camera_feel?.label),msg:'meta.camera_feel.label = '+(m.camera_feel?.label||'缺失')});
+  let allActionsCovered=true, allShotsHaveOpening=true, allShotsHaveFirstFrame=true, allTransitionsValid=true, allTimingsValid=true;
+  const TRANS=new Set(['continuous','cut','scene_end']);
+  for(const sc of sheet.scenes||[]){
+    for(const sh of sc.shots||[]){
+      if(!sh.opening_camera?.shot_size||!(sh.opening_camera?.angle||sh.opening_camera?.reference_view_id)||!(sh.opening_camera?.empty_composition||sh.opening_camera?.composition))allShotsHaveOpening=false;
+      if(!(sh.first_frame?.frame_layout||sh.first_frame?.content))allShotsHaveFirstFrame=false;
+      if(!TRANS.has(sh.transition_to_next))allTransitionsValid=false;
+      if(!Number.isFinite(sh.duration_seconds)||sh.duration_seconds<=0)allTimingsValid=false;
+      if(!Array.isArray(sh.action_sequence)||!sh.action_sequence.length)allActionsCovered=false;
+    }
+  }
+  checks.push({ok:allShotsHaveOpening,msg:'所有镜头均含 opening_camera（景别、参考视角和构图）'});
+  checks.push({ok:allShotsHaveFirstFrame,msg:'所有镜头均含首帧描述'});
+  checks.push({ok:allTransitionsValid,msg:'所有镜头 transition_to_next ∈ {continuous, cut, scene_end}'});
+  checks.push({ok:allTimingsValid,msg:'所有镜头 duration_seconds 为大于 0 的有限数值'});
+  checks.push({ok:allActionsCovered,msg:'所有镜头均含非空 action_sequence'});
+  return checks;
+}
+function renderReview(){
+  if(taskFrame)return;
+  const r=state.storyboardResult;
+  const c=$('reviewContainer');
+  if(!r||!r.storyboard_sheet){c.innerHTML='<div class="empty-state">完成分镜 Node 后，将在此处呈现完整分镜表与字段校验报告</div>';return}
+  const sheet=state.keyframeResult?.storyboard_sheet || r.storyboard_sheet,m=sheet.meta||{};
+  const cameraByShot=new Map((state.camera_fallbackResult?.results || []).map(item=>[item.shot_id,item.camera_base_image]));
+  for(const frame of state.keyframeResult?.results || []){
+    if(frame.camera_override?.camera_base_image)cameraByShot.set(frame.shot_id,frame.camera_override.camera_base_image);
+  }
+  const checks=validateStoryboardSheet(sheet);
+  const checksHtml=checks.map(ch=>`<div class="check-row ${ch.ok?'ok':'err'}">${ch.ok?'✓':'✗'} ${escapeHtml(ch.msg)}</div>`).join('');
+  const scenesHtml=(sheet.scenes||[]).map((sc,si)=>{
+    const rows=(sc.shots||[]).map(sh=>{
+      const acts=(sh.action_sequence||[]).map(a=>`<div class="act-line"><span class="act-time">${a.start_seconds}-${a.end_seconds}s</span>${escapeHtml(a.action)}${a.props?`<span style="margin-left:4px;color:var(--muted)">·${escapeHtml(a.props)}</span>`:''}${a.speaker?`<span style="margin-left:4px"><strong>${escapeHtml(a.speaker)}</strong>: ${escapeHtml(a.line)}</span>`:''}</div>`).join('');
+      const chars=(sh.characters||[]).map(c=>`<div><strong>${escapeHtml(c.id)}</strong>${c.appearance?`<div style="font-size:11px;color:var(--muted)">${escapeHtml(c.appearance)}</div>`:''}</div>`).join('')||'<span style="color:var(--muted)">空镜</span>';
+      const locks=(sh.continuity_locks||[]).map(l=>`<li>${escapeHtml(l)}</li>`).join('');
+      return `<tr>
+        <td style="white-space:nowrap"><div class="shot-id-pill">${escapeHtml(sh.shot_id)}</div><div><strong>${sh.duration_seconds}s</strong></div><div style="font-size:10.5px;color:var(--muted)">动作 #${(sh.source_action_indices||[]).join(',')}</div><div style="font-size:10.5px;color:var(--muted)">转场: ${escapeHtml(sh.transition_to_next||'—')}</div></td>
+        <td style="min-width:170px"><div><strong>景别:</strong> ${escapeHtml(sh.opening_camera?.shot_size||'')}</div><div><strong>机位:</strong> ${escapeHtml(sh.opening_camera?.angle||sh.opening_camera?.reference_view_id||'')}</div><div><strong>构图:</strong> ${escapeHtml(sh.opening_camera?.empty_composition ?? sh.opening_camera?.composition?.description ?? sh.opening_camera?.composition ?? '')}</div>${cameraByShot.get(sh.shot_id) ? '<img class="shot-image" loading="lazy" src="'+escapeHtml(mediaUrl(cameraByShot.get(sh.shot_id)))+'" alt="无人机位底图">' : ''}</td>
+        <td style="min-width:160px">${sh.media?.keyframe?.first_frame_image?'<img class="shot-image" loading="lazy" src="'+escapeHtml(mediaUrl(sh.media.keyframe.first_frame_image))+'" alt="首帧图片">':''}<div><strong>首帧:</strong> ${escapeHtml(sh.first_frame?.frame_layout||sh.first_frame?.content||'')}</div>${(sh.first_frame?.characters||[]).length?`<div style="font-size:11px;color:var(--muted)">入画: ${sh.first_frame.characters.map(c=>`${escapeHtml(c.id||c.name)}(${escapeHtml(c.state||[c.position,c.pose].join(' '))})`).join('；')}</div>`:''}</td>
+        <td style="min-width:130px"><strong>${escapeHtml(sh.camera_movement||'')}</strong><div style="font-size:11px;color:var(--muted);margin-top:3px">${escapeHtml(sh.scene_layout||'')}</div></td>
+        <td style="min-width:220px">${acts}</td>
+        <td style="min-width:130px">${chars}</td>
+        <td style="min-width:160px">${escapeHtml(sh.grouping_reason||'')}${locks?`<ul style="margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:11px">${locks}</ul>`:''}</td>
+      </tr>`;
+    }).join('');
+    return `<div class="scene-block">
+      <div class="scene-head"><strong>第 ${sc.scene_index} 场 · ${escapeHtml(sc.scene_id)} · ${escapeHtml(sc.location?.name||'')}</strong>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:3px">空间: ${escapeHtml(sc.spatial_context||'无')} | ${sc.action_count||0} 动作 → ${sc.shot_count} 镜（共 ${sc.duration_seconds}s）</div>
+      </div>
+      <div style="overflow-x:auto"><table class="sb-table"><thead><tr><th>镜号/时长/转场</th><th>开场机位</th><th>首帧定格</th><th>运镜与布局</th><th>动作时间轴</th><th>出场人物</th><th>切点理由/连贯锁</th></tr></thead><tbody>${rows}</tbody></table></div>
+    </div>`;
+  }).join('');
+  c.innerHTML=`
+    <div class="review-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <div><div style="font-size:18px;font-weight:700">${escapeHtml(m.title_zh||'')} ${m.title_en?`· ${escapeHtml(m.title_en)}`:''}</div><div style="font-size:13px;color:var(--muted);margin-top:4px">${escapeHtml(m.logline||'')}</div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="btnDlJson" class="btn-primary" type="button">下载完整 JSON</button>
+          <button id="btnDlMd" type="button">下载 Markdown</button>
+          <button id="btnCopyJson" type="button">复制 JSON</button>
+        </div>
+      </div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">总场次 / 总镜头</div><div class="kpi-val">${m.total_scenes} 场 / ${m.total_shots} 镜</div></div>
+      <div class="kpi-card"><div class="kpi-label">估算总时长</div><div class="kpi-val">${m.estimated_total_duration_seconds} 秒</div></div>
+      <div class="kpi-card"><div class="kpi-label">大纲目标区间</div><div class="kpi-val">${m.target_duration_range?`${m.target_duration_range.min_sec}~${m.target_duration_range.max_sec}s`:'未限定'}</div></div>
+      <div class="kpi-card"><div class="kpi-label">画面风格</div><div class="kpi-val" style="font-size:13px">${escapeHtml(m.visual_style?.label||'')}</div></div>
+      <div class="kpi-card"><div class="kpi-label">镜头感</div><div class="kpi-val" style="font-size:13px">${escapeHtml(m.camera_feel?.label||'')}</div></div>
+    </div>
+    <div class="review-card"><h3>字段校验报告</h3>${checksHtml}</div>
+    <div class="review-card"><h3>分镜明细</h3><div style="font-size:12px;color:var(--muted);margin-bottom:10px">逐镜展示开场机位、首帧定格、运镜、动作时间轴、出场人物与切点理由，便于直接判断分镜 Node 输出是否符合预期。</div></div>
+    ${scenesHtml}
+  `;
+  $('btnDlJson').addEventListener('click',()=>{downloadFile(JSON.stringify(sheet,null,2),'storyboard_sheet.json','application/json')});
+  $('btnDlMd').addEventListener('click',()=>{downloadFile(r.storyboard_markdown||'','storyboard_sheet.md','text/markdown;charset=utf-8')});
+  $('btnCopyJson').addEventListener('click',async()=>{await navigator.clipboard.writeText(JSON.stringify(sheet,null,2));showToast($('btnCopyJson'),'已复制 ✓')});
+}
+function downloadFile(content,filename,mime){const b=new Blob([content],{type:mime});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;a.click();URL.revokeObjectURL(u)}
+
+// ---------- 初始化 ----------
+const workbench=createWorkbench({state, stages, stageInput, requestJson, mediaUrl, escapeHtml,
+  onTaskState:taskFrame ? ({stage,running})=>taskFrame.dispatchEvent(new CustomEvent('task-state',{
+    detail:{stage,running:running && !state.observing},
+  })) : null,
+  onAtlasChange(invalidated){
+    if(invalidated)clearDownstream(stages.findIndex(stage=>stage.key==='storyboard'));
+    else renderStages();
+  },
+  runKeyframeShot:shotId=>continueChain('keyframe',{single:true,shotId}),
+  runKeyframeShots:shotIds=>runKeyframeShots(shotIds),
+  runSeedanceShot:shotId=>runSeedanceShots([shotId]),
+  runSeedanceShots,
+  selectView:key=>switchView(key,{historyMode:'push',focus:true})});
+workbench.mountTasks(key=>continueChain(key,{single:true,stay:true}));
+function restoreResults(ws){
+  const details=ws.outline_turns?.at(-1);
+  showSession(ws.session,ws.session.last_result && {...ws.session.last_result,...details});
+  for(const {key} of stages)state[key+'Result']=ws[key+'_stage'];
+  state.atlasResult=ws.atlas_stage;
+  state.seedanceResult=ws.seedance_stage;
+}
+
+function outlinePayload(sid,outline){
+  return outline.turn===1
+    ? {session_id:sid,turn_number:1,source_text:outline.input.source_text,initial_user_text:outline.input.user_text}
+    : {session_id:sid,turn_number:outline.turn,turn_input:outline.input};
+}
+
+// 项目名悬停只读取快照，不恢复本地待提交任务，也不自动续跑流水线。
+async function readProjectTasks(){
+  try{
+    const sid=projectSessionId;
+    const ws=await requestJson('/api/session/state?session_id='+encodeURIComponent(sid));
+    if(ws.session.session_id!==sid)throw new Error('项目与会话不匹配');
+    if(typeof ws.latest_job?.include_visual==='boolean' && sessionStorage.getItem(visualPreferenceKey)===null)
+      $('includeVisual').checked=ws.latest_job.include_visual;
+    restoreResults(ws);
+    state.pendingOutline=ws.pending_outline ? outlinePayload(sid,ws.pending_outline) : null;
+    state.busy=ws.pending_outline?.status==='running';
+    state.nodeErrors={};
+    state.interruptedStage=null;
+    for(const key of [...stages.map(stage=>stage.key),'seedance'])state[key+'Job']=null;
+    for(const job of [ws.latest_job,ws.art_job]){
+      if(!job)continue;
+      const key=job.node==='action_sequence' ? 'action' : job.node;
+      if(job.status==='running'){
+        state.busy=true;
+        if(key==='seedance' || stages.some(stage=>stage.key===key))state[key+'Job']=job.job_id || 'running';
+      }else if(['failed','interrupted'].includes(job.status)){
+        state.nodeErrors[key]=job.error || '执行失败';
+        if(job.status==='interrupted')state.interruptedStage=key;
+      }
+    }
+    state.observing=state.busy;
+    renderStages();
+    workbench.toggleTasks(true);
+    if(state.busy)setTimeout(readProjectTasks,1800);
+  }catch(error){
+    taskFrame.dispatchEvent(new CustomEvent('task-error',{detail:'读取项目失败。'+error.message}));
+  }
+}
+
+window.addEventListener('hashchange',()=>switchView(viewFromHash(),{historyMode:'none'}));
+(async function init(){
+  if(taskFrame){
+    document.addEventListener('keydown',event=>{
+      if(event.key==='Escape'){
+        event.stopImmediatePropagation();
+        taskFrame.dispatchEvent(new Event('task-close'));
+      }
+    },true);
+    return readProjectTasks();
+  }
+  switchView(viewFromHash(),{historyMode:'none'});
+  const sid=projectSessionId;
+  setBusy(true,'正在恢复会话…');
+  refreshConfigBadge().then(renderStages);
+  let ws;
+  try{
+    if(!sid)return;
+    const stored=readStored('workflow-outline:'+sid);
+    try{ws=await requestJson('/api/session/state?session_id='+encodeURIComponent(sid));}
+    catch(error){if(!stored || error.status!==404)throw error;}
+    if(ws){
+      const projectName=ws.project.name;
+      document.title=projectName+' · Agent Node';
+      $('headerLocation').textContent=projectName;
+      $('headerLocation').title=projectName;
+      $('workflowProjectName').textContent=projectName;
+      $('workflowProjectName').hidden=false;
+      restoreResults(ws);
+    }
+    const outline=ws?.pending_outline;
+    const payload=outline ? outlinePayload(sid,outline) : stored;
+    if(payload && payload.turn_number>(ws?.session.turn_count || 0)){
+      state.pendingOutline=payload;
+      if(payload.turn_number===1){
+        $('sourceTextInput').value=payload.source_text;
+        $('initialNoteInput').value=payload.initial_user_text;
+      }else $('userInput').value=payload.turn_input?.user_text || '';
+      $('btnResumeOutline').hidden=false;
+      switchView('interaction');
+      if(outline?.status!=='running')showError('本轮大纲尚未完成，可以继续生成。');
+    }else sessionStorage.removeItem('workflow-outline:'+sid);
+    renderReview();
+    workbench.open(state.activeView);
+  }catch(e){showError('恢复会话失败：'+e.message);switchView('interaction');}
+  finally{setBusy(false);}
+  if(state.pendingOutline && ws?.pending_outline?.status==='running'){
+    await submitOutline(state.pendingOutline);
+    return;
+  }
+  if(!state.latestTurn || !ws)return;
+  if(ws.art_job?.status==='running')startArt(ws.art_job.job_id);
+  else if(['failed','interrupted'].includes(ws.art_job?.status)){
+    state.nodeErrors.art=ws.art_job.error || '美术生成未完成';
+    renderLogCard($('artLogCard'),[{message:state.nodeErrors.art}]);
+    renderStages();
+  }
+  const last=ws.latest_job;
+  if(typeof last?.include_visual==='boolean' && sessionStorage.getItem(visualPreferenceKey)===null){
+    $('includeVisual').checked=last.include_visual;
+    updateConfirmLabel();
+    renderStages();
+  }
+  const key=last?.node==='action_sequence' ? 'action' : last?.node;
+  const pending=readStored(jobStorageKey());
+  if(pending?.key==='art')sessionStorage.removeItem(jobStorageKey());
+  const currentPending=pending?.key!=='art' && pending?.turn===state.latestTurn.turn_number && stages.some(stage=>stage.key===pending.key) ? pending : null;
+  const lastShot=currentPending?.shotId ?? last?.shot_id;
+  if(lastShot)workbench.pickKeyframeShot(lastShot);
+  if(key==='seedance' && last.status==='running' && last.job_id){
+    await runSeedanceShots([],{existingJobId:last.job_id});
+    return;
+  }
+  const stage=stages.find(stage=>stage.key===key);
+  const interrupted=last?.status==='interrupted';
+  if((interrupted || (last?.status==='failed' && !currentPending)) && (stage || key==='seedance')){
+    state.nodeErrors[key]=last.error || (interrupted ? '执行中断' : '执行失败');
+    if(stage)renderLogCard($(key+'LogCard'),last.events?.length ? last.events : [{timestamp:last.finished_at,message:state.nodeErrors[key]}]);
+    if(interrupted && stage){
+      sessionStorage.removeItem(jobStorageKey());
+      state.interruptedStage=key;
+      if(stage.description)$('includeVisual').checked=true;
+      switchView(key);
+    }
+    renderStages();
+  }else if(currentPending || (last?.status==='running' && stage)){
+    if(!currentPending){
+      sessionStorage.setItem(jobStorageKey(),JSON.stringify({key,jobId:last.job_id,turn:state.latestTurn.turn_number,single:true,
+        shotId:last.shot_id,
+        ...(Array.isArray(last.shot_ids) && last.shot_ids.length>1 && {shotIds:last.shot_ids})}));
+    }
+    if(stages.find(stage=>stage.key===(currentPending?.key || key))?.description)$('includeVisual').checked=true;
+    await continueChain();
+  }
+})();
+
+</script>
+
+</body>
+</html>

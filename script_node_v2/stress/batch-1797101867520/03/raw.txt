@@ -1,0 +1,26 @@
+{
+  "locations": [
+    {
+      "id": "school_corridor",
+      "name": "学校走廊"
+    }
+  ],
+  "props": [
+    {
+      "id": "john_animal_drawing",
+      "name": "John 的动物画",
+      "story_function": "John 为项目画好的动物画，他一直带在身上；他先展开给 Miss White 看，最后铺在窗台上和 Mike 的机器人凑成一组展示，离开时交给 Mike 拿着。",
+      "appearance": "一张大画纸，上面画着熊猫和猴子，平时卷成一卷"
+    },
+    {
+      "id": "mike_paper_robot",
+      "name": "Mike 的纸盒机器人",
+      "story_function": "Mike 为项目做的机器人半成品，他抱着它来到走廊向 John 道歉，把它放在窗台上；John 帮它装回垂下的手臂，最后由 John 抱着。",
+      "appearance": "用纸盒和纸筒拼成的机器人，一只手臂松脱垂着"
+    }
+  ],
+  "scene_001": {
+    "script": "课间，John 一个人站在学校走廊的窗台边，手里攥着一卷画纸。他把画纸展开一半，又卷回去，几次看向教室的门，都没有走过去。Miss White 从走廊那头走来，看见 John 的样子，在他旁边停下。\n\nMiss White: What's the matter, John? You look worried.\n\nJohn 把画纸完全展开，举起来让 Miss White 看清上面的熊猫和猴子。\n\nJohn: It's about our project. Mike and I want to do different things.\n\nMiss White 接过画纸看了一会儿，又把它还给 John，没有替他们决定该做哪一个。\n\nMiss White: I see. It's important to listen to each other.\n\nJohn: Yes, Miss White. I need to talk to Mike.But I'm afraid he's angry with me.\n\nJohn 说完把画纸卷紧抱在胸前，还是望着教室的门。这时 Mike 抱着一个纸盒机器人从走廊另一头走过来，机器人的一只手臂垂着，还没装好。Miss White 先看见了他，往旁边退开一步，把窗台前的位置留给两个男孩。\n\nMiss White: Look, here he comes. You can talk to him now.\n\nMike 走到 John 面前，把机器人放在窗台上，先开口。\n\nMike: John, I'm sorry. Let's do both projects!Chen Jie can work with us.\n\nJohn 看看窗台上的机器人，又看看自己怀里的画，松开了抱着画的手臂。\n\nJohn: That's great!\n\nJohn 把画纸铺在窗台上，伸手扶起机器人垂着的那只手臂，帮 Mike 把它按回纸盒上，Mike 扶稳机器人让他装好。两人把动物画立在机器人后面，正好凑成一组展示。\n\nJohn: Let's ask Chen Jie after class.\n\nMike 答应下来，把机器人交给 John 抱着，自己拿过画纸卷好。两个人各自抱着对方的项目，一起沿走廊走向教室门口，Miss White 留在窗台边看着他们走远。",
+    "estimated_duration_sec": 62
+  }
+}

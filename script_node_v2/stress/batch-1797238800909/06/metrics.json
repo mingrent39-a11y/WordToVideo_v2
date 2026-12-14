@@ -1,0 +1,12 @@
+{
+  "id": "06",
+  "model": "gpt-6-3-astra",
+  "start": 25094,
+  "seconds": 62,
+  "warnings": [],
+  "ms": 19634,
+  "usage": {
+    "input": 6981,
+    "output": 829
+  }
+}

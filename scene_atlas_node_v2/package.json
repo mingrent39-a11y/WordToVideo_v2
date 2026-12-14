@@ -1,0 +1,12 @@
+{
+  "name": "scene-atlas-node-v2",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./node.mjs",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "test": "node --test test.mjs",
+    "demo": "node cli.mjs examples/scene_input.json"
+  }
+}

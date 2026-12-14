@@ -1,0 +1,51 @@
+{
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "3d动漫风",
+    "details": "温暖的家庭氛围"
+  },
+  "characters": [
+    {
+      "id": "grandpa",
+      "name": "Grandpa",
+      "role": "爷爷",
+      "age": null,
+      "gender": "male",
+      "appearance": null
+    },
+    {
+      "id": "john",
+      "name": "John",
+      "role": "孙子，在校学生",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    }
+  ],
+  "props": [
+    {
+      "id": "schoolbag",
+      "name": "书包",
+      "story_function": "John 放学带回家，课程表从里面取出",
+      "appearance": null
+    },
+    {
+      "id": "school_timetable",
+      "name": "课程表",
+      "story_function": "John 用它向 Grandpa 说明星期三的四节课，最后在上面标出星期三和 Grandpa 的星期二、星期五",
+      "appearance": null
+    },
+    {
+      "id": "taiji_fan",
+      "name": "太极扇",
+      "story_function": "Grandpa 拿出它在客厅比划一招，说明自己为什么喜欢星期二和星期五",
+      "appearance": null
+    },
+    {
+      "id": "pencil",
+      "name": "铅笔",
+      "story_function": "John 用它在课程表上做标记",
+      "appearance": null
+    }
+  ]
+}

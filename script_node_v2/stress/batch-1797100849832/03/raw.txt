@@ -1,0 +1,15 @@
+{
+  "locations": [{"id": "school_corridor", "name": "学校走廊"}],
+  "props": [
+    {"id": "john_project_plan", "name": "John 的项目计划", "story_function": "John 一直坚持的那份项目计划，先被他独自收着，向 Miss White 倾诉后重新展开，最后与 Mike 的计划合在一起", "appearance": null},
+    {"id": "mike_project_plan", "name": "Mike 的项目计划", "story_function": "Mike 想做的另一个项目的计划，由 Mike 拿到走廊上，和 John 的计划并排合成一份，成为两人共同的新方案", "appearance": null}
+  ],
+  "scene_001": {
+    "script": "学校走廊上，John 拿着自己的项目计划来回走了两步，把计划折起来又展开，没有去找 Mike。Miss White 经过时停在他面前。\n\nMiss White: What's the matter, John? You look worried.\n\nJohn 把项目计划交给 Miss White，说明他和 Mike 各有一份计划，谁也不肯换成对方的那个。\n\nJohn: It's about our project. Mike and I want to do different things.\n\nMiss White 看完计划，把它还给 John，提醒他刚才没有听 Mike 把想法说完。\n\nMiss White: I see. It's important to listen to each other.\n\nJohn: Yes, Miss White. I need to talk to Mike.But I'm afraid he's angry with me.\n\nJohn 把计划重新展开，承认自己当时转身就走开了。Miss White 陪他留在走廊上，等 Mike 过来。",
+    "estimated_duration_sec": 31
+  },
+  "scene_002": {
+    "script": "Mike 拿着自己的项目计划从走廊另一头走过来，停在 John 和 Miss White 面前。\n\nMiss White: Look, here he comes. You can talk to him now.\n\nMike 先把计划举到 John 面前，表明自己不是来争的。\n\nMike: John, I'm sorry. Let's do both projects!Chen Jie can work with us.\n\nJohn 把自己的计划和 Mike 的计划并排放在一起，两份都留下了。\n\nJohn: That's great!\n\nJohn: Let's ask Chen Jie tomorrow.\n\nMike 同意，两人把两份计划合成一份，商定明天先把两个项目一起讲给 Chen Jie 听，再分工。Miss White 认可了这个安排。John 不再为选哪个项目发愁，和 Mike 一起拿着合好的计划离开走廊。",
+    "estimated_duration_sec": 28
+  }
+}

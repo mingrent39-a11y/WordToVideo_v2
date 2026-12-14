@@ -1,0 +1,47 @@
+{
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "3d动漫风",
+    "details": null
+  },
+  "characters": [
+    {
+      "id": "miss_white",
+      "name": "Miss White",
+      "role": "老师",
+      "age": null,
+      "gender": "女",
+      "appearance": null
+    },
+    {
+      "id": "john",
+      "name": "John",
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    },
+    {
+      "id": "mike",
+      "name": "Mike",
+      "role": "学生",
+      "age": null,
+      "gender": "男",
+      "appearance": null
+    }
+  ],
+  "props": [
+    {
+      "id": "john_animal_drawing",
+      "name": "John 的动物画草稿",
+      "story_function": "John 想做的项目实物，他先藏起来，后来给 Miss White 看，最后和 Mike 的海报纸并排摆在窗台上",
+      "appearance": "一张画着几种动物的画纸"
+    },
+    {
+      "id": "mike_poster_paper",
+      "name": "Mike 的海报纸",
+      "story_function": "Mike 想做的项目实物，他卷着带来，展开后压在 John 的画纸旁边，表示两个项目都做",
+      "appearance": null
+    }
+  ]
+}

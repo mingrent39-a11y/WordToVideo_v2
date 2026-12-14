@@ -1,0 +1,235 @@
+{
+  "scene_id": "scene_001",
+  "location_id": "school_corridor",
+  "action_output": {
+    "scene_001": {
+      "action_sequence": [
+        {
+          "action_id": "action_001",
+          "duration_sec": 9,
+          "action": "学校走廊上，John 拿着自己的项目计划来回走了两步，把计划折起来又展开，没有去找 Mike。Miss White 经过时停在他面前问道[D01]。",
+          "dialogues": [
+            {
+              "id": "D01",
+              "speaker": "Miss White",
+              "line": "What's the matter, John? You look worried."
+            }
+          ]
+        },
+        {
+          "action_id": "action_002",
+          "duration_sec": 10,
+          "action": "John 把项目计划交给 Miss White，说明他和 Mike 各有一份计划，谁也不肯换成对方的那个[D02]。Miss White 低头看完这份计划。",
+          "dialogues": [
+            {
+              "id": "D02",
+              "speaker": "John",
+              "line": "It's about our project. Mike and I want to do different things."
+            }
+          ]
+        },
+        {
+          "action_id": "action_003",
+          "duration_sec": 6,
+          "action": "Miss White 把计划还给 John，提醒他刚才没有听 Mike 把想法说完[D03]。",
+          "dialogues": [
+            {
+              "id": "D03",
+              "speaker": "Miss White",
+              "line": "I see. It's important to listen to each other."
+            }
+          ]
+        },
+        {
+          "action_id": "action_004",
+          "duration_sec": 13,
+          "action": "John 接过计划后回应[D04]，随即把计划重新展开，承认自己当时转身就走开了。Miss White 陪他留在走廊上，一起等 Mike 过来。",
+          "dialogues": [
+            {
+              "id": "D04",
+              "speaker": "John",
+              "line": "Yes, Miss White. I need to talk to Mike.But I'm afraid he's angry with me."
+            }
+          ]
+        }
+      ]
+    },
+    "scene_002": {
+      "action_sequence": [
+        {
+          "action_id": "action_001",
+          "duration_sec": 6,
+          "action": "Mike 拿着自己的项目计划从走廊另一头走过来，停在 John 和 Miss White 面前。Miss White 在他走近时提醒 John[D01]。",
+          "dialogues": [
+            {
+              "id": "D01",
+              "speaker": "Miss White",
+              "line": "Look, here he comes. You can talk to him now."
+            }
+          ]
+        },
+        {
+          "action_id": "action_002",
+          "duration_sec": 9,
+          "action": "Mike 先把计划举到 John 面前，表明自己不是来争的，随后向 John 道歉并提出建议[D02]。",
+          "dialogues": [
+            {
+              "id": "D02",
+              "speaker": "Mike",
+              "line": "John, I'm sorry. Let's do both projects!Chen Jie can work with us."
+            }
+          ]
+        },
+        {
+          "action_id": "action_003",
+          "duration_sec": 6,
+          "action": "John 把自己的计划和 Mike 的计划并排放在一起，两份都留下了，高兴地回应[D03]，接着提议[D04]。",
+          "dialogues": [
+            {
+              "id": "D03",
+              "speaker": "John",
+              "line": "That's great!"
+            },
+            {
+              "id": "D04",
+              "speaker": "John",
+              "line": "Let's ask Chen Jie tomorrow."
+            }
+          ]
+        },
+        {
+          "action_id": "action_004",
+          "duration_sec": 8,
+          "action": "Mike 点头同意，两人把两份计划合成一份，指着合好的计划商定明天先把两个项目一起讲给 Chen Jie 听，再分工。Miss White 点头认可了这个安排。",
+          "dialogues": []
+        },
+        {
+          "action_id": "action_005",
+          "duration_sec": 5,
+          "action": "John 眉头舒展，不再为选哪个项目发愁，和 Mike 一起拿着合好的计划离开走廊。",
+          "dialogues": []
+        }
+      ]
+    }
+  },
+  "art_input": {
+    "visual_style": {
+      "style_id": "3d_animation",
+      "label": "3d动漫风",
+      "details": null
+    },
+    "props": [
+      {
+        "id": "john_project_plan",
+        "name": "John 的项目计划",
+        "story_function": "John 一直坚持的那份项目计划，先被他独自收着，向 Miss White 倾诉后重新展开，最后与 Mike 的计划合在一起",
+        "appearance": null
+      },
+      {
+        "id": "mike_project_plan",
+        "name": "Mike 的项目计划",
+        "story_function": "Mike 想做的另一个项目的计划，由 Mike 拿到走廊上，和 John 的计划并排合成一份，成为两人共同的新方案",
+        "appearance": null
+      }
+    ],
+    "characters": [
+      {
+        "id": "miss_white",
+        "name": "Miss White",
+        "age": null,
+        "role": "老师",
+        "gender": "女",
+        "appearance": null
+      },
+      {
+        "id": "john",
+        "name": "John",
+        "age": null,
+        "role": "学生",
+        "gender": null,
+        "appearance": null
+      },
+      {
+        "id": "mike",
+        "name": "Mike",
+        "age": null,
+        "role": "学生",
+        "gender": "男",
+        "appearance": null
+      }
+    ]
+  },
+  "atlas_id": "corridor@3d_animation/教学楼走廊+3d动漫风",
+  "direction_spec": {
+    "camera_feel": {
+      "label": "平稳",
+      "details": "整体镜头平稳，避免剧烈运动"
+    },
+    "pacing": null,
+    "directorial_constraints": [
+      "场景只用学校走廊",
+      "Chen Jie 只被提到，不出镜"
+    ]
+  },
+  "atlas": {
+    "status": "ready",
+    "style_requested": "auto",
+    "styles_used": [
+      "3d_animation"
+    ],
+    "matched_location_ids": [
+      "school_corridor"
+    ],
+    "matched": [
+      {
+        "location_id": "school_corridor",
+        "name": null,
+        "scene_type": "corridor",
+        "atlas_id": "corridor@3d_animation/教学楼走廊+3d动漫风",
+        "style": "3d_animation",
+        "variant": "教学楼走廊+3d动漫风"
+      }
+    ],
+    "unmatched": [],
+    "bindings": {
+      "school_corridor": [
+        {
+          "id": "school_corridor-front",
+          "angle": "正视图。通道尽头是拱窗和蓝色坐垫，左边窗下排列盆栽，右侧是教室门，圆形吊灯沿走廊延伸。",
+          "image": "/Users/edy/Desktop/agent node/scene_atlas_v1/images/教学楼走廊+3d动漫风/01-正面.png",
+          "adjacent_view_ids": [
+            "school_corridor-left",
+            "school_corridor-right"
+          ]
+        },
+        {
+          "id": "school_corridor-left",
+          "angle": "左视图。三扇方窗正对画面，两盆绿植分列两端，左缘是玻璃门，右缘露出教室门。",
+          "image": "/Users/edy/Desktop/agent node/scene_atlas_v1/images/教学楼走廊+3d动漫风/03-左侧面.png",
+          "adjacent_view_ids": [
+            "school_corridor-front",
+            "school_corridor-back"
+          ]
+        },
+        {
+          "id": "school_corridor-right",
+          "angle": "右视图。三扇带竖窗的木门与绿色公告板交替排列，左缘可见窗和盆栽，前方通道空旷。",
+          "image": "/Users/edy/Desktop/agent node/scene_atlas_v1/images/教学楼走廊+3d动漫风/04-右侧面.png",
+          "adjacent_view_ids": [
+            "school_corridor-front",
+            "school_corridor-back"
+          ]
+        },
+        {
+          "id": "school_corridor-back",
+          "angle": "反视图。玻璃双门位于远端中央，左侧木门与公告板相间，右侧大窗在地面投下格状光影。",
+          "image": "/Users/edy/Desktop/agent node/scene_atlas_v1/images/教学楼走廊+3d动漫风/02-反面.png",
+          "adjacent_view_ids": [
+            "school_corridor-left",
+            "school_corridor-right"
+          ]
+        }
+      ]
+    }
+  }
+}

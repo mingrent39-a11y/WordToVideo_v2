@@ -1,0 +1,60 @@
+{
+  "status": "ready",
+  "issues": [],
+  "shots": [
+    {
+      "source_action_indices": [
+        0,
+        1,
+        2
+      ],
+      "shot_spec": {
+        "camera_movement": "平稳跟拍，跟随男孩跑动的方向向前移动，全程覆盖男孩的动作轨迹",
+        "scene_layout": "场景为校园接力训练的跑道区域，棕发男孩在跑道上跑动，第一个跨栏放置在男孩前进的路径上",
+        "music": false,
+        "shot": {
+          "action_sequence": [
+            {
+              "start_seconds": 0,
+              "end_seconds": 2,
+              "action": "棕发男孩跑近第一个跨栏",
+              "props": "第一个跨栏"
+            },
+            {
+              "start_seconds": 2,
+              "end_seconds": 4,
+              "action": "棕发男孩跨过第一个跨栏",
+              "props": "第一个跨栏"
+            },
+            {
+              "start_seconds": 4,
+              "end_seconds": 6,
+              "action": "棕发男孩继续向前跑",
+              "props": ""
+            }
+          ],
+          "continuity_locks": [
+            "棕发男孩boy_brown的身份连贯无替换",
+            "第一个跨栏的位置、形态全程保持一致",
+            "男孩和跨栏的跨栏互动自然无穿模",
+            "本镜头为连续拍摄无切镜，男孩跑动状态连贯"
+          ],
+          "duration_seconds": 6,
+          "characters": [
+            {
+              "id": "boy_brown",
+              "appearance": "棕发男孩"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "ready",
+      "issues": []
+    }
+  ]
+}

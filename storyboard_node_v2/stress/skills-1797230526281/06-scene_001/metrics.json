@@ -1,0 +1,15 @@
+{
+  "label": "06-scene_001",
+  "official": true,
+  "model": "claude-fable-5-2",
+  "attempts": [
+    {
+      "stage": 0,
+      "start": 1797230526551,
+      "ms": 30
+    }
+  ],
+  "start": 1797230526513,
+  "error": "fetch failed ENOTFOUND",
+  "ms": 69
+}

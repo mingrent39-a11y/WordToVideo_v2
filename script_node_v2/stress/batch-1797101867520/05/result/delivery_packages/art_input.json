@@ -1,0 +1,45 @@
+{
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "3d动漫风",
+    "details": "温暖的家庭氛围"
+  },
+  "characters": [
+    {
+      "id": "grandpa",
+      "name": "Grandpa",
+      "role": "爷爷",
+      "age": null,
+      "gender": "male",
+      "appearance": null
+    },
+    {
+      "id": "john",
+      "name": "John",
+      "role": "孙子，在校学生",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    }
+  ],
+  "props": [
+    {
+      "id": "desk_calendar",
+      "name": "台历",
+      "story_function": "摆在茶几上，爷爷原本用它挑去上太极拳课的下午；约翰把它转向自己核对星期三，最后翻到星期五那页摆回爷爷面前，定下两人的约定",
+      "appearance": null
+    },
+    {
+      "id": "schoolbag",
+      "name": "书包",
+      "story_function": "约翰放学背进客厅，从里面取出跳绳，最后又把跳绳收回去",
+      "appearance": null
+    },
+    {
+      "id": "jump_rope",
+      "name": "跳绳",
+      "story_function": "约翰体育课用的跳绳，他拿出来在茶几旁跳了两下证明自己喜欢体育， afterward 搭在沙发扶手上",
+      "appearance": null
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "official": false,
+  "upstream": {
+    "id": "03",
+    "model": "qwen4-max",
+    "start": 13,
+    "error": "scene_002 仅提及人物进入剧情 Chen Jie",
+    "ms": 28309,
+    "usage": {
+      "input": 2271,
+      "output": 2086
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "official": false,
+  "upstream": {
+    "id": "02",
+    "model": "qwen4-max",
+    "start": 12,
+    "error": "资产身份或出镜权限不符 robot",
+    "ms": 36957,
+    "usage": {
+      "input": 2200,
+      "output": 2943
+    }
+  }
+}

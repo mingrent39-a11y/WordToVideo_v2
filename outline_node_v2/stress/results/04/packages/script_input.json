@@ -1,0 +1,69 @@
+{
+  "logline": "Chen Jie 发现 Mike 为学校项目发愁：John 想去儿童中心，Mike 想清理公园，两人意见不一致，而项目周一前就要完成。Chen Jie 建议两件事都做，并提出一起帮忙，Mike 认可这个主意。",
+  "characters": [
+    {
+      "id": "chen_jie",
+      "name": "Chen Jie",
+      "role": "学生",
+      "relationships": [
+        {
+          "target_id": "mike",
+          "relation": "同学"
+        }
+      ]
+    },
+    {
+      "id": "mike",
+      "name": "Mike",
+      "role": "学生",
+      "relationships": [
+        {
+          "target_id": "chen_jie",
+          "relation": "同学"
+        }
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "classroom",
+      "name": "教室"
+    }
+  ],
+  "locked_dialogue": [
+    {
+      "id": "L01",
+      "speaker": "chen_jie",
+      "text": "Hi, Mike. You look sad. What's the matter?"
+    },
+    {
+      "id": "L02",
+      "speaker": "mike",
+      "text": "It's about our school project. John wants to go to the children's centre, but I want to clean up the park."
+    },
+    {
+      "id": "L03",
+      "speaker": "chen_jie",
+      "text": "I see. So you don't agree with each other?"
+    },
+    {
+      "id": "L04",
+      "speaker": "mike",
+      "text": "That's right. And we have to finish our project by Monday. I'm so worried!"
+    },
+    {
+      "id": "L05",
+      "speaker": "chen_jie",
+      "text": "Why not do both? I can help. We can work together."
+    },
+    {
+      "id": "L06",
+      "speaker": "mike",
+      "text": "That's a good idea"
+    }
+  ],
+  "target_duration_range": {
+    "min_sec": 35,
+    "max_sec": 50
+  }
+}

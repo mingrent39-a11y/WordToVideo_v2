@@ -1,0 +1,17 @@
+{
+  "status": "failed",
+  "scene_id": "scene_001",
+  "issues": [
+    "模型调用失败：fetch failed"
+  ],
+  "action_sequence": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "failed",
+      "issues": [
+        "模型调用失败"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "time": "2026-12-12T11:38:50.371Z",
+  "model": "qwen4-max",
+  "input": {
+    "selected_options": {
+      "locations": 0
+    },
+    "manual_outline_patch": {
+      "visual_style": {
+        "style_id": "3d_animation",
+        "label": "温暖3D动画"
+      },
+      "characters": [
+        {
+          "id": "binbin",
+          "name": "Binbin",
+          "role": "学生"
+        },
+        {
+          "id": "sarah",
+          "name": "Sarah",
+          "role": "学生"
+        },
+        {
+          "id": "oliver",
+          "name": "Oliver",
+          "role": "学生"
+        }
+      ]
+    },
+    "user_text": "请给我镜头气质和时长的候选项。"
+  },
+  "called": true,
+  "raw": "{\"updates\":{},\"assistant_reply\":\"人物、教室场景和3D风格已记下。请选择整体镜头气质与目标时长。\",\"option_groups\":[{\"field\":\"camera_feel\",\"title\":\"整体镜头气质偏向哪种？\",\"options\":[{\"label\":\"平稳亲和\",\"value\":{\"label\":\"平稳亲和\",\"details\":\"以稳定、贴近人物的视角呈现同学间的交流，观感温和清晰。\"}},{\"label\":\"轻快灵动\",\"value\":{\"label\":\"轻快灵动\",\"details\":\"整体轻盈有活力，随对话自然流动，突出校园的热闹气氛。\"}},{\"label\":\"明亮舞台感\",\"value\":{\"label\":\"明亮舞台感\",\"details\":\"整体明快开阔，强调才艺展示的亮眼与自信感。\"}}]},{\"field\":\"target_duration_range\",\"title\":\"成片目标时长大约多少？\",\"options\":[{\"label\":\"约1分钟\",\"value\":{\"min_sec\":50,\"max_sec\":70}},{\"label\":\"约1分半\",\"value\":{\"min_sec\":80,\"max_sec\":100}},{\"label\":\"约2分钟\",\"value\":{\"min_sec\":110,\"max_sec\":140}}]}]}",
+  "usage": {
+    "input": 1558,
+    "output": 372
+  },
+  "stage": "collecting",
+  "ms": 4847
+}

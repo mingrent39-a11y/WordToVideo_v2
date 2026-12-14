@@ -1,0 +1,117 @@
+{
+  "session_id": "outline-v2-dc0c9146-c85d-41a0-a72d-ee086a845ee0",
+  "source_text": "Miss White: What's the matter, John? You look worried.\nJohn: It's about our project. Mike and I want to do different things.\nMiss White: I see. It's important to listen to each other.\nJohn: Yes, Miss White. I need to talk to Mike.But I'm afraid he's angry with me.\nMiss White: Look, here he comes. You can talk to him now.\nMike: John, I'm sorry. Let's do both projects!Chen Jie can work with us.\nJohn: That's great!",
+  "turn_number": 3,
+  "stage": "confirmed",
+  "schema_version": 2,
+  "draft": {
+    "title": "走廊里的和好",
+    "logline": "John 因和 Mike 对项目的想法不同而烦恼，在走廊向 Miss White 倾诉。Mike 道歉并提议两个项目都做，还说 Chen Jie 可以和他们一起做。John 表示赞同。",
+    "characters": [
+      {
+        "role": "老师",
+        "age": null,
+        "gender": "女",
+        "appearance": null,
+        "costume": null,
+        "accessories": [],
+        "visibility": "on_screen",
+        "id": "miss_white",
+        "name": "Miss White"
+      },
+      {
+        "role": "学生",
+        "age": null,
+        "gender": null,
+        "appearance": null,
+        "costume": null,
+        "accessories": [],
+        "visibility": "on_screen",
+        "id": "john",
+        "name": "John"
+      },
+      {
+        "role": "学生",
+        "age": null,
+        "gender": "男",
+        "appearance": null,
+        "costume": null,
+        "accessories": [],
+        "visibility": "on_screen",
+        "id": "mike",
+        "name": "Mike"
+      },
+      {
+        "role": null,
+        "age": null,
+        "gender": null,
+        "appearance": null,
+        "costume": null,
+        "accessories": [],
+        "visibility": "mentioned_only",
+        "id": "chen_jie",
+        "name": "Chen Jie"
+      }
+    ],
+    "relationships": [
+      {
+        "subject_id": "miss_white",
+        "relation": "teacher_of",
+        "object_id": "john"
+      },
+      {
+        "subject_id": "miss_white",
+        "relation": "teacher_of",
+        "object_id": "mike"
+      },
+      {
+        "subject_id": "john",
+        "relation": "classmate_of",
+        "object_id": "mike"
+      }
+    ],
+    "locations": [
+      {
+        "time_of_day": null,
+        "type": "corridor",
+        "requirements": [],
+        "visibility": "on_screen",
+        "id": "school_corridor",
+        "name": "学校走廊"
+      }
+    ],
+    "props": [],
+    "visual_style": {
+      "style_id": "3d_animation",
+      "label": "3d动漫风",
+      "details": null
+    },
+    "camera_feel": {
+      "label": "平稳",
+      "details": "整体镜头平稳，避免剧烈运动"
+    },
+    "pacing": null,
+    "directorial_constraints": [
+      "场景只用学校走廊",
+      "Chen Jie 只被提到，不出镜"
+    ],
+    "target_duration_range": {
+      "min_sec": 50,
+      "max_sec": 70
+    },
+    "bindings": []
+  },
+  "provenance": {
+    "title": "confirmed",
+    "logline": "user",
+    "characters": "confirmed",
+    "relationships": "confirmed",
+    "locations": "confirmed",
+    "camera_feel": "confirmed",
+    "directorial_constraints": "confirmed",
+    "target_duration_range": "confirmed",
+    "visual_style": "user"
+  },
+  "option_groups": [],
+  "assistant_reply": "大纲已定稿，已生成剧本和导演两份交付包。"
+}

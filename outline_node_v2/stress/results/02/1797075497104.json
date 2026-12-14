@@ -1,0 +1,18 @@
+{
+  "time": "2026-12-12T11:38:17.104Z",
+  "model": "qwen4-max",
+  "input": {
+    "selected_options": {
+      "locations": 0
+    },
+    "user_text": "画风我自定义为温暖3D动画，style_id 用 3d_animation。三人都是学生。请让我选择镜头气质和时长。"
+  },
+  "called": true,
+  "raw": "{\"updates\":{\"visual_style\":{\"style_id\":\"3d_animation\",\"label\":\"温暖3D动画\"},\"characters\":[{\"id\":\"binbin\",\"name\":\"Binbin\",\"role\":\"学生\"},{\"id\":\"sarah\",\"name\":\"Sarah\",\"role\":\"学生\"},{\"id\":\"oliver\",\"name\":\"Oliver\",\"role\":\"学生\"}]},\"assistant_reply\":\"温暖3D画风已记下，三人都按学生处理。镜头气质和整体时长，请挑选或直接告诉我。\",\"option_groups\":[{\"field\":\"camera_feel\",\"title\":\"希望整体镜头是什么气质？\",\"options\":[{\"label\":\"平稳温和\",\"value\":{\"label\":\"平稳温和\",\"details\":\"整体观感安定平和，贴近孩子日常交流的温度\"}},{\"label\":\"轻快活泼\",\"value\":{\"label\":\"轻快活泼\",\"details\":\"整体观感轻盈有活力，呼应校园才艺话题的兴奋感\"}},{\"label\":\"亲切贴近\",\"value\":{\"label\":\"亲切贴近\",\"details\":\"整体观感像同伴视角，突出三人之间的亲近感\"}}]},{\"field\":\"target_duration_range\",\"title\":\"成片整体时长大概多久？\",\"options\":[{\"label\":\"60–90秒\",\"value\":{\"min_sec\":60,\"max_sec\":90}},{\"label\":\"90–120秒\",\"value\":{\"min_sec\":90,\"max_sec\":120}},{\"label\":\"120–180秒\",\"value\":{\"min_sec\":120,\"max_sec\":180}}]}]}",
+  "usage": {
+    "input": 1667,
+    "output": 974
+  },
+  "error": "已有字段只能通过候选选项或手动编辑修改 characters",
+  "ms": 12844
+}

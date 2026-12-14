@@ -1,0 +1,11 @@
+{
+  "camera_feel": {
+    "label": "平稳",
+    "details": "整体镜头平稳，避免剧烈运动"
+  },
+  "pacing": null,
+  "directorial_constraints": [
+    "场景只用学校走廊",
+    "Chen Jie 只被提到，不出镜"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "3d动漫风",
+    "details": "温暖的家庭氛围"
+  },
+  "characters": [
+    {
+      "id": "grandpa",
+      "name": "Grandpa",
+      "role": "爷爷",
+      "age": null,
+      "gender": "male",
+      "appearance": null
+    },
+    {
+      "id": "john",
+      "name": "John",
+      "role": "孙子，在校学生",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    }
+  ],
+  "props": [
+    {
+      "id": "schoolbag",
+      "name": "John的书包",
+      "story_function": "John放学回家背进客厅放在沙发上，后来为了和爷爷并排练太极把它挪到沙发一角",
+      "appearance": null
+    }
+  ]
+}

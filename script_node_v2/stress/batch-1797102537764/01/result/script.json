@@ -1,0 +1,52 @@
+{
+  "logline": "Miss White 介绍来自澳大利亚的新同学 Oliver。Mike 和 Zhang Peng 询问他的外貌和运动能力，老师认为他可能擅长足球。Zhang Peng 答应帮助不会说中文的 Oliver。",
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "3d动漫风",
+    "details": "用户指定温暖3D动画，整体色调温暖亲和。"
+  },
+  "characters": [
+    {
+      "id": "miss_white",
+      "name": "Miss White",
+      "role": "老师",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    },
+    {
+      "id": "mike",
+      "name": "Mike",
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    },
+    {
+      "id": "zhang_peng",
+      "name": "Zhang Peng",
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    }
+  ],
+  "props": [
+    {
+      "id": "football",
+      "name": "足球",
+      "story_function": "Mike 课间抱来约下午训练用球，Zhang Peng 一直抱着它；听到新同学可能擅长足球后举起球发问，最后把它放到为 Oliver 留出的空课桌上，成为把 Oliver 拉进球队的凭据。",
+      "appearance": null
+    }
+  ],
+  "locations": [
+    {
+      "id": "classroom",
+      "name": "教室"
+    }
+  ],
+  "scene_001": {
+    "script": "课间的教室里，Mike 抱着足球走到 Zhang Peng 的课桌前，把球放在桌面上，和 Zhang Peng 约好下午一起去球队训练。球顺着桌面滚过去，Zhang Peng 伸手接住，抱在怀里。Miss White 走进教室，Mike 和 Zhang Peng 各自坐回座位。\n\nMiss White: Hi, class. You'll have a new classmate.He's from Australia. His name is Oliver.\n\nMike: What's he like?\n\nMiss White: He's tall and strong.\n\nZhang Peng 把怀里的足球举到胸前，让 Miss White 看清他手里抱着的是什么。\n\nZhang Peng: Is he good at football?\n\nMiss White: Yes, I think he is. He can run very fast.\n\nZhang Peng 把足球往上一抛，又稳稳接住，抱得更紧了。\n\nZhang Peng: Great! Our football team needs more players.\n\nMiss White: Oliver can't speak Chinese. Would you like to help him, Zhang Peng?\n\nZhang Peng 把足球放到自己旁边那张空课桌上，又把配套的椅子往外拉开一些。\n\nZhang Peng: Sure！\n\nMiss White 把那个位置定为 Oliver 的座位。Mike 帮着把空桌推近，让足球正好摆在两张桌子中间，等于把下午训练的一个名额留给了 Oliver。Zhang Peng 打算一下课就带 Oliver 去球场，先从中文的“加油”教起。",
+    "estimated_duration_sec": 52
+  }
+}

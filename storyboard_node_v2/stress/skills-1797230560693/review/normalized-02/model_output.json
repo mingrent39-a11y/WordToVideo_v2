@@ -1,0 +1,532 @@
+{
+  "status": "ready",
+  "issues": [],
+  "shots": [
+    {
+      "opening_camera": {
+        "location_id": "classroom",
+        "reference_view_id": "classroom-right",
+        "shot_size": "中全景",
+        "composition": {
+          "description": "画面中部取靠窗一侧的一张学生课桌，桌面横贯中下部，椅子在桌后；左侧是长柜与几何装饰画的墙面局部，右后方是窗和桌与桌之间的过道，过道在画面右侧留空。",
+          "must_include": [
+            "一张带椅的学生课桌",
+            "课桌右侧的过道",
+            "墙面几何装饰画的局部"
+          ],
+          "must_exclude": [
+            "黑板",
+            "蓝门",
+            "讲桌"
+          ],
+          "reserved_space": "桌右侧过道保留两人并肩走入并站定的空间；桌面上方留出三人头部的高度。"
+        }
+      },
+      "transition_to_next": "cut",
+      "first_frame": {
+        "content": "画面中部靠窗的一张学生课桌横贯中下部，Binbin 坐在桌后，刚把卷起的计划表压到桌面中央，右手两指间夹着记号笔。桌面右侧的过道空着，墙面几何装饰画与长柜只在左侧露出局部。",
+        "characters": [
+          {
+            "name": "binbin",
+            "position": "画面中部的课桌后，腰部以上入画，椅子在他身后，身前是整张桌面。",
+            "pose": "上身前倾，双手落在桌面中央的计划表上，左手压纸，右手食指与中指夹着记号笔，笔尖朝桌外，低头看纸。"
+          }
+        ],
+        "props": [
+          {
+            "item": "科技艺术节计划表",
+            "state": "卷成筒状横放在桌面中央，尚未展开，纸筒被双手按住。"
+          },
+          {
+            "item": "记号笔",
+            "state": "夹在 Binbin 右手指间，笔身横斜，笔尖朝桌外。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "靠窗一侧的学生课桌横贯画面中下部，椅子在桌后，右侧过道留空通到画外；左侧是长柜与几何装饰画的墙面局部。",
+        "camera_movement": "固定中全景，桌右侧过道始终留在画内；两人站定后仅作极小横移，把三人与桌面收进同一构图，最后稳住不动。",
+        "characters": [
+          {
+            "id": "binbin"
+          },
+          {
+            "id": "sarah"
+          },
+          {
+            "id": "oliver"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_001",
+            "performance_direction": "先把纸摊平、把笔放下，两个动作一气做完且不重复；两人入画后各自低头看纸，Binbin 等两人都站定再抬头、抬手指纸中央。三人视线在最后一拍同时落到纸中央，位置关系的改变在纸摊平后才发生。台词 [D01] 在两人低头看纸之后由 Binbin 说出，说时手仍指着纸面。 binbin 先松开左手，用右手把纸卷从中间向两端推开，手掌贴住纸面往桌沿方向抹平；纸平后把笔横放到纸右侧、靠近自己手边，指尖离开笔。随后从纸面抬头，右手食指指向纸中央，停住不动，等两人的视线落下来。 sarah 从右侧过道走入，走几步到课桌右端，脚步在桌旁自然放慢，身体从转向桌到低头看纸一次完成，双手在身前放松，不抢先入座。 oliver 与 Sarah 从同一侧先后入画，走她的右侧半步，在桌边停下后上身微前倾，头低下把纸面看一遍，再随着 Binbin 的手指向纸中央看。"
+          }
+        ],
+        "continuity_locks": [
+          "计划表始终留在桌面中央朝上，纸面没有离开桌面。",
+          "记号笔从 Binbin 右手指间移到纸右侧后不再被拿起。"
+        ]
+      }
+    },
+    {
+      "opening_camera": {
+        "location_id": "classroom",
+        "reference_view_id": "classroom-right",
+        "shot_size": "中近景",
+        "composition": {
+          "description": "越过 Binbin 的右肩向桌面俯看：右下方是他的右肩与右臂，桌面自右下向左中斜伸，计划表在画面下中部，纸面第一行朝向镜头；桌对面 Sarah 与 Oliver 的胸口以上占画面上部偏左，背景是长柜与几何装饰画的一角。",
+          "must_include": [
+            "摊开的计划表与第一行空白横线",
+            "Binbin 握笔的右手",
+            "桌对面 Sarah 与 Oliver 的上半身"
+          ],
+          "must_exclude": [
+            "窗外景物",
+            "蓝门",
+            "黑板"
+          ],
+          "reserved_space": "纸面第一行右侧留出足够写字的长度；画面上部留出两人头部空间。"
+        }
+      },
+      "transition_to_next": "cut",
+      "first_frame": {
+        "content": "越过 Binbin 的右肩向桌面俯看，摊开的计划表压在画面下中部，第一行空白横线朝向镜头；桌对面 Sarah 与 Oliver 的上半身占画面上部偏左，Sarah 前倾撑在桌沿，Oliver 站在她左后方低头看纸。",
+        "characters": [
+          {
+            "name": "binbin",
+            "position": "画面右下只有他的右肩与右臂入画，手伸到纸面前方。",
+            "pose": "右手握记号笔停在第一行左端上方，手腕悬空，头抬起转向 Sarah。"
+          },
+          {
+            "name": "sarah",
+            "position": "桌对面右侧，胸口以上入画，位于画面上部偏左，身后是长柜与几何装饰画的一角。",
+            "pose": "侧身向前，双手撑住桌沿，肩线朝 Binbin，正视他，下巴略扬。"
+          },
+          {
+            "name": "oliver",
+            "position": "站在 Sarah 左后方，胸口以上入画，比她的头顶高出半个头。",
+            "pose": "侧身站立，头低向纸面，视线落在第一行，双臂垂在身侧。"
+          }
+        ],
+        "props": [
+          {
+            "item": "科技艺术节计划表",
+            "state": "在桌面中央摊开，第一行空白横线朝向镜头，下面几行同样空着。"
+          },
+          {
+            "item": "记号笔",
+            "state": "在 Binbin 右手，笔尖悬在第一行左端上方，笔身斜向画面右下。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "越 Binbin 右肩俯看桌面，他的右肩右臂在画面右下，计划表在画面下中部、第一行横线朝向镜头，Sarah 与 Oliver 的上半身在画面上部偏左。",
+        "camera_movement": "固定中近景，机位不动，焦点从 Sarah 的脸随握笔的手移到第一行左端，并跟住笔尖向右，保证第一行写字全程完整可读。",
+        "characters": [
+          {
+            "id": "binbin"
+          },
+          {
+            "id": "sarah"
+          },
+          {
+            "id": "oliver"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_002",
+            "performance_direction": "节奏按三轮走：Sarah 抬眼提问 [D02]、Binbin 回答 [D03]、然后才低头落笔写字。写字占本镜后半段，笔尖一路向右不停顿不重写；Oliver 的侧头跟随发生在笔已经动起来之后，不抢在提问之前。 binbin 回答 [D03] 时头仍朝 Sarah，说完话才把目光落回纸面；笔尖从悬空降到第一行左端，落笔后手腕沿行向右移，连笔不停顿，写到最后收笔停在行尾，身体不后仰。 sarah 提问 [D02] 前先把视线从纸面抬到 Binbin 脸上，问句尾音落下后保持看他，不再追着笔走。 oliver 在 Binbin 落笔后侧头，头随笔尖从左往右缓慢转过去，视线停在行尾，不点头不插话。"
+          }
+        ],
+        "continuity_locks": [
+          "笔始终在 Binbin 右手，笔尖从第一行左端走到右端，不离开第一行。",
+          "纸面第一行以下保持空白。"
+        ]
+      }
+    },
+    {
+      "opening_camera": {
+        "location_id": "classroom",
+        "reference_view_id": "classroom-left",
+        "shot_size": "中景",
+        "composition": {
+          "description": "机位移到课桌短边一侧，桌面从画面下方横贯中部，纸面斜对镜头、第一行可读；Binbin 在画面左侧桌边，Oliver 在画面右侧桌边，Sarah 坐在画面右前偏外的椅子上，背景是整排窗户和斜进来的窗光。",
+          "must_include": [
+            "桌面中部的计划表与第一行",
+            "Binbin 与 Oliver 的手臂和手部",
+            "Sarah 的侧身与椅子"
+          ],
+          "must_exclude": [
+            "黑板",
+            "蓝门",
+            "讲桌"
+          ],
+          "reserved_space": "画面中部桌面留出两人交递记号笔的高度与空间；纸面前方留出 Oliver 俯身写字的空档。"
+        }
+      },
+      "transition_to_next": "cut",
+      "first_frame": {
+        "content": "机位在课桌短边一侧，纸面斜对镜头，第一行“make a robot”可读；Binbin 在画面左侧桌边，Oliver 在画面右侧俯身，Sarah 坐在画面右前的椅子上侧身向桌，背景是整排窗户与斜入的窗光。",
+        "characters": [
+          {
+            "name": "binbin",
+            "position": "画面左侧的课桌边，腰以上入画，纸在他右手边的桌面上。",
+            "pose": "坐姿，右手握记号笔停在第一行行尾，手腕贴桌，头转向 Oliver 抬起。"
+          },
+          {
+            "name": "oliver",
+            "position": "画面右侧桌边，上半身入画，身体越过桌沿向纸面倾。",
+            "pose": "上身前倾，右臂抬起伸向第一行上方，食指指向行尾的字，低头看纸。"
+          },
+          {
+            "name": "sarah",
+            "position": "画面右前偏外，坐在椅子上，侧身对桌，膝以上入画，椅背在她身后。",
+            "pose": "侧身向桌，双手搭在桌沿外侧，头微低，视线落在纸面上。"
+          }
+        ],
+        "props": [
+          {
+            "item": "科技艺术节计划表",
+            "state": "摊在桌面中部，第一行写着“make a robot”，下面几行空白。"
+          },
+          {
+            "item": "记号笔",
+            "state": "在 Binbin 右手，笔尖落在第一行行尾。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "机位在课桌短边一侧，桌面横贯画面中部，纸面斜对镜头；Binbin 在画面左侧桌边，Oliver 在画面右侧桌边，Sarah 坐在画面右前偏外的椅子上，背景是整排窗户。",
+        "camera_movement": "固定中景，交递时把两只手同时框在桌面中部；结尾随 Binbin 转头向右小幅摇，落幅停在三人侧脸，不推近。",
+        "characters": [
+          {
+            "id": "binbin"
+          },
+          {
+            "id": "oliver"
+          },
+          {
+            "id": "sarah"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_003",
+            "performance_direction": "先由 Oliver 指纸说 [D04]，再交接笔——递出者托底、接收者握稳才松开，两只手在桌面上方同时可见；Oliver 写完名字直起身，最后一拍才轮到 Binbin 转向 Sarah 说 [D05]。次序不可颠倒，问句不在写字过程中插入。 binbin 听完 [D04] 后把笔横过来、笔身朝向 Oliver，手托住笔的下侧，感到对方握稳才松手；随后上身转向画面右前的 Sarah，问 [D05] 时双手离开桌面。 oliver 说 [D04] 两句时食指保持指向第一行行尾，不收回；说完把右臂放平伸到桌面中部张开手掌等笔，握稳后落笔在自己名字的位置，写完直起身，笔仍握在手里。 sarah 全程安静看着纸面，只在笔递过去时视线跟着移动；听到 [D05] 才坐直、转向 Binbin，双手从桌沿收到膝上。"
+          }
+        ],
+        "continuity_locks": [
+          "笔从 Binbin 右手交到 Oliver 右手，中间不落到桌面。",
+          "第一行文字写完名字后不再添加其他内容。"
+        ]
+      }
+    },
+    {
+      "opening_camera": {
+        "location_id": "classroom",
+        "reference_view_id": "classroom-left",
+        "shot_size": "中近景",
+        "composition": {
+          "description": "机位压到桌面高度、从 Sarah 右前方侧拍：画面左侧是 Sarah 的侧脸到胸口，纸面贴着画面下缘、占下部三分之一，Oliver 的手臂从画面右侧伸入桌面推纸，背景是虚化的长柜与地面窗格光斑。",
+          "must_include": [
+            "Sarah 的侧脸与上半身",
+            "纸面下面那一行空白",
+            "Oliver 推纸的手臂"
+          ],
+          "must_exclude": [
+            "整块黑板",
+            "窗户上缘"
+          ],
+          "reserved_space": "画面下缘留出纸被推到 Sarah 面前后的完整纸面空间；Sarah 与桌沿之间留出手回缩的距离。"
+        }
+      },
+      "transition_to_next": "cut",
+      "first_frame": {
+        "content": "机位压到桌面高度、从 Sarah 右前方侧拍：画面左侧是她从侧脸到胸口的轮廓，计划表贴着画面下缘占下部三分之一，第一行有字、下一行空着；Oliver 的手臂从画面右侧伸入桌面。",
+        "characters": [
+          {
+            "name": "sarah",
+            "position": "画面左侧，坐在椅子上侧身向桌，侧脸到胸口入画，背后是虚化的长柜与地面窗格光斑。",
+            "pose": "下巴略抬，视线落在 Oliver 手里的笔上，双肩朝向桌面，上半身略前倾。"
+          },
+          {
+            "name": "oliver",
+            "position": "画面右侧只有他伸出的右臂入画，肘部到手部横过桌面。",
+            "pose": "右臂前伸，手腕略向下压，把记号笔递向 Sarah 一侧。"
+          },
+          {
+            "name": "binbin",
+            "position": "画面右后方的桌对面，肩以上入画，被 Oliver 的手臂挡住大半。",
+            "pose": "双手撑在桌边，头转向 Sarah。"
+          }
+        ],
+        "props": [
+          {
+            "item": "科技艺术节计划表",
+            "state": "第一行有字，下面一行空白，纸停在桌中央偏 Oliver 一侧，纸面朝上。"
+          },
+          {
+            "item": "记号笔",
+            "state": "横在 Oliver 伸出的右手里，笔尖朝 Sarah。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "机位压到桌面高度，从 Sarah 右前方侧拍：她的侧脸到胸口在画面左侧，计划表贴着画面下缘占下部三分之一，Oliver 的手臂自画面右侧伸入桌面。",
+        "camera_movement": "固定中近景，纸面靠画面下缘；推纸时焦点由 Oliver 的手带到下面那一行空白，全程保留 Sarah 摇头的完整幅度，不切镜不推近。",
+        "characters": [
+          {
+            "id": "sarah"
+          },
+          {
+            "id": "oliver"
+          },
+          {
+            "id": "binbin"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_004",
+            "performance_direction": "拒绝先于劝说：Sarah 的两次摇头和收手要完整做完，说 [D06] 之后 Oliver 才收臂换手推纸；纸停稳露出空白行，Oliver 才抬眼问 [D07]。结尾 Sarah 低头看空白行、双手留在膝上，没有伸手接笔。 sarah 看着递来的笔摇头两次，幅度小而清楚，同时双手往回收，贴到膝上不伸向笔；摇完头才说 [D06]，说完视线落到被推过来的纸上。 oliver 在 Sarah 摇头后把伸出的右臂收回，换成左手按住纸的上缘，沿桌面把纸朝 Sarah 方向推，推到近她一侧桌沿时手停住搭在纸边，上身略前倾问 [D07]。 binbin 双手撑桌不动，视线先在 Sarah 脸上，纸推过去后才移到纸面，不发问也不插话。"
+          }
+        ],
+        "continuity_locks": [
+          "记号笔始终在 Oliver 手里，从未到 Sarah 手中。",
+          "纸的移动方向是朝 Sarah 一侧，不离开桌面。"
+        ]
+      }
+    },
+    {
+      "opening_camera": {
+        "location_id": "classroom",
+        "reference_view_id": "classroom-front",
+        "shot_size": "全景",
+        "composition": {
+          "description": "画面左下取围坐着三人的课桌与旁边那张椅子，桌面上的计划表清晰可见；从桌右侧到画面右缘是一段空旷的木地板过道，一直通到后排课桌；背景是黑板的右端与书架下沿。",
+          "must_include": [
+            "课桌与旁边的椅子",
+            "桌右侧的空地",
+            "黑板下沿"
+          ],
+          "must_exclude": [
+            "窗",
+            "蓝门"
+          ],
+          "reserved_space": "桌右侧过道保留她能站开、并跳完一整段的空间；画面上部留出站直后的头部高度，画面下部保留完整脚部落点。"
+        }
+      },
+      "transition_to_next": "cut",
+      "first_frame": {
+        "content": "画面左下是围坐着三人的课桌与旁边空着的椅子，桌上计划表清晰可见；从桌右侧到画面右缘是一段空旷木地板过道，直通后排课桌，背景是黑板的右端与书架下沿。",
+        "characters": [
+          {
+            "name": "sarah",
+            "position": "画面左下，坐在课桌右侧的椅子上，全身入画，椅子朝桌，右侧是过道的空地。",
+            "pose": "端坐，双手叠放在膝上，头低着看桌面，眉头微皱。"
+          },
+          {
+            "name": "binbin",
+            "position": "画面左侧的课桌后，膝以上入画，被桌沿遮住下半身。",
+            "pose": "身体略侧，一只手按在纸边，头转向 Sarah。"
+          },
+          {
+            "name": "oliver",
+            "position": "画面中部、课桌右侧站定，全身入画，站在 Sarah 与过道之间。",
+            "pose": "站立，右手握记号笔垂在身前，身体朝 Sarah 一侧，低头看她。"
+          }
+        ],
+        "props": [
+          {
+            "item": "科技艺术节计划表",
+            "state": "摊在桌面，第一行有字，下面一行空白。"
+          },
+          {
+            "item": "记号笔",
+            "state": "在 Oliver 右手，笔尖朝下。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "画面左下是课桌与旁边的椅子，桌右侧到画面右缘是一段空旷木地板过道直通后排课桌，背景是黑板右端与书架下沿。",
+        "camera_movement": "固定全景，机位退到容得下整段舞蹈的距离，不作推镜；她起身时取景轻微上抬，起跳和收势时脚部始终在画内。",
+        "characters": [
+          {
+            "id": "sarah"
+          },
+          {
+            "id": "binbin"
+          },
+          {
+            "id": "oliver"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_005",
+            "performance_direction": "起身、推椅、走到空地、说 [D08]、跳舞、收势，按这个顺序单向推进，不回头也不重复起跳。椅子在后半段整段留在她身后，三人视线在舞蹈结束后都落在她身上。 sarah 先坐着停一拍，双手撑膝起身，同时把椅子向后推开不撞到旁人；跨两步到桌右侧空地，站定后说 [D08]，说完才起跳。舞蹈在原地完成一小段，动作收住时双脚并拢、双手自然垂在身侧，胸口起伏。 binbin 一只手始终按在纸边，头和上身随她起身转向右侧，视线跟住她直到她站定，不站起来。 oliver 身体从朝桌转到朝她，握笔的手收到胸前停住，视线跟着她的移动走。"
+          }
+        ],
+        "continuity_locks": [
+          "纸上文字在两行之间保持不变，无人再动笔。",
+          "记号笔始终在 Oliver 右手，不随舞蹈移动。"
+        ]
+      }
+    },
+    {
+      "opening_camera": {
+        "location_id": "classroom",
+        "reference_view_id": "classroom-right",
+        "shot_size": "中近景",
+        "composition": {
+          "description": "从 Sarah 右后方越肩向下看桌面：画面下缘是她的肩与手臂，计划表在画面中下部、空白行朝向镜头；桌对面 Binbin 与 Oliver 的上半身在画面上部偏左，背景是长柜和几何装饰画的下半截。",
+          "must_include": [
+            "纸面空着的下一行",
+            "Binbin 与 Oliver 鼓掌的双手",
+            "Sarah 接笔的手"
+          ],
+          "must_exclude": [
+            "窗外景物",
+            "蓝门",
+            "黑板"
+          ],
+          "reserved_space": "纸面空白行两侧留出写“dance”和签名的长度；画面下部留出 Sarah 俯身时手臂进入的空间。"
+        }
+      },
+      "transition_to_next": "cut",
+      "first_frame": {
+        "content": "从 Sarah 右后方越肩向下看桌面：画面下缘是她的肩与手臂，计划表在中下部、空白行朝向镜头；桌对面 Binbin 与 Oliver 的上半身在画面上部偏左，两人双手刚刚抬起。",
+        "characters": [
+          {
+            "name": "sarah",
+            "position": "画面下缘，站在桌右侧，背部与右肩朝向镜头，侧脸轮廓可见，纸在她身前。",
+            "pose": "侧身向桌，双手垂在身前、尚未抬起，头抬起看两位同伴。"
+          },
+          {
+            "name": "binbin",
+            "position": "桌对面偏左，胸口以上入画，位于画面上部。",
+            "pose": "坐姿，双手抬到胸前两侧，掌心相对，抬眼看向 Sarah。"
+          },
+          {
+            "name": "oliver",
+            "position": "站在桌对面偏右，胸口以上入画，比 Binbin 略高。",
+            "pose": "右手握着记号笔举在胸前，手臂微屈，视线朝 Sarah 的方向。"
+          }
+        ],
+        "props": [
+          {
+            "item": "科技艺术节计划表",
+            "state": "第一行有字，下面一行空白，纸停在桌中央，空白行朝向镜头。"
+          },
+          {
+            "item": "记号笔",
+            "state": "在 Oliver 右手，笔身斜指纸面。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "越 Sarah 右后方看桌面，她的肩与手臂在画面下缘，计划表在画面中下部、空白行朝向镜头，Binbin 与 Oliver 的上半身在画面上部偏左。",
+        "camera_movement": "固定中近景，鼓掌时构图保住两人上半身；她落笔时取景轻微下压，把空白行移到画面中央，机位本身不横移。",
+        "characters": [
+          {
+            "id": "sarah"
+          },
+          {
+            "id": "binbin"
+          },
+          {
+            "id": "oliver"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_006",
+            "performance_direction": "鼓掌并说完 [D09]、[D10] 之后才递笔；这次接笔与上一镜的摇头形成对照，接的动作要明确——伸手、握住、笔离手。写字占后段，一行写满后停在末尾抬眼，情绪落在抬眼这一拍上。 sarah 在 [D10] 之后才伸手接笔，握稳后俯身向桌，笔尖落到空白行左端向右写“dance”，接着在行内空一格写自己的名字，写完笔尖停在名字末尾并抬眼看向两位同伴，不直起身。 binbin 双手抬到胸前拍几下即止，拍手时视线始终朝 Sarah；她接笔俯身后，双手放下、身体前倾看纸。 oliver 边鼓掌边连说 [D09] 和 [D10]，两句之间不停手；说完停手，把笔递到 Sarah 面前，等她握稳才松开，随后双手离开桌面低头看她写。"
+          }
+        ],
+        "continuity_locks": [
+          "笔从 Oliver 右手交到 Sarah 手里一次完成，中途不放下。",
+          "新写的字落在第一行下面那一行，两行各占一行不串行。"
+        ]
+      }
+    },
+    {
+      "opening_camera": {
+        "location_id": "classroom",
+        "reference_view_id": "classroom-right",
+        "shot_size": "中全景",
+        "composition": {
+          "description": "画面中部是长柜与墙上的四幅几何装饰画，柜面与画之间留出一条空白墙面作为贴纸位置；画左可见蓝门边缘，画右是窗光与课桌一角，地面有窗格光斑。",
+          "must_include": [
+            "空白墙面上的贴纸位置",
+            "四幅几何装饰画",
+            "长柜与地面窗格光斑"
+          ],
+          "must_exclude": [
+            "黑板",
+            "讲桌"
+          ],
+          "reserved_space": "空白墙面留出一张计划表的完整尺寸；墙面两侧留出两人并肩站立的宽度，画面上部留出抬头的高度。"
+        }
+      },
+      "transition_to_next": "scene_end",
+      "first_frame": {
+        "content": "画面中部是长柜与墙上的四幅几何装饰画，柜面与画之间留出一条空白墙面作为贴纸位置；Binbin 站在墙前把计划表上缘抵住墙面，Sarah 在左、Oliver 在右，地面有窗格光斑。",
+        "characters": [
+          {
+            "name": "binbin",
+            "position": "画面中部墙前，腰以上入画，双手举纸，位置正对空白墙面的下缘。",
+            "pose": "正面朝墙，双臂前伸，双手分别捏住纸的上缘两角，纸面朝向自己一侧略倾，头微抬。"
+          },
+          {
+            "name": "sarah",
+            "position": "Binbin 左侧稍后半步，全身入画，与墙面平行站立。",
+            "pose": "转身面向墙，身体偏向 Binbin 一侧，双手垂在身侧，头略抬看纸。"
+          },
+          {
+            "name": "oliver",
+            "position": "Binbin 右侧半步，腰以上入画，与墙保持一臂距离。",
+            "pose": "面朝墙站立，头抬起看空白墙面，双手垂在身前。"
+          }
+        ],
+        "props": [
+          {
+            "item": "科技艺术节计划表",
+            "state": "在 Binbin 双手里竖着举起，两行字朝外，上缘抵在墙面空白处，纸角微卷。"
+          },
+          {
+            "item": "记号笔",
+            "state": "横放在墙边长柜的柜面上，笔尖朝画左。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "长柜与墙上四幅几何装饰画在画面中部，柜面与画之间留出一条空白墙面，画左可见蓝门边缘，画右是窗光与课桌一角，地面有窗格光斑。",
+        "camera_movement": "固定中全景，墙面保持平正不倾斜；他抹平时不作推镜，落幅停在三人和墙上的纸完整同框。",
+        "characters": [
+          {
+            "id": "binbin"
+          },
+          {
+            "id": "sarah"
+          },
+          {
+            "id": "oliver"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_007",
+            "performance_direction": "Sarah 说完 [D11] 之后 Binbin 才把纸按上墙，抹平的动作从中间到四角走一遍不重复；他退开半步后两人才分别走到左右两侧站定。最后一拍三人静止抬头，视线同落在纸上。 binbin 在 [D11] 说完后把纸按到空白墙面，先用掌根压住上缘，再用手掌从中间向四角抹平，抹完退开半步，双手离开纸面，抬头看纸。 sarah 说完 [D11] 后向他左侧走到与他肩与肩相齐的位置站定，抬头看墙上的纸，双手垂在身侧不再靠近纸面。 oliver 从右侧走到他右边半步站定，双手垂下，抬头随两人的视线看纸，不伸手帮忙。"
+          }
+        ],
+        "continuity_locks": [
+          "计划表整镜留在墙面空白处，四角服帖，两行字朝外。",
+          "记号笔始终横放在长柜柜面，无人拿起。"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "logline": "Miss White 询问同学们的周末活动。Zhang Peng 分享踢足球和下棋的经历，Sarah 说自己为家人做午饭，Chen Jie 说自己写作业、上琵琶课。老师祝大家周末愉快。",
+  "characters": [
+    {
+      "id": "miss_white",
+      "name": "Miss White",
+      "role": "英语老师",
+      "relationships": [
+        {
+          "target_id": "zhang_peng",
+          "relation": "学生"
+        },
+        {
+          "target_id": "sarah",
+          "relation": "学生"
+        },
+        {
+          "target_id": "chen_jie",
+          "relation": "学生"
+        }
+      ]
+    },
+    {
+      "id": "zhang_peng",
+      "name": "Zhang Peng",
+      "role": "学生",
+      "relationships": [
+        {
+          "target_id": "miss_white",
+          "relation": "老师"
+        }
+      ]
+    },
+    {
+      "id": "sarah",
+      "name": "Sarah",
+      "role": "学生",
+      "relationships": [
+        {
+          "target_id": "miss_white",
+          "relation": "老师"
+        }
+      ]
+    },
+    {
+      "id": "chen_jie",
+      "name": "Chen Jie",
+      "role": "学生",
+      "relationships": [
+        {
+          "target_id": "miss_white",
+          "relation": "老师"
+        }
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "classroom",
+      "name": "教室"
+    }
+  ],
+  "locked_dialogue": [
+    {
+      "id": "L01",
+      "speaker": "miss_white",
+      "text": "What do you usually do at the weekend,children?"
+    },
+    {
+      "id": "L02",
+      "speaker": "zhang_peng",
+      "text": "I often play football. Sometimes I play Chinese chess with my father."
+    },
+    {
+      "id": "L03",
+      "speaker": "miss_white",
+      "text": "That's nice."
+    },
+    {
+      "id": "L04",
+      "speaker": "sarah",
+      "text": "My mother works at the weekend, so I often cook lunch for my family."
+    },
+    {
+      "id": "L05",
+      "speaker": "miss_white",
+      "text": "Good girl! Does your mother work on Saturdays and Sundays?"
+    },
+    {
+      "id": "L06",
+      "speaker": "sarah",
+      "text": "Yes, she does."
+    },
+    {
+      "id": "L07",
+      "speaker": "chen_jie",
+      "text": "I do my homework on Saturdays. And I usually have pipa lessons on Sundays."
+    },
+    {
+      "id": "L08",
+      "speaker": "miss_white",
+      "text": "Great! Have a nice weekend, everyone!"
+    }
+  ],
+  "target_duration_range": {
+    "min_sec": 45,
+    "max_sec": 65
+  }
+}

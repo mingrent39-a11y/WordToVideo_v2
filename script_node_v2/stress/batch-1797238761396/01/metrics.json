@@ -1,0 +1,7 @@
+{
+  "id": "01",
+  "model": "gpt-6-3-astra",
+  "start": 0,
+  "error": "fetch failed ENOTFOUND",
+  "ms": 51
+}

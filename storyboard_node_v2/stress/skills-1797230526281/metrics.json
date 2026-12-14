@@ -1,0 +1,107 @@
+[
+  {
+    "label": "01-scene_001",
+    "official": false,
+    "model": "claude-fable-5-2",
+    "attempts": [
+      {
+        "stage": 0,
+        "start": 1797230526371,
+        "ms": 68
+      }
+    ],
+    "start": 1797230526283,
+    "error": "fetch failed ENOTFOUND",
+    "ms": 156
+  },
+  {
+    "label": "02-scene_001",
+    "official": false,
+    "model": "claude-fable-5-2",
+    "attempts": [
+      {
+        "stage": 0,
+        "start": 1797230526299,
+        "ms": 138
+      }
+    ],
+    "start": 1797230526284,
+    "error": "fetch failed ENOTFOUND",
+    "ms": 153
+  },
+  {
+    "label": "03-scene_001",
+    "official": false,
+    "model": "claude-fable-5-2",
+    "attempts": [
+      {
+        "stage": 0,
+        "start": 1797230526402,
+        "ms": 38
+      }
+    ],
+    "start": 1797230526284,
+    "error": "fetch failed ENOTFOUND",
+    "ms": 156
+  },
+  {
+    "label": "03-scene_002",
+    "official": false,
+    "model": "claude-fable-5-2",
+    "attempts": [
+      {
+        "stage": 0,
+        "start": 1797230526459,
+        "ms": 53
+      }
+    ],
+    "start": 1797230526438,
+    "error": "fetch failed ENOTFOUND",
+    "ms": 74
+  },
+  {
+    "label": "04-scene_001",
+    "official": true,
+    "model": "claude-fable-5-2",
+    "attempts": [
+      {
+        "stage": 0,
+        "start": 1797230526487,
+        "ms": 26
+      }
+    ],
+    "start": 1797230526440,
+    "error": "fetch failed ENOTFOUND",
+    "ms": 73
+  },
+  {
+    "label": "05-scene_001",
+    "official": true,
+    "model": "claude-fable-5-2",
+    "attempts": [
+      {
+        "stage": 0,
+        "start": 1797230526517,
+        "ms": 32
+      }
+    ],
+    "start": 1797230526441,
+    "error": "fetch failed ENOTFOUND",
+    "ms": 109
+  },
+  {
+    "label": "06-scene_001",
+    "official": true,
+    "model": "claude-fable-5-2",
+    "attempts": [
+      {
+        "stage": 0,
+        "start": 1797230526551,
+        "ms": 30
+      }
+    ],
+    "start": 1797230526513,
+    "error": "fetch failed ENOTFOUND",
+    "ms": 69
+  }
+]

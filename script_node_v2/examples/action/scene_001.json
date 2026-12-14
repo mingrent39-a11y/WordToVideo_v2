@@ -1,0 +1,7 @@
+{
+  "logline": "Mike 询问 John 遇到了什么问题，John 表示自己正为学校项目担忧。",
+  "scene_001": {
+    "script": "John 在教室里又划掉了一个项目方案。Mike 见他收起记录本，便过来询问。\n\nMike: What's the matter?\n\nJohn: I'm worried about our school project.\n\nMike: Can I help?\n\nJohn 重新打开项目记录本，把没写完的计划拿给 Mike 看。两人一起补上了第一步。",
+    "estimated_duration_sec": 22
+  }
+}

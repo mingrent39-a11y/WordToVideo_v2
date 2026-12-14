@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "script",
+  "type": "object",
+  "properties": {
+    "logline": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150,
+      "pattern": "\\S"
+    },
+    "visual_style": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "style_id": {
+          "type": "string",
+          "enum": [
+            "3d_animation",
+            "watercolor_picture_book",
+            "flat_vector",
+            "minimal_soft"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "\\S"
+        },
+        "details": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "style_id",
+        "label",
+        "details"
+      ]
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "pattern": "\\S"
+          },
+          "role": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 40,
+            "pattern": "\\S"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "age": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "gender": {
+            "type": "string",
+            "enum": [
+              "male",
+              "female"
+            ]
+          },
+          "appearance": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "name",
+          "role",
+          "id",
+          "age",
+          "gender",
+          "appearance"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "pattern": "\\S"
+          },
+          "story_function": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "appearance": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "story_function",
+          "appearance"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "locations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "scene_001": {
+      "type": "object",
+      "properties": {
+        "script": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "estimated_duration_sec": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "script",
+        "estimated_duration_sec"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "logline",
+    "visual_style",
+    "characters",
+    "props",
+    "locations",
+    "scene_001"
+  ],
+  "additionalProperties": false,
+  "patternProperties": {
+    "^scene_(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$": {
+      "type": "object",
+      "properties": {
+        "script": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "estimated_duration_sec": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "script",
+        "estimated_duration_sec"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

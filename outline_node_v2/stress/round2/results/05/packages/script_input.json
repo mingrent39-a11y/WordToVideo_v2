@@ -1,0 +1,131 @@
+{
+  "logline": "爷爷和孙子约翰在客厅聊学校里的一天。约翰最喜欢星期三，有语文、数学、音乐和体育，他喜欢数学老师也爱唱歌；爷爷偏爱星期二和星期五，因为那两天有太极拳课。",
+  "characters": [
+    {
+      "role": "爷爷",
+      "age": null,
+      "gender": "male",
+      "appearance": null,
+      "costume": null,
+      "accessories": [],
+      "visibility": "on_screen",
+      "id": "grandpa",
+      "name": "Grandpa"
+    },
+    {
+      "role": "孙子，在校学生",
+      "age": null,
+      "gender": null,
+      "appearance": null,
+      "costume": null,
+      "accessories": [],
+      "visibility": "on_screen",
+      "id": "john",
+      "name": "John"
+    }
+  ],
+  "relationships": [
+    {
+      "subject_id": "grandpa",
+      "relation": "grandparent_of",
+      "object_id": "john"
+    }
+  ],
+  "locations": [
+    {
+      "time_of_day": null,
+      "type": "living_room",
+      "requirements": [],
+      "visibility": "on_screen",
+      "id": "living_room",
+      "name": "客厅"
+    },
+    {
+      "time_of_day": null,
+      "type": null,
+      "requirements": [],
+      "visibility": "mentioned_only",
+      "id": "school",
+      "name": "学校"
+    },
+    {
+      "time_of_day": null,
+      "type": null,
+      "requirements": [],
+      "visibility": "mentioned_only",
+      "id": "taiji_class",
+      "name": "太极拳课堂"
+    }
+  ],
+  "props": [],
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "3d动漫风",
+    "details": "温暖的家庭氛围"
+  },
+  "locked_dialogue": [
+    {
+      "id": "L01",
+      "speaker": "grandpa",
+      "text": "What's your favourite day at school, John?"
+    },
+    {
+      "id": "L02",
+      "speaker": "john",
+      "text": "Wednesday."
+    },
+    {
+      "id": "L03",
+      "speaker": "grandpa",
+      "text": "What do you have on Wednesdays?"
+    },
+    {
+      "id": "L04",
+      "speaker": "john",
+      "text": "I have Chinese, maths, music and PE."
+    },
+    {
+      "id": "L05",
+      "speaker": "grandpa",
+      "text": "Maths is not easy."
+    },
+    {
+      "id": "L06",
+      "speaker": "john",
+      "text": "No, but I really Like my maths teacher!"
+    },
+    {
+      "id": "L07",
+      "speaker": "grandpa",
+      "text": "That's good. Is music your favourite subject?"
+    },
+    {
+      "id": "L08",
+      "speaker": "john",
+      "text": "Yes. I really like singing. And I like PE too."
+    },
+    {
+      "id": "L09",
+      "speaker": "grandpa",
+      "text": "Great! Wednesday is your favourite day.But I like Tuesdays and Fridays."
+    },
+    {
+      "id": "L10",
+      "speaker": "john",
+      "text": "Why, Grandpa?"
+    },
+    {
+      "id": "L11",
+      "speaker": "grandpa",
+      "text": "Because I have my taijiquan class！"
+    }
+  ],
+  "target_duration_range": {
+    "min_sec": 60,
+    "max_sec": 90
+  },
+  "directorial_constraints": [
+    "全程只在客厅，不切换到学校或太极课堂",
+    "学校与太极拳课堂仅提及，不出镜"
+  ]
+}

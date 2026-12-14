@@ -1,0 +1,290 @@
+{
+  "scene_001_shot_001": {
+    "scene_layout": "Zhang Peng 坐在课桌后，足球队名单在面前桌面摊开，纸面朝上；课桌右侧是一条纵向过道，一直通到画面右后方，右后方背景露出长柜与几何装饰画的下半部分。",
+    "camera_movement": "固定中景，机位略高于桌面并保持不动，让指尖和名单末尾两个空行始终清楚；右侧过道完整留在画内，容纳 Mike 从后方走入并俯身。",
+    "characters": [
+      {
+        "id": "zhang_peng",
+        "appearance": "测试占位 zhang_peng"
+      },
+      {
+        "id": "mike",
+        "appearance": "测试占位 mike"
+      }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_001",
+        "performance_direction": "右手食指从第一行名字开始逐行向下移动，视线跟着指尖，每停一行略作一顿，节奏均匀；左手掌根始终压住纸张左缘。指尖移到末尾空行旁后停住不动。约两秒后，Mike 的脚步声从画右后方出现，他从过道走到 Zhang Peng 右肩后方收住脚步，上身向桌面弯下，目光先落在纸面，再移到末尾空行上，随后停在原来预备的位置，不再继续靠近。",
+        "start_sec": 0,
+        "end_sec": 6,
+        "action": "教室里，Zhang Peng 低头数着足球队名单上的名字，名单末尾还空着两个位置。Mike 走过来，凑到 Zhang Peng 身边和他一起看这份名单。",
+        "dialogues": []
+      }
+    ],
+    "continuity_locks": [
+      "左手始终压在名单左缘，纸张留在桌面原位，不被拖动或折起。",
+      "右手食指依次经过每一行名字，最终停在末尾空行旁，不跳过行也不回退。"
+    ],
+    "duration_sec": 6
+  },
+  "scene_001_shot_002": {
+    "scene_layout": "画面左侧是黑板下缘和整扇朝室内开的蓝门，门前有一块空地；中景是成排课桌侧面，Zhang Peng 的课桌在他右后方的 Mike 身旁，位于画面中右；右侧背景是长柜与几何装饰画的下半部分。",
+    "camera_movement": "固定中全景，机位与高度不变，把门上沿和三人头顶收在同一画面里；Miss White 站定后三人同框，蓝门始终可辨。",
+    "characters": [
+      {
+        "id": "zhang_peng",
+        "appearance": "测试占位 zhang_peng"
+      },
+      {
+        "id": "mike",
+        "appearance": "测试占位 mike"
+      },
+      {
+        "id": "miss_white",
+        "appearance": "测试占位 miss_white"
+      }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_002",
+        "performance_direction": "蓝门先被从画外推开，向内转动，Miss White 迈过门槛，走到门内侧的空地上停住，转身面向课桌方向，抬起右手在身前轻轻一按示意安静。Zhang Peng 的食指在纸面停住，脖子先抬起，视线从名单移到她身上；Mike 直起上身，转向画面左。确认两人都看过来后，Miss White 放下手开口说 [D01]。",
+        "start_sec": 0,
+        "end_sec": 11,
+        "action": "Miss White 走进教室，抬手示意 Zhang Peng 和 Mike 先听她说一件事，两人抬头看向她。Miss White 对全班宣布[D01]。",
+        "dialogues": [
+          {
+            "id": "D01",
+            "speaker": "Miss White",
+            "line": "Hi, class. You'll have a new classmate.He's from Australia. His name is Oliver."
+          }
+        ]
+      }
+    ],
+    "continuity_locks": [
+      "Miss White 全程停在蓝门内侧的空地上，不越过课桌，也不进入画面右侧区域。",
+      "名单始终留在 Zhang Peng 桌前桌面，纸面朝上。"
+    ],
+    "duration_sec": 11
+  },
+  "scene_001_shot_003": {
+    "scene_layout": "机位在 Mike 身后，画面右前景是他的肩与后脑，画面中部偏左是 Miss White，背景只剩黑板下缘一线和书架一角，名单的一角在右下方桌面露出。",
+    "camera_movement": "固定中近景，保持过肩透视不变；Miss White 的面部留在画面中部偏左，说话与思考都在同一构图内完成。",
+    "characters": [
+      {
+        "id": "mike",
+        "appearance": "测试占位 mike"
+      },
+      {
+        "id": "miss_white",
+        "appearance": "测试占位 miss_white"
+      }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_003",
+        "performance_direction": "Mike 的肩膀先向前探出一点，头随之抬高，开口问 [D02]，说完保持抬头。Miss White 的目光先离开他的脸向上偏一下，眼睛略眯，像是心里在找答案，停顿一拍后视线落回 Mike 脸上，下巴轻点，回答 [D03]，答完仍看着他，没有转开。",
+        "start_sec": 0,
+        "end_sec": 4,
+        "action": "Mike 好奇地追问[D02]。Miss White 想了想，回答[D03]。",
+        "dialogues": [
+          {
+            "id": "D02",
+            "speaker": "Mike",
+            "line": "What's he like?"
+          },
+          {
+            "id": "D03",
+            "speaker": "Miss White",
+            "line": "He's tall and strong."
+          }
+        ]
+      }
+    ],
+    "continuity_locks": [
+      "Mike 始终背对镜头，只以肩背与后脑出画，不露出正脸。",
+      "Miss White 的视线在答话前离开 Mike、答话时回到他身上。"
+    ],
+    "duration_sec": 4
+  },
+  "scene_001_shot_004": {
+    "scene_layout": "Zhang Peng 坐在课桌后，双手把名单举到胸前，纸面斜向画面左；Miss White 站在他面前偏左，略俯身向纸看；画面右缘只留 Zhang Peng 的手臂与侧脸，背景仅黑板下缘一线。",
+    "camera_movement": "固定近景，机位不动，纸面与 Miss White 的脸同框；她低头和抬眼都在画内，末尾两个空行与指尖不被遮挡。",
+    "characters": [
+      {
+        "id": "zhang_peng",
+        "appearance": "测试占位 zhang_peng"
+      },
+      {
+        "id": "miss_white",
+        "appearance": "测试占位 miss_white"
+      }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_004",
+        "performance_direction": "名单已举稳，Zhang Peng 用食指在末尾两个空行上先后点两下，每下停半拍，点完抬眼看向她，问 [D04]。Miss White 上身再俯低一点，视线跟着指尖落到空行上，看清后点头，随即抬眼把目光移到 Zhang Peng 脸上，回答 [D05]，答话时头仍保持略低。",
+        "start_sec": 0,
+        "end_sec": 11,
+        "action": "Zhang Peng 把足球队名单举给 Miss White 看，手指点着末尾还空着的两个位置，问道[D04]。Miss White 看着名单点头回答[D05]。",
+        "dialogues": [
+          {
+            "id": "D04",
+            "speaker": "Zhang Peng",
+            "line": "Is he good at football?"
+          },
+          {
+            "id": "D05",
+            "speaker": "Miss White",
+            "line": "Yes, I think he is. He can run very fast."
+          }
+        ]
+      }
+    ],
+    "continuity_locks": [
+      "名单全程举在 Zhang Peng 胸前，纸面朝向 Miss White，不放下也不翻转。",
+      "食指只在末尾两个空行上起落，不指点其他名字。"
+    ],
+    "duration_sec": 11
+  },
+  "scene_001_shot_005": {
+    "scene_layout": "俯视桌面，名单平摊占画面中下部，末尾两个空行压在纸的下半；画面左上是 Zhang Peng 的侧脸与右手，画面右缘是 Mike 探头时的头与肩，背景只余桌沿。",
+    "camera_movement": "固定近景俯拍，机位保持在桌面上方不动，笔尖与写出的字母全程不被两人的头挡住。",
+    "characters": [
+      {
+        "id": "zhang_peng",
+        "appearance": "测试占位 zhang_peng"
+      },
+      {
+        "id": "mike",
+        "appearance": "测试占位 mike"
+      }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_005",
+        "performance_direction": "Zhang Peng 先抬脸朝 Mike 笑着说完 [D06]，笑意未收便低下头，笔尖落到第一个空行，从 O 起一个字母一个字母向右写出 Oliver，写完一个字母指节稍抬再落下一笔；Mike 的头随着字母从左往右平移，嘴唇跟着轻动默念，写到结尾时点头。Zhang Peng 见他一停，随即抬笔，抬眼看向 Mike 对视确认。",
+        "start_sec": 0,
+        "end_sec": 10,
+        "action": "Zhang Peng 高兴地回应[D06]，随即低头在名单的空位上写下 Oliver 的名字。Mike 在旁边探头帮他核对拼写，两人确认无误。",
+        "dialogues": [
+          {
+            "id": "D06",
+            "speaker": "Zhang Peng",
+            "line": "Great! Our football team needs more players."
+          }
+        ]
+      }
+    ],
+    "continuity_locks": [
+      "字只写在第一个空行，第二个空行始终保持空白。",
+      "书写全程名单不移动，左手撑在桌沿压住纸面。"
+    ],
+    "duration_sec": 10
+  },
+  "scene_001_shot_006": {
+    "scene_layout": "Miss White 站在课桌左前方，Zhang Peng 坐在课桌后，两人隔着课桌一角相对，中间留出视线通道；背景为长柜与几何装饰画局部，桌上名单的第一个空行已写着 Oliver。",
+    "camera_movement": "固定中景，机位不变，两人对看的视线保持在画内，桌面名单作为线索一直露出。",
+    "characters": [
+      {
+        "id": "miss_white",
+        "appearance": "测试占位 miss_white"
+      },
+      {
+        "id": "zhang_peng",
+        "appearance": "测试占位 zhang_peng"
+      }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_006",
+        "performance_direction": "Miss White 先看着 Zhang Peng 补一句 [D07]，说完停顿一拍，头微微侧向一边，再把问题问出 [D08]，语气放轻。Zhang Peng 几乎在她话音落下时就点头，上身前倾，铅笔仍捏在手里，痛快地应 [D09]。她问完目光一直停在他脸上。",
+        "start_sec": 0,
+        "end_sec": 10,
+        "action": "Miss White 补充说明[D07]，接着看向 Zhang Peng 问道[D08]。Zhang Peng 立刻点头答应[D09]。",
+        "dialogues": [
+          {
+            "id": "D07",
+            "speaker": "Miss White",
+            "line": "He will come tomorrow."
+          },
+          {
+            "id": "D08",
+            "speaker": "Miss White",
+            "line": "Oliver can't speak Chinese. Would you like to help him, Zhang Peng?"
+          },
+          {
+            "id": "D09",
+            "speaker": "Zhang Peng",
+            "line": "Sure！"
+          }
+        ]
+      }
+    ],
+    "continuity_locks": [
+      "两人始终隔着课桌一角相对，不越过桌面靠近。",
+      "名单留在桌面上，始终能看到写有 Oliver 的那一行。"
+    ],
+    "duration_sec": 10
+  },
+  "scene_001_shot_007": {
+    "scene_layout": "改从窗侧拍摄，黑板方向在画面右，窗户在画面左后方；桌面横贯画面中下部，空白卡片摆在桌面中央，Zhang Peng 坐在桌后朝画面右，Mike 在画面右侧俯身探向桌面。",
+    "camera_movement": "固定近景，机位不动，顺着窗侧天光保持卡片在画面中央；笔尖与卡片始终不被两人的头挡住。",
+    "characters": [
+      {
+        "id": "zhang_peng",
+        "appearance": "测试占位 zhang_peng"
+      },
+      {
+        "id": "mike",
+        "appearance": "测试占位 mike"
+      }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_007",
+        "performance_direction": "Zhang Peng 左手压住卡片左下角，右手执笔从上到下写出几行中文问候，字迹一笔比一笔实，写到行末手腕稍抬换行；Mike 的头凑得更近，右手食指沿刚写下的笔画逐笔走过，遇到偏淡的一笔就用指尖顿一下，Zhang Peng 跟着把那一笔描重，同时 Mike 开口说 [D10]，说完手指仍停在最后一行上。",
+        "start_sec": 0,
+        "end_sec": 10,
+        "action": "Zhang Peng 找来一张卡片，在上面写下几句中文问候，准备明天读给 Oliver 听。Mike 凑过来把卡片上的字帮他描清楚，边写边说[D10]。",
+        "dialogues": [
+          {
+            "id": "D10",
+            "speaker": "Mike",
+            "line": "I can play football with him, too."
+          }
+        ]
+      }
+    ],
+    "continuity_locks": [
+      "卡片全程留在桌面中央，不离开桌面，也不被翻面。",
+      "足球队名单始终在桌角一侧，只露出写有 Oliver 的纸角。"
+    ],
+    "duration_sec": 10
+  },
+  "scene_001_shot_008": {
+    "scene_layout": "俯视课桌一角：书包立在桌沿、袋口朝上张开位于画面中下部，左侧并排摊着足球队名单与中文问候卡片，右侧是 Zhang Peng 的双手，背景只余桌沿与过道地面。",
+    "camera_movement": "固定特写俯拍，机位不动，袋口与两张纸的去向全程清楚，双手不遮住叠纸的过程。",
+    "characters": [
+      {
+        "id": "zhang_peng",
+        "appearance": "测试占位 zhang_peng"
+      }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_008",
+        "performance_direction": "右手先捏住名单右缘，左手托住卡片，把两张纸在桌面上对齐边缘、叠成一份；随即一起抬起，送到书包口正上方，向下送进袋内，双手在袋底压一下把纸压实，再回到袋口把两边合拢。",
+        "start_sec": 0,
+        "end_sec": 3,
+        "action": "Zhang Peng 把写着 Oliver 名字的足球队名单和中文问候卡片一起收进书包，打算明天 Oliver 一到就交给他。",
+        "dialogues": []
+      }
+    ],
+    "continuity_locks": [
+      "两张纸始终叠合在一起，边缘对齐，不分开也不掉落。",
+      "书包立在桌沿原位，袋口朝上，不被移动或倒转。"
+    ],
+    "duration_sec": 3
+  }
+}

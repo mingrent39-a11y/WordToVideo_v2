@@ -1,0 +1,95 @@
+{
+  "session_id": "outline-v2-e13fc351-bbc3-4e1b-adb8-4cb9dbde6a0e",
+  "source_text": "Binbin: The Science and Art Festival is in two weeks.\nSarah: Yes. What can you do for the festival?\nBinbin: I can make a robot.\nOliver: Oh! I like making robots too.We can work together.\nBinbin: Great! Can you make robots,Sarah?\nSarah: No, I can't.\nOliver: What can you do?\nSarah: I can dance.\nOliver: That's great!",
+  "turn_number": 4,
+  "stage": "confirmed",
+  "schema_version": 2,
+  "draft": {
+    "title": "为科技艺术节做准备",
+    "logline": "科技艺术节将在两周后举行。Binbin 会做机器人，Oliver 提议两人一起做。Sarah 不会做机器人，但会跳舞，Oliver 对此表示称赞。",
+    "characters": [
+      {
+        "role": "学生",
+        "age": null,
+        "gender": null,
+        "appearance": null,
+        "costume": null,
+        "accessories": [],
+        "visibility": "on_screen",
+        "id": "binbin",
+        "name": "Binbin"
+      },
+      {
+        "role": "学生",
+        "age": null,
+        "gender": null,
+        "appearance": null,
+        "costume": null,
+        "accessories": [],
+        "visibility": "on_screen",
+        "id": "sarah",
+        "name": "Sarah"
+      },
+      {
+        "role": "学生",
+        "age": null,
+        "gender": null,
+        "appearance": null,
+        "costume": null,
+        "accessories": [],
+        "visibility": "on_screen",
+        "id": "oliver",
+        "name": "Oliver"
+      }
+    ],
+    "relationships": [],
+    "locations": [
+      {
+        "time_of_day": null,
+        "type": "classroom",
+        "requirements": [],
+        "visibility": "on_screen",
+        "id": "classroom",
+        "name": "教室"
+      }
+    ],
+    "props": [
+      {
+        "story_function": "宾宾和奥利弗计划为科技艺术节制作的作品，对话中仅被提及",
+        "appearance": null,
+        "needs_reference_image": null,
+        "visibility": "mentioned_only",
+        "id": "robot",
+        "name": "机器人"
+      }
+    ],
+    "visual_style": {
+      "style_id": "3d_animation",
+      "label": "温暖3D动画",
+      "details": null
+    },
+    "camera_feel": {
+      "label": "轻快灵动",
+      "details": "视角略带活泼变化，节奏轻盈，突出同学间讨论的热闹劲儿"
+    },
+    "pacing": null,
+    "directorial_constraints": [],
+    "target_duration_range": {
+      "min_sec": 50,
+      "max_sec": 70
+    },
+    "bindings": []
+  },
+  "provenance": {
+    "title": "confirmed",
+    "logline": "user",
+    "characters": "confirmed",
+    "props": "confirmed",
+    "locations": "user",
+    "target_duration_range": "user",
+    "visual_style": "confirmed",
+    "camera_feel": "user"
+  },
+  "option_groups": [],
+  "assistant_reply": "大纲已定稿，已生成剧本和导演两份交付包。"
+}

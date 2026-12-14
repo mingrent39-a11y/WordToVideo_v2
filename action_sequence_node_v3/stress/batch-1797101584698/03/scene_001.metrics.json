@@ -1,0 +1,9 @@
+{
+  "model": "qwen4-max",
+  "start": 22,
+  "ms": 29877,
+  "usage": {
+    "input": 2222,
+    "output": 3044
+  }
+}

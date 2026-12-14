@@ -1,0 +1,17 @@
+{
+  "visual_style": {
+    "label": "温暖3D动画"
+  },
+  "characters": [
+    {
+      "id": "grandpa",
+      "name": "Grandpa",
+      "role": "爷爷"
+    },
+    {
+      "id": "john",
+      "name": "John",
+      "role": "孙子"
+    }
+  ]
+}

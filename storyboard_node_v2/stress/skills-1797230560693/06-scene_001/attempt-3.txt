@@ -1,0 +1,114 @@
+{
+  "scene_001_shot_001": {
+    "scene_layout": "放学前的教室，讲桌在画面右，Miss White 站在讲桌左侧；三排学生课桌由画面右向左纵深排开，前排 Zhang Peng、第二排 Sarah、第三排 Chen Jie 各坐一人，课桌与讲桌之间留出一条贯通过道。",
+    "camera_movement": "固定中全景，机位全程不动；稳住讲桌、三排课桌与四人同框的构图，教师举表与视线移动都在画内，不推近。",
+    "characters": [
+      { "id": "miss_white" },
+      { "id": "zhang_peng" },
+      { "id": "sarah" },
+      { "id": "chen_jie" }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_001",
+        "performance_direction": "举表的双手保持不动，纸面始终朝向课桌；视线先从纸面抬到 Zhang Peng，略停一拍，移到 Sarah，最后落在中间的 Chen Jie 课桌方向，坐实后才开口 [D01]。三名学生只把下巴抬起回看教师，手留在桌面不动。"
+      }
+    ],
+    "continuity_locks": [
+      "计划表竖直举在胸前，纸面朝学生，表格全程空白。"
+    ]
+  },
+  "scene_001_shot_002": {
+    "scene_layout": "讲桌在画面右，Miss White 站在桌后；画面左侧一张前排课桌，Zhang Peng 坐在桌后，课桌右侧与讲桌之间是过道。Sarah 与 Chen Jie 在画面左外。",
+    "camera_movement": "固定中景，保留 Zhang Peng 站起后的头肩高度与讲桌书写面；笔尖落纸、抬头都在画内，不跟随人物移动。",
+    "characters": [
+      { "id": "miss_white" },
+      { "id": "zhang_peng" }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_002",
+        "performance_direction": "Zhang Peng 顺着已经抬到胸前的右手把手臂举到肩侧，同时左手撑桌起身，横挪一步站进课桌右侧过道，说话时手仍举着，[D02] 说到 'Chinese chess' 才放下手臂。Miss White 在他起身的同时把表平铺到桌面，低头用笔在第一行写两段短痕，第一段赶在 'play football' 之后，第二段跟着 'Chinese chess' 落笔，笔停在行末，抬头看 Zhang Peng，[D03] 说完仍看着他。"
+      }
+    ],
+    "continuity_locks": [
+      "计划表始终平铺在讲桌桌面，纸面朝上。",
+      "Zhang Peng 站定后不再挪位，椅子留在他身后的课桌后。"
+    ]
+  },
+  "scene_001_shot_003": {
+    "scene_layout": "讲桌在画面右，Miss White 站在桌后，右手持笔；第二排课桌在画面左，Sarah 坐在桌后，两桌之间是过道，画面下缘前景带前排空课桌的一角。",
+    "camera_movement": "固定中景，Sarah 与教师同框；教师停笔、转头不被前景课桌角遮挡，不推近。",
+    "characters": [
+      { "id": "sarah" },
+      { "id": "miss_white" }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_003",
+        "performance_direction": "Sarah 双手不离桌面，说完 'cook lunch for my family' 后仍看着教师。Miss White 听前半句时笔尖停在第二行开头不动，听到 'my mother works' 时笔尖抬离纸面，头转向画面左，眉毛抬起，等 Sarah 说完才接 [D05]，问句尾音上扬时上身略朝她倾。"
+      }
+    ],
+    "continuity_locks": [
+      "教师右手笔不再落纸，笔尖悬在第二行上方。",
+      "Sarah 双手始终放在桌面，不抬离。"
+    ]
+  },
+  "scene_001_shot_004": {
+    "scene_layout": "计划表平铺在画面下中部的讲桌桌面上，Miss White 站在桌后偏右，Sarah 在画面左侧，两人之间只隔一条过道；Chen Jie 在画面左外。",
+    "camera_movement": "固定中近景，计划表与 Sarah 的点头同框；教师向左转头后视线指向画外，机位不跟移，纸面不被裁掉。",
+    "characters": [
+      { "id": "sarah" },
+      { "id": "miss_white" }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_004",
+        "performance_direction": "Sarah 下巴往下点一次 [D06]，点完坐直，视线不离开教师。Miss White 等她点完才低头，笔尖落纸写完第二行，随后抬笔离开纸面，目光先扫过第三行空白，头转向画面左外，[D07] 出口时视线已经落在画外的 Chen Jie 身上。"
+      }
+    ],
+    "continuity_locks": [
+      "点头只做一次，点完不再重复。",
+      "计划表留在桌面原位，前两行有字迹，第三行保持空白。"
+    ]
+  },
+  "scene_001_shot_005": {
+    "scene_layout": "讲桌在画面右，Miss White 站在桌后；第二排课桌在画面中右前景，Sarah 侧对镜头坐着；第三排课桌在画面左，Chen Jie 坐在桌后，两张学生课桌前后错开，中间是过道。",
+    "camera_movement": "固定中景，教师、Sarah 与 Chen Jie 分层同框；第三行书写与低头看表在同一画面内完成，不切不推。",
+    "characters": [
+      { "id": "chen_jie" },
+      { "id": "sarah" },
+      { "id": "miss_white" }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_005",
+        "performance_direction": "Chen Jie 双手留在桌面，说 'Saturdays' 与 'Sundays' 时下巴略点。Miss White 在他一开口就低头，笔在第三行写第一段短痕，跟到 'pipa lessons' 收笔写第二段，笔尖离纸后双手撑到桌沿，低头从头到尾把表看一遍。Sarah 只把视线从教师移到纸面，不出声、不转头。"
+      }
+    ],
+    "continuity_locks": [
+      "教师写第三行时笔不离纸，写完抬笔后不再落笔。",
+      "计划表始终平铺桌面，纸面朝上。"
+    ]
+  },
+  "scene_001_shot_006": {
+    "scene_layout": "讲桌在画面右，Miss White 站在讲桌左侧；三排课桌由画面右向左排开，Zhang Peng 站在前排课桌右侧，Sarah 坐第二排，Chen Jie 坐第三排，三本笔记本各摊在自己桌面上。",
+    "camera_movement": "固定中全景，机位全程不动；教师举表、三本摊开的笔记本和三次点头都留在同一画面内，不切碎动作。",
+    "characters": [
+      { "id": "miss_white" },
+      { "id": "zhang_peng" },
+      { "id": "sarah" },
+      { "id": "chen_jie" }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_006",
+        "performance_direction": "Miss White 捏住表的两边，把纸面从朝向自己转到朝向学生，手臂停在原位不放下，转到位后笑着说 [D09]。三人几乎同时低头落笔，各抄一行；Zhang Peng 先写完抬头，Sarah 随后写完抬头，Chen Jie 最后抬头，三人按这个先后各点一次头，幅度都小，不离开各自位置。"
+      }
+    ],
+    "continuity_locks": [
+      "计划表转为纸面朝学生后不再转回，也不放下。",
+      "Zhang Peng 保持站姿，Sarah 与 Chen Jie 保持坐姿。"
+    ]
+  }
+}

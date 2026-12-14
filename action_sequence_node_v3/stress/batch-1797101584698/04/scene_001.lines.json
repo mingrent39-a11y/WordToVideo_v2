@@ -1,0 +1,32 @@
+[
+  {
+    "id": "D01",
+    "speaker": "Chen Jie",
+    "line": "Hi, Mike. You look sad. What's the matter?"
+  },
+  {
+    "id": "D02",
+    "speaker": "Mike",
+    "line": "It's about our school project. John wants to go to the children's centre, but I want to clean up the park."
+  },
+  {
+    "id": "D03",
+    "speaker": "Chen Jie",
+    "line": "I see. So you don't agree with each other?"
+  },
+  {
+    "id": "D04",
+    "speaker": "Mike",
+    "line": "That's right. And we have to finish our project by Monday. I'm so worried!"
+  },
+  {
+    "id": "D05",
+    "speaker": "Chen Jie",
+    "line": "Why not do both? I can help. We can work together."
+  },
+  {
+    "id": "D06",
+    "speaker": "Mike",
+    "line": "That's a good idea"
+  }
+]

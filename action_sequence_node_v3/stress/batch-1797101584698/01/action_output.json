@@ -1,0 +1,110 @@
+{
+  "scene_001": {
+    "action_sequence": [
+      {
+        "action_id": "action_001",
+        "duration_sec": 6,
+        "action": "教室里，Zhang Peng 低头数着足球队名单上的名字，名单末尾还空着两个位置。Mike 走过来，凑到 Zhang Peng 身边和他一起看这份名单。",
+        "dialogues": []
+      },
+      {
+        "action_id": "action_002",
+        "duration_sec": 11,
+        "action": "Miss White 走进教室，抬手示意 Zhang Peng 和 Mike 先听她说一件事，两人抬头看向她。Miss White 对全班宣布[D01]。",
+        "dialogues": [
+          {
+            "id": "D01",
+            "speaker": "Miss White",
+            "line": "Hi, class. You'll have a new classmate.He's from Australia. His name is Oliver."
+          }
+        ]
+      },
+      {
+        "action_id": "action_003",
+        "duration_sec": 4,
+        "action": "Mike 好奇地追问[D02]。Miss White 想了想，回答[D03]。",
+        "dialogues": [
+          {
+            "id": "D02",
+            "speaker": "Mike",
+            "line": "What's he like?"
+          },
+          {
+            "id": "D03",
+            "speaker": "Miss White",
+            "line": "He's tall and strong."
+          }
+        ]
+      },
+      {
+        "action_id": "action_004",
+        "duration_sec": 11,
+        "action": "Zhang Peng 把足球队名单举给 Miss White 看，手指点着末尾还空着的两个位置，问道[D04]。Miss White 看着名单点头回答[D05]。",
+        "dialogues": [
+          {
+            "id": "D04",
+            "speaker": "Zhang Peng",
+            "line": "Is he good at football?"
+          },
+          {
+            "id": "D05",
+            "speaker": "Miss White",
+            "line": "Yes, I think he is. He can run very fast."
+          }
+        ]
+      },
+      {
+        "action_id": "action_005",
+        "duration_sec": 10,
+        "action": "Zhang Peng 高兴地回应[D06]，随即低头在名单的空位上写下 Oliver 的名字。Mike 在旁边探头帮他核对拼写，两人确认无误。",
+        "dialogues": [
+          {
+            "id": "D06",
+            "speaker": "Zhang Peng",
+            "line": "Great! Our football team needs more players."
+          }
+        ]
+      },
+      {
+        "action_id": "action_006",
+        "duration_sec": 10,
+        "action": "Miss White 补充说明[D07]，接着看向 Zhang Peng 问道[D08]。Zhang Peng 立刻点头答应[D09]。",
+        "dialogues": [
+          {
+            "id": "D07",
+            "speaker": "Miss White",
+            "line": "He will come tomorrow."
+          },
+          {
+            "id": "D08",
+            "speaker": "Miss White",
+            "line": "Oliver can't speak Chinese. Would you like to help him, Zhang Peng?"
+          },
+          {
+            "id": "D09",
+            "speaker": "Zhang Peng",
+            "line": "Sure！"
+          }
+        ]
+      },
+      {
+        "action_id": "action_007",
+        "duration_sec": 10,
+        "action": "Zhang Peng 找来一张卡片，在上面写下几句中文问候，准备明天读给 Oliver 听。Mike 凑过来把卡片上的字帮他描清楚，边写边说[D10]。",
+        "dialogues": [
+          {
+            "id": "D10",
+            "speaker": "Mike",
+            "line": "I can play football with him, too."
+          }
+        ]
+      },
+      {
+        "action_id": "action_008",
+        "duration_sec": 3,
+        "action": "Zhang Peng 把写着 Oliver 名字的足球队名单和中文问候卡片一起收进书包，打算明天 Oliver 一到就交给他。",
+        "dialogues": []
+      }
+    ]
+  }
+}

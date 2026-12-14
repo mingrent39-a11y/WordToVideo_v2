@@ -1,0 +1,321 @@
+{
+  "status": "ready",
+  "scene_id": "scene_1",
+  "issues": [],
+  "action_sequence": [
+    {
+      "start_seconds": 0,
+      "end_seconds": 4,
+      "action": "上午阳光透过大窗斜洒进教室，光斑在左侧墙角静置的黑白足球上微微晃动，画外传来轻快的问候声",
+      "speaker": "miss_white",
+      "line": "Good morning, class!",
+      "props": "黑白足球静置在左侧窗边墙角地板上",
+      "characters": []
+    },
+    {
+      "start_seconds": 4,
+      "end_seconds": 9,
+      "action": "Miss White 抱着蓝色英语课本步履轻快地走上木质讲台，把课本轻放在讲台桌上，笑着转向全班抬手宣布",
+      "speaker": "miss_white",
+      "line": "We have a new PE teacher today!",
+      "props": "蓝色英语课本由 Miss White 抱上讲台并放在讲台桌面上",
+      "characters": [
+        {
+          "id": "miss_white",
+          "appearance": "棕色齐肩卷发、戴细框眼镜、穿米色针织开衫的女老师"
+        }
+      ]
+    },
+    {
+      "start_seconds": 9,
+      "end_seconds": 13,
+      "action": "周围同学纷纷露出好奇神色，中排靠窗的 Mike 惊喜地睁大眼睛迅速举起右手身体前倾，同桌 Chen Jie 同步侧头看向他并兴奋点头",
+      "speaker": "",
+      "line": "",
+      "props": "",
+      "characters": [
+        {
+          "id": "mike",
+          "appearance": "黑色短发、穿藏蓝白条纹运动校服外套的男孩"
+        },
+        {
+          "id": "chen_jie",
+          "appearance": "扎双马尾、穿浅粉色长袖卫衣和深蓝校服裤的女孩"
+        }
+      ]
+    },
+    {
+      "start_seconds": 13,
+      "end_seconds": 16.5,
+      "action": "Mike 手仍举着，身体前倾望向讲台迫不及待地追问",
+      "speaker": "mike",
+      "line": "Really? Who is he?",
+      "props": "",
+      "characters": [
+        {
+          "id": "mike",
+          "appearance": "黑色短发、穿藏蓝白条纹运动校服外套的男孩"
+        }
+      ]
+    },
+    {
+      "start_seconds": 16.5,
+      "end_seconds": 23,
+      "action": "Miss White 从讲台桌上拿起一张人物照片卡片，双手举在胸前向左右缓缓展示，微笑着介绍",
+      "speaker": "miss_white",
+      "line": "He's Mr Zhao, a great football player.",
+      "props": "人物照片卡片由 Miss White 双手举在胸前展示",
+      "characters": [
+        {
+          "id": "miss_white",
+          "appearance": "棕色齐肩卷发、戴细框眼镜、穿米色针织开衫的女老师"
+        }
+      ]
+    },
+    {
+      "start_seconds": 23,
+      "end_seconds": 26.5,
+      "action": "Chen Jie 双手搭在课桌前缘兴奋探身，举起一只手追问",
+      "speaker": "chen_jie",
+      "line": "What's he like?",
+      "props": "",
+      "characters": [
+        {
+          "id": "chen_jie",
+          "appearance": "扎双马尾、穿浅粉色长袖卫衣和深蓝校服裤的女孩"
+        }
+      ]
+    },
+    {
+      "start_seconds": 26.5,
+      "end_seconds": 33,
+      "action": "Miss White 把卡片放回讲台桌面，高高抬起手臂比划身高，又屈起手臂展示强壮的力量，认真作答",
+      "speaker": "miss_white",
+      "line": "He's tall and strong.",
+      "props": "人物照片卡片放回讲台桌面上",
+      "characters": [
+        {
+          "id": "miss_white",
+          "appearance": "棕色齐肩卷发、戴细框眼镜、穿米色针织开衫的女老师"
+        }
+      ]
+    },
+    {
+      "start_seconds": 33,
+      "end_seconds": 37,
+      "action": "Miss White 双手轻贴胸口，温柔地微笑补充",
+      "speaker": "miss_white",
+      "line": "And he's very kind.",
+      "props": "",
+      "characters": [
+        {
+          "id": "miss_white",
+          "appearance": "棕色齐肩卷发、戴细框眼镜、穿米色针织开衫的女老师"
+        }
+      ]
+    },
+    {
+      "start_seconds": 37,
+      "end_seconds": 42,
+      "action": "Mike 用手托着下巴朝 Chen Jie 挑了挑眉，随后举起右手略带调皮地发问，Chen Jie 侧头看着他",
+      "speaker": "mike",
+      "line": "Is he strict?",
+      "props": "",
+      "characters": [
+        {
+          "id": "mike",
+          "appearance": "黑色短发、穿藏蓝白条纹运动校服外套的男孩"
+        },
+        {
+          "id": "chen_jie",
+          "appearance": "扎双马尾、穿浅粉色长袖卫衣和深蓝校服裤的女孩"
+        }
+      ]
+    },
+    {
+      "start_seconds": 42,
+      "end_seconds": 48,
+      "action": "Miss White 从粉笔槽里拿起白色粉笔，转身面向绿黑板中央，工整地写下四个单词，写完用粉笔在其中一处轻轻点了点",
+      "speaker": "",
+      "line": "",
+      "props": "白色粉笔由 Miss White 手持，绿黑板中央写下四个单词",
+      "characters": [
+        {
+          "id": "miss_white",
+          "appearance": "棕色齐肩卷发、戴细框眼镜、穿米色针织开衫的女老师"
+        }
+      ]
+    },
+    {
+      "start_seconds": 48,
+      "end_seconds": 55.5,
+      "action": "Miss White 转回身来俏皮地眨眼，竖起食指认真地提醒全班",
+      "speaker": "miss_white",
+      "line": "Sometimes! When you don't warm up, he is strict.",
+      "props": "白色粉笔仍在 Miss White 手中",
+      "characters": [
+        {
+          "id": "miss_white",
+          "appearance": "棕色齐肩卷发、戴细框眼镜、穿米色针织开衫的女老师"
+        }
+      ]
+    },
+    {
+      "start_seconds": 55.5,
+      "end_seconds": 61,
+      "action": "Mike 和 Chen Jie 在座位上同时低头握笔，在打开的英语笔记本上认真抄写板书并小声跟读，周围同学也纷纷低头记录",
+      "speaker": "",
+      "line": "",
+      "props": "英语笔记本摊开在 Mike 与 Chen Jie 的课桌上，两人各握一支铅笔书写",
+      "characters": [
+        {
+          "id": "mike",
+          "appearance": "黑色短发、穿藏蓝白条纹运动校服外套的男孩"
+        },
+        {
+          "id": "chen_jie",
+          "appearance": "扎双马尾、穿浅粉色长袖卫衣和深蓝校服裤的女孩"
+        }
+      ]
+    },
+    {
+      "start_seconds": 61,
+      "end_seconds": 64.5,
+      "action": "Chen Jie 放下铅笔抬起头，微笑着向讲台发问",
+      "speaker": "chen_jie",
+      "line": "Is he funny, too?",
+      "props": "铅笔被 Chen Jie 放在英语笔记本旁",
+      "characters": [
+        {
+          "id": "chen_jie",
+          "appearance": "扎双马尾、穿浅粉色长袖卫衣和深蓝校服裤的女孩"
+        }
+      ]
+    },
+    {
+      "start_seconds": 64.5,
+      "end_seconds": 71.5,
+      "action": "Miss White 把粉笔放回粉笔槽，拍了拍手上的粉笔灰，夸张地原地抬腿小跑并模仿吹哨的滑稽动作，笑着回答",
+      "speaker": "miss_white",
+      "line": "Yes, he's very funny!",
+      "props": "白色粉笔放回讲台粉笔槽",
+      "characters": [
+        {
+          "id": "miss_white",
+          "appearance": "棕色齐肩卷发、戴细框眼镜、穿米色针织开衫的女老师"
+        }
+      ]
+    },
+    {
+      "start_seconds": 71.5,
+      "end_seconds": 75,
+      "action": "教室里响起一片笑声，Mike 哈哈大笑拍了下桌沿，Chen Jie 也抬手掩嘴轻笑",
+      "speaker": "",
+      "line": "",
+      "props": "",
+      "characters": [
+        {
+          "id": "mike",
+          "appearance": "黑色短发、穿藏蓝白条纹运动校服外套的男孩"
+        },
+        {
+          "id": "chen_jie",
+          "appearance": "扎双马尾、穿浅粉色长袖卫衣和深蓝校服裤的女孩"
+        }
+      ]
+    },
+    {
+      "start_seconds": 75,
+      "end_seconds": 80.5,
+      "action": "Mike 收住笑声，回头瞥了一眼窗边墙角的足球，随即兴奋地举起手向讲台发问",
+      "speaker": "mike",
+      "line": "Can he play football with us after class?",
+      "props": "黑白足球仍在左侧窗边墙角地板上",
+      "characters": [
+        {
+          "id": "mike",
+          "appearance": "黑色短发、穿藏蓝白条纹运动校服外套的男孩"
+        }
+      ]
+    },
+    {
+      "start_seconds": 80.5,
+      "end_seconds": 87.5,
+      "action": "Miss White 从讲台上拿起挂着蓝绳的银色口哨轻轻晃了晃，笑着点头答复",
+      "speaker": "miss_white",
+      "line": "Yes, of course! Let's go to the playground soon.",
+      "props": "银色口哨由 Miss White 手提蓝绳举在身前轻晃",
+      "characters": [
+        {
+          "id": "miss_white",
+          "appearance": "棕色齐肩卷发、戴细框眼镜、穿米色针织开衫的女老师"
+        }
+      ]
+    },
+    {
+      "start_seconds": 87.5,
+      "end_seconds": 94,
+      "action": "Mike 立刻推开椅子起身，小跑到左侧窗边墙角弯腰抱起黑白足球夹在臂下，转身小跑回过道；Chen Jie 同步起身迎上前来",
+      "speaker": "",
+      "line": "",
+      "props": "黑白足球由 Mike 从墙角抱起并单手夹在臂下带回过道",
+      "characters": [
+        {
+          "id": "mike",
+          "appearance": "黑色短发、穿藏蓝白条纹运动校服外套的男孩"
+        },
+        {
+          "id": "chen_jie",
+          "appearance": "扎双马尾、穿浅粉色长袖卫衣和深蓝校服裤的女孩"
+        }
+      ]
+    },
+    {
+      "start_seconds": 94,
+      "end_seconds": 97,
+      "action": "两人在过道中同时伸出右手清脆击掌，Chen Jie 开心地欢呼",
+      "speaker": "chen_jie",
+      "line": "Hooray!",
+      "props": "黑白足球被 Mike 单臂抱在怀中",
+      "characters": [
+        {
+          "id": "mike",
+          "appearance": "黑色短发、穿藏蓝白条纹运动校服外套的男孩"
+        },
+        {
+          "id": "chen_jie",
+          "appearance": "扎双马尾、穿浅粉色长袖卫衣和深蓝校服裤的女孩"
+        }
+      ]
+    },
+    {
+      "start_seconds": 97,
+      "end_seconds": 104,
+      "action": "Miss White 重新抱起蓝色英语课本站在讲台旁，笑着抬手指向教室前门示意集合，Mike 抱着足球与 Chen Jie 以及全班同学开心地朝前门迈步",
+      "speaker": "",
+      "line": "",
+      "props": "蓝色英语课本被 Miss White 重新抱在怀中，黑白足球抱在 Mike 怀里",
+      "characters": [
+        {
+          "id": "miss_white",
+          "appearance": "棕色齐肩卷发、戴细框眼镜、穿米色针织开衫的女老师"
+        },
+        {
+          "id": "mike",
+          "appearance": "黑色短发、穿藏蓝白条纹运动校服外套的男孩"
+        },
+        {
+          "id": "chen_jie",
+          "appearance": "扎双马尾、穿浅粉色长袖卫衣和深蓝校服裤的女孩"
+        }
+      ]
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "ready",
+      "issues": []
+    }
+  ]
+}

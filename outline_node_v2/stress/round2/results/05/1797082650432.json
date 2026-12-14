@@ -1,0 +1,9 @@
+{
+  "time": "2026-12-12T13:37:30.432Z",
+  "model": "qwen4-max",
+  "input": {
+    "confirm": true
+  },
+  "stage": "confirmed",
+  "ms": 3
+}

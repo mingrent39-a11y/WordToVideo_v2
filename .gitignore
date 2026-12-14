@@ -1,0 +1,15 @@
+.env
+node_modules/
+.DS_Store
+*.log
+
+# 运行产物（工作台项目、运行目录、视频与中间图）
+storyboard_workflow_v1/workflow-data/
+storyboard_workflow_v1/workflow-run-*/
+storyboard_workflow_v1/run-*/
+storyboard_workflow_v1/runs/
+**/runs/
+
+# 各节点测试 / 调试产物
+keyframe_node_v1/runs/
+scene_atlas_v1/gallery-tmp/

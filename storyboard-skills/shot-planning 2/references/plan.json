@@ -1,0 +1,57 @@
+{
+  "status": "ready",
+  "issues": [],
+  "shots": [
+    {
+      "shot_id": "scene_001_shot_001",
+      "opening_camera": {
+        "location_id": "classroom",
+        "reference_view_id": "classroom-right",
+        "shot_size": "中景",
+        "composition": {
+          "description": "画面右侧取一张课桌与座椅，桌面横贯画面中下部，椅子朝左；右侧过道和窗光留出空白，背景是长柜与几何装饰画的局部。",
+          "must_include": [
+            "一张完整的学生课桌与椅子",
+            "课桌右侧的过道"
+          ],
+          "must_exclude": [
+            "左侧的黑板与蓝色门"
+          ],
+          "reserved_space": "课桌右侧保留一人从过道走入并俯身看桌面的空间；桌面上方留出两人头部的高度。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "zhang_peng": "坐在课桌后低头看名单上部，右手食指贴在第一行旁，左手压住纸张左上角。"
+        },
+        "offscreen": {
+          "mike": "画外右侧过道"
+        },
+        "props": {
+          "足球队名单": "在 Zhang Peng 面前的桌面上摊开，纸面朝上，末尾两个空位可见。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_001",
+          "duration_sec": 6,
+          "action": "教室里，Zhang Peng 低头数着足球队名单上的名字，名单末尾还空着两个位置。Mike 走过来，凑到 Zhang Peng 身边和他一起看这份名单。",
+          "dialogues": [],
+          "change": "右手食指沿名字移到空行后停住，Mike 从右侧入画俯身看名单。"
+        }
+      ],
+      "end_state": {
+        "visible": {
+          "zhang_peng": "坐姿，左手压住纸角，右手食指停在末尾空行旁，低头看空行。",
+          "mike": "站在 Zhang Peng 右后方，俯身看空行。"
+        },
+        "offscreen": {},
+        "props": {
+          "足球队名单": "在 Zhang Peng 面前的桌面上摊开，纸面朝上，末尾两个空位可见。"
+        }
+      },
+      "camera_intent": "固定中景，保留右侧过道和桌面，两人同框时仍看清指尖与名单。",
+      "transition_to_next": "scene_end"
+    }
+  ]
+}

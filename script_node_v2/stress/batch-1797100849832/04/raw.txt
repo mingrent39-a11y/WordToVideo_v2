@@ -1,0 +1,10 @@
+{
+  "locations": [{"id": "classroom", "name": "教室"}],
+  "props": [
+    {"id": "project_plan", "name": "项目计划表", "story_function": "Mike 和 Chen Jie 用来记录学校项目安排的纸表，先因两项安排冲突而空着，最后被改成两件事都做的分工计划", "appearance": null}
+  ],
+  "scene_001": {
+    "script": "教室的课桌上摊着一张项目计划表，Mike 坐在桌前，两项安排后面一直空着，没有动笔。Chen Jie 走过来在他旁边坐下，发现他对着计划表发愁。\n\nChen Jie: Hi, Mike. You look sad. What's the matter?\n\nMike 把项目计划表推到两人中间，让 Chen Jie 看上面并列写着的两个安排。\n\nMike: It's about our school project. John wants to go to the children's centre, but I want to clean up the park.\n\nChen Jie: I see. So you don't agree with each other?\n\nMike: That's right. And we have to finish our project by Monday. I'm so worried!\n\nMike 想把其中一项划掉，只留自己主张的那件事。Chen Jie 拦住他，提出了另一个办法。\n\nChen Jie: Why not do both? I can help. We can work together.\n\nMike 放下笔，重新把项目计划表摊平在两人面前。\n\nMike: That's a good idea\n\nMike 把计划表改成上下两栏，一栏写去儿童中心要做的事，一栏写清理公园要做的事。Chen Jie 看完两栏，把自己的名字写在两件事后面，表示两件都参加。Mike 接着在每一项后面补上周一前要完成的准备，把空着的部分填满，然后将写好的计划表收进书包，准备明天就开始做第一件事。",
+    "estimated_duration_sec": 45
+  }
+}

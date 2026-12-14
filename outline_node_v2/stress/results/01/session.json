@@ -1,0 +1,82 @@
+{
+  "session_id": "outline-v2-ee0507bf-0203-4474-b388-a72844208f52",
+  "source_text": "Miss White: Hi, class. You'll have a new classmate.He's from Australia. His name is Oliver.\nMike: What's he like?\nMiss White: He's tall and strong.\nZhang Peng: Is he good at football?\nMiss White: Yes, I think he is. He can run very fast.\nZhang Peng: Great! Our football team needs more players.\nMiss White: Oliver can't speak Chinese. Would you like to help him, Zhang Peng?\nZhang Peng: Sure！",
+  "turn_number": 3,
+  "stage": "confirmed",
+  "draft": {
+    "title": "新同学Oliver",
+    "logline": "老师介绍来自澳大利亚的新同学 Oliver。Mike 和 Zhang Peng 询问他的外貌和足球能力，Zhang Peng 答应帮助不会说中文的 Oliver。",
+    "characters": [
+      {
+        "id": "miss_white",
+        "name": "Miss White",
+        "role": "老师",
+        "relationships": [
+          {
+            "target_id": "mike",
+            "relation": "学生"
+          },
+          {
+            "target_id": "zhang_peng",
+            "relation": "学生"
+          }
+        ]
+      },
+      {
+        "id": "mike",
+        "name": "Mike",
+        "role": "学生",
+        "relationships": [
+          {
+            "target_id": "zhang_peng",
+            "relation": "同班同学"
+          }
+        ]
+      },
+      {
+        "id": "zhang_peng",
+        "name": "Zhang Peng",
+        "role": "学生",
+        "relationships": [
+          {
+            "target_id": "mike",
+            "relation": "同班同学"
+          }
+        ]
+      }
+    ],
+    "visual_style": {
+      "style_id": "3d_animation",
+      "label": "温暖3D动画"
+    },
+    "camera_feel": {
+      "label": "自然纪实"
+    },
+    "target_duration_range": {
+      "min_sec": 45,
+      "max_sec": 60
+    },
+    "directorial_constraints": [
+      "Oliver只被提及，不出镜"
+    ],
+    "locations": [
+      {
+        "id": "classroom",
+        "name": "教室",
+        "type": "classroom"
+      }
+    ]
+  },
+  "provenance": {
+    "title": "confirmed",
+    "logline": "user",
+    "characters": "user",
+    "visual_style": "user",
+    "camera_feel": "confirmed",
+    "target_duration_range": "confirmed",
+    "directorial_constraints": "user",
+    "locations": "user"
+  },
+  "option_groups": [],
+  "assistant_reply": "大纲已定稿，已生成四份交付包。"
+}

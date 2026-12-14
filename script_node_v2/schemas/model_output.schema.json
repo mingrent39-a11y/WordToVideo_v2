@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "model_output",
+  "type": "object",
+  "properties": {
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "age": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "gender": {
+            "type": "string",
+            "enum": [
+              "male",
+              "female"
+            ]
+          },
+          "appearance": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "age",
+          "gender",
+          "appearance"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "locations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "pattern": "\\S"
+          },
+          "story_function": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "appearance": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "story_function",
+          "appearance"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "scene_001": {
+      "type": "object",
+      "properties": {
+        "script": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "estimated_duration_sec": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "script",
+        "estimated_duration_sec"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "characters",
+    "locations",
+    "props",
+    "scene_001"
+  ],
+  "additionalProperties": false,
+  "patternProperties": {
+    "^scene_(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$": {
+      "type": "object",
+      "properties": {
+        "script": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "estimated_duration_sec": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "script",
+        "estimated_duration_sec"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

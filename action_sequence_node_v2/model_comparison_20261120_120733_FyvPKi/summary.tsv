@@ -1,0 +1,11 @@
+model	input	status	seconds	result	log
+gpt-6-2-sol	test.json	1	20	./model_comparison_20261120_120733_FyvPKi/gpt-6-2-sol_test.json	./model_comparison_20261120_120733_FyvPKi/gpt-6-2-sol_test.log
+gpt-6-2-sol	test_scene_003.json	1	11	./model_comparison_20261120_120733_FyvPKi/gpt-6-2-sol_test_scene_003.json	./model_comparison_20261120_120733_FyvPKi/gpt-6-2-sol_test_scene_003.log
+claude-opus-5-5	test.json	0	22	./model_comparison_20261120_120733_FyvPKi/claude-opus-5-5_test.json	./model_comparison_20261120_120733_FyvPKi/claude-opus-5-5_test.log
+claude-opus-5-5	test_scene_003.json	0	13	./model_comparison_20261120_120733_FyvPKi/claude-opus-5-5_test_scene_003.json	./model_comparison_20261120_120733_FyvPKi/claude-opus-5-5_test_scene_003.log
+kimi-k3-1-pro	test.json	0	118	./model_comparison_20261120_120733_FyvPKi/kimi-k3-1-pro_test.json	./model_comparison_20261120_120733_FyvPKi/kimi-k3-1-pro_test.log
+kimi-k3-1-pro	test_scene_003.json	0	66	./model_comparison_20261120_120733_FyvPKi/kimi-k3-1-pro_test_scene_003.json	./model_comparison_20261120_120733_FyvPKi/kimi-k3-1-pro_test_scene_003.log
+deepseek-v4-1-flash	test.json	0	11	./model_comparison_20261120_120733_FyvPKi/deepseek-v4-1-flash_test.json	./model_comparison_20261120_120733_FyvPKi/deepseek-v4-1-flash_test.log
+deepseek-v4-1-flash	test_scene_003.json	0	13	./model_comparison_20261120_120733_FyvPKi/deepseek-v4-1-flash_test_scene_003.json	./model_comparison_20261120_120733_FyvPKi/deepseek-v4-1-flash_test_scene_003.log
+qwen3.8-flash-next	test.json	0	67	./model_comparison_20261120_120733_FyvPKi/qwen3.8-flash-next_test.json	./model_comparison_20261120_120733_FyvPKi/qwen3.8-flash-next_test.log
+qwen3.8-flash-next	test_scene_003.json	0	19	./model_comparison_20261120_120733_FyvPKi/qwen3.8-flash-next_test_scene_003.json	./model_comparison_20261120_120733_FyvPKi/qwen3.8-flash-next_test_scene_003.log

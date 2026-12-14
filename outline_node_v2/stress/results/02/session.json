@@ -1,0 +1,57 @@
+{
+  "session_id": "outline-v2-fda34dc3-670e-40b4-8cc7-cebcaedbe6a2",
+  "source_text": "Binbin: The Science and Art Festival is in two weeks.\nSarah: Yes. What can you do for the festival?\nBinbin: I can make a robot.\nOliver: Oh! I like making robots too.We can work together.\nBinbin: Great! Can you make robots,Sarah?\nSarah: No, I can't.\nOliver: What can you do?\nSarah: I can dance.\nOliver: That's great!",
+  "turn_number": 4,
+  "stage": "confirmed",
+  "draft": {
+    "title": "科技艺术节的才艺",
+    "logline": "科技艺术节还有两周，彬彬说自己会做机器人，奥利弗也喜欢做机器人，两人决定合作；莎拉不会做机器人，但会跳舞，得到奥利弗的称赞。",
+    "characters": [
+      {
+        "id": "binbin",
+        "name": "Binbin",
+        "role": "学生"
+      },
+      {
+        "id": "sarah",
+        "name": "Sarah",
+        "role": "学生"
+      },
+      {
+        "id": "oliver",
+        "name": "Oliver",
+        "role": "学生"
+      }
+    ],
+    "locations": [
+      {
+        "id": "classroom",
+        "name": "教室",
+        "type": "classroom"
+      }
+    ],
+    "visual_style": {
+      "style_id": "3d_animation",
+      "label": "温暖3D动画"
+    },
+    "camera_feel": {
+      "label": "轻快灵动",
+      "details": "整体轻盈有活力，随对话自然流动，突出校园的热闹气氛。"
+    },
+    "target_duration_range": {
+      "min_sec": 50,
+      "max_sec": 70
+    }
+  },
+  "provenance": {
+    "title": "confirmed",
+    "logline": "confirmed",
+    "characters": "user",
+    "locations": "user",
+    "visual_style": "user",
+    "camera_feel": "user",
+    "target_duration_range": "user"
+  },
+  "option_groups": [],
+  "assistant_reply": "大纲已定稿，已生成四份交付包。"
+}

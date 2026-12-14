@@ -1,0 +1,117 @@
+{
+  "scene_001_shot_001": {
+    "location_id": "classroom",
+    "reference_view_id": "classroom-left",
+    "shot_size": "中全景",
+    "composition": {
+      "description": "画面右缘切在讲桌右前角与黑板左边框之间，保留整张讲桌、教师椅和桌旁站立区；左缘带到第三排课桌的左沿，三排课桌由右向左纵深排开，背景是整面窗户与窗下矮柜。",
+      "must_include": [
+        "讲桌与教师椅",
+        "三排学生课桌和中间过道",
+        "整面窗户与窗下矮柜"
+      ],
+      "must_exclude": [
+        "蓝门",
+        "其他学生",
+        "足球、中国象棋、琵琶等实物"
+      ],
+      "reserved_space": "讲桌左侧留出教师站立和双手举表的高度；三排课桌后各留一名学生坐姿空间；教师视线到第三排课桌之间不被桌椅遮挡。"
+    }
+  },
+  "scene_001_shot_002": {
+    "location_id": "classroom",
+    "reference_view_id": "classroom-left",
+    "shot_size": "中景",
+    "composition": {
+      "description": "画面右缘切在讲桌中线，保留讲桌、教师椅和桌后站立区；左缘切到前排学生课桌的左沿，完整带入一张学生课桌与椅子，中间过道留在画面下部；背景只见窗下墙面和矮柜上沿。",
+      "must_include": [
+        "一张完整的前排学生课桌与椅子",
+        "讲桌桌面和桌后站立区",
+        "两桌之间的过道"
+      ],
+      "must_exclude": [
+        "后排课桌",
+        "其他学生",
+        "足球、中国象棋、琵琶等实物"
+      ],
+      "reserved_space": "课桌右侧留出学生起身站立的高度；讲桌左侧留出教师低头书写和抬头的空间；桌面中央留出平铺计划表的位置。"
+    }
+  },
+  "scene_001_shot_003": {
+    "location_id": "classroom",
+    "reference_view_id": "classroom-left",
+    "shot_size": "中景",
+    "composition": {
+      "description": "画面右缘切在讲桌右半，保留教师站立区；左缘切到第二排学生课桌的右沿，带入一张完整课桌和椅子；前景下缘可带前排空课桌的一角，背景是窗下矮柜。",
+      "must_include": [
+        "第二排学生课桌与椅子",
+        "讲桌桌面和教师站立区",
+        "桌面上的计划表位置"
+      ],
+      "must_exclude": [
+        "第三排课桌",
+        "其他学生",
+        "足球、中国象棋、琵琶等实物"
+      ],
+      "reserved_space": "第二排课桌后留出学生坐姿与说话的上身空间；讲桌左侧留出教师停笔、转头的高度；桌面留出计划表与书写手位。"
+    }
+  },
+  "scene_001_shot_004": {
+    "location_id": "classroom",
+    "reference_view_id": "classroom-left",
+    "shot_size": "中近景",
+    "composition": {
+      "description": "画面右缘切在教师右肩之后，左缘切到画面左侧学生的肩线外，取教师上半身、桌面上的计划表和左侧学生的头肩；背景压到窗下墙与矮柜上沿。",
+      "must_include": [
+        "计划表与持笔的手",
+        "教师头肩",
+        "画面左侧学生的头肩"
+      ],
+      "must_exclude": [
+        "后排课桌",
+        "其他学生",
+        "足球、中国象棋、琵琶等实物"
+      ],
+      "reserved_space": "计划表上方留出笔尖移动和教师抬眼的范围；画面左侧留出学生点头时下巴与肩线的位移；教师转头方向留出视线空间。"
+    }
+  },
+  "scene_001_shot_005": {
+    "location_id": "classroom",
+    "reference_view_id": "classroom-left",
+    "shot_size": "中景",
+    "composition": {
+      "description": "画面右缘切在讲桌右半，保留教师站立与书写区；左缘取第三排学生课桌的左沿；中景带入第二排课桌与椅子，位于教师与第三排课桌之间的纵深位置；背景是窗下矮柜与部分窗框。",
+      "must_include": [
+        "讲桌与计划表",
+        "第三排学生课桌与椅子",
+        "第二排学生课桌与椅子"
+      ],
+      "must_exclude": [
+        "前排课桌",
+        "其他学生",
+        "足球、中国象棋、琵琶等实物"
+      ],
+      "reserved_space": "两张学生课桌后各留一名学生坐姿空间；讲桌左侧留出教师连续书写的臂展；桌面留出计划表三行的位置。"
+    }
+  },
+  "scene_001_shot_006": {
+    "location_id": "classroom",
+    "reference_view_id": "classroom-left",
+    "shot_size": "中全景",
+    "composition": {
+      "description": "画面右缘保留讲桌与教师站立区，左缘带到第三排课桌左沿；三排课桌由右向左排开，前景下缘留出桌面与笔记本位置，背景是整面窗户和窗下矮柜。",
+      "must_include": [
+        "讲桌与教师站立区",
+        "三排学生课桌",
+        "三本可摊开的笔记本位置",
+        "整面窗户"
+      ],
+      "must_exclude": [
+        "蓝门",
+        "其他学生",
+        "足球、中国象棋、琵琶等实物"
+      ],
+      "reserved_space": "讲桌左侧留出教师双手举表的高度与宽度；三排课桌后各留一名学生坐姿或站姿空间；前景桌面留出三本摊开的笔记本和书写手位。"
+    }
+  }
+}

@@ -1,0 +1,705 @@
+{
+  "cases": [
+    {
+      "label": "01-scene_001",
+      "official": false,
+      "location": "classroom",
+      "actions": 8,
+      "seconds": 65,
+      "lines": 10,
+      "partitions": 128,
+      "valid": 6,
+      "blocked": 122,
+      "minShots": 6,
+      "assetCheck": "needs_input",
+      "issues": [
+        "缺少角色外观 miss_white、mike、zhang_peng"
+      ]
+    },
+    {
+      "label": "02-scene_001",
+      "official": false,
+      "location": "classroom",
+      "actions": 7,
+      "seconds": 75,
+      "lines": 11,
+      "partitions": 64,
+      "valid": 1,
+      "blocked": 63,
+      "minShots": 7,
+      "assetCheck": "needs_input",
+      "issues": [
+        "缺少角色外观 binbin、sarah、oliver"
+      ]
+    },
+    {
+      "label": "03-scene_001",
+      "official": false,
+      "location": "school_corridor",
+      "actions": 4,
+      "seconds": 38,
+      "lines": 4,
+      "partitions": 8,
+      "valid": 1,
+      "blocked": 7,
+      "minShots": 4,
+      "assetCheck": "needs_input",
+      "issues": [
+        "缺少角色外观 miss_white、john、mike"
+      ]
+    },
+    {
+      "label": "03-scene_002",
+      "official": false,
+      "location": "school_corridor",
+      "actions": 5,
+      "seconds": 34,
+      "lines": 4,
+      "partitions": 16,
+      "valid": 8,
+      "blocked": 8,
+      "minShots": 3,
+      "assetCheck": "needs_input",
+      "issues": [
+        "缺少角色外观 miss_white、john、mike"
+      ]
+    },
+    {
+      "label": "04-scene_001",
+      "official": true,
+      "location": "classroom",
+      "actions": 6,
+      "seconds": 60,
+      "lines": 6,
+      "partitions": 32,
+      "valid": 1,
+      "blocked": 31,
+      "minShots": 6,
+      "assetCheck": "needs_input",
+      "issues": [
+        "缺少角色外观 chen_jie、mike"
+      ]
+    },
+    {
+      "label": "05-scene_001",
+      "official": true,
+      "location": "living_room",
+      "actions": 9,
+      "seconds": 90,
+      "lines": 14,
+      "partitions": 256,
+      "valid": 1,
+      "blocked": 255,
+      "minShots": 9,
+      "assetCheck": "needs_input",
+      "issues": [
+        "缺少角色外观 grandpa、john"
+      ]
+    },
+    {
+      "label": "06-scene_001",
+      "official": true,
+      "location": "classroom",
+      "actions": 6,
+      "seconds": 68,
+      "lines": 9,
+      "partitions": 32,
+      "valid": 1,
+      "blocked": 31,
+      "minShots": 6,
+      "assetCheck": "needs_input",
+      "issues": [
+        "缺少角色外观 miss_white、zhang_peng、sarah、chen_jie"
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "name": "漏动作",
+      "passed": [],
+      "blocked": [
+        {
+          "label": "01-scene_001",
+          "reason": "镜头 2 动作顺序错误，应为 action_002"
+        },
+        {
+          "label": "02-scene_001",
+          "reason": "镜头 2 动作顺序错误，应为 action_002"
+        },
+        {
+          "label": "03-scene_001",
+          "reason": "镜头 2 动作顺序错误，应为 action_002"
+        },
+        {
+          "label": "03-scene_002",
+          "reason": "镜头 2 动作顺序错误，应为 action_002"
+        },
+        {
+          "label": "04-scene_001",
+          "reason": "镜头 2 动作顺序错误，应为 action_002"
+        },
+        {
+          "label": "05-scene_001",
+          "reason": "镜头 2 动作顺序错误，应为 action_002"
+        },
+        {
+          "label": "06-scene_001",
+          "reason": "镜头 2 动作顺序错误，应为 action_002"
+        }
+      ]
+    },
+    {
+      "name": "重复动作",
+      "passed": [],
+      "blocked": [
+        {
+          "label": "01-scene_001",
+          "reason": "镜头 2 动作顺序错误，应为 action_002"
+        },
+        {
+          "label": "02-scene_001",
+          "reason": "镜头 2 动作顺序错误，应为 action_002"
+        },
+        {
+          "label": "03-scene_001",
+          "reason": "镜头 2 动作顺序错误，应为 action_002"
+        },
+        {
+          "label": "03-scene_002",
+          "reason": "镜头 2 动作顺序错误，应为 action_002"
+        },
+        {
+          "label": "04-scene_001",
+          "reason": "镜头 2 动作顺序错误，应为 action_002"
+        },
+        {
+          "label": "05-scene_001",
+          "reason": "镜头 2 动作顺序错误，应为 action_002"
+        },
+        {
+          "label": "06-scene_001",
+          "reason": "镜头 2 动作顺序错误，应为 action_002"
+        }
+      ]
+    },
+    {
+      "name": "跨镜引用其他对白",
+      "passed": [],
+      "blocked": [
+        {
+          "label": "01-scene_001",
+          "reason": "镜头 1 action_001 引用了其他台词 D999"
+        },
+        {
+          "label": "02-scene_001",
+          "reason": "镜头 1 action_001 引用了其他台词 D999"
+        },
+        {
+          "label": "03-scene_001",
+          "reason": "镜头 1 action_001 引用了其他台词 D999"
+        },
+        {
+          "label": "03-scene_002",
+          "reason": "镜头 1 action_001 引用了其他台词 D999"
+        },
+        {
+          "label": "04-scene_001",
+          "reason": "镜头 1 action_001 引用了其他台词 D999"
+        },
+        {
+          "label": "05-scene_001",
+          "reason": "镜头 1 action_001 引用了其他台词 D999"
+        },
+        {
+          "label": "06-scene_001",
+          "reason": "镜头 1 action_001 引用了其他台词 D999"
+        }
+      ]
+    },
+    {
+      "name": "模型修改台词",
+      "passed": [],
+      "blocked": [
+        {
+          "label": "01-scene_001",
+          "reason": "model_output.shots[0].shot_spec.action_sequence[0] 禁止字段 dialogues"
+        },
+        {
+          "label": "02-scene_001",
+          "reason": "model_output.shots[0].shot_spec.action_sequence[0] 禁止字段 dialogues"
+        },
+        {
+          "label": "03-scene_001",
+          "reason": "model_output.shots[0].shot_spec.action_sequence[0] 禁止字段 dialogues"
+        },
+        {
+          "label": "03-scene_002",
+          "reason": "model_output.shots[0].shot_spec.action_sequence[0] 禁止字段 dialogues"
+        },
+        {
+          "label": "04-scene_001",
+          "reason": "model_output.shots[0].shot_spec.action_sequence[0] 禁止字段 dialogues"
+        },
+        {
+          "label": "05-scene_001",
+          "reason": "model_output.shots[0].shot_spec.action_sequence[0] 禁止字段 dialogues"
+        },
+        {
+          "label": "06-scene_001",
+          "reason": "model_output.shots[0].shot_spec.action_sequence[0] 禁止字段 dialogues"
+        }
+      ]
+    },
+    {
+      "name": "跨视图强行连续",
+      "passed": [],
+      "blocked": [
+        {
+          "label": "01-scene_001",
+          "reason": "镜头 1 continuous 不可更换原图"
+        },
+        {
+          "label": "02-scene_001",
+          "reason": "镜头 1 continuous 不可更换原图"
+        },
+        {
+          "label": "03-scene_001",
+          "reason": "镜头 1 continuous 不可更换原图"
+        },
+        {
+          "label": "03-scene_002",
+          "reason": "镜头 1 continuous 不可更换原图"
+        },
+        {
+          "label": "04-scene_001",
+          "reason": "镜头 1 continuous 不可更换原图"
+        },
+        {
+          "label": "05-scene_001",
+          "reason": "镜头 1 continuous 不可更换原图"
+        },
+        {
+          "label": "06-scene_001",
+          "reason": "镜头 1 continuous 不可更换原图"
+        }
+      ]
+    },
+    {
+      "name": "末镜缺少结束标记",
+      "passed": [],
+      "blocked": [
+        {
+          "label": "01-scene_001",
+          "reason": "镜头 8 仅末镜须标 scene_end"
+        },
+        {
+          "label": "02-scene_001",
+          "reason": "镜头 7 仅末镜须标 scene_end"
+        },
+        {
+          "label": "03-scene_001",
+          "reason": "镜头 4 仅末镜须标 scene_end"
+        },
+        {
+          "label": "03-scene_002",
+          "reason": "镜头 5 仅末镜须标 scene_end"
+        },
+        {
+          "label": "04-scene_001",
+          "reason": "镜头 6 仅末镜须标 scene_end"
+        },
+        {
+          "label": "05-scene_001",
+          "reason": "镜头 9 仅末镜须标 scene_end"
+        },
+        {
+          "label": "06-scene_001",
+          "reason": "镜头 6 仅末镜须标 scene_end"
+        }
+      ]
+    },
+    {
+      "name": "未知角色",
+      "passed": [],
+      "blocked": [
+        {
+          "label": "01-scene_001",
+          "reason": "镜头 1 未知人物 absent"
+        },
+        {
+          "label": "02-scene_001",
+          "reason": "镜头 1 未知人物 absent"
+        },
+        {
+          "label": "03-scene_001",
+          "reason": "镜头 1 未知人物 absent"
+        },
+        {
+          "label": "03-scene_002",
+          "reason": "镜头 1 未知人物 absent"
+        },
+        {
+          "label": "04-scene_001",
+          "reason": "镜头 1 未知人物 absent"
+        },
+        {
+          "label": "05-scene_001",
+          "reason": "镜头 1 未知人物 absent"
+        },
+        {
+          "label": "06-scene_001",
+          "reason": "镜头 1 未知人物 absent"
+        }
+      ]
+    },
+    {
+      "name": "首帧角色不在整镜",
+      "passed": [],
+      "blocked": [
+        {
+          "label": "01-scene_001",
+          "reason": "镜头 1 首帧人物未列入整镜 miss_white"
+        },
+        {
+          "label": "02-scene_001",
+          "reason": "镜头 1 首帧人物未列入整镜 binbin"
+        },
+        {
+          "label": "03-scene_001",
+          "reason": "镜头 1 首帧人物未列入整镜 miss_white"
+        },
+        {
+          "label": "03-scene_002",
+          "reason": "镜头 1 首帧人物未列入整镜 miss_white"
+        },
+        {
+          "label": "04-scene_001",
+          "reason": "镜头 1 首帧人物未列入整镜 chen_jie"
+        },
+        {
+          "label": "05-scene_001",
+          "reason": "镜头 1 首帧人物未列入整镜 grandpa"
+        },
+        {
+          "label": "06-scene_001",
+          "reason": "镜头 1 首帧人物未列入整镜 miss_white"
+        }
+      ]
+    },
+    {
+      "name": "首帧缺姿态",
+      "passed": [],
+      "blocked": [
+        {
+          "label": "01-scene_001",
+          "reason": "model_output.shots[0].first_frame.characters[0] 缺少 pose"
+        },
+        {
+          "label": "02-scene_001",
+          "reason": "model_output.shots[0].first_frame.characters[0] 缺少 pose"
+        },
+        {
+          "label": "03-scene_001",
+          "reason": "model_output.shots[0].first_frame.characters[0] 缺少 pose"
+        },
+        {
+          "label": "03-scene_002",
+          "reason": "model_output.shots[0].first_frame.characters[0] 缺少 pose"
+        },
+        {
+          "label": "04-scene_001",
+          "reason": "model_output.shots[0].first_frame.characters[0] 缺少 pose"
+        },
+        {
+          "label": "05-scene_001",
+          "reason": "model_output.shots[0].first_frame.characters[0] 缺少 pose"
+        },
+        {
+          "label": "06-scene_001",
+          "reason": "model_output.shots[0].first_frame.characters[0] 缺少 pose"
+        }
+      ]
+    },
+    {
+      "name": "不属于本地点的原图",
+      "passed": [],
+      "blocked": [
+        {
+          "label": "01-scene_001",
+          "reason": "镜头 1 地点或视图不属于当前图集"
+        },
+        {
+          "label": "02-scene_001",
+          "reason": "镜头 1 地点或视图不属于当前图集"
+        },
+        {
+          "label": "03-scene_001",
+          "reason": "镜头 1 地点或视图不属于当前图集"
+        },
+        {
+          "label": "03-scene_002",
+          "reason": "镜头 1 地点或视图不属于当前图集"
+        },
+        {
+          "label": "04-scene_001",
+          "reason": "镜头 1 地点或视图不属于当前图集"
+        },
+        {
+          "label": "05-scene_001",
+          "reason": "镜头 1 地点或视图不属于当前图集"
+        },
+        {
+          "label": "06-scene_001",
+          "reason": "镜头 1 地点或视图不属于当前图集"
+        }
+      ]
+    },
+    {
+      "name": "构图约束完全相同",
+      "passed": [],
+      "blocked": [
+        {
+          "label": "01-scene_001",
+          "reason": "镜头 1 必入画与禁入画矛盾"
+        },
+        {
+          "label": "02-scene_001",
+          "reason": "镜头 1 必入画与禁入画矛盾"
+        },
+        {
+          "label": "03-scene_001",
+          "reason": "镜头 1 必入画与禁入画矛盾"
+        },
+        {
+          "label": "03-scene_002",
+          "reason": "镜头 1 必入画与禁入画矛盾"
+        },
+        {
+          "label": "04-scene_001",
+          "reason": "镜头 1 必入画与禁入画矛盾"
+        },
+        {
+          "label": "05-scene_001",
+          "reason": "镜头 1 必入画与禁入画矛盾"
+        },
+        {
+          "label": "06-scene_001",
+          "reason": "镜头 1 必入画与禁入画矛盾"
+        }
+      ]
+    },
+    {
+      "name": "单条 16 秒",
+      "passed": [],
+      "blocked": [
+        {
+          "label": "01-scene_001",
+          "reason": "action_001 单条超过 15 秒"
+        },
+        {
+          "label": "02-scene_001",
+          "reason": "action_001 单条超过 15 秒"
+        },
+        {
+          "label": "03-scene_001",
+          "reason": "action_001 单条超过 15 秒"
+        },
+        {
+          "label": "03-scene_002",
+          "reason": "action_001 单条超过 15 秒"
+        },
+        {
+          "label": "04-scene_001",
+          "reason": "action_001 单条超过 15 秒"
+        },
+        {
+          "label": "05-scene_001",
+          "reason": "action_001 单条超过 15 秒"
+        },
+        {
+          "label": "06-scene_001",
+          "reason": "action_001 单条超过 15 秒"
+        }
+      ]
+    },
+    {
+      "name": "单条 1 秒",
+      "passed": [],
+      "blocked": [
+        {
+          "label": "01-scene_001",
+          "reason": "scene_001.action_sequence[0].duration_sec 数值不合规"
+        },
+        {
+          "label": "02-scene_001",
+          "reason": "scene_001.action_sequence[0].duration_sec 数值不合规"
+        },
+        {
+          "label": "03-scene_001",
+          "reason": "scene_001.action_sequence[0].duration_sec 数值不合规"
+        },
+        {
+          "label": "03-scene_002",
+          "reason": "scene_002.action_sequence[0].duration_sec 数值不合规"
+        },
+        {
+          "label": "04-scene_001",
+          "reason": "scene_001.action_sequence[0].duration_sec 数值不合规"
+        },
+        {
+          "label": "05-scene_001",
+          "reason": "scene_001.action_sequence[0].duration_sec 数值不合规"
+        },
+        {
+          "label": "06-scene_001",
+          "reason": "scene_001.action_sequence[0].duration_sec 数值不合规"
+        }
+      ]
+    },
+    {
+      "name": "缺少一张图",
+      "passed": [],
+      "blocked": [
+        {
+          "label": "01-scene_001",
+          "reason": "classroom scene_views 需要四个视角，每个视角提供 id 和 angle"
+        },
+        {
+          "label": "02-scene_001",
+          "reason": "classroom scene_views 需要四个视角，每个视角提供 id 和 angle"
+        },
+        {
+          "label": "03-scene_001",
+          "reason": "school_corridor scene_views 需要四个视角，每个视角提供 id 和 angle"
+        },
+        {
+          "label": "03-scene_002",
+          "reason": "school_corridor scene_views 需要四个视角，每个视角提供 id 和 angle"
+        },
+        {
+          "label": "04-scene_001",
+          "reason": "classroom scene_views 需要四个视角，每个视角提供 id 和 angle"
+        },
+        {
+          "label": "05-scene_001",
+          "reason": "living_room scene_views 需要四个视角，每个视角提供 id 和 angle"
+        },
+        {
+          "label": "06-scene_001",
+          "reason": "classroom scene_views 需要四个视角，每个视角提供 id 和 angle"
+        }
+      ]
+    },
+    {
+      "name": "同义冲突构图",
+      "passed": [
+        "01-scene_001",
+        "02-scene_001",
+        "03-scene_001",
+        "03-scene_002",
+        "04-scene_001",
+        "05-scene_001",
+        "06-scene_001"
+      ],
+      "blocked": []
+    },
+    {
+      "name": "非标准动作编号",
+      "passed": [
+        "01-scene_001",
+        "02-scene_001",
+        "03-scene_001",
+        "03-scene_002",
+        "04-scene_001",
+        "05-scene_001",
+        "06-scene_001"
+      ],
+      "blocked": []
+    },
+    {
+      "name": "同图特写跳大远景仍连续",
+      "passed": [
+        "01-scene_001",
+        "02-scene_001",
+        "03-scene_001",
+        "03-scene_002",
+        "04-scene_001",
+        "05-scene_001",
+        "06-scene_001"
+      ],
+      "blocked": []
+    },
+    {
+      "name": "首帧重复道具带尾空格",
+      "passed": [],
+      "blocked": [
+        {
+          "label": "01-scene_001",
+          "reason": "首帧道具 重复"
+        },
+        {
+          "label": "02-scene_001",
+          "reason": "首帧道具 重复"
+        },
+        {
+          "label": "03-scene_001",
+          "reason": "首帧道具 重复"
+        },
+        {
+          "label": "03-scene_002",
+          "reason": "首帧道具 重复"
+        },
+        {
+          "label": "04-scene_001",
+          "reason": "首帧道具 重复"
+        },
+        {
+          "label": "05-scene_001",
+          "reason": "首帧道具 重复"
+        },
+        {
+          "label": "06-scene_001",
+          "reason": "首帧道具 重复"
+        }
+      ]
+    },
+    {
+      "name": "不存在的台词标记格式",
+      "passed": [
+        "01-scene_001",
+        "02-scene_001",
+        "03-scene_001",
+        "03-scene_002",
+        "04-scene_001",
+        "05-scene_001",
+        "06-scene_001"
+      ],
+      "blocked": []
+    },
+    {
+      "name": "首帧写明空镜却列出人物",
+      "passed": [
+        "01-scene_001",
+        "02-scene_001",
+        "03-scene_001",
+        "03-scene_002",
+        "04-scene_001",
+        "05-scene_001",
+        "06-scene_001"
+      ],
+      "blocked": []
+    }
+  ],
+  "local": {
+    "concurrency": 7,
+    "rounds": 30,
+    "runs": 210,
+    "calls": 280,
+    "imageCount": 1120,
+    "retry": 70,
+    "ms": 904,
+    "median_ms": 24,
+    "p95_ms": 30,
+    "maxRSS_KiB": 297616
+  }
+}

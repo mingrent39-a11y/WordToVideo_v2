@@ -1,0 +1,94 @@
+{
+  "logline": "爷爷和孙子John在家客厅聊学校的一天。John最喜欢星期三，因为那天有音乐和体育，他也很喜欢数学老师；爷爷偏爱星期二和星期五，因为要上太极拳课。",
+  "characters": [
+    {
+      "id": "grandpa",
+      "name": "Grandpa",
+      "role": "爷爷",
+      "relationships": [
+        {
+          "target_id": "john",
+          "relation": "孙子"
+        }
+      ]
+    },
+    {
+      "id": "john",
+      "name": "John",
+      "role": "孙子",
+      "relationships": [
+        {
+          "target_id": "grandpa",
+          "relation": "爷爷"
+        }
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "living_room",
+      "name": "家里客厅"
+    }
+  ],
+  "locked_dialogue": [
+    {
+      "id": "L01",
+      "speaker": "grandpa",
+      "text": "What's your favourite day at school, John?"
+    },
+    {
+      "id": "L02",
+      "speaker": "john",
+      "text": "Wednesday."
+    },
+    {
+      "id": "L03",
+      "speaker": "grandpa",
+      "text": "What do you have on Wednesdays?"
+    },
+    {
+      "id": "L04",
+      "speaker": "john",
+      "text": "I have Chinese, maths, music and PE."
+    },
+    {
+      "id": "L05",
+      "speaker": "grandpa",
+      "text": "Maths is not easy."
+    },
+    {
+      "id": "L06",
+      "speaker": "john",
+      "text": "No, but I really Like my maths teacher!"
+    },
+    {
+      "id": "L07",
+      "speaker": "grandpa",
+      "text": "That's good. Is music your favourite subject?"
+    },
+    {
+      "id": "L08",
+      "speaker": "john",
+      "text": "Yes. I really like singing. And I like PE too."
+    },
+    {
+      "id": "L09",
+      "speaker": "grandpa",
+      "text": "Great! Wednesday is your favourite day.But I like Tuesdays and Fridays."
+    },
+    {
+      "id": "L10",
+      "speaker": "john",
+      "text": "Why, Grandpa?"
+    },
+    {
+      "id": "L11",
+      "speaker": "grandpa",
+      "text": "Because I have my taijiquan class！"
+    }
+  ],
+  "target_duration_range": {
+    "min_sec": 50,
+    "max_sec": 70
+  }
+}

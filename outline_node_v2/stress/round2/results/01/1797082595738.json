@@ -1,0 +1,17 @@
+{
+  "time": "2026-12-12T13:36:35.738Z",
+  "model": "qwen4-max",
+  "input": {
+    "selected_options": {
+      "locations": 0
+    },
+    "manual_outline_patch": {
+      "logline": "Miss White 介绍来自澳大利亚的新同学 Oliver。Mike 和 Zhang Peng 询问他的外貌和运动能力，老师认为他可能擅长足球。Zhang Peng 答应帮助不会说中文的 Oliver。",
+      "directorial_constraints": [
+        "Oliver 仅被提及，不出镜"
+      ]
+    }
+  },
+  "stage": "ready_to_confirm",
+  "ms": 2
+}

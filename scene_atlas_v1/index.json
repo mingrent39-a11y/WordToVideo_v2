@@ -1,0 +1,885 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-13",
+  "notes": "场景图集索引。image 路径相对 scene_atlas_v1/ 目录；status=ready 的条目才会被流水线兜底命中。styles.mjs 是风格与提示词的唯一来源，types.mjs 是场景类型与四视图契约的唯一来源。",
+  "entries": [
+    {
+      "atlas_id": "classroom@minimal_soft/derived",
+      "scene_type": "classroom",
+      "style": "minimal_soft",
+      "variant": "derived",
+      "label": "极简讲台黑板（已验收基线）",
+      "default": true,
+      "status": "ready",
+      "source": "../scene_layout_node_v1/out/classroom_derived",
+      "grid": "../scene_layout_node_v1/out/classroom_derived/grid.png",
+      "views": {
+        "front": {
+          "image": "images/教室（讲台版）+自然光/01-正面.png",
+          "angle": "正视图。深绿黑板居中，讲台在黑板左下方，两张课桌分列前景两侧，右侧可见黄窗帘。"
+        },
+        "left": {
+          "image": "images/教室（讲台版）+自然光/03-左侧面.png",
+          "angle": "左视图。两套桌椅前后重叠，左侧墙上挂有世界地图，木门在对面墙的右端。"
+        },
+        "right": {
+          "image": "images/教室（讲台版）+自然光/04-右侧面.png",
+          "angle": "右视图。两扇宽窗配淡黄窗帘，窗下两套桌椅相隔较远，左缘露出黑板和讲台。"
+        },
+        "back": {
+          "image": "images/教室（讲台版）+自然光/02-反面.png",
+          "angle": "反视图。两把木椅的椅背朝向画面前方，后墙留白，左缘是窗，右缘是木门。"
+        }
+      },
+      "scene_json": "images/教室（讲台版）+自然光/scene.json"
+    },
+    {
+      "atlas_id": "classroom@minimal_soft/smoke",
+      "scene_type": "classroom",
+      "style": "minimal_soft",
+      "variant": "smoke",
+      "label": "极简教室（smoke 验收批次）",
+      "default": false,
+      "status": "ready",
+      "source": "../scene_layout_node_v1/out/scene-smoke-20261207/classroom",
+      "grid": "../scene_layout_node_v1/out/scene-smoke-20261207/classroom/grid.png",
+      "views": {
+        "front": {
+          "image": "images/教室（双窗版）+自然光/01-正面.png",
+          "angle": "正视图。黑板居中，两套桌椅并排，左侧是木门，右窗的光斜照到黑板上。"
+        },
+        "left": {
+          "image": "images/教室（双窗版）+自然光/03-左侧面.png",
+          "angle": "左视图。木门位于左侧，两套桌椅横向分开，画面右缘可见部分黑板。"
+        },
+        "right": {
+          "image": "images/教室（双窗版）+自然光/04-右侧面.png",
+          "angle": "右视图。两组窗户配灰蓝色窗帘，窗外可见树木，桌椅之间的地面有窗格光影。"
+        },
+        "back": {
+          "image": "images/教室（双窗版）+自然光/02-反面.png",
+          "angle": "反视图。浅色后墙没有挂饰，两张课桌位于中间偏右，左侧是窗，右端是木门。"
+        }
+      },
+      "scene_json": "images/教室（双窗版）+自然光/scene.json"
+    },
+    {
+      "atlas_id": "office@minimal_soft/company_office",
+      "scene_type": "office",
+      "style": "minimal_soft",
+      "variant": "company_office",
+      "label": "极简公司办公室（smoke 验收批次）",
+      "default": true,
+      "status": "ready",
+      "source": "../scene_layout_node_v1/out/scene-smoke-20261207/company_office",
+      "grid": "../scene_layout_node_v1/out/scene-smoke-20261207/company_office/grid.png",
+      "views": {
+        "front": {
+          "image": "images/办公室+自然光/01-正面.png",
+          "angle": "正视图。百叶窗居中，近处的桌子偏左，另一张靠窗偏右，文件柜靠右墙。"
+        },
+        "left": {
+          "image": "images/办公室+自然光/03-左侧面.png",
+          "angle": "左视图。左缘可见门，两张桌子分列空白墙前，右边的窗下是文件柜。"
+        },
+        "right": {
+          "image": "images/办公室+自然光/04-右侧面.png",
+          "angle": "右视图。文件柜和窗在左侧，一张桌子靠远墙，另一张侧对画面占据右前景，门在右侧。"
+        },
+        "back": {
+          "image": "images/办公室+自然光/02-反面.png",
+          "angle": "反视图。木门正对画面，文件柜在左侧，两组桌椅集中在右半边，中央地面空出。"
+        }
+      },
+      "scene_json": "images/办公室+自然光/scene.json"
+    },
+    {
+      "atlas_id": "playground@minimal_soft/clean",
+      "scene_type": "playground",
+      "style": "minimal_soft",
+      "variant": "clean",
+      "label": "极简学校操场（已验收基线）",
+      "default": true,
+      "status": "ready",
+      "source": "../scene_layout_node_v1/out/clean_playground",
+      "grid": "../scene_layout_node_v1/out/clean_playground/grid.png",
+      "views": {
+        "front": {
+          "image": "images/操场（基线版）+自然光/01-正面.png",
+          "angle": "正视图。白色分道线向远处汇聚，高杆在左侧，右侧草坪远端有球门。"
+        },
+        "left": {
+          "image": "images/操场（基线版）+自然光/03-左侧面.png",
+          "angle": "左视图。近处是大片草坪，跑道横贯中景，一根白色高杆位于画面中央。"
+        },
+        "right": {
+          "image": "images/操场（基线版）+自然光/04-右侧面.png",
+          "angle": "右视图。跑道斜向左上方延伸，右半边是开阔草坪，远处树线连续。"
+        },
+        "back": {
+          "image": "images/操场（基线版）+自然光/02-反面.png",
+          "angle": "反视图。草坪和球门在左，跑道从右前方伸向中央，高杆位于右侧。"
+        }
+      },
+      "scene_json": "images/操场（基线版）+自然光/scene.json"
+    },
+    {
+      "atlas_id": "playground@minimal_soft/smoke",
+      "scene_type": "playground",
+      "style": "minimal_soft",
+      "variant": "smoke",
+      "label": "极简操场（smoke 验收批次）",
+      "default": false,
+      "status": "ready",
+      "source": "../scene_layout_node_v1/out/scene-smoke-20261207/playground",
+      "grid": "../scene_layout_node_v1/out/scene-smoke-20261207/playground/grid.png",
+      "views": {
+        "front": {
+          "image": "images/操场（校舍版）+自然光/01-正面.png",
+          "angle": "正视图。跑道占据左侧和前景，左边立着高杆，右边是球门，远处树后露出校舍。"
+        },
+        "left": {
+          "image": "images/操场（校舍版）+自然光/03-左侧面.png",
+          "angle": "左视图。草坪铺满前景，远处一条红色跑道横穿画面，高杆立在中央，树木间可见浅色建筑。"
+        },
+        "right": {
+          "image": "images/操场（校舍版）+自然光/04-右侧面.png",
+          "angle": "右视图。草地在左，跑道在右，白色分道线伸向远处树丛，右上方光线明亮。"
+        },
+        "back": {
+          "image": "images/操场（校舍版）+自然光/02-反面.png",
+          "angle": "反视图。左侧草坪上有白色球门，跑道在右半边，右侧高杆靠近树线。"
+        }
+      },
+      "scene_json": "images/操场（校舍版）+自然光/scene.json"
+    },
+    {
+      "atlas_id": "basketball_court@minimal_soft/clean",
+      "scene_type": "basketball_court",
+      "style": "minimal_soft",
+      "variant": "clean",
+      "label": "极简校园篮球场（已验收基线）",
+      "default": true,
+      "status": "ready",
+      "source": "../scene_layout_node_v1/out/clean_basketball",
+      "grid": "../scene_layout_node_v1/out/clean_basketball/grid.png",
+      "views": {
+        "front": {
+          "image": "images/篮球场+自然光/01-正面.png",
+          "angle": "正视图。透明篮板和单根白色立柱居中，蓝色区域完整可见，白色弧线横跨前景。"
+        },
+        "left": {
+          "image": "images/篮球场+自然光/03-左侧面.png",
+          "angle": "左视图。蓝色区域从右侧伸入，白色弧线向左弯出，近处有一条横向白线。"
+        },
+        "right": {
+          "image": "images/篮球场+自然光/04-右侧面.png",
+          "angle": "右视图。蓝色区域位于左侧，白色弧线向右突出，横向边线外仍有一段红色地面。"
+        },
+        "back": {
+          "image": "images/篮球场+自然光/02-反面.png",
+          "angle": "反视图。红色空场占据前景，右缘仅露出一小块蓝色地面和弧线，画面内没有篮架。"
+        }
+      },
+      "scene_json": "images/篮球场+自然光/scene.json"
+    },
+    {
+      "atlas_id": "park@minimal_soft/clean",
+      "scene_type": "park",
+      "style": "minimal_soft",
+      "variant": "clean",
+      "label": "极简公园长椅（已验收基线）",
+      "default": true,
+      "status": "ready",
+      "source": "../scene_layout_node_v1/out/clean_park",
+      "grid": "../scene_layout_node_v1/out/clean_park/grid.png",
+      "views": {
+        "front": {
+          "image": "images/公园+自然光/01-正面.png",
+          "angle": "正视图。大树在左侧投下树荫，小路从近处向左弯入草地，长椅在路右。"
+        },
+        "left": {
+          "image": "images/公园+自然光/03-左侧面.png",
+          "angle": "左视图。大片草地占据前景，小径横过远处，树和长椅集中在画面右侧。"
+        },
+        "right": {
+          "image": "images/公园+自然光/04-右侧面.png",
+          "angle": "右视图。左前方是长椅，石板路从下方中央蜿蜒伸向右侧的大树，路旁是连续草地。"
+        },
+        "back": {
+          "image": "images/公园+自然光/02-反面.png",
+          "angle": "反视图。长椅在左前方，右侧是大树，石板路在两者之间向右弯，树影落在路面上。"
+        }
+      },
+      "scene_json": "images/公园+自然光/scene.json"
+    },
+    {
+      "atlas_id": "library@3d_animation/图书馆+3d动漫风",
+      "scene_type": "library",
+      "style": "3d_animation",
+      "variant": "图书馆+3d动漫风",
+      "name": "图书馆+3d动漫风",
+      "label": "图书馆+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "import:VideoStudio-40-Independent-Views/01-图书馆",
+      "views": {
+        "front": {
+          "image": "images/图书馆+3d动漫风/01-正面.png",
+          "angle": "正视图。三扇拱窗下是蓝色坐垫，左侧书架前靠着梯子，右侧绿色墙板下是一排独立座位。"
+        },
+        "left": {
+          "image": "images/图书馆+3d动漫风/03-左侧面.png",
+          "angle": "左视图。整面高书架正对阅览桌，左侧露出服务台，右侧是拱窗和坐榻，近处桌上有绿罩台灯。"
+        },
+        "right": {
+          "image": "images/图书馆+3d动漫风/04-右侧面.png",
+          "angle": "右视图。绿色墙板下方是一排木隔板座位，左边是窗边坐榻，右边是服务台，前景可见一排蓝椅。"
+        },
+        "back": {
+          "image": "images/图书馆+3d动漫风/02-反面.png",
+          "angle": "反视图。中央过道通向服务台和玻璃门，左边是单人阅读位，右边是带梯子的书架。"
+        }
+      },
+      "generated_at": "2026-12-08",
+      "style_name": "3d动漫风",
+      "scene_json": "images/图书馆+3d动漫风/scene.json"
+    },
+    {
+      "atlas_id": "classroom@3d_animation/教室+3d动漫风",
+      "scene_type": "classroom",
+      "style": "3d_animation",
+      "variant": "教室+3d动漫风",
+      "name": "教室+3d动漫风",
+      "label": "教室+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "import:VideoStudio-40-Independent-Views/02-教室",
+      "views": {
+        "front": {
+          "image": "images/教室+3d动漫风/01-正面.png",
+          "angle": "正视图。黑板上方有挂钟，讲桌偏左，右边是书架和蓝门，左侧窗光斜照黑板。"
+        },
+        "left": {
+          "image": "images/教室+3d动漫风/03-左侧面.png",
+          "angle": "左视图。整排窗户正对画面，课桌侧向排列，讲桌和黑板在右侧，左边可见矮柜与蓝门。"
+        },
+        "right": {
+          "image": "images/教室+3d动漫风/04-右侧面.png",
+          "angle": "右视图。四幅几何装饰画挂在长柜上方，左侧是黑板、书架和蓝门，右侧是窗，课桌间留有过道。"
+        },
+        "back": {
+          "image": "images/教室+3d动漫风/02-反面.png",
+          "angle": "反视图。浅绿色墙板下是一排开放收纳格，左边是几何装饰画，右边可见蓝门和窗户。"
+        }
+      },
+      "generated_at": "2026-12-08",
+      "style_name": "3d动漫风",
+      "scene_json": "images/教室+3d动漫风/scene.json"
+    },
+    {
+      "atlas_id": "playground@3d_animation/操场+3d动漫风",
+      "scene_type": "playground",
+      "style": "3d_animation",
+      "variant": "操场+3d动漫风",
+      "name": "操场+3d动漫风",
+      "label": "操场+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "import:VideoStudio-40-Independent-Views/03-操场",
+      "views": {
+        "front": {
+          "image": "images/操场+3d动漫风/01-正面.png",
+          "angle": "正视图。前景两扇蓝门敞开，穿过入口可见跑道和草坪，对面是绿顶建筑，左侧是蓝色看台。"
+        },
+        "left": {
+          "image": "images/操场+3d动漫风/03-左侧面.png",
+          "angle": "左视图。两张长椅在前景，右边立着蓝色器械，跑道对面是成排蓝座椅，左远处可见入口。"
+        },
+        "right": {
+          "image": "images/操场+3d动漫风/04-右侧面.png",
+          "angle": "右视图。近处是弯道和矩形沙坑，左侧露出蓝色看台和绿顶建筑，远侧有一排高树和运动器械。"
+        },
+        "back": {
+          "image": "images/操场+3d动漫风/02-反面.png",
+          "angle": "反视图。铺地和花坛位于近处，草坪对岸中央是入口，左侧是运动器械，右侧是看台。"
+        }
+      },
+      "generated_at": "2026-12-08",
+      "style_name": "3d动漫风",
+      "scene_json": "images/操场+3d动漫风/scene.json"
+    },
+    {
+      "atlas_id": "soccer_field@3d_animation/足球场+3d动漫风",
+      "scene_type": "soccer_field",
+      "style": "3d_animation",
+      "variant": "足球场+3d动漫风",
+      "name": "足球场+3d动漫风",
+      "label": "足球场+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "import:VideoStudio-40-Independent-Views/04-足球场",
+      "views": {
+        "front": {
+          "image": "images/足球场+3d动漫风/01-正面.png",
+          "angle": "正视图。近处可见禁区线，远处球门背后是低矮建筑，左侧是看台，右侧沿围网种有高树。"
+        },
+        "left": {
+          "image": "images/足球场+3d动漫风/03-左侧面.png",
+          "angle": "左视图。中线从前景穿过中圈，正对蓝色看台，两座透明顶座位棚分列看台前方。"
+        },
+        "right": {
+          "image": "images/足球场+3d动漫风/04-右侧面.png",
+          "angle": "右视图。近处是看台座椅和两座透明棚，中线居中，左右边缘各有一座球门，远处是围网和校舍。"
+        },
+        "back": {
+          "image": "images/足球场+3d动漫风/02-反面.png",
+          "angle": "反视图。远端球门前是中圈，球门后方是绿篱，右边为看台和座位棚，左边是围网。"
+        }
+      },
+      "generated_at": "2026-12-08",
+      "style_name": "3d动漫风",
+      "scene_json": "images/足球场+3d动漫风/scene.json"
+    },
+    {
+      "atlas_id": "basketball_court@3d_animation/篮球场+3d动漫风",
+      "scene_type": "basketball_court",
+      "style": "3d_animation",
+      "variant": "篮球场+3d动漫风",
+      "name": "篮球场+3d动漫风",
+      "label": "篮球场+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "import:VideoStudio-40-Independent-Views/05-篮球场",
+      "views": {
+        "front": {
+          "image": "images/篮球场+3d动漫风/01-正面.png",
+          "angle": "正视图。远端篮架正对三扇高拱窗，左边是树下木看台，右边是围网，近处可见白色禁区线。"
+        },
+        "left": {
+          "image": "images/篮球场+3d动漫风/03-左侧面.png",
+          "angle": "左视图。中线正对大树下的木看台，两端篮架分处画面左右，拱窗建筑在右侧。"
+        },
+        "right": {
+          "image": "images/篮球场+3d动漫风/04-右侧面.png",
+          "angle": "右视图。前景是木座椅，场地中线对着围网和树木，左端篮架后方可见拱窗建筑，另一篮架在右端。"
+        },
+        "back": {
+          "image": "images/篮球场+3d动漫风/02-反面.png",
+          "angle": "反视图。远端篮架后有一条树间小路，木看台出现在画面左侧，右侧围网外露出浅色楼房。"
+        }
+      },
+      "generated_at": "2026-12-08",
+      "style_name": "3d动漫风",
+      "scene_json": "images/篮球场+3d动漫风/scene.json"
+    },
+    {
+      "atlas_id": "park@3d_animation/公园+3d动漫风",
+      "scene_type": "park",
+      "style": "3d_animation",
+      "variant": "公园+3d动漫风",
+      "name": "公园+3d动漫风",
+      "label": "公园+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "import:VideoStudio-40-Independent-Views/06-公园",
+      "views": {
+        "front": {
+          "image": "images/公园+3d动漫风/01-正面.png",
+          "angle": "正视图。两扇铁门框住前景，喷泉和凉亭前后居中，左侧是垂柳与长椅，右侧是藤架。"
+        },
+        "left": {
+          "image": "images/公园+3d动漫风/03-左侧面.png",
+          "angle": "左视图。喷泉后方是垂柳和水面，左侧可见铁门，右侧的凉亭前有台阶，花架占据右缘。"
+        },
+        "right": {
+          "image": "images/公园+3d动漫风/04-右侧面.png",
+          "angle": "右视图。花架和架下长椅正对喷泉，凉亭在左，铁门在右，近处左侧还有一张长椅。"
+        },
+        "back": {
+          "image": "images/公园+3d动漫风/02-反面.png",
+          "angle": "反视图。喷泉后方是敞开的铁门，左边柳树后露出凉亭，右边花架下有长椅。"
+        }
+      },
+      "generated_at": "2026-12-08",
+      "style_name": "3d动漫风",
+      "scene_json": "images/公园+3d动漫风/scene.json"
+    },
+    {
+      "atlas_id": "laboratory@3d_animation/实验室+3d动漫风",
+      "scene_type": "laboratory",
+      "style": "3d_animation",
+      "variant": "实验室+3d动漫风",
+      "name": "实验室+3d动漫风",
+      "label": "实验室+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "import:VideoStudio-40-Independent-Views/07-实验室",
+      "views": {
+        "front": {
+          "image": "images/实验室+3d动漫风/01-正面.png",
+          "angle": "正视图。中央过道通向浅绿色板面和水槽，左边连续开窗，右边是吊柜和通风柜。"
+        },
+        "left": {
+          "image": "images/实验室+3d动漫风/03-左侧面.png",
+          "angle": "左视图。三组大窗正对画面，两排实验台横向展开，近台左边有显微镜，中间是试管架，右边是水槽。"
+        },
+        "right": {
+          "image": "images/实验室+3d动漫风/04-右侧面.png",
+          "angle": "右视图。两座白色通风柜分列玻璃吊柜两侧，近台左边是水槽，右边是显微镜，右缘可见玻璃门。"
+        },
+        "back": {
+          "image": "images/实验室+3d动漫风/02-反面.png",
+          "angle": "反视图。过道尽头是蓝色高柜，左后方有玻璃门，左侧是柜体，右侧大窗下有暖气片。"
+        }
+      },
+      "generated_at": "2026-12-08",
+      "style_name": "3d动漫风",
+      "scene_json": "images/实验室+3d动漫风/scene.json"
+    },
+    {
+      "atlas_id": "corridor@3d_animation/教学楼走廊+3d动漫风",
+      "scene_type": "corridor",
+      "style": "3d_animation",
+      "variant": "教学楼走廊+3d动漫风",
+      "name": "教学楼走廊+3d动漫风",
+      "label": "教学楼走廊+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "import:VideoStudio-40-Independent-Views/08-教学楼走廊",
+      "views": {
+        "front": {
+          "image": "images/教学楼走廊+3d动漫风/01-正面.png",
+          "angle": "正视图。通道尽头是拱窗和蓝色坐垫，左边窗下排列盆栽，右侧是教室门，圆形吊灯沿走廊延伸。"
+        },
+        "left": {
+          "image": "images/教学楼走廊+3d动漫风/03-左侧面.png",
+          "angle": "左视图。三扇方窗正对画面，两盆绿植分列两端，左缘是玻璃门，右缘露出教室门。"
+        },
+        "right": {
+          "image": "images/教学楼走廊+3d动漫风/04-右侧面.png",
+          "angle": "右视图。三扇带竖窗的木门与绿色公告板交替排列，左缘可见窗和盆栽，前方通道空旷。"
+        },
+        "back": {
+          "image": "images/教学楼走廊+3d动漫风/02-反面.png",
+          "angle": "反视图。玻璃双门位于远端中央，左侧木门与公告板相间，右侧大窗在地面投下格状光影。"
+        }
+      },
+      "generated_at": "2026-12-08",
+      "style_name": "3d动漫风",
+      "scene_json": "images/教学楼走廊+3d动漫风/scene.json"
+    },
+    {
+      "atlas_id": "stage@3d_animation/舞台+3d动漫风",
+      "scene_type": "stage",
+      "style": "3d_animation",
+      "variant": "舞台+3d动漫风",
+      "name": "舞台+3d动漫风",
+      "label": "舞台+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "import:VideoStudio-40-Independent-Views/09-舞台",
+      "views": {
+        "front": {
+          "image": "images/舞台+3d动漫风/01-正面.png",
+          "angle": "正视图。中央过道通向舞台，红幕向两边拉开，台口上方亮着一排灯，台阶在右侧。"
+        },
+        "left": {
+          "image": "images/舞台+3d动漫风/03-左侧面.png",
+          "angle": "左视图。座椅在左侧和前景，右侧是舞台及台阶，过道对面为木饰面墙，左后方可见双门。"
+        },
+        "right": {
+          "image": "images/舞台+3d动漫风/04-右侧面.png",
+          "angle": "右视图。舞台和台阶在左，右侧多排座椅朝向舞台，对面墙的木饰板之间有一扇门。"
+        },
+        "back": {
+          "image": "images/舞台+3d动漫风/02-反面.png",
+          "angle": "反视图。从舞台边缘望向两片红色座椅，过道尽头是木质双门，两侧墙上排列着壁灯。"
+        }
+      },
+      "generated_at": "2026-12-08",
+      "style_name": "3d动漫风",
+      "scene_json": "images/舞台+3d动漫风/scene.json"
+    },
+    {
+      "atlas_id": "canteen@3d_animation/餐厅+3d动漫风",
+      "scene_type": "canteen",
+      "style": "3d_animation",
+      "variant": "餐厅+3d动漫风",
+      "name": "餐厅+3d动漫风",
+      "label": "餐厅+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "import:VideoStudio-40-Independent-Views/10-餐厅",
+      "views": {
+        "front": {
+          "image": "images/餐厅+3d动漫风/01-正面.png",
+          "angle": "正视图。三扇大窗和花槽在远端，左侧是挂画与绿色卡座，右侧是带吊灯的吧台。"
+        },
+        "left": {
+          "image": "images/餐厅+3d动漫风/03-左侧面.png",
+          "angle": "左视图。两幅风景画下是一排绿色卡座和小桌，左边露出吧台，右边是临窗花槽。"
+        },
+        "right": {
+          "image": "images/餐厅+3d动漫风/04-右侧面.png",
+          "angle": "右视图。正对绿色吧台，三盏吊灯下可见咖啡设备和杯架，左侧是窗与花槽，右侧是入口。"
+        },
+        "back": {
+          "image": "images/餐厅+3d动漫风/02-反面.png",
+          "angle": "反视图。中央过道通向玻璃双门，左侧吧台上有咖啡设备，右侧卡座延伸至墙角的绿植旁。"
+        }
+      },
+      "generated_at": "2026-12-08",
+      "style_name": "3d动漫风",
+      "scene_json": "images/餐厅+3d动漫风/scene.json"
+    },
+    {
+      "atlas_id": "living_room@3d_animation/客厅+3d动漫风",
+      "scene_type": "living_room",
+      "style": "3d_animation",
+      "variant": "客厅+3d动漫风",
+      "name": "客厅+3d动漫风",
+      "label": "客厅+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "import:VideoStudio-40-Independent-Views/11-客厅",
+      "views": {
+        "front": {
+          "image": "images/客厅+3d动漫风/01-正面.png",
+          "angle": "正视图。沙发背墙挂有风景画和照片，左侧是木门，右侧是落地灯和书架，茶几在前景。"
+        },
+        "left": {
+          "image": "images/客厅+3d动漫风/03-左侧面.png",
+          "angle": "左视图。木门在对面偏左，左侧为矮柜和唱机，右侧为沙发与落地灯，茶几纵向伸向门边。"
+        },
+        "right": {
+          "image": "images/客厅+3d动漫风/04-右侧面.png",
+          "angle": "右视图。窗户居中，两侧垂着浅色窗帘，左边是沙发和书架，右边是矮柜，茶几位于两者之间。"
+        },
+        "back": {
+          "image": "images/客厅+3d动漫风/02-反面.png",
+          "angle": "反视图。茶几对面是带收纳格的矮柜，柜上有绿植、球形灯和唱机，左侧是窗，右侧是门。"
+        }
+      },
+      "generated_at": "2026-12-08",
+      "style_name": "3d动漫风",
+      "scene_json": "images/客厅+3d动漫风/scene.json"
+    },
+    {
+      "atlas_id": "classroom@3d_animation/教室（暖阳版）+3d动漫风",
+      "scene_type": "classroom",
+      "style": "3d_animation",
+      "variant": "教室（暖阳版）+3d动漫风",
+      "name": "教室（暖阳版）+3d动漫风",
+      "label": "教室（暖阳版）+3d动漫风",
+      "default": false,
+      "status": "ready",
+      "source": "import:教室-3D温暖画风",
+      "framing_seats": {
+        "door_desk": {
+          "label": "靠门课桌",
+          "aliases": [
+            "靠门课桌",
+            "靠门的课桌",
+            "靠门座位",
+            "门边课桌"
+          ],
+          "upper_anchor": "door_desk_upper",
+          "floor_anchor": "door_desk_floor"
+        },
+        "window_desk": {
+          "label": "靠窗课桌",
+          "aliases": [
+            "靠窗课桌",
+            "靠窗的课桌",
+            "靠窗座位",
+            "窗边课桌"
+          ],
+          "upper_anchor": "window_desk_upper",
+          "floor_anchor": "window_desk_floor"
+        }
+      },
+      "framing_aliases": {
+        "blackboard": [
+          "黑板"
+        ],
+        "podium": [
+          "讲台",
+          "讲桌"
+        ],
+        "desks": [
+          "课桌",
+          "桌椅",
+          "学生席",
+          "学生桌",
+          "两桌"
+        ],
+        "door": [
+          "蓝门",
+          "门墙",
+          "门口",
+          "教室门",
+          "门内侧"
+        ],
+        "windows": [
+          "窗户",
+          "窗墙"
+        ],
+        "clock": [
+          "挂钟",
+          "时钟"
+        ],
+        "floor": [
+          "前景地面",
+          "前景留空",
+          "空地",
+          "过道",
+          "讲台前地面"
+        ]
+      },
+      "views": {
+        "front": {
+          "image": "images/教室（暖阳版）+3d动漫风/01-正面.png",
+          "angle": "正视图。绿色黑板、挂钟和木讲台居中，两套课桌之间留出过道，左边是窗，右边可见一扇蓝门。",
+          "framing_anchors": {
+            "blackboard": [
+              0.28,
+              0.2,
+              0.75,
+              0.53
+            ],
+            "podium": [
+              0.39,
+              0.49,
+              0.64,
+              0.82
+            ],
+            "desks": [
+              0.22,
+              0.61,
+              0.79,
+              1
+            ],
+            "window_desk_upper": [
+              0.24,
+              0.63,
+              0.39,
+              0.84
+            ],
+            "door_desk_upper": [
+              0.6,
+              0.63,
+              0.75,
+              0.84
+            ],
+            "door": [
+              0.91,
+              0.21,
+              0.99,
+              0.73
+            ],
+            "windows": [
+              0,
+              0.02,
+              0.17,
+              0.57
+            ],
+            "clock": [
+              0.47,
+              0.07,
+              0.56,
+              0.21
+            ],
+            "floor": [
+              0.42,
+              0.74,
+              0.58,
+              1
+            ]
+          }
+        },
+        "left": {
+          "image": "images/教室（暖阳版）+3d动漫风/03-左侧面.png",
+          "angle": "左视图。整排窗户正对画面，两套课桌在左侧一近一远，右侧是讲台、黑板和挂钟。",
+          "framing_anchors": {
+            "blackboard": [
+              0.81,
+              0.19,
+              1,
+              0.63
+            ],
+            "blackboard_left": [
+              0.78,
+              0.23,
+              0.86,
+              0.51
+            ],
+            "podium": [
+              0.51,
+              0.5,
+              0.72,
+              0.95
+            ],
+            "desks": [
+              0.15,
+              0.54,
+              0.4,
+              1
+            ],
+            "window_desk": [
+              0.25,
+              0.48,
+              0.4,
+              0.88
+            ],
+            "windows": [
+              0.08,
+              0.12,
+              0.78,
+              0.56
+            ],
+            "clock": [
+              0.84,
+              0.01,
+              0.91,
+              0.22
+            ],
+            "floor": [
+              0.43,
+              0.72,
+              0.53,
+              1
+            ]
+          }
+        },
+        "right": {
+          "image": "images/教室（暖阳版）+3d动漫风/04-右侧面.png",
+          "angle": "右视图。两扇蓝门之间是空白墙面，左侧为黑板和讲台，两套学生桌椅在右侧前后排列。",
+          "framing_anchors": {
+            "blackboard": [
+              0.04,
+              0.12,
+              0.24,
+              0.64
+            ],
+            "podium": [
+              0.16,
+              0.45,
+              0.36,
+              0.93
+            ],
+            "desks": [
+              0.64,
+              0.52,
+              0.91,
+              0.95
+            ],
+            "door_desk_upper": [
+              0.75,
+              0.54,
+              0.82,
+              0.77
+            ],
+            "window_desk_upper": [
+              0.83,
+              0.59,
+              0.92,
+              0.85
+            ],
+            "door": [
+              0.35,
+              0.29,
+              0.96,
+              0.75
+            ],
+            "entry_door": [
+              0.35,
+              0.27,
+              0.49,
+              0.77
+            ],
+            "clock": [
+              0.12,
+              0.01,
+              0.18,
+              0.24
+            ],
+            "floor": [
+              0.43,
+              0.7,
+              0.61,
+              1
+            ]
+          }
+        },
+        "back": {
+          "image": "images/教室（暖阳版）+3d动漫风/02-反面.png",
+          "angle": "反视图。近处露出讲台边缘，两套桌椅后方是空白墙面，左侧是蓝门，右窗投下斜向光影。",
+          "framing_faces": {
+            "angle": "从讲台侧平视教室后方，可以看清面朝讲台的学生正脸",
+            "background": "教室后墙与原有光影"
+          },
+          "framing_anchors": {
+            "podium": [
+              0.06,
+              0.89,
+              0.84,
+              1
+            ],
+            "desks": [
+              0.21,
+              0.55,
+              0.79,
+              0.94
+            ],
+            "door_desk_upper": [
+              0.225,
+              0.36,
+              0.435,
+              0.675
+            ],
+            "door_desk_floor": [
+              0.25,
+              0.74,
+              0.4,
+              0.88
+            ],
+            "window_desk_upper": [
+              0.565,
+              0.36,
+              0.775,
+              0.675
+            ],
+            "window_desk_floor": [
+              0.59,
+              0.74,
+              0.77,
+              0.88
+            ],
+            "door": [
+              0.04,
+              0.21,
+              0.14,
+              0.81
+            ],
+            "windows": [
+              0.9,
+              0.02,
+              1,
+              0.59
+            ],
+            "floor": [
+              0.46,
+              0.69,
+              0.57,
+              0.9
+            ]
+          }
+        }
+      },
+      "generated_at": "2026-12-08",
+      "style_name": "3d动漫风",
+      "scene_json": "images/教室（暖阳版）+3d动漫风/scene.json"
+    }
+  ]
+}

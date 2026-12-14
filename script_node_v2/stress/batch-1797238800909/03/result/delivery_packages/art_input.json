@@ -1,0 +1,34 @@
+{
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "3d动漫风",
+    "details": null
+  },
+  "characters": [
+    {
+      "id": "miss_white",
+      "name": "Miss White",
+      "role": "老师",
+      "age": 32,
+      "gender": "女",
+      "appearance": "深棕色齐肩直发，椭圆脸，身材修长，穿浅蓝色衬衫、深灰色长裤和黑色平底鞋。"
+    },
+    {
+      "id": "john",
+      "name": "John",
+      "role": "学生",
+      "age": 11,
+      "gender": "男",
+      "appearance": "黑色短发，额前有一小簇翘发，圆脸，体型偏瘦，穿绿色短袖上衣、深蓝色长裤和白色运动鞋。"
+    },
+    {
+      "id": "mike",
+      "name": "Mike",
+      "role": "学生",
+      "age": 11,
+      "gender": "男",
+      "appearance": "浅棕色短卷发，方圆脸，体型结实，穿橙色短袖上衣、灰色长裤和蓝色运动鞋。"
+    }
+  ],
+  "props": []
+}

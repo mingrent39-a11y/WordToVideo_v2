@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-12T13:36:24.705Z",
+  "model": "qwen4-max",
+  "input": {
+    "user_text": "爷孙在家里客厅对话，不切换到学校或太极课堂。用温暖3D动画（3d_animation），镜头亲切自然。暂不指定时长，请给我候选。",
+    "source_text": "Grandpa: What's your favourite day at school, John?\nJohn: Wednesday.\nGrandpa: What do you have on Wednesdays?\nJohn: I have Chinese, maths, music and PE.\nGrandpa: Maths is not easy.\nJohn: No, but I really Like my maths teacher!\nGrandpa: That's good. Is music your favourite subject?\nJohn: Yes. I really like singing. And I like PE too.\nGrandpa: Great! Wednesday is your favourite day.But I like Tuesdays and Fridays.\nJohn: Why, Grandpa?\nGrandpa: Because I have my taijiquan class！"
+  },
+  "called": true,
+  "raw": "{\"updates\":{\"title\":\"最喜欢的一天\",\"logline\":\"爷爷和孙子约翰在客厅聊学校里的一天。约翰最喜欢星期三，有语文、数学、音乐和体育，他喜欢数学老师也爱唱歌；爷爷偏爱星期二和星期五，因为那两天有太极拳课。\",\"characters\":[{\"id\":\"grandpa\",\"name\":\"Grandpa\",\"role\":\"爷爷\",\"visibility\":\"on_screen\",\"age\":null,\"gender\":\"male\",\"appearance\":null,\"costume\":null,\"accessories\":[]},{\"id\":\"john\",\"name\":\"John\",\"role\":\"孙子，在校学生\",\"visibility\":\"on_screen\",\"age\":null,\"gender\":null,\"appearance\":null,\"costume\":null,\"accessories\":[]}],\"relationships\":[{\"subject_id\":\"grandpa\",\"relation\":\"grandparent_of\",\"object_id\":\"john\"}],\"locations\":[{\"id\":\"living_room\",\"name\":\"客厅\",\"type\":\"living_room\",\"time_of_day\":null,\"requirements\":[],\"visibility\":\"on_screen\"},{\"id\":\"school\",\"name\":\"学校\",\"type\":null,\"time_of_day\":null,\"requirements\":[],\"visibility\":\"mentioned_only\"},{\"id\":\"taiji_class\",\"name\":\"太极拳课堂\",\"type\":null,\"time_of_day\":null,\"requirements\":[],\"visibility\":\"mentioned_only\"}],\"visual_style\":{\"style_id\":\"3d_animation\",\"label\":\"3d动漫风\",\"details\":\"温暖的家庭氛围\"},\"camera_feel\":{\"label\":\"亲切自然\",\"details\":null},\"directorial_constraints\":[\"全程只在客厅，不切换到学校或太极课堂\",\"学校与太极拳课堂仅提及，不出镜\"]},\"assistant_reply\":\"已按爷孙客厅对话整理人物与关系，采用温暖3D动画、亲切自然的镜头气质，全程不离开客厅。请选择整体时长。\",\"option_groups\":[{\"field\":\"target_duration_range\",\"title\":\"希望成片大致多长？\",\"options\":[{\"label\":\"约45–60秒\",\"value\":{\"min_sec\":45,\"max_sec\":60}},{\"label\":\"约60–90秒\",\"value\":{\"min_sec\":60,\"max_sec\":90}},{\"label\":\"约90–120秒\",\"value\":{\"min_sec\":90,\"max_sec\":120}}]}]}",
+  "usage": {
+    "input": 2314,
+    "output": 1176
+  },
+  "stage": "collecting",
+  "ms": 15011
+}

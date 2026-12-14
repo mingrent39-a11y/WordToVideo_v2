@@ -1,0 +1,80 @@
+{
+  "scene_001_shot_001": {
+    "location_id": "classroom",
+    "reference_view_id": "classroom-back",
+    "shot_size": "中全景",
+    "composition": {
+      "description": "取相邻两张课桌，后墙收纳格在远处，右侧保留过道。",
+      "must_include": [
+        "相邻课桌的桌面中央"
+      ],
+      "must_exclude": [],
+      "reserved_space": "左侧容纳坐姿学生，右侧过道可走入并在空位坐下。"
+    }
+  },
+  "scene_001_shot_002": {
+    "location_id": "classroom",
+    "reference_view_id": "classroom-back",
+    "shot_size": "中景",
+    "composition": {
+      "description": "两张相邻课桌的桌面位于下方，后方座位左右留白相当。",
+      "must_include": [
+        "相邻课桌的桌面中央"
+      ],
+      "must_exclude": [],
+      "reserved_space": "为两个并排坐着的学生保留上半身和伸手的空间。"
+    }
+  },
+  "scene_001_shot_003": {
+    "location_id": "classroom",
+    "reference_view_id": "classroom-back",
+    "shot_size": "中景",
+    "composition": {
+      "description": "两张相邻课桌的桌面位于下方，后方座位左右留白相当。",
+      "must_include": [
+        "相邻课桌的桌面中央"
+      ],
+      "must_exclude": [],
+      "reserved_space": "为两个并排坐着的学生保留上半身和伸手的空间。"
+    }
+  },
+  "scene_001_shot_004": {
+    "location_id": "classroom",
+    "reference_view_id": "classroom-back",
+    "shot_size": "中近景",
+    "composition": {
+      "description": "取两张桌面交界处，桌沿位于画面下边。",
+      "must_include": [
+        "相邻课桌的桌面中央"
+      ],
+      "must_exclude": [],
+      "reserved_space": "让两人的手臂和交接区同时入画。"
+    }
+  },
+  "scene_001_shot_005": {
+    "location_id": "classroom",
+    "reference_view_id": "classroom-back",
+    "shot_size": "中景",
+    "composition": {
+      "description": "两张相邻课桌的桌面位于下方，后方座位左右留白相当。",
+      "must_include": [
+        "相邻课桌的桌面中央"
+      ],
+      "must_exclude": [],
+      "reserved_space": "为两个并排坐着的学生保留上半身和伸手的空间。"
+    }
+  },
+  "scene_001_shot_006": {
+    "location_id": "classroom",
+    "reference_view_id": "classroom-back",
+    "shot_size": "中全景",
+    "composition": {
+      "description": "取相邻两张课桌，后墙收纳格在远处，右侧保留过道。",
+      "must_include": [
+        "相邻课桌的桌面中央"
+      ],
+      "must_exclude": [],
+      "reserved_space": "两人手部和左侧书包所在区域都要有余量。"
+    }
+  }
+}

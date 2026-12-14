@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-12T13:36:24.704Z",
+  "model": "qwen4-max",
+  "input": {
+    "user_text": "Chen Jie 和 Mike 是同学。两人在教室交谈，John、儿童中心和公园只在对话中提到，不出镜。温暖3D动画，风格ID用3d_animation，镜头自然平稳，时长35到50秒。再帮我加一句英文收尾。",
+    "source_text": "Chen Jie: Hi, Mike. You look sad. What's the matter?\nMike: It's about our school project. John wants to go to the children's centre, but I want to clean up the park.\nChen Jie: I see. So you don't agree with each other?\nMike: That's right. And we have to finish our project by Monday. I'm so worried!\nChen Jie: Why not do both? I can help. We can work together.\nMike: That's a good idea"
+  },
+  "called": true,
+  "raw": "{\"updates\":{\"title\":\"周一前的公益项目\",\"logline\":\"陈洁发现迈克发愁：小组公益项目里约翰想去儿童中心，迈克想清理公园，两人意见不合且周一就要交。陈洁提议两件事都做并一起帮忙，迈克表示赞同。\",\"characters\":[{\"id\":\"chen_jie\",\"name\":\"Chen Jie\",\"role\":\"同学\",\"visibility\":\"on_screen\",\"age\":null,\"gender\":null,\"appearance\":null,\"costume\":null,\"accessories\":[]},{\"id\":\"mike\",\"name\":\"Mike\",\"role\":\"同学\",\"visibility\":\"on_screen\",\"age\":null,\"gender\":null,\"appearance\":null,\"costume\":null,\"accessories\":[]},{\"id\":\"john\",\"name\":\"John\",\"role\":\"同组成员\",\"visibility\":\"mentioned_only\",\"age\":null,\"gender\":null,\"appearance\":null,\"costume\":null,\"accessories\":[]}],\"relationships\":[{\"subject_id\":\"chen_jie\",\"relation\":\"classmate_of\",\"object_id\":\"mike\"}],\"locations\":[{\"id\":\"classroom\",\"name\":\"教室\",\"type\":\"classroom\",\"time_of_day\":null,\"requirements\":[],\"visibility\":\"on_screen\"},{\"id\":\"children_centre\",\"name\":\"儿童中心\",\"type\":null,\"time_of_day\":null,\"requirements\":[],\"visibility\":\"mentioned_only\"},{\"id\":\"park\",\"name\":\"公园\",\"type\":null,\"time_of_day\":null,\"requirements\":[],\"visibility\":\"mentioned_only\"}],\"props\":[],\"visual_style\":{\"style_id\":\"3d_animation\",\"label\":\"3d动漫风\",\"details\":\"温暖明亮的3D动画质感\"},\"camera_feel\":{\"label\":\"自然平稳\",\"details\":null},\"directorial_constraints\":[\"John、儿童中心、公园仅在对话中提及，不出镜\"],\"target_duration_range\":{\"min_sec\":35,\"max_sec\":50}},\"assistant_reply\":\"人物、教室场景与温暖3D风格已记录。台词按原文锁定，不能新增英文收尾，如需补充请改原始文本。请审阅并确认。\",\"option_groups\":[]}",
+  "usage": {
+    "input": 2271,
+    "output": 1038
+  },
+  "stage": "ready_to_confirm",
+  "ms": 13926
+}

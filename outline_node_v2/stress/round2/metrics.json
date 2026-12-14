@@ -1,0 +1,123 @@
+{
+  "rows": [
+    {
+      "id": "01",
+      "title": "新同学奥利弗",
+      "lines": 8,
+      "visible": 3,
+      "mentioned": [
+        "Oliver"
+      ],
+      "location": "教室",
+      "style": "3d_animation",
+      "turns": 3,
+      "calls": 1,
+      "input": 2257,
+      "output": 1516,
+      "first": 1516,
+      "ms": 19704
+    },
+    {
+      "id": "02",
+      "title": "为科技艺术节做准备",
+      "lines": 9,
+      "visible": 3,
+      "mentioned": [
+        "机器人"
+      ],
+      "location": "教室",
+      "style": "3d_animation",
+      "turns": 4,
+      "calls": 2,
+      "input": 4520,
+      "output": 1661,
+      "first": 1176,
+      "ms": 20648
+    },
+    {
+      "id": "03",
+      "title": "走廊里的和好",
+      "lines": 7,
+      "visible": 3,
+      "mentioned": [
+        "Chen Jie"
+      ],
+      "location": "学校走廊",
+      "style": "3d_animation",
+      "turns": 3,
+      "calls": 1,
+      "input": 2263,
+      "output": 2473,
+      "first": 2473,
+      "ms": 34009
+    },
+    {
+      "id": "04",
+      "title": "学校项目的两个主意",
+      "lines": 6,
+      "visible": 2,
+      "mentioned": [
+        "John",
+        "儿童中心",
+        "公园"
+      ],
+      "location": "教室",
+      "style": "3d_animation",
+      "turns": 3,
+      "calls": 1,
+      "input": 2271,
+      "output": 1038,
+      "first": 1038,
+      "ms": 13926
+    },
+    {
+      "id": "05",
+      "title": "最喜欢的一天",
+      "lines": 11,
+      "visible": 2,
+      "mentioned": [
+        "学校",
+        "太极拳课堂"
+      ],
+      "location": "客厅",
+      "style": "3d_animation",
+      "turns": 3,
+      "calls": 1,
+      "input": 2314,
+      "output": 1176,
+      "first": 1176,
+      "ms": 15011
+    },
+    {
+      "id": "06",
+      "title": "课堂上的周末分享",
+      "lines": 8,
+      "visible": 4,
+      "mentioned": [
+        "张鹏的爸爸",
+        "萨拉的妈妈",
+        "足球",
+        "中国象棋",
+        "琵琶"
+      ],
+      "location": "教室",
+      "style": "3d_animation",
+      "turns": 3,
+      "calls": 2,
+      "input": 5011,
+      "output": 2350,
+      "first": 1938,
+      "ms": 27368
+    }
+  ],
+  "total": {
+    "lines": 49,
+    "turns": 19,
+    "calls": 8,
+    "input": 18636,
+    "output": 10214,
+    "first": 9317,
+    "ms": 130666,
+    "peak": 4
+  }
+}

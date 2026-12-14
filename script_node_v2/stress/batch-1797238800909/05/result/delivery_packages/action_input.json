@@ -1,0 +1,7 @@
+{
+  "logline": "爷爷和孙子约翰在客厅聊学校里的一天。约翰最喜欢星期三，有语文、数学、音乐和体育，他喜欢数学老师也爱唱歌；爷爷偏爱星期二和星期五，因为那两天有太极拳课。",
+  "scene_001": {
+    "script": "Grandpa正在客厅做舒缓的伸展。刚放学回来的John也想跟着活动，却急着把动作连起来做。Grandpa暂时停下，和兴致很高的John聊起学校生活。\n\nGrandpa: What's your favourite day at school, John?\n\nJohn: Wednesday.\n\nGrandpa: What do you have on Wednesdays?\n\nJohn: I have Chinese, maths, music and PE.\n\nGrandpa: Maths is not easy.\n\nJohn: No, but I really Like my maths teacher!\n\nGrandpa: That's good. Is music your favourite subject?\n\nJohn: Yes. I really like singing. And I like PE too.\n\nJohn又想拉Grandpa一起活动。Grandpa没有马上继续，笑着说起自己的安排。\n\nGrandpa: Great! Wednesday is your favourite day.But I like Tuesdays and Fridays.\n\nJohn: Why, Grandpa?\n\nGrandpa: Because I have my taijiquan class！\n\nJohn这才明白Grandpa为什么做得那么慢，放弃了拉着爷爷快动的念头。\n\nJohn: Can I try?\n\nGrandpa: Yes. Slowly.\n\nGrandpa在客厅示范一小段简单的太极拳动作。John起初还是做得太快，没能跟上，便主动放慢，跟着Grandpa完成了这一小段。Grandpa接着教下一式，John留在爷爷身旁，认真地一起练起来。",
+    "estimated_duration_sec": 80
+  }
+}

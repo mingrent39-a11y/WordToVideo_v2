@@ -1,0 +1,1734 @@
+'use strict';
+
+// 批量生成：服务端会把所选镜头一次性全部提交，谁先出片谁先下载，前端不再限并发。
+
+const workflowNodes = {
+  interaction: { name: '交互', title: '交互节点', summary: '输入课文 · 多轮对话', icon: '⋯', position: [50, 11], pane: '导演对话' },
+  outline: { name: '大纲', title: '大纲节点', summary: '审阅并确认定稿', icon: '≡', position: [50, 94], pane: '大纲审阅' },
+  script: { name: '剧本', title: '剧本节点', summary: '规划场次 · 扩写正文', icon: '▤', position: [50, 187], pane: '拆场与正文' },
+  action: { name: '动作序列', title: '动作序列节点', summary: '动作、时间和台词', icon: '⌁', position: [20, 283], pane: '动作时间轴' },
+  atlas: { name: '场景图集', title: '场景图集节点', summary: '按出镜地点选图集 · 预览四视图', icon: '▧', position: [50, 283], pane: '场景图集' },
+  art: { name: '美术资产', title: '美术资产节点', summary: '人物三视图 · 道具参考图', icon: '◫', position: [80, 283], pane: '资产预览' },
+  storyboard: { name: '分镜', title: '分镜节点', summary: '合镜 · 规划机位和首帧', icon: '▥', position: [50, 399], pane: '场次与镜头' },
+  camera_fallback: { name: '架设机位', title: '架设机位', summary: '已有四视图 · 选图裁剪', icon: '⌗', position: [50, 512], pane: '选图与裁剪' },
+  keyframe: { name: '首帧', title: '首帧节点', summary: '生成镜头第 0 秒画面', icon: '▣', position: [50, 632], pane: '首帧预览' },
+  seedance: { name: 'Seedance 视频', title: 'Seedance 视频节点', summary: '镜头规格和参考帧 · 生成视频', icon: '▷', position: [80, 632], pane: '单镜视频输入' },
+  cut: { name: '成片视频', title: '成片视频', position: [80, 736], summary: '按分镜顺序直接拼接', icon: '✦', pane: '成片预览' },
+  review: { name: '分镜表', title: '汇总分镜表', summary: '逐镜审阅和导出' },
+};
+
+function seedancePromptPreview({ scene_layout, camera_movement, shot }, selectedDuration = shot.duration_seconds) {
+  const { characters, action_sequence, continuity_locks } = shot;
+  const scaleTime = value => selectedDuration === shot.duration_seconds ? value
+    : Number((value / shot.duration_seconds * selectedDuration).toFixed(6));
+  return JSON.stringify({
+    scene_layout,
+    camera_movement,
+    music: false,
+    shot: {
+      duration_seconds: selectedDuration,
+      characters: characters.map(({ id, appearance }) => ({ id, appearance })),
+      action_sequence: action_sequence.map(({ start_seconds, end_seconds, action, speaker, line, props }) => ({
+        start_seconds: scaleTime(start_seconds), end_seconds: scaleTime(end_seconds), action,
+        speaker: speaker?.trim() || undefined,
+        line: line?.trim() || undefined,
+        props: props?.trim() || undefined,
+      })),
+      continuity_locks,
+    },
+  }, null, 2);
+}
+
+function createWorkbench({ state, stages, onTaskState, onAtlasChange, selectView, stageInput, runKeyframeShot, runKeyframeShots, runSeedanceShot, runSeedanceShots, requestJson, mediaUrl, escapeHtml: h }) {
+  const $ = id => document.getElementById(id);
+  const cap = key => key[0].toUpperCase() + key.slice(1);
+  const stageKeys = new Set(stages.map(({ key }) => key));
+  const room = key => $('view' + cap(key));
+  const picked = {};
+  const keyframeSelected = new Set();
+  // 视频面板里勾选要一起并行生成的镜头。
+  const seedanceSelected = new Set();
+  const tabs = {};
+  let sceneConfig = {};
+  let previewScript;
+  let previewError = '';
+  let pending = null;
+  let revision = '';
+  let atlasCatalog = null;
+  let atlasCatalogLoading = false;
+  let atlasCatalogError = '';
+  let atlasCatalogStyle = '3d_animation';
+  const atlasViewLabels = { front:'正面', left:'左侧面', right:'右侧面', back:'反面' };
+  const sceneStyles = new Map([['auto', '自动匹配']]);
+
+  function buildGraph() {
+    const graph = $('flowCanvas');
+    const edges = [
+      [[50,71],[50,94]], [[50,154],[50,187]],
+      [[50,247],[50,265],[20,265],[20,283]],
+      [[50,247],[50,283]],
+      [[50,247],[50,265],[80,265],[80,283]],
+      [[20,343],[20,372],[44,372],[44,399]],
+      [[50,343],[50,399]],
+      [[56,343],[56,371],[67,371],[67,491],[56,491],[56,512]],
+      [[50,459],[50,512]],
+      [[44,459],[44,480],[25,480],[25,600],[44,600],[44,632]],
+      [[50,572],[50,632]],
+      [[80,343],[80,603],[56,603],[56,632]],
+      [[62,662],[68,662]],
+      [[80,692],[80,736]],
+    ];
+    const labels = [[35,265,'场次'],[65,265,'出镜地点'],[31,372,'动作序列'],[50,372,'视角说明'],
+      [67,430,'四视图'],[50,483,'开场机位'],[25,540,'首帧布置'],[80,535,'人物与道具'],
+      [50,597,'图集底图'],[65,662,'参考帧']];
+    for (const [index, points] of edges.entries()) {
+      for (let i = 1; i < points.length; i++) {
+        const [x,y] = points[i-1], [endX,endY] = points[i];
+        const segment = document.createElement('span');
+        segment.className = 'edge ' + (x === endX ? 'edge-v' : 'edge-h');
+        if (index === edges.length - 2) segment.classList.add('planned');
+        if (i === points.length-1) segment.classList.add('arrow');
+        if (endY < y) segment.classList.add('edge-up');
+        segment.style.left = Math.min(x,endX) + '%';
+        segment.style.top = Math.min(y,endY) + 'px';
+        if (x === endX) segment.style.height = Math.abs(endY-y) + 'px';
+        else segment.style.width = Math.abs(endX-x) + '%';
+        segment.setAttribute('aria-hidden','true');
+        graph.append(segment);
+      }
+    }
+    for (const [x,y,label] of labels) {
+      const tag = document.createElement('span');
+      tag.className = 'edge-label';
+      tag.style.left = x + '%';
+      tag.style.top = y + 'px';
+      tag.textContent = label;
+      tag.setAttribute('aria-hidden','true');
+      graph.append(tag);
+    }
+    for (const [key,node] of Object.entries(workflowNodes)) {
+      if (!node.position) continue;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'flow-card' + (key === 'interaction' ? ' entry' : key === 'seedance' ? ' planned' : '');
+      button.dataset.view = key;
+      button.style.left = node.position[0] + '%';
+      button.style.top = node.position[1] + 'px';
+      button.innerHTML = `<span class="flow-icon" aria-hidden="true">${node.icon}</span><span><strong>${key === 'interaction' ? '开始交互' : node.name}</strong><small>${node.summary}</small><span class="flow-state" data-flow-state="${key}"></span></span><span class="flow-chevron" aria-hidden="true">›</span>`;
+      graph.append(button);
+    }
+  }
+
+  function mountPanels() {
+    for (const [key,node] of Object.entries(workflowNodes)) {
+      if (key === 'review' || key === 'cut') continue;
+      if (!room(key)) {
+        const section = document.createElement('section');
+        section.id = 'view' + cap(key);
+        section.className = 'view';
+        section.innerHTML = `<div class="pane pane-left"><div class="pane-header"><div class="pane-title">${node.pane}</div></div><div class="pane-body" id="${key}Workspace"></div></div><div class="pane pane-right"></div>`;
+        $('viewReview').before(section);
+      } else if (stageKeys.has(key)) {
+        const section = room(key);
+        section.querySelector('.pane-title').textContent = node.pane;
+        const detail = document.createElement('div');
+        detail.className = 'node-review';
+        detail.id = key + 'Workspace';
+        section.querySelector('.pane-left .pane-body').append(detail);
+      }
+      room(key).querySelector('.pane-right').innerHTML = `
+        <div class="pane-header"><div class="pane-title">节点交付包</div><div class="pane-tabs" aria-label="查看方式">
+          <button class="tab-btn active" data-packet-tab="fields" type="button" aria-pressed="true">字段</button>
+          <button class="tab-btn" data-packet-tab="json" type="button" aria-pressed="false">JSON</button>
+        </div></div><div class="pane-body" id="${key}Packets"></div>
+        ${key === 'seedance' ? '<div class="pane-body video-fields-panel" id="seedancePromptFields"></div>' : ''}`;
+    }
+  }
+
+  const packet = (title, route, fields, mapping, view, planned = false) =>
+    ({ title, route, fields: fields ?? null, mapping, view, planned });
+  const take = (value, ...keys) => value && Object.fromEntries(keys.filter(key => Object.hasOwn(value,key)).map(key => [key,value[key]]));
+  const named = (key,value) => value == null ? null : { [key]:value };
+  const choose = (list,key,id) => {
+    const option = list?.find(item => item[id] === picked[key]) || list?.[0];
+    return option || null;
+  };
+  const confirmed = () => state.latestTurn?.stage === 'confirmed';
+  const outline = () => state.latestTurn?.draft_outline || state.session?.draft_outline;
+  const locations = () => outline()?.locations?.items || outline()?.locations || [];
+  const shots = () => state.storyboardResult?.storyboard_sheet?.shots || [];
+  const selectOptions = (items, key, id, label) => items.map(item =>
+    `<option value="${h(item[id])}" ${choose(items,key,id) === item ? 'selected' : ''}>${h(label(item))}</option>`).join('');
+  const selector = (label,key,items,id,text) => items.length ? `<label>${label}<select data-pick="${key}">${selectOptions(items,key,id,text)}</select></label>` : '';
+  const sceneLabel = item => item.id + ' · ' + (item.location?.name || '');
+  const shotLabel = item => item.shot_id + ' · ' + (item.duration_seconds == null ? '' : item.duration_seconds + ' 秒 · ') + (item.opening_camera?.shot_size || '');
+  const shotButtons = ({ shot, shotList }, key) => !shot ? '' : `<div class="shot-picker">
+    <div class="shot-picker-header"><span>镜头</span><span>${h(shotLabel(shot))}</span></div>
+    <div class="shot-picker-buttons" role="group" aria-label="选择镜头">
+      ${shotList.map((item,index) => `<button type="button" data-shot-picker="${key}" data-shot-id="${h(item.shot_id)}"
+        aria-label="镜头 ${index + 1}" aria-pressed="${item === shot}" title="${h(shotLabel(item))}">${index + 1}</button>`).join('')}
+    </div>
+  </div>`;
+  const locationLabel = item => item.location_id + ' · ' + (item.name || '');
+  const keyframeFrameStatus = shotId => {
+    if (state.keyframeRunningShot === 'batch' && keyframeSelected.has(shotId)) return { label: '生成中', tone: 'running' };
+    const frame = state.keyframeResult?.results?.find(item => item.shot_id === shotId);
+    if (!frame) return { label: '未生成', tone: 'missing' };
+    if (frame.status === 'succeeded') return { label: '已生成', tone: 'ok' };
+    if (frame.status === 'needs_reframe') return { label: '需重取景', tone: 'failed' };
+    return { label: frame.status === 'failed' ? '失败' : (frame.status || '待生成'), tone: 'failed' };
+  };
+  function keyframeBatchPanel({ shotList }) {
+    if (!shotList?.length) return '';
+    const running = Boolean(state.chainRunning || state.busy || state.keyframeJob || state.artJob);
+    const selected = shotList.filter(item => keyframeSelected.has(item.shot_id));
+    const blocked = selected.filter(item => !stageInput('keyframe', item.shot_id));
+    const blockedReason = !state.artResult?.all_ready || state.artJob ? '请先完成美术资产，再生成首帧。'
+      : '请先完成所选镜头的机位底图。';
+    return `<section class="batch-regenerate" aria-label="批量重生成首帧">
+      <div class="batch-regenerate-head">
+        <strong>批量重生成</strong>
+        <span>勾选多个镜头，并行重新生成多张首帧（默认同时 3 个）</span>
+      </div>
+      <div class="batch-shot-list">
+        ${shotList.map((item, index) => {
+          const status = keyframeFrameStatus(item.shot_id);
+          const checked = keyframeSelected.has(item.shot_id);
+          return `<label class="batch-shot batch-${status.tone}${checked ? ' checked' : ''}">
+            <input type="checkbox" data-keyframe-shot="${h(item.shot_id)}" ${checked ? 'checked' : ''} ${running ? 'disabled' : ''}>
+            <span class="batch-shot-index">${index + 1}</span>
+            <span class="batch-shot-status">${h(status.label)}</span>
+          </label>`;
+        }).join('')}
+      </div>
+      <div class="batch-regenerate-actions">
+        <button type="button" data-keyframe-select-pending ${running ? 'disabled' : ''}>选中未成功</button>
+        <button type="button" data-keyframe-select-all ${running ? 'disabled' : ''}>全选</button>
+        <button type="button" data-keyframe-select-clear ${running || !selected.length ? 'disabled' : ''}>清除</button>
+        <button class="btn-primary" type="button" data-run-keyframe-shots
+          ${running || !selected.length || blocked.length ? 'disabled' : ''}
+          title="${blocked.length ? blockedReason : '重新生成勾选的首帧'}">
+          ${state.keyframeRunningShot === 'batch' ? '正在批量生成…' : '重新生成选中 ' + selected.length + ' 张'}
+        </button>
+      </div>
+      ${blocked.length ? `<p class="pane-note">${h(blocked.map(item => item.shot_id).join('、'))} ${blockedReason}</p>` : ''}
+    </section>`;
+  }
+  const text = (value,fallback = '—') => h(value ?? fallback);
+  const block = (title,value) => value ? `<div class="review-detail"><strong>${h(title)}</strong><p>${text(value)}</p></div>` : '';
+  const gallery = (items,single = false) => {
+    const figures = items.filter(item => item.path || item.url).map(({ label,path,url }) => {
+      const src = h(url || mediaUrl(path));
+      return `<figure><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${h(label)}" loading="lazy"></a><figcaption>${h(label)}</figcaption></figure>`;
+    });
+    return figures.length ? `<div class="node-gallery${single ? ' single' : ''}">${figures.join('')}</div>` : '';
+  };
+
+  function sceneContext() {
+    const atlas = state.atlasResult;
+    return { atlas, atlasInput: atlas?.input };
+  }
+
+  function showAtlasCatalog() {
+    if (!atlasCatalog) return `<section class="atlas-catalog"><h3>已入库场景图集</h3><p class="pane-note">${h(atlasCatalogError || '正在加载场景图集…')}</p>${atlasCatalogError ? '<button type="button" data-reload-atlas>重新加载</button>' : ''}</section>`;
+    const styles = new Map(atlasCatalog.map(entry => [entry.style, entry.style_name]));
+    const entries = atlasCatalog.filter(entry => !atlasCatalogStyle || entry.style === atlasCatalogStyle);
+    return `<section class="atlas-catalog"><h3>已入库场景图集</h3>
+      <div class="scene-controls"><label>浏览风格<select data-atlas-catalog-style><option value="" ${!atlasCatalogStyle ? 'selected' : ''}>全部风格</option>${[...styles].map(([id,label]) => `<option value="${h(id)}" ${id === atlasCatalogStyle ? 'selected' : ''}>${h(label)}</option>`).join('')}</select></label></div>
+      <p class="pane-note">${entries.length} 组场景 · ${entries.reduce((sum,entry) => sum + entry.views.length,0)} 张独立视角 · 点击图片查看原图</p>
+      ${entries.map(entry => `<article data-catalog-atlas="${h(entry.atlas_id)}"><h4>${h(entry.name)}</h4>${gallery(entry.views.map(view => ({ label:atlasViewLabels[view.direction], url:view.url })))}</article>`).join('') || '<p class="pane-note">该风格暂无场景图集。</p>'}
+      <p><a href="/art-library" target="_blank" rel="noopener">打开完整美术图集 ↗</a></p></section>`;
+  }
+
+  async function loadAtlasCatalog() {
+    if (atlasCatalogLoading) return;
+    atlasCatalogLoading = true;
+    atlasCatalogError = '';
+    try {
+      const result = await requestJson('/api/scene-atlases');
+      atlasCatalog = result.entries.sort((a,b) => Number(b.style === '3d_animation') - Number(a.style === '3d_animation'));
+      if (!atlasCatalog.some(entry => entry.style === atlasCatalogStyle)) atlasCatalogStyle = '';
+      for (const entry of atlasCatalog) sceneStyles.set(entry.style, entry.style_name);
+    } catch (error) {
+      atlasCatalogError = error.message;
+    } finally {
+      atlasCatalogLoading = false;
+      renderActive();
+    }
+  }
+
+  function showSceneControls(view,context) {
+    const all = [...new Map((state.scriptResult?.script?.scenes ?? [])
+      .filter(scene => scene.location?.id).map(({ location }) => [location.id, {...location, location_id:location.id}])).values()];
+    const place = choose(all,'place','location_id');
+    const id = place?.location_id;
+    const opts = [...sceneStyles].map(([key,label]) => `<option value="${h(key)}" ${key === (sceneConfig.scene_atlas_style || 'auto') ? 'selected' : ''}>${h(label)}</option>`);
+    const selections = sceneConfig.scene_atlas_by_location || {};
+    const selectedId = id && Object.hasOwn(selections,id) ? selections[id] : '';
+    const variants = atlasCatalog || [];
+    const unavailable = selectedId && !variants.some(entry => entry.atlas_id === selectedId)
+      ? `<option value="${h(selectedId)}" selected disabled>${h(selectedId)}</option>` : '';
+    const variantOptions = variants.map(entry => `<option value="${h(entry.atlas_id)}" ${entry.atlas_id === selectedId ? 'selected' : ''}>${h(entry.name)}</option>`).join('');
+    const atlasDisabled = !confirmed() || !all.length || pending || state.chainRunning;
+    const fields = `<label>自动匹配风格<select id="sceneAtlasStyle" ${atlasDisabled ? 'disabled' : ''}>${opts}</select></label>
+        <label class="atlas-choice">使用的场景图集<select id="sceneAtlasChoice" ${atlasDisabled || (!variantOptions && !selectedId) ? 'disabled' : ''}>
+          <option value="">按风格自动选择</option>${variantOptions}${unavailable}</select></label>`;
+    const currentMatch = context.atlas?.matched?.find(entry => entry.location_id === id);
+    const matchedAtlas = atlasCatalog?.find(entry => entry.atlas_id === currentMatch?.atlas_id);
+    const shownViews = matchedAtlas ? matchedAtlas.views.map(view => ({ label:atlasViewLabels[view.direction], url:view.url }))
+      : (context.atlas?.bindings?.[id] || []).map(image => ({ label:image.id, path:image.image }));
+    const overview = gallery(shownViews) + block('当前匹配', matchedAtlas?.name || currentMatch?.atlas_id ||
+          (context.atlas && id ? '此地点尚未绑定四视图，请选择已入库的场景图集。' : ''));
+    const errors = context.atlas?.errors || [];
+    const controls = `<div class="scene-controls">${selector('地点','place',all,'location_id',locationLabel)}${fields}</div>
+      <div class="action-row"><button type="button" class="btn-primary" data-preview="${view}" ${atlasDisabled ? 'disabled' : ''}>${pending ? '正在读取…' : '重新匹配四视图'}</button>
+      <button type="button" data-view="storyboard">查看分镜</button></div>
+      <div class="scene-review node-review"><p class="pane-note">${!all.length ? '完成剧本后可按出镜地点选择图集。' :
+        '选择后自动保存。分镜使用图集的视角说明，机位从原图取景。更换图集后需重跑分镜、机位和首帧。'}</p>
+      ${previewError ? block('匹配异常',previewError) : ''}${errors.length ? block('待匹配地点',errors.join('\n')) : ''}${overview}</div>`;
+    return controls + showAtlasCatalog();
+  }
+
+  async function loadScene(update = false) {
+    if (!confirmed() || !state.scriptResult?.script?.scenes?.length || pending || (update && state.chainRunning)) return false;
+    let options = sceneConfig;
+    if (update) {
+      const id = room('atlas').querySelector('[data-pick="place"]')?.value;
+      const style = $('sceneAtlasStyle').value;
+      options = { ...options, scene_atlas_style:style };
+      if (style !== (sceneConfig.scene_atlas_style || 'auto')) delete options.scene_atlas_variant;
+      const choice = $('sceneAtlasChoice');
+      if (id && choice && !choice.disabled) {
+        const selections = { ...sceneConfig.scene_atlas_by_location, [id]:choice.value };
+        if (!choice.value) delete selections[id];
+        options.scene_atlas_by_location = selections;
+      }
+    }
+    const token = {};
+    pending = token;
+    previewError = '';
+    render();
+    try {
+      const result = await requestJson('/api/node/atlas', { method:'POST', headers:{'content-type':'application/json'},
+        body:JSON.stringify({ session_id:state.session.session_id, ...options }) });
+      if (pending !== token) return;
+      sceneConfig = options;
+      try { localStorage.setItem('workflow-scene-options:' + revision, JSON.stringify(options)); } catch {}
+      state.atlasResult = result.atlas_stage;
+      onAtlasChange(result.invalidated);
+      for (const style of result.styles || []) sceneStyles.set(style.id,style.label);
+      return state.atlasResult.all_ready;
+    } catch (error) {
+      if (pending === token) previewError = error.message;
+    } finally {
+      if (pending === token) {
+        pending = null;
+        render();
+      }
+    }
+  }
+
+  function outlineReview() {
+    const draft = outline();
+    if (!draft) return '<p class="pane-note">等待交互节点生成大纲草稿。</p><button data-view="interaction" type="button">开始交互</button>';
+    const dir = draft.direction || draft;
+    const duration = dir.duration_range || draft.target_duration_range;
+    return `<h2>${h(draft.title || draft.meta?.title_zh || draft.meta?.title_en || '大纲草稿')}</h2>
+      <p>${text(draft.logline || draft.meta?.logline)}</p>
+      ${block('画风',dir.visual_style?.label)}${block('镜头感',dir.camera_feel?.label)}
+      ${duration ? block('目标时长',`${duration.min_sec}–${duration.max_sec} 秒`) : ''}
+      ${block('地点',locations().map(item => item.name).join('、'))}
+      ${block('角色',(draft.characters?.items || draft.characters || []).map(item => item.name).join('、'))}
+      ${block('情节',(draft.story_beats?.items || []).map(beat => beat.visual_action).filter(Boolean).join('\n'))}
+      <button data-view="interaction" type="button">返回交互修改</button>`;
+  }
+
+  function selectedStage(key) {
+    const result = state[key + 'Result'];
+    const scenes = state.scriptResult?.script?.scenes || [];
+    const scene = choose(scenes,key,'id');
+    const sceneId = scene?.id;
+    const shotList = key === 'storyboard' && sceneId ? shots().filter(item => item.scene_id === sceneId) : shots();
+    const shot = choose(shotList,key + 'Shot','shot_id');
+    const persistedInput = key === 'storyboard' ? result?.storyboard_inputs?.find(item => item.scene_id === sceneId) : null;
+    return { result,scenes,scene,sceneId,shotList,shot,persistedInput };
+  }
+
+  function stageReview(key,s) {
+    const { result,scenes,scene,sceneId,shotList,shot } = s;
+    const scenePicker = selector('场次',key,scenes,'id',sceneLabel);
+    const shotPicker = selector('镜头',key + 'Shot',shotList,'shot_id',shotLabel);
+    const controls = content => content ? `<div class="review-controls">${content}</div>` : '';
+    if (key === 'script') return controls(scenePicker) + (scene ? block('场次正文',scene.script) +
+      block('空间信息',scene.spatial_context) + block('锁定台词',(scene.locked_dialogue || []).map(x => `${x.speaker} · ${x.line}`).join('\n')) : '');
+    if (key === 'action') {
+      const actions = result?.action_results?.find(item => item.scene_id === sceneId);
+      return controls(scenePicker) + (actions?.action_sequence || []).map(item =>
+        `<div class="review-detail"><span class="act-time">${item.duration_sec ?? (text(item.start_seconds)+"–"+text(item.end_seconds))} 秒</span>${text(item.action)}
+          ${(item.dialogues||[]).map(d=>`<p>${text(d.speaker)} · ${text(d.line)}</p>`).join("")}
+          ${item.line ? `<p>${text(item.speaker)} · ${text(item.line)}</p>` : ''}</div>`).join('');
+    }
+    if (key === 'storyboard') return controls(scenePicker + shotPicker) + (shot ? block('开场机位',shot.opening_camera?.angle || shot.opening_camera?.composition?.description) + block('首帧',shot.first_frame?.content) +
+      block('合镜理由',shot.grouping_reason) + block('运镜与切点',[shot.camera_movement,shot.transition_to_next].filter(Boolean).join(' · ')) : '');
+    if (key === 'art') {
+      const groups = {
+        character: { name:'人物', items:(result?.characters || []).map(item => ({ label:item.name || item.id, path:item.image })) },
+        prop: { name:'道具', items:(result?.props || []).map(item => ({ label:item.name || item.id, path:item.image })) },
+      };
+      const category = picked.artKind || 'character';
+      return result ? `<div class="review-controls"><label>资产类型<select data-pick="artKind">${Object.entries(groups).map(([id,group]) =>
+        `<option value="${id}" ${id === category ? 'selected' : ''}>${group.name}</option>`).join('')}</select></label></div>` +
+        (gallery(groups[category].items) || '<p class="pane-note">此类资产暂无成图。</p>') : '';
+    }
+    const output = result?.results?.find(item => item.shot_id === shot?.shot_id);
+    if (key === 'camera_fallback') {
+      const meta = output?.meta;
+      const box = meta?.crop_box;
+      return shotButtons(s,key) + transitionEditor(s) + gallery([
+        { label:'场景原图 · ' + meta?.reference_view_id, path:meta?.source_image },
+        { label:meta?.method === 'crop' ? '裁剪底图' : meta?.note ? '退回整图 · 景别未匹配' : '保留整图', path:output?.camera_base_image },
+        { label:'候选裁剪 · 需确认', path:output?.preview_image },
+      ]) + block('裁剪框', box && `左 ${box.x} px · 上 ${box.y} px · ${box.width} × ${box.height} px`) +
+        block('参考图调整', meta?.requested_view_id && meta.requested_view_id !== meta.reference_view_id
+          ? `${meta.requested_view_id} → ${meta.reference_view_id}` : '') +
+        block('本镜取景', [meta?.seat_framing?.label, meta?.target_shot_size, output?.framing?.opening_camera?.angle]
+          .filter(Boolean).join(' · ')) +
+        block('构图说明', output?.issue || meta?.note || result?.framing_note);
+    }
+    const path = output?.first_frame_image || output?.first_frame?.file_path || output?.candidate_image;
+    const placements = output?.placement_plan?.placements || [];
+    const attempt = result?.shot_attempt?.shot_id === shot?.shot_id ? result?.shot_attempt : null;
+    const shotAction = key === 'keyframe' && shot ? controls(`<button class="btn-primary" type="button" data-run-keyframe-shot="${h(shot.shot_id)}"
+      ${state.chainRunning || state.busy || !stageInput('keyframe',shot.shot_id) ? 'disabled' : ''}>
+      ${state.keyframeRunningShot === shot.shot_id ? '正在生成本镜…' : path ? '重新生成本镜首帧' : '生成本镜首帧'}</button>`) : '';
+    const batchPanel = key === 'keyframe' ? keyframeBatchPanel(s) : '';
+    return (key === 'keyframe' ? shotButtons(s,key) + shotAction + batchPanel : controls(shotPicker)) +
+      gallery([ { label:'首帧', path },
+      ...(output?.previous_frame_image ? [{ label: '补跑前的首帧', path: output.previous_frame_image }] : []),
+    ],true) +
+      (key === 'keyframe' && shot ? videoPromptEditor(key, shot) : '') +
+      (key === 'keyframe' && output ? block('该首帧使用的底图来源',
+        (output.camera_source ?? result.camera_source) === 'camera_fallback' ? workflowNodes.camera_fallback.name : '历史首帧') : '') +
+      (key === 'keyframe' && output?.edit_reference ? block('生图参考', output.edit_reference.mode === 'repair'
+        ? ['修补本镜已有首帧', output.continuity_reference_shot_id && ('连续参考 ' + output.continuity_reference_shot_id)].filter(Boolean).join(' · ')
+        : output.edit_reference.shot_id + (output.edit_reference.mode === 'edit' ? ' · 沿用构图'
+          : output.continuity_reference_shot_id ? ' · 场景与道具连续参考' : ' · 人物与道具参考')) : '') +
+      (key === 'keyframe' && placements.length ? block('底图人物摆位', placements.map(person =>
+        [person.character_id, person.position, person.pose, person.occlusion].filter(Boolean).join(' · ')).join('\n')) : '') +
+      (key === 'keyframe' ? block('摆位说明', result?.placement_note) : '') +
+      (key === 'keyframe' ? block('取景调整原因', output?.reframe_reason) : '') +
+      (key === 'keyframe' && attempt?.status !== 'succeeded' ? block('本次生成失败', attempt?.issue) : '') +
+      block('生成结果',path && output?.status === 'needs_review' ? '已生成' : output?.issue || output?.status);
+  }
+
+  function videoSpec(s) {
+    const shot = s.shot;
+    const image = state.keyframeResult?.results?.find(item => item.shot_id === shot?.shot_id);
+    const path = image?.first_frame?.file_path || image?.first_frame_image;
+    return { shot,path };
+  }
+
+  // 视频 Prompt 覆盖：工作台直接改、按镜保存，seedance-node-v1 生成时优先用这里的文本。
+  let videoPrompts = {};
+  let videoPromptsFor = '';
+  let videoPromptsLoading = false;
+  let videoPromptSaving = false;
+  let videoPromptDrafts = {};
+  let videoPromptNotice = '';
+  let videoFieldErrors = {};
+  let videoFieldDurationChanged = {};
+  let videoModes = {};
+  let videoModeSaving = false;
+  let videoModeNotice = '';
+  let videoDurations = {};
+  let videoDurationLimits = { min: 4, max: 15 };
+  let videoDurationSaving = false;
+  let videoDurationNotice = '';
+  // 「架设机位」面板的衔接方式覆盖：shot_id → continuous/cut/scene_end；缺省跟随分镜。
+  let transitionOverrides = {};
+  let transitionDefaults = {};
+  let transitionLoadedFor = '';
+  let transitionLoading = false;
+  let transitionSaving = false;
+  let transitionNotice = '';
+  const transitionValues = [
+    ['continuous', 'continuous · 连续'],
+    ['cut', 'cut · 切镜'],
+    ['scene_end', 'scene_end · 场结束'],
+  ];
+
+  // 分镜时长传到网关前会四舍五入并夹进模型区间（与服务端 normalizePlanDurations 一致）。
+  const normalizeDuration = value => typeof value !== 'number' || !Number.isFinite(value) ? value
+    : Math.min(videoDurationLimits.max, Math.max(videoDurationLimits.min, Math.round(value)));
+  const videoDuration = shot => normalizeDuration(videoDurations[shot.shot_id] ?? shot.shot_spec?.shot?.duration_seconds ?? shot.duration_seconds);
+
+  function durationSelector(shot, busy) {
+    const chosen = videoDurations[shot.shot_id];
+    const original = shot.shot_spec?.shot?.duration_seconds ?? shot.duration_seconds;
+    const effective = videoDuration(shot);
+    const roundedNote = chosen == null && effective !== original ? `，提交按 ${effective} 秒` : '';
+    const options = [];
+    for (let seconds = Math.ceil(videoDurationLimits.min); seconds <= videoDurationLimits.max; seconds++) {
+      options.push(`<option value="${seconds}"${chosen === seconds ? ' selected' : ''}>${seconds} 秒</option>`);
+    }
+    return `<select data-seedance-duration="${h(shot.shot_id)}" aria-label="${h(shot.shot_id)} 生成时长"${busy ? ' disabled' : ''}>
+      <option value=""${chosen == null ? ' selected' : ''}>跟随分镜（${h(original)} 秒${roundedNote}）</option>${options.join('')}
+    </select>`;
+  }
+
+  function generatedPrompt(shot) {
+    try {
+      if (!shot?.shot_spec) return '';
+      const frame = state.keyframeResult?.results?.find(item => item.shot_id === shot.shot_id);
+      const camera = frame?.camera_override ?? state.camera_fallbackResult?.results?.find(item => item.shot_id === shot.shot_id);
+      const framing = camera?.framing;
+      const spec = framing ? {
+        ...shot.shot_spec,
+        scene_layout: framing.scene_layout,
+        camera_movement: framing.camera_movement ?? shot.camera_movement,
+      } : shot.shot_spec;
+      return seedancePromptPreview(spec, videoDuration(shot));
+    } catch {
+      return '';
+    }
+  }
+
+  async function loadVideoPrompts() {
+    const sid = state.session?.session_id;
+    if (!sid || videoPromptsLoading || videoPromptsFor === sid) return;
+    videoPromptsLoading = true;
+    renderActive();
+    try {
+      const result = await requestJson('/api/node/seedance/prompts?session_id=' + encodeURIComponent(sid));
+      if (state.session?.session_id === sid) {
+        videoPrompts = result.prompts || {};
+        videoModes = result.modes || {};
+        videoDurations = result.durations || {};
+        videoDurationLimits = result.duration_limits || { min: 4, max: 15 };
+        videoPromptsFor = sid;
+        videoPromptNotice = '';
+      }
+    } catch (error) {
+      videoPromptNotice = '读取已保存 Prompt 失败：' + error.message;
+    } finally {
+      videoPromptsLoading = false;
+      renderActive();
+    }
+  }
+
+  async function saveVideoPrompt(shotId, reset = false, fromFields = false) {
+    const sid = state.session?.session_id;
+    if (!sid || videoPromptsFor !== sid || videoPromptsLoading || videoPromptSaving) return;
+    const prompt = reset ? null : videoPromptDrafts[shotId];
+    if (prompt === undefined) return;
+    if (!reset && Object.keys(videoFieldErrors[shotId] || {}).length) return;
+    videoPromptSaving = true;
+    videoPromptNotice = '正在保存…';
+    renderActive(true);
+    try {
+      // 字段里的总时长也用于实际视频执行，避免正文与生成参数不一致。
+      if (fromFields && !reset && videoFieldDurationChanged[shotId]) {
+        const duration = JSON.parse(prompt).shot.duration_seconds;
+        const shot = shots().find(item => item.shot_id === shotId);
+        if (duration !== videoDuration(shot)) {
+          if (!Number.isSafeInteger(duration) || duration < videoDurationLimits.min || duration > videoDurationLimits.max) {
+            throw new Error(`总时长必须是 ${videoDurationLimits.min}～${videoDurationLimits.max} 秒之间的整数`);
+          }
+          const result = await requestJson('/api/node/seedance/duration', { method: 'POST', headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ session_id: sid, shot_id: shotId, duration_seconds: duration }) });
+          if (state.session?.session_id !== sid) return;
+          videoDurations = result.durations || {};
+        }
+      }
+      const result = await requestJson('/api/node/seedance/prompt', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ session_id: sid, shot_id: shotId, prompt }) });
+      if (state.session?.session_id === sid) {
+        videoPrompts = result.prompts || {};
+        delete videoPromptDrafts[shotId];
+        delete videoFieldErrors[shotId];
+        delete videoFieldDurationChanged[shotId];
+        videoPromptNotice = prompt?.trim() ? '已保存，生成视频时使用这段 Prompt' : '已恢复自动生成';
+      }
+    } catch (error) {
+      if (state.session?.session_id === sid) videoPromptNotice = '保存失败：' + error.message;
+    } finally {
+      videoPromptSaving = false;
+      renderActive(true);
+    }
+  }
+
+  async function saveVideoMode(shotId, mode) {
+    const sid = state.session?.session_id;
+    if (!sid || videoModeSaving || videoDurationSaving || videoPromptsLoading || state.seedanceJob || state.chainRunning) return;
+    videoModeSaving = true;
+    videoModeNotice = '正在保存视频模式…';
+    renderActive();
+    try {
+      const result = await requestJson('/api/node/seedance/mode', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ session_id: sid, shot_id: shotId, mode: mode || null }) });
+      if (state.session?.session_id === sid) {
+        videoModes = result.modes || {};
+        videoModeNotice = shotId + (mode ? ' 已保存为 ' + mode : ' 已恢复跟随分镜');
+      }
+    } catch (error) {
+      if (state.session?.session_id === sid) videoModeNotice = '视频模式保存失败：' + error.message;
+    } finally {
+      videoModeSaving = false;
+      renderActive();
+    }
+  }
+
+  async function loadTransitionOverrides() {
+    const sid = state.session?.session_id;
+    if (!sid || transitionLoading || transitionLoadedFor === sid) return;
+    transitionLoading = true;
+    try {
+      const result = await requestJson('/api/node/storyboard/transitions?session_id=' + encodeURIComponent(sid));
+      if (state.session?.session_id === sid) {
+        transitionOverrides = result.overrides || {};
+        transitionDefaults = result.defaults || {};
+        transitionLoadedFor = sid;
+        transitionNotice = '';
+      }
+    } catch (error) {
+      transitionNotice = '读取衔接方式失败：' + error.message;
+    } finally {
+      transitionLoading = false;
+      renderActive();
+    }
+  }
+
+  // transition 为 null 表示删除覆盖，回到分镜节点输出的值。
+  async function saveTransition(shotId, transition) {
+    const sid = state.session?.session_id;
+    if (!sid || transitionSaving || state.chainRunning || state.busy) return;
+    transitionSaving = true;
+    transitionNotice = '正在保存衔接方式…';
+    renderActive();
+    try {
+      const result = await requestJson('/api/node/storyboard/transition', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ session_id: sid, shot_id: shotId, transition }) });
+      if (state.session?.session_id === sid) {
+        transitionOverrides = result.overrides || {};
+        transitionNotice = shotId + (transition ? ' 已覆盖为 ' + transition : ' 已恢复跟随分镜');
+        // 本地同步到分镜结果，首帧/Seedance 面板无需刷新就能看到新值。
+        const shot = shots().find(item => item.shot_id === shotId);
+        if (shot) shot.transition_to_next = transition ?? transitionDefaults[shotId] ?? shot.transition_to_next;
+      }
+    } catch (error) {
+      if (state.session?.session_id === sid) transitionNotice = '衔接方式保存失败：' + error.message;
+    } finally {
+      transitionSaving = false;
+      renderActive();
+    }
+  }
+
+  function transitionEditor({ shot }) {
+    if (!shot) return '';
+    const sid = shot.shot_id;
+    const fallback = transitionDefaults[sid] ?? shot.transition_to_next ?? '';
+    const override = transitionOverrides[sid] ?? '';
+    const effective = override || fallback;
+    const busy = transitionSaving || Boolean(state.chainRunning || state.busy);
+    return `<section class="node-review transition-editor" aria-label="衔接方式">
+      <h3>衔接方式 transition_to_next</h3>
+      <p class="pane-note">作用于首帧链帧参考、Seedance 首尾帧/仅首帧编排和分镜表；分镜节点原输出保持不动。Seedance 面板里显式选过视频模式的镜头以视频模式为准。</p>
+      <div class="transition-choice" role="group" aria-label="选择衔接方式">
+        ${transitionValues.map(([value, label]) => `<button type="button" data-transition-shot="${h(sid)}" data-transition-value="${value}"
+          aria-pressed="${effective === value}"${busy ? ' disabled' : ''}>${label}</button>`).join('')}
+      </div>
+      <div class="transition-meta">
+        <button type="button" data-transition-reset="${h(sid)}"${busy || !override ? ' disabled' : ''}>恢复默认${fallback ? '（' + h(fallback) + '）' : ''}</button>
+        <span class="transition-badge">${override ? '已覆盖' : '跟随分镜'}</span>
+        <span class="pane-note">分镜默认：${h(fallback || '未标注')}${override ? ' · 当前生效：' + h(override) : ''}</span>
+      </div>
+      ${transitionNotice ? `<p class="pane-note" role="status">${h(transitionNotice)}</p>` : ''}
+    </section>`;
+  }
+
+  function seedanceMode(shot) {
+    const list = shots();
+    const next = list[list.findIndex(item => item.shot_id === shot.shot_id) + 1];
+    const nextFrame = state.keyframeResult?.results?.find(item => item.shot_id === next?.shot_id);
+    const tail = nextFrame?.first_frame?.file_path || nextFrame?.first_frame_image;
+    const chosen = videoModes[shot.shot_id] ?? '';
+    const transition = chosen || shot.transition_to_next;
+    const error = chosen === 'continuous' && !tail
+      ? next ? '下一镜 ' + next.shot_id + ' 缺首帧，请先生成或改选 cut' : '没有下一镜，请改选 cut' : '';
+    return { chosen, next, tail, error, mode: transition === 'continuous' && tail ? 'continuous' : 'cut' };
+  }
+
+  async function saveVideoDuration(shotId, value) {
+    const sid = state.session?.session_id;
+    if (!sid || videoDurationSaving || videoModeSaving || videoPromptsLoading || state.seedanceJob || state.chainRunning) return;
+    videoDurationSaving = true;
+    videoDurationNotice = '正在保存生成时长…';
+    renderActive();
+    try {
+      const result = await requestJson('/api/node/seedance/duration', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ session_id: sid, shot_id: shotId, duration_seconds: value === '' ? null : Number(value) }) });
+      if (state.session?.session_id === sid) {
+        videoDurations = result.durations || {};
+        videoDurationNotice = shotId + (value === '' ? ' 已恢复分镜时长' : ' 生成时长已保存为 ' + value + ' 秒');
+      }
+    } catch (error) {
+      if (state.session?.session_id === sid) videoDurationNotice = '生成时长保存失败：' + error.message;
+    } finally {
+      videoDurationSaving = false;
+      renderActive();
+    }
+  }
+
+  // 有首帧、能直接生成的镜头（并行批量用）。
+  function seedanceReadyShots() {
+    return shots().filter(item => {
+      const frame = state.keyframeResult?.results?.find(x => x.shot_id === item.shot_id);
+      return Boolean(frame?.first_frame?.file_path || frame?.first_frame_image) && !seedanceMode(item).error;
+    }).map(item => item.shot_id);
+  }
+
+  /** 每出一镜就展示一镜：所有已生成结果按镜列出，视频直接可播，并给出本地文件路径。 */
+  function seedanceResultsGallery() {
+    const results = state.seedanceResult?.results || [];
+    if (!results.length) return '';
+    const cards = results.map(item => {
+      const path = item.video?.file_path;
+      const modeLabel = item.mode === 'continuous' ? '首帧 + 尾帧模式' : '首帧模式';
+      if (item.status === 'succeeded' && path) {
+        return `<figure class="video-card" data-video-shot="${h(item.shot_id)}">
+          <video class="shot-video" controls preload="metadata" src="${h(mediaUrl(path))}"></video>
+          <figcaption>${h(item.shot_id)} · ${h(modeLabel)} · 任务 ${h(item.task_id || '—')}<br>
+          <code class="video-path">已保存：${h(path)}</code></figcaption>
+        </figure>`;
+      }
+      const label = item.status === 'running' || item.status === 'queued' ? '生成中…'
+        : item.status === 'blocked' ? '未提交' : item.status;
+      return `<p class="pane-note" data-video-shot="${h(item.shot_id)}">${h(item.shot_id)}：${h(label)}${item.error?.message ? ' · ' + h(item.error.message) : ''}</p>`;
+    }).join('');
+    return `<section class="node-review" id="seedanceResults"><h3>视频结果（${results.filter(item => item.status === 'succeeded').length}/${results.length}）</h3>${cards}</section>`;
+  }
+
+  /** 勾选镜头并行生成：可以只选几个，也可以一键全选/选未生成/生成全部。 */
+  function seedancePicker(busy) {
+    const resultById = new Map((state.seedanceResult?.results || []).map(item => [item.shot_id, item]));
+    const rows = shots().map(item => {
+      const sid = item.shot_id;
+      const frame = state.keyframeResult?.results?.find(x => x.shot_id === sid);
+      const modeInfo = seedanceMode(item);
+      const ready = Boolean(frame?.first_frame?.file_path || frame?.first_frame_image) && !modeInfo.error;
+      const res = resultById.get(sid);
+      const status = modeInfo.error ? '缺尾帧' : !ready ? '缺首帧'
+        : !res ? '未生成'
+          : res.status === 'succeeded' ? '已生成'
+            : res.status === 'running' || res.status === 'queued' ? '生成中' : res.status;
+      const mode = modeInfo.mode === 'continuous' ? '首尾帧' : '首帧';
+      const tone = ready && status === '已生成' ? 'ok' : ready ? 'todo' : 'off';
+      return `<div class="seedance-pick">
+        <label><input type="checkbox" data-seedance-select="${h(sid)}"${seedanceSelected.has(sid) ? ' checked' : ''}${ready && !busy ? '' : ' disabled'}>
+        <span>${h(sid)} · ${h(mode)} · ${h(videoDuration(item) ?? '?')}s</span></label>
+        ${durationSelector(item, busy)}
+        <select data-seedance-mode="${h(sid)}" aria-label="${h(sid)} 视频模式"${busy ? ' disabled' : ''}>
+          <option value=""${modeInfo.chosen ? '' : ' selected'}>跟随分镜</option>
+          <option value="continuous"${modeInfo.chosen === 'continuous' ? ' selected' : ''}${modeInfo.next ? '' : ' disabled'}>continuous（首尾帧）</option>
+          <option value="cut"${modeInfo.chosen === 'cut' ? ' selected' : ''}>cut（仅首帧）</option>
+        </select>
+        <span class="seedance-pick-status ${tone}">${h(status)}</span>
+        ${modeInfo.error ? `<small class="seedance-mode-error">${h(modeInfo.error)}</small>` : ''}
+      </div>`;
+    }).join('');
+    const readyCount = seedanceReadyShots().length;
+    const selectedCount = [...seedanceSelected].filter(id => seedanceReadyShots().includes(id)).length;
+    return `<section class="node-review" id="seedancePicker">
+      <h3>选择镜头并行生成</h3>
+      <p class="pane-note">逐镜选择，修改后自动保存。continuous 使用本镜首帧 + 下一镜首帧；cut 只使用本镜首帧。</p>
+      ${videoModeNotice ? `<p class="pane-note" role="status">${h(videoModeNotice)}</p>` : ''}
+      ${videoDurationNotice ? `<p class="pane-note" role="status">${h(videoDurationNotice)}</p>` : ''}
+      <div class="prompt-actions seedance-pick-actions">
+        <button type="button" data-seedance-select-all${readyCount && !busy ? '' : ' disabled'}>全选</button>
+        <button type="button" data-seedance-select-pending${readyCount && !busy ? '' : ' disabled'}>选未生成</button>
+        <button type="button" data-seedance-select-clear${seedanceSelected.size ? '' : ' disabled'}>清空</button>
+      </div>
+      <div class="seedance-pick-list">${rows || '<p class="pane-note">还没有镜头。</p>'}</div>
+      <div class="prompt-actions">
+        <button type="button" data-run-seedance-selected${selectedCount && !busy ? '' : ' disabled'}>${busy ? '并行生成中…' : `并行生成所选（${selectedCount}）`}</button>
+        <button type="button" data-run-seedance-batch${readyCount && !busy ? '' : ' disabled'}>${busy ? '并行生成中…' : `生成全部（${readyCount}）`}</button>
+      </div>
+    </section>`;
+  }
+
+  function videoPromptEditor(key, shot) {
+    const shotId = shot.shot_id;
+    const generated = generatedPrompt(shot);
+    const saved = Object.hasOwn(videoPrompts, shotId);
+    const original = videoPrompts[shotId] ?? generated;
+    const draft = videoPromptDrafts[shotId] ?? original;
+    const disabled = videoPromptsLoading || videoPromptSaving || videoPromptsFor !== state.session?.session_id;
+    const source = saved ? '已保存自定义 Prompt' : generated ? '自动生成（来自镜头规格）' : '可手动填写 Prompt';
+    return `<section class="node-review">
+      <h3 id="${key}PromptHeading">Seedance 视频 Prompt</h3>
+      <p class="pane-note">${h(source)}${videoPromptsLoading ? ' · 正在读取已保存的 Prompt' : ''}<span data-video-prompt-dirty${draft === original ? ' hidden' : ''}> · 有未保存修改</span></p>
+      <textarea class="prompt-editor" data-seedance-prompt="${h(shotId)}" rows="16" spellcheck="false"
+        aria-labelledby="${key}PromptHeading" placeholder="直接编辑发给 Seedance 的提示词"${disabled ? ' disabled' : ''}>
+${h(draft)}</textarea>
+      <div class="prompt-actions">
+        <button type="button" data-seedance-prompt-save="${h(shotId)}"${disabled || draft === original ? ' disabled' : ''}>保存 Prompt</button>
+        <button type="button" data-seedance-prompt-reset="${h(shotId)}"${disabled || !saved ? ' disabled' : ''}>恢复自动生成</button>
+      </div>
+      ${videoPromptNotice ? `<p class="pane-note" role="status">${h(videoPromptNotice)}</p>` : ''}
+    </section>`;
+  }
+
+  // 字段编辑和整段文本编辑共用按镜草稿、保存接口与实际生成输入。
+  function videoFieldDocument(shot) {
+    let base;
+    try { base = JSON.parse(generatedPrompt(shot)); } catch {
+      base = { scene_layout: '', camera_movement: '', music: false,
+        shot: { duration_seconds: videoDuration(shot), characters: [], action_sequence: [], continuity_locks: [] } };
+    }
+    const source = videoPromptDrafts[shot.shot_id] ?? videoPrompts[shot.shot_id];
+    let value = base, legacy = false;
+    if (source !== undefined) {
+      try {
+        const parsed = JSON.parse(source);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)
+            || !parsed.shot || typeof parsed.shot !== 'object' || Array.isArray(parsed.shot)) throw new Error();
+        value = { ...base, ...parsed, shot: { ...base.shot, ...parsed.shot } };
+      } catch { legacy = true; }
+    }
+    // 自动拼装会省略空台词和道具，表单仍展示它们，方便用户补写。
+    if (Array.isArray(value.shot.action_sequence)) {
+      value.shot.action_sequence = value.shot.action_sequence.map(action =>
+        action && typeof action === 'object' ? { ...action, speaker: action.speaker ?? '', line: action.line ?? '', props: action.props ?? '' } : action);
+    }
+    return { value, legacy };
+  }
+
+  const videoFieldNames = { scene_layout: '场景布局', camera_movement: '运镜', music: '背景音乐', shot: '镜头内容',
+    duration_seconds: '总时长（秒）', characters: '角色', id: '角色 ID', appearance: '角色外观',
+    action_sequence: '动作序列', start_seconds: '开始时间（秒）', end_seconds: '结束时间（秒）',
+    action: '动作', speaker: '说话人', line: '台词', props: '道具', continuity_locks: '连续性约束' };
+
+  function videoFieldControls(value, path, shotId, disabled) {
+    const key = path.at(-1);
+    const label = typeof key === 'number' ? '第 ' + (key + 1) + ' 项' : videoFieldNames[key] || key;
+    const name = path.map(part => typeof part === 'number' ? '[' + part + ']' : part).join('.').replaceAll('.[', '[');
+    const pathAttr = h(JSON.stringify(path));
+    const off = disabled ? ' disabled' : '';
+    if (value && typeof value === 'object') {
+      const entries = Array.isArray(value) ? value.map((item, index) => [index, item]) : Object.entries(value);
+      return `<fieldset class="video-field-group"><legend>${h(label)} <code>${h(name)}</code></legend>
+        ${entries.map(([part, item]) => videoFieldControls(item, [...path, part], shotId, disabled)).join('')}
+        ${Array.isArray(value) ? `<button type="button" data-video-field-add="${h(shotId)}" data-video-field-path="${pathAttr}"${off}>添加${h(label)}</button>` : ''}
+        ${typeof key === 'number' ? `<button type="button" class="video-field-remove" data-video-field-remove="${h(shotId)}" data-video-field-path="${pathAttr}"${off}>删除这一项</button>` : ''}
+      </fieldset>`;
+    }
+    const kind = typeof value;
+    const attrs = `data-video-field="${h(shotId)}" data-video-field-path="${pathAttr}" data-video-field-type="${kind}" aria-label="${h(name)}"${off}`;
+    const error = videoFieldErrors[shotId]?.[JSON.stringify(path)];
+    const control = kind === 'boolean'
+      ? `<select ${attrs}><option value="false"${value ? '' : ' selected'}>false（关闭）</option><option value="true"${value ? ' selected' : ''}>true（开启）</option></select>`
+      : kind === 'number' ? `<input type="number" step="any" value="${h(error?.value ?? value)}" ${attrs}>`
+        : `<textarea rows="${String(value ?? '').length > 80 ? 4 : 2}" spellcheck="false" ${attrs}>\n${h(value ?? '')}</textarea>`;
+    const durationNote = name === 'shot.duration_seconds'
+      ? `<small class="pane-note">当前生成时长：${h(videoDuration(shots().find(item => item.shot_id === shotId)))} 秒。修改本字段并保存会同步生成时长，请同时调整动作时间。</small>` : '';
+    const field = `<label class="video-field"><span>${h(label)} <code>${h(name)}</code></span>${control}${durationNote}</label>`;
+    return typeof key === 'number' ? `<div class="video-field-item">${field}<button type="button" class="video-field-remove" data-video-field-remove="${h(shotId)}" data-video-field-path="${pathAttr}"${off}>删除这一项</button></div>` : field;
+  }
+
+  function videoPromptFields() {
+    const list = shots();
+    const shot = list.find(item => item.shot_id === picked.videoPromptShot) || list[0];
+    if (!shot) return '<h3>逐镜 Prompt 字段编辑</h3><p class="pane-note">生成分镜后可选择镜头并编辑字段。</p>';
+    const sid = shot.shot_id;
+    const { value, legacy } = videoFieldDocument(shot);
+    const frame = state.keyframeResult?.results?.find(item => item.shot_id === sid);
+    const firstFrame = frame?.first_frame?.file_path || frame?.first_frame_image;
+    const dirty = Object.hasOwn(videoPromptDrafts, sid) || Object.keys(videoFieldErrors[sid] || {}).length > 0;
+    const disabled = videoPromptsLoading || videoPromptSaving || videoDurationSaving || videoPromptsFor !== state.session?.session_id;
+    return `<section class="video-field-editor" data-video-fields-shot="${h(sid)}">
+      <h3>逐镜 Prompt 字段编辑</h3>
+      <p class="pane-note">选择镜号，修改下面各字段，保存后会拼装为该镜头实际使用的 Prompt。</p>
+      <div class="video-field-shots" role="group" aria-label="选择要修改 Prompt 的镜头">
+        ${list.map(item => `<button type="button" data-video-prompt-shot="${h(item.shot_id)}" aria-pressed="${item === shot}">${h(item.shot_id)}${Object.hasOwn(videoPromptDrafts, item.shot_id) ? ' *' : ''}</button>`).join('')}
+      </div>
+      <div class="video-field-frame">
+        ${firstFrame
+          ? `<a href="${h(mediaUrl(firstFrame))}" target="_blank" rel="noopener" title="打开 ${h(sid)} 首帧原图"><img src="${h(mediaUrl(firstFrame))}" alt="${h(sid)} 首帧" loading="lazy"></a>
+             <p class="pane-note">${h(sid)} · 首帧（生成视频时使用${frame?.status && frame.status !== 'succeeded' ? ' · 最近一次生成未成功，沿用已保存的首帧' : ''}）</p>`
+          : `<p class="pane-note" data-video-field-frame-missing>${h(sid)} 首帧尚未生成${frame?.status ? ' · 当前状态：' + h(frame.status) : ''}，生成首帧后可在这里对照。</p>`}
+      </div>
+      <h4>${h(sid)} · Prompt 字段</h4>
+      ${legacy ? '<p class="pane-note">原有整段 Prompt 无法拆成字段，仍保留在左侧文本框。下方先显示分镜字段，保存字段后才会替换原有整段 Prompt。</p>' : ''}
+      <p class="pane-note" data-video-fields-state role="status">${h(videoPromptNotice || (dirty ? '有未保存修改' : Object.hasOwn(videoPrompts, sid) ? '已保存自定义 Prompt' : '来自镜头规格'))}</p>
+      ${Object.entries(value).map(([key, item]) => videoFieldControls(item, [key], sid, disabled)).join('')}
+      <div class="prompt-actions">
+        <button type="button" data-video-fields-save="${h(sid)}"${disabled || !dirty || Object.keys(videoFieldErrors[sid] || {}).length ? ' disabled' : ''}>保存本镜字段</button>
+        <button type="button" data-video-fields-discard="${h(sid)}"${disabled || !dirty ? ' disabled' : ''}>撤销未保存修改</button>
+        <button type="button" data-seedance-prompt-reset="${h(sid)}"${disabled || !Object.hasOwn(videoPrompts, sid) ? ' disabled' : ''}>恢复自动拼装</button>
+      </div>
+      <details class="video-field-preview"><summary>查看拼装后的 Prompt</summary><pre data-video-fields-preview>${h(videoPromptDrafts[sid] ?? videoPrompts[sid] ?? generatedPrompt(shot))}</pre></details>
+    </section>`;
+  }
+
+  function renderVideoPromptFields(refresh = false) {
+    const panel = $('seedancePromptFields');
+    if (!panel) return;
+    const html = videoPromptFields();
+    const focused = document.activeElement;
+    const selected = shots().find(item => item.shot_id === picked.videoPromptShot) || shots()[0];
+    if (!refresh && focused?.dataset?.videoField === selected?.shot_id && panel.contains(focused)) return;
+    if (refresh || panel._lastFields !== html) {
+      panel.innerHTML = html;
+      panel._lastFields = html;
+    }
+  }
+
+  function updateVideoFieldDraft(shotId, value) {
+    videoPromptDrafts[shotId] = JSON.stringify(value, null, 2);
+    videoPromptNotice = '';
+    // 输入时只同步状态与整段预览，不重建表单，保留光标。
+    const panel = $('seedancePromptFields');
+    const invalid = Object.keys(videoFieldErrors[shotId] || {}).length > 0;
+    const save = panel?.querySelector('[data-video-fields-save]');
+    if (save) save.disabled = invalid;
+    const discard = panel?.querySelector('[data-video-fields-discard]');
+    if (discard) discard.disabled = false;
+    const status = panel?.querySelector('[data-video-fields-state]');
+    if (status) status.textContent = invalid ? '数字字段必须填写有效数字' : '有未保存修改，点击“保存本镜字段”后用于生成';
+    const preview = panel?.querySelector('[data-video-fields-preview]');
+    if (preview) preview.textContent = videoPromptDrafts[shotId];
+    for (const editor of document.querySelectorAll('[data-seedance-prompt]')) {
+      if (editor.dataset.seedancePrompt !== shotId) continue;
+      editor.value = videoPromptDrafts[shotId];
+      const section = editor.closest?.('section');
+      const savePrompt = section?.querySelector('[data-seedance-prompt-save]');
+      if (savePrompt) savePrompt.disabled = invalid;
+      const indicator = section?.querySelector('[data-video-prompt-dirty]');
+      if (indicator) indicator.hidden = false;
+    }
+  }
+
+  function editVideoField(editor) {
+    const shotId = editor.dataset.videoField;
+    const shot = shots().find(item => item.shot_id === shotId);
+    if (!shot || editor.disabled) return;
+    const path = JSON.parse(editor.dataset.videoFieldPath);
+    if (path.length === 2 && path[0] === 'shot' && path[1] === 'duration_seconds') videoFieldDurationChanged[shotId] = true;
+    const { value } = videoFieldDocument(shot);
+    const kind = editor.dataset.videoFieldType;
+    const invalid = kind === 'number' && (!editor.value.trim() || !Number.isFinite(Number(editor.value)));
+    const errors = videoFieldErrors[shotId] ||= {};
+    if (invalid) errors[JSON.stringify(path)] = { value: editor.value };
+    else {
+      delete errors[JSON.stringify(path)];
+      let parent = value;
+      for (const part of path.slice(0, -1)) parent = parent[part];
+      parent[path.at(-1)] = kind === 'number' ? Number(editor.value) : kind === 'boolean' ? editor.value === 'true' : editor.value;
+    }
+    updateVideoFieldDraft(shotId, value);
+  }
+
+  function seedanceReview(s) {
+    const { shot,path } = videoSpec(s);
+    const galleryHtml = seedanceResultsGallery();
+    const running = Boolean(state.seedanceJob);
+    const busy = running || state.chainRunning || state.artJob || videoModeSaving || videoDurationSaving || videoPromptSaving || videoPromptsLoading || videoPromptsFor !== state.session?.session_id;
+    const picker = seedancePicker(busy);
+    if (!shot) return `<p class="pane-note">生成分镜后可查看逐镜视频 Prompt。</p>
+      ${picker}${galleryHtml}
+      <p class="pane-note"><button type="button" data-view="cut">看成片 →</button></p>`;
+    const shotId = shot.shot_id;
+    const result = state.seedanceResult?.results?.find(item => item.shot_id === shotId);
+    const modeInfo = seedanceMode(shot);
+    const canSubmit = Boolean(path) && !busy && !modeInfo.error;
+    const events = (state.seedanceEvents || []).slice(-5);
+    const statusLine = running ? '正在生成视频（网关通常需要 2～4 分钟，多镜并行同时跑）…'
+      : result ? (result.status === 'succeeded' ? '' : `上次生成：${result.status} · ${result.error?.message || ''}`) : '';
+    return `${shotButtons(s,'seedance')}
+      ${picker}
+      ${galleryHtml}
+      ${gallery([{label:'首帧参考',path}],true) || '<p class="pane-note">当前镜头暂无首帧参考。</p>'}
+      ${modeInfo.mode === 'continuous' ? gallery([{label:'尾帧参考（' + modeInfo.next.shot_id + ' 首帧）',path:modeInfo.tail}],true) : ''}
+      ${modeInfo.error ? `<p class="pane-note" role="alert">${h(modeInfo.error)}</p>` : ''}
+      ${videoPromptEditor('seedance', shot)}
+      <section class="node-review">
+        <h3>生成时长</h3>
+        ${durationSelector(shot, busy)}
+        <p class="pane-note">选择后自动保存；下次生成使用 ${h(videoDuration(shot))} 秒。自定义 Prompt 正文不自动修改，请同步其中的动作时间。</p>
+        ${videoDurationNotice ? `<p class="pane-note" role="status">${h(videoDurationNotice)}</p>` : ''}
+      </section>
+      ${block('镜头时长',videoDuration(shot) == null ? '' : videoDuration(shot) + ' 秒')}
+      ${statusLine ? `<p class="pane-note" role="status">${h(statusLine)}</p>` : ''}
+      ${events.length ? `<div class="seedance-events">${events.map(line => `<p class="pane-note">${h(line.message || line.type)}</p>`).join('')}</div>` : ''}
+      <button type="button" data-run-seedance-shot="${h(shotId)}"${canSubmit ? '' : ' disabled'}>${running ? '视频生成中…' : result?.status === 'succeeded' ? '重新生成这一镜' : '提交视频任务'}</button>
+      ${path ? '' : '<p class="pane-note">先生成这一镜的首帧，才能提交视频任务。</p>'}
+      <p class="pane-note"><button type="button" data-view="cut">看成片 →</button></p>`;
+  }
+
+  let movie = null;
+  function movieInputs() {
+    const results = new Map((state.seedanceResult?.results || []).map(r => [r.shot_id, r]));
+    const clips = [], missing = [];
+    for (const { shot_id } of shots()) {
+      const r = results.get(shot_id);
+      if (r?.status === 'succeeded' && r.video?.file_path) clips.push([shot_id, r.video.file_path]);
+      else missing.push(shot_id);
+    }
+    return { clips, missing, key: JSON.stringify([state.session?.session_id, clips]) };
+  }
+
+  function startMovie(key) {
+    const task = movie = { key };
+    requestJson('/api/node/cut', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ session_id: state.session.session_id }) })
+      .then(result => { task.path = result.file_path; })
+      .catch(error => { task.error = error.message; })
+      .finally(() => { if (movie === task) render(); });
+    renderFlowStatus();
+    renderTasks();
+  }
+
+  function moviePlayer() {
+    const { clips, missing, key } = movieInputs();
+    if (state.seedanceJob) return '<p>视频生成结束后将自动拼接。</p>';
+    if (!clips.length) return '<p>请先在 Seedance 视频节点生成视频。</p>';
+    if (movie?.key !== key) startMovie(key);
+    const src = movie.path && h(mediaUrl(movie.path));
+    return `<section class="review-card">
+      <div class="cut-head"><strong>成片视频 · ${clips.length}/${shots().length} 镜</strong>
+      ${src ? `<a href="${src}" download="成片视频.mp4">下载 MP4</a>` : ''}
+      <span class="cut-note">按分镜顺序完整拼接，保留原声。</span></div>
+      ${missing.length ? `<p class="cut-note">已跳过未就绪的镜头：${h(missing.join('、'))}</p>` : ''}
+      ${src ? `<video class="final-player" controls playsinline preload="metadata" src="${src}"></video>`
+        : movie.error ? `<p role="alert">${h(movie.error)} <button type="button" data-retry-cut>重新拼接</button></p>`
+        : '<p>正在拼接视频…</p>'}
+    </section>`;
+  }
+
+  function cutReview() {
+    const list = shots();
+    if (!list.length) return '<div class="empty-state">完成分镜后才能查看成片。</div>';
+    const frames = new Map((state.keyframeResult?.results || []).map(item => [item.shot_id, item]));
+    const results = new Map((state.seedanceResult?.results || []).map(item => [item.shot_id, item]));
+    const cards = list.map(item => {
+      const sid = item.shot_id;
+      const frame = frames.get(sid);
+      const framePath = frame?.first_frame?.file_path || frame?.first_frame_image
+        || item.media?.keyframe?.first_frame?.file_path || item.media?.keyframe?.first_frame_image;
+      const result = results.get(sid);
+      const videoPath = result?.status === 'succeeded' ? result?.video?.file_path : null;
+      const mode = result?.mode || seedanceMode(item).mode;
+      const modeLabel = mode === 'continuous' ? 'continuous · 首尾帧' : 'cut · 首帧';
+      const status = !result ? '未生成'
+        : result.status === 'succeeded' ? '已生成'
+          : result.status === 'running' || result.status === 'queued' ? '生成中'
+            : result.status === 'blocked' ? '未提交' : '生成失败';
+      const errorNote = result?.error?.message ? `<p class="cut-note" role="note">${h(result.error.message)}</p>` : '';
+      const frameHtml = framePath
+        ? `<figure class="cut-frame"><img loading="lazy" src="${h(mediaUrl(framePath))}" alt="${h(sid)} 首帧"><figcaption>${h(sid)} · 首帧</figcaption></figure>`
+        : '<div class="cut-empty">首帧未生成</div>';
+      const pending = result && (result.status === 'running' || result.status === 'queued');
+      const videoHtml = videoPath
+        ? `<video controls preload="metadata" playsinline src="${h(mediaUrl(videoPath))}"></video>`
+        : `<div class="cut-empty">${pending ? '视频生成中…' : '尚未生成'}</div>`;
+      return `<article class="cut-card">
+        <header class="cut-card-head">
+          <span class="cut-shot">${h(sid)}</span>
+          <span class="cut-badge ${mode}">${h(modeLabel)}</span>
+          <span class="cut-status">${h(status)}</span>
+        </header>
+        <div class="cut-media">${frameHtml}<div class="cut-video">${videoHtml}</div></div>
+        ${errorNote}
+      </article>`;
+    }).join('');
+    return `${moviePlayer()}
+      <strong>分镜预览</strong>
+      <div class="cut-grid">${cards}</div>`;
+  }
+
+  function inspect(key,s,context) {
+    const t = state.latestTurn, draft = outline(), from = name => '来自 ' + name, to = name => '去往 ' + name;
+    const p = packet;
+    const art = state.artResult, bindings = art?.downstream_bindings;
+    const scene = s.scene, shot = s.shot, result = s.result;
+    if (key === 'interaction') {
+      const history = state.session?.history || [];
+      const lastUser = history.findLast(entry => entry.role === 'user');
+      const request = t?.input_payload || take(lastUser,'source_text','user_text','selected_options');
+      return [
+        [p('本轮请求',from('用户'),request),
+         p('课文与前序对话',from('会话'),state.session && { source_text:state.session.source_text, conversation_history:history.filter(entry => entry.turn < t?.turn_number).slice(-8) })],
+        [p('大纲草稿',to('大纲'),named('draft_outline',draft),'draft_outline → 大纲工作区.draft_outline','outline'),
+         p('对话响应',to('当前对话'),take(t,'stage','assistant_reply','option_groups','ui_hints','guardrail_notes'))],
+      ];
+    }
+    if (key === 'outline') return [
+      [p('本轮结构化草稿',from('交互'),draft,'draft_outline → 大纲预览','interaction')],
+      [
+       p('剧本输入',to('剧本'),t?.script_input,'script_input → 剧本输入对象','script'),
+
+       p('导演设定',to('分镜'),t?.direction_spec,'direction_spec → direction_spec','storyboard')],
+    ];
+    if (key === 'atlas') return [
+      [p('出镜地点与图集选择',from('剧本 / 本页配置'),context.atlasInput,'script.scenes[].location → locations','script')],
+      [p('四视角说明',to('分镜'),take(context.atlas,'matched','unmatched','bindings'),'views[].angle → 分镜空间说明','storyboard'),
+       p('场景四视图',to('架设机位'),named('bindings',context.atlas?.bindings),'bindings → 场景原图','camera_fallback')],
+    ];
+    if (key === 'script') return [
+      [p('定稿剧本输入',from('大纲'),result?.script_input || t?.script_input,'script_input → 剧本输入对象','outline')],
+      [p('出镜地点与画风',to('场景图集'),result?.script?.packages?.scene_input,'scene_input → 场景图集','atlas'),
+       p('人物与道具',to('美术资产'),result?.script?.packages?.art_input,'art_input → 美术资产','art'),
+       p('逐场动作输入',to('动作序列'),result?.action_inputs?.find(item => item.scene?.id === s.sceneId),'action_inputs[n] → 动作序列输入对象','action'),
+       p('拆场计划与扩写正文',to('分镜 / 审阅'),result && { scene_plan:result.scene_plan, scene },'scene.script → scene_script；location / spatial_context 同名传递','storyboard')],
+    ];
+    if (key === 'action') {
+      const input = (result?.action_inputs || state.scriptResult?.action_inputs)?.find(item => item.scene?.id === s.sceneId);
+      return [
+        [p('逐场动作输入',from('剧本'),input,'action_inputs[n] → 动作序列输入对象','script')],
+        [p('本场动作序列',to('分镜'),result?.action_results?.find(item => item.scene_id === s.sceneId),
+          'scene_id / action_sequence → 分镜同名字段；issues 用于就绪检查','storyboard')],
+      ];
+    }
+    if (key === 'art') {
+      return [
+        [p('美术需求',from('剧本'),state.scriptResult?.script?.packages?.art_input ?? t?.art_input,'art_input → art_input','script')],
+        [p('人物和道具参考',to('首帧'),bindings && { ...take(bindings,'character_images','prop_images'),visual_style:art.visual_style },
+          'downstream_bindings.character_images / prop_images → 首帧同名字段','keyframe')],
+      ];
+    }
+    if (key === 'storyboard') {
+      const input = s.persistedInput;
+      const action = state.actionResult?.action_results?.find(item => item.scene_id === s.sceneId);
+      const request = stageInput('storyboard');
+      return [
+        [p('动作结果',from('动作序列'),input?.action_output ?? take(input || action,'scene_id','action_sequence'),'action_results[n].action_sequence → action_sequence','action'),
+         p('场次上下文',from('剧本'),take(input,'script_outline','scene_script','location','spatial_context') ||
+           (scene && { script_outline:state.scriptResult?.script?.script_outline, scene_script:scene.script, ...take(scene,'location','spatial_context') }),
+           'action_inputs[n].scene.script → scene_script','script'),
+         p('导演设定',from('大纲'),named('direction_spec',input?.direction_spec || t?.direction_spec),'direction_spec → direction_spec','outline'),
+         p('参考视角',from('场景图集'),named('scene_views_by_location',input?.atlas?.bindings || input?.scene_views_by_location || (request?.use_atlas ? state.atlasResult?.bindings : null)),
+           'bindings → scene_views_by_location','atlas'),
+         p('镜头约束',from('流程配置'),named('shot_constraints',input?.shot_constraints || request?.shot_constraints))],
+        [p('开场取景',to('架设机位'),take(shot,'shot_id','opening_camera','first_frame'),
+           'opening_camera / first_frame → 选图与裁剪','camera_fallback'),
+         p('首帧布置和镜头规格',to('首帧'),take(shot,'shot_id','first_frame','shot_spec'),'shots[n].first_frame / shot_spec → storyboard_shot.first_frame / shot_spec','keyframe'),
+         p('镜头规格',to('Seedance 视频 · 待接入'),named('shot_spec',shot?.shot_spec),'shots[n].shot_spec → shot_spec','seedance',true),
+         p('逐镜审阅数据',to('分镜表'),shot,'shots[n] → storyboard_sheet.shots[n]','review')],
+      ];
+    }
+    if (key === 'camera_fallback') {
+      const views = state.atlasResult?.bindings?.[shot?.opening_camera?.location_id];
+      return [
+        [p('逐镜构图',from('分镜'),named('storyboard_shot',take(shot,'shot_id','opening_camera','first_frame')),
+          'reference_view_id / shot_size / 必需地标 → 选图与裁剪','storyboard'),
+         p('当前地点四视图',from('场景图集'),named('scene_views',views),'bindings[location_id] → 场景原图','atlas')],
+        [p('原图与裁剪底图',to('首帧'),result?.results?.find(item => item.shot_id === shot?.shot_id),
+          'camera_base_image → 首帧底图','keyframe')],
+      ];
+    }
+    if (key === 'keyframe') {
+      const output = result?.results?.find(item => item.shot_id === shot?.shot_id);
+      const source = 'camera_fallback';
+      const camera = output?.camera_override || state[source+'Result']?.results?.find(item => item.shot_id === shot?.shot_id);
+      const framing = camera?.framing;
+      const framedShot = take(shot,'shot_id','first_frame','shot_spec');
+      if (framing && framedShot?.first_frame) {
+        framedShot.first_frame = {
+          ...framedShot.first_frame, frame_layout: framing.frame_layout,
+          characters: framedShot.first_frame.characters.map(character => ({
+            ...character, state: framing.character_states?.[character.id] ?? character.state,
+          })),
+        };
+        framedShot.shot_spec = { ...framedShot.shot_spec, scene_layout: framing.scene_layout,
+          camera_movement: framing.camera_movement ?? framedShot.shot_spec.camera_movement };
+      }
+      return [
+        [p('同镜无人底图',from(workflowNodes[source].name),named('camera_base_image',camera?.camera_base_image),'camera_base_image → camera_base_image',source),
+         p('首帧布置和角色规格',from(framing ? '保底取景 / 分镜' : '分镜'),named('storyboard_shot',framedShot),
+           'shot_id / first_frame / shot_spec → storyboard_shot','storyboard'),
+         p('人物、道具及画风',from('美术资产'),bindings && { ...take(bindings,'character_images','prop_images'), visual_style:art.visual_style },
+           'character_images / prop_images / visual_style → 首帧同名字段','art')],
+        [p('首帧图及生图提示词',to('分镜表'),output,'first_frame_image → media.keyframe.first_frame_image','review'),
+         p('视频参考帧',to('Seedance 视频 · 待接入'),take(output,'first_frame'),'first_frame.file_path → reference_frames.first_frame','seedance',true)],
+      ];
+    }
+    const video = videoSpec(s);
+    return [
+      [p('逐镜规格',from('分镜 · 待接入'),named('shot_spec',video.shot?.shot_spec),'shot_spec → shot_spec','storyboard',true),
+       p('参考帧',from('首帧 · 待接入'),video.path ? { reference_frames:{ first_frame:video.path } } : null,
+         'first_frame.file_path → reference_frames.first_frame；last_frame 由视频编排按需提供','keyframe',true)],
+      [p('视频任务响应',to('视频工作区 · 待接入'),null,'响应字段：status / task_id / video.file_path / error',null,true)],
+    ];
+  }
+
+  function packetHtml(item,open) {
+    const rows = item.fields ? Object.entries(item.fields).map(([key,value]) => {
+      const json = JSON.stringify(value,null,2);
+      const collapsible = value !== null && typeof value === 'object' || (typeof value === 'string' && value.length > 240);
+      return `<div class="packet-field"><code>${h(key)}</code><div class="packet-field-value">${collapsible
+        ? `<details class="packet-value"><summary>${Array.isArray(value) ? value.length + ' 项' : typeof value === 'object' ? Object.keys(value).length + ' 个字段' : value.length + ' 字符'}</summary><pre>${h(json)}</pre></details>`
+        : h(value == null ? json ?? '—' : String(value))}</div></div>`;
+    }).join('') : '<p class="packet-empty">暂无数据</p>';
+    const target = item.view ? ` <button type="button" class="back-link" data-view="${item.view}">打开节点 ↗</button>` : '';
+    return `<details class="packet ${item.planned ? 'planned' : ''}" ${open ? 'open' : ''}>
+      <summary><span class="packet-route">${h(item.route)}</span>${h(item.title)}</summary>
+      <div class="packet-content">${rows}${item.mapping ? `<div class="packet-map">字段映射 <code>${h(item.mapping)}</code>${target}</div>` : ''}</div></details>`;
+  }
+
+  function renderPackets(key,lists) {
+    const panel = $(key + 'Packets');
+    const before = [...panel.querySelectorAll('.packet')].map(detail => detail.open);
+    const mode = tabs[key] || 'fields';
+    room(key).querySelectorAll('[data-packet-tab]').forEach(button => {
+      const active = button.dataset.packetTab === mode;
+      button.classList.toggle('active',active);
+      button.setAttribute('aria-pressed',active);
+    });
+    const html = lists.map((list,index) => {
+      const label = index === 0 ? '输入交付包' : '输出交付包';
+      if (mode === 'json') {
+        const data = list.map(item => ({ package:item.title, route:item.route, fields:item.fields, ...(item.mapping && { mapping:item.mapping }) }));
+        return `<section class="packet-section"><h3>${label}</h3><pre class="packet-json">${h(JSON.stringify(data,null,2))}</pre></section>`;
+      }
+      const offset = index === 0 ? 0 : lists[0].length;
+      return `<section class="packet-section"><h3>${label}</h3>${list.map((item,i) => packetHtml(item,before[offset+i] ?? i === 0)).join('')}</section>`;
+    }).join('');
+    if (panel._lastPackets !== html) {
+      panel.innerHTML = html;
+      panel._lastPackets = html;
+    }
+  }
+
+  const taskButtons = new Map();
+  let taskOpen = false;
+  function toggleTasks(open, {restoreFocus = true} = {}) {
+    taskOpen = open;
+    $('taskDrawer').classList.toggle('open',open);
+    $('taskPanel').inert = !open;
+    $('taskHandle').setAttribute('aria-expanded',String(open));
+    $('taskHandle').setAttribute('aria-label',open ? '收起任务栏' : '展开任务栏');
+    if (open) {
+      renderFlowStatus();
+      renderTasks();
+    } else if (restoreFocus) $('taskHandle').focus({preventScroll:true});
+  }
+
+  function mountTasks(runStage) {
+    const handle = $('taskHandle');
+    let dragStart = null;
+    let dragged = false;
+    handle.addEventListener('pointerdown',event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      dragged = false;
+      dragStart = event.clientX;
+      handle.setPointerCapture(event.pointerId);
+    });
+    handle.addEventListener('pointermove',event => {
+      if (dragStart === null) return;
+      const width = $('taskDrawer').offsetWidth;
+      const offset = Math.max(0, Math.min(width,(taskOpen ? 0 : width) + event.clientX - dragStart));
+      $('taskDrawer').style.transform = 'translateX(' + offset + 'px)';
+    });
+    handle.addEventListener('pointercancel',() => {
+      dragStart = null;
+      $('taskDrawer').style.transform = '';
+    });
+    handle.addEventListener('pointerup',event => {
+      if (dragStart === null) return;
+      const dx = event.clientX - dragStart;
+      dragged = Math.abs(dx) >= 6;
+      dragStart = null;
+      $('taskDrawer').style.transform = '';
+      if (dragged) toggleTasks(dx < 0);
+    });
+    handle.addEventListener('click',event => {
+      if (!dragged || !event.detail) toggleTasks(!taskOpen);
+    });
+    $('taskClose').addEventListener('click',() => toggleTasks(false));
+    document.addEventListener('click',event => {
+      // 栏内操作会调用主页面按钮的 click()，只响应用户实际点击的外部区域。
+      if (taskOpen && event.isTrusted && !$('taskDrawer').contains(event.target)) {
+        toggleTasks(false,{restoreFocus:false});
+      }
+    },true);
+    document.addEventListener('keydown',event => {
+      if (taskOpen && event.key === 'Escape' && !$('configModal').classList.contains('show')) toggleTasks(false);
+    });
+
+    $('taskCancel').addEventListener('click',() => { $('taskInput').hidden = true; });
+    $('taskInput').addEventListener('submit',event => {
+      event.preventDefault();
+      const value = $('taskText').value.trim();
+      if (!value || state.busy || state.chainRunning || state.artJob || pending) return;
+      $(state.latestTurn ? 'userInput' : 'sourceTextInput').value = value;
+      $('taskInput').hidden = true;
+      $(state.latestTurn ? 'btnSend' : 'btnStart').click();
+    });
+    for (const [key,node] of Object.entries(workflowNodes)) {
+      if (!node.position) continue;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.task = key;
+      button.className = 'task-node';
+      const name = key === 'camera_fallback' ? '架设机位' : node.name;
+      button.innerHTML = `<strong>${name}</strong><small></small><i aria-hidden="true"></i>`;
+      button.addEventListener('click',() => {
+        const action = taskAction(key);
+        if (!action) return;
+        if (stageKeys.has(key)) runStage(key);
+        else action.run();
+      });
+      taskButtons.set(key,button);
+      $('taskGraph').append(button);
+    }
+  }
+
+  function taskAction(key) {
+    if (!state.session || state.busy) return;
+    const locked = state.chainRunning || state.artJob || pending;
+    if (key === 'interaction') {
+      if (locked) return;
+      if (state.pendingOutline) return { label:'继续生成', run:() => $('btnResumeOutline').click() };
+      return { label:state.latestTurn ? '继续对话' : '输入课文', run:() => {
+        if (!$('taskInput').hidden) return $('taskText').focus();
+        $('taskInput').hidden = false;
+        $('taskSubmit').textContent = state.latestTurn ? '发送修改意见' : '生成大纲初稿';
+        $('taskText').placeholder = state.latestTurn ? '输入修改意见…' : '粘贴英语课文…';
+        $('taskText').value = $(state.latestTurn ? 'userInput' : 'sourceTextInput').value;
+        $('taskText').focus();
+      }};
+    }
+    if (key === 'outline') {
+      if (!locked && !state.pendingOutline && state.latestTurn?.stage === 'ready_to_confirm')
+        return { label:'确认定稿', run:() => $('btnConfirmOutline').click() };
+      return;
+    }
+    if (!confirmed() || state.pendingOutline) return;
+    if (stageKeys.has(key)) {
+      if ($('btnRun' + cap(key)).disabled || (pending && key !== 'art')) return;
+      return { label:key === 'keyframe' ? '生成全部 ' + shots().length + ' 镜' : '' };
+    }
+    if (key === 'atlas' && !state.chainRunning && !pending && state.scriptResult?.script?.scenes?.length)
+      return { label:'', run:() => loadScene() };
+    if (locked) return;
+    if (key === 'seedance') {
+      if (!state.keyframeResult?.results?.length) return;
+      if (videoPromptsLoading || videoModeSaving || videoDurationSaving || videoPromptSaving || transitionSaving) return;
+      if (videoPromptsFor !== state.session.session_id) return { label:'读取视频配置', run:loadVideoPrompts };
+      const ids = seedanceReadyShots();
+      if (ids.length) return { label:'生成全部 ' + ids.length + ' 镜', run:() => runSeedanceShots(ids,{stay:true}) };
+    }
+    if (key === 'cut') {
+      const { clips,key:movieKey } = movieInputs();
+      if (clips.length && (movie?.key !== movieKey || movie.path || movie.error))
+        return { label:'拼接 ' + clips.length + ' 镜', run:() => startMovie(movieKey) };
+    }
+  }
+
+  function renderTasks() {
+    if (!taskOpen) return;
+    const visual = $('includeVisual').checked;
+    if (state.busy || state.chainRunning || state.artJob || pending) $('taskInput').hidden = true;
+    if (visual && state.keyframeResult?.results?.length && !videoPromptNotice &&
+        !videoPromptsLoading && videoPromptsFor !== state.session?.session_id) loadVideoPrompts();
+    $('taskGraph').classList.toggle('text-only',!visual);
+    for (const [key,button] of taskButtons) {
+      button.hidden = !visual && !(key === 'atlas' && state.scriptResult?.script?.packages) && !['interaction','outline','script','action','storyboard'].includes(key);
+      if (button.hidden) continue;
+      const action = taskAction(key);
+      button.disabled = !action;
+      const status = button.dataset.status;
+      const verb = status === 'completed' ? '重新运行' : status === 'failed' ? '重试' : '运行';
+      const label = action?.label || (action && button.dataset.state === '未执行' ? '可运行' : button.dataset.state);
+      button.querySelector('small').textContent = label;
+      button.title = [workflowNodes[key].name,button.dataset.state,action && (action.label || verb)].filter(Boolean).join(' · ');
+      button.setAttribute('aria-label',button.title);
+    }
+    const error = (state.pendingOutline && !state.busy && $('errorBanner').textContent)
+      || Object.values(state.nodeErrors).at(-1)
+      || (visual && (previewError || (taskButtons.get('cut').dataset.status === 'failed' && movie?.error)
+        || (videoPromptsFor !== state.session?.session_id && videoPromptNotice)));
+    const hint = error || (visual ? '点击带 ▶ 的节点直接运行。重跑可能清空下游结果。' : '画面模式已关闭，当前只生成到分镜。');
+    if ($('taskHint').textContent !== hint) $('taskHint').textContent = hint;
+    onTaskState?.({
+      stage:state.latestTurn?.stage || state.session?.stage,
+      running:Boolean(state.busy || state.chainRunning || state.artJob || pending ||
+        (movie && !movie.path && !movie.error)),
+    });
+  }
+
+  function renderActive(refreshPrompt = false) {
+    renderTasks();
+    const key = state.activeView;
+    if (key === 'cut') {
+      const panel = $('cutContainer');
+      if (panel) {
+        const html = cutReview();
+        if (panel._lastCut !== html) {
+          panel.innerHTML = html;
+          panel._lastCut = html;
+        }
+      }
+      return;
+    }
+    if (!workflowNodes[key] || key === 'review') return;
+    const s = selectedStage(key), context = sceneContext();
+    const panel = $(key + 'Workspace');
+    if (panel) {
+      const html = key === 'outline' ? outlineReview() : key === 'atlas' ? showSceneControls(key,context)
+        : key === 'seedance' ? seedanceReview(s) : stageReview(key,s);
+      // 正在输入 Prompt 时不重绘左栏，否则光标会被抢走。
+      const editor = document.activeElement;
+      const editingPrompt = !refreshPrompt && editor?.dataset?.seedancePrompt === s.shot?.shot_id
+        && Boolean(s.shot) && panel.contains(editor);
+      if ((refreshPrompt || panel._lastReview !== html) && !editingPrompt) {
+        panel.innerHTML = html || '<p class="pane-note">节点输出会显示在这里。</p>';
+        panel._lastReview = html;
+      }
+    }
+    renderPackets(key,inspect(key,s,context));
+    if (key === 'seedance') renderVideoPromptFields(refreshPrompt);
+  }
+
+  function setFlowStatus(key, status, label) {
+    const card = document.querySelector(`.flow-card[data-view="${key}"]`);
+    if (status) card.dataset.status = status;
+    else delete card.dataset.status;
+    const text = label || ({
+      running: '执行中', failed: '执行失败', completed: '已完成',
+    }[status] || '未执行');
+    card.querySelector('.flow-state').textContent = text;
+    const task = taskButtons.get(key);
+    if (task) {
+      task.dataset.status = status || 'idle';
+      task.dataset.state = text;
+    }
+  }
+
+  function renderFlowStatus() {
+    const inputs = movieInputs();
+    const current = movie?.key === inputs.key ? movie : null;
+    setFlowStatus('cut', current?.error ? 'failed' : current?.path ? 'completed' : current ? 'running' : null,
+      current?.path && inputs.missing.length ? '部分拼接' : !current && inputs.clips.length ? '可拼接' : '');
+    const submitting = state.pendingOutline && state.busy;
+    setFlowStatus('interaction', submitting ? 'running' : state.latestTurn ? 'completed' : null);
+    if (state.pendingOutline) setFlowStatus('outline', submitting ? 'running' : 'failed');
+    else if (confirmed()) setFlowStatus('outline', 'completed', '已定稿');
+    else setFlowStatus('outline', null, outline() ? '草稿待确认' : '');
+
+    const atlas = state.atlasResult;
+    if (pending) setFlowStatus('atlas', 'running');
+    else if (previewError || (atlas && !atlas.all_ready)) setFlowStatus('atlas', 'failed');
+    else setFlowStatus('atlas', atlas ? 'completed' : null);
+
+    for (const key of [...stageKeys, 'seedance']) {
+      const result = state[key+'Result'];
+      if (state[key+'Job']) setFlowStatus(key, 'running');
+      else if (state.nodeErrors[key]) setFlowStatus(key, 'failed', state.interruptedStage === key ? '执行中断' : '');
+      else if (key === 'seedance') {
+        const videos = result?.results || [];
+        if (videos.some(item => ['queued', 'running'].includes(item.status))) setFlowStatus(key, 'running');
+        else if (videos.some(item => item.status !== 'succeeded')) setFlowStatus(key, 'failed');
+        else if (videos.length && videos.length < shots().length) setFlowStatus(key, null, '部分已生成');
+        else setFlowStatus(key, videos.length ? 'completed' : null);
+      } else if (key === 'keyframe' && result?.all_ready === false && result.failed_shots?.length === 0) {
+        setFlowStatus(key, null, '部分已生成');
+      } else setFlowStatus(key, !result ? null : result.all_ready === false ? 'failed' : 'completed');
+    }
+  }
+
+  function render() {
+    if (previewScript !== state.scriptResult?.script) {
+      previewScript = state.scriptResult?.script;
+      const saved = state.atlasResult?.input;
+      if (saved) sceneConfig = { scene_atlas_style: saved.style || 'auto',
+        scene_atlas_by_location: saved.atlasByLocation || {}, scene_atlas_variant: saved.variant,
+        scene_atlas_allow_any_style: saved.allowAnyStyle };
+      previewError = '';
+      pending = null;
+    }
+    const next = (state.session?.session_id || '') + ':' + (state.latestTurn?.turn_number || '');
+    if (revision !== next) {
+      revision = next;
+      try {
+        const key = 'workflow-scene-options:' + revision;
+        const saved = JSON.parse(localStorage.getItem(key) || sessionStorage.getItem(key)) || {};
+        sceneConfig = Object.fromEntries(Object.entries(saved).filter(([name]) => name.startsWith('scene_atlas_')));
+      }
+      catch { sceneConfig = {}; }
+      previewError = '';
+      pending = null;
+      for (const key of Object.keys(picked)) delete picked[key];
+      keyframeSelected.clear();
+      seedanceSelected.clear();
+      videoPrompts = {};
+      videoPromptsFor = '';
+      videoPromptDrafts = {};
+      videoFieldErrors = {};
+      videoFieldDurationChanged = {};
+      videoPromptNotice = '';
+      videoModes = {};
+      videoModeNotice = '';
+      videoDurations = {};
+      videoDurationLimits = { min: 4, max: 15 };
+      videoDurationNotice = '';
+      transitionOverrides = {};
+      transitionDefaults = {};
+      transitionLoadedFor = '';
+      transitionNotice = '';
+    }
+    renderFlowStatus();
+    $('btnReviewFlow').disabled = !state.storyboardResult?.storyboard_sheet;
+    $('currentExecution').textContent = $('includeVisual').checked
+      ? '大纲定稿 → 剧本 → 动作序列与场景图集 → 分镜 → 架设机位 → 首帧'
+      : '大纲定稿 → 剧本 → 动作序列 → 分镜 → 分镜表';
+    renderActive();
+  }
+
+  document.addEventListener('click',event => {
+    if (event.target.closest('[data-retry-cut]')) {
+      movie = null;
+      render();
+      return;
+    }
+    const promptShot = event.target.closest('[data-video-prompt-shot]');
+    if (promptShot) {
+      picked.videoPromptShot = promptShot.dataset.videoPromptShot;
+      videoPromptNotice = '';
+      renderVideoPromptFields(true);
+      return;
+    }
+    const fieldsSave = event.target.closest('[data-video-fields-save]');
+    if (fieldsSave && !fieldsSave.disabled) {
+      const id = fieldsSave.dataset.videoFieldsSave;
+      const shot = shots().find(item => item.shot_id === id);
+      if (!shot || Object.keys(videoFieldErrors[id] || {}).length) return;
+      videoPromptDrafts[id] = JSON.stringify(videoFieldDocument(shot).value, null, 2);
+      saveVideoPrompt(id, false, true);
+      return;
+    }
+    const fieldsDiscard = event.target.closest('[data-video-fields-discard]');
+    if (fieldsDiscard && !fieldsDiscard.disabled) {
+      delete videoPromptDrafts[fieldsDiscard.dataset.videoFieldsDiscard];
+      delete videoFieldErrors[fieldsDiscard.dataset.videoFieldsDiscard];
+      delete videoFieldDurationChanged[fieldsDiscard.dataset.videoFieldsDiscard];
+      videoPromptNotice = '';
+      renderActive(true);
+      return;
+    }
+    const addField = event.target.closest('[data-video-field-add]');
+    const removeField = event.target.closest('[data-video-field-remove]');
+    const fieldAction = addField || removeField;
+    if (fieldAction && !fieldAction.disabled) {
+      const id = addField?.dataset.videoFieldAdd ?? removeField.dataset.videoFieldRemove;
+      const shot = shots().find(item => item.shot_id === id);
+      if (!shot) return;
+      const path = JSON.parse(fieldAction.dataset.videoFieldPath);
+      const { value } = videoFieldDocument(shot);
+      let parent = value;
+      for (const part of (addField ? path : path.slice(0, -1))) parent = parent[part];
+      if (addField) {
+        const template = path.at(-1) === 'characters' ? { id: '', appearance: '' }
+          : path.at(-1) === 'action_sequence' ? { start_seconds: parent.at(-1)?.end_seconds ?? 0,
+            end_seconds: value.shot.duration_seconds, action: '', speaker: '', line: '', props: '' } : '';
+        parent.push(template);
+      } else parent.splice(path.at(-1), 1);
+      // 删除项后清除该数组中旧索引的输入错误，保留其他字段草稿。
+      if (removeField) {
+        const prefix = path.slice(0, -1);
+        for (const key of Object.keys(videoFieldErrors[id] || {})) {
+          const errorPath = JSON.parse(key);
+          if (prefix.every((part, index) => errorPath[index] === part)) delete videoFieldErrors[id][key];
+        }
+      }
+      updateVideoFieldDraft(id, value);
+      renderActive(true);
+      return;
+    }
+    const shot = event.target.closest('[data-shot-picker]');
+    if (shot) {
+      const key = shot.dataset.shotPicker;
+      picked[key + 'Shot'] = shot.dataset.shotId;
+      renderActive();
+      $(key + 'Workspace').querySelector('[data-shot-picker][aria-pressed="true"]')?.focus({ preventScroll:true });
+      return;
+    }
+    const transitionChoice = event.target.closest('[data-transition-shot]');
+    if (transitionChoice && !transitionChoice.disabled) {
+      saveTransition(transitionChoice.dataset.transitionShot, transitionChoice.dataset.transitionValue);
+      return;
+    }
+    const transitionReset = event.target.closest('[data-transition-reset]');
+    if (transitionReset && !transitionReset.disabled) {
+      saveTransition(transitionReset.dataset.transitionReset, null);
+      return;
+    }
+    const regenerate = event.target.closest('[data-run-keyframe-shot]');
+    if (regenerate && !regenerate.disabled) {
+      runKeyframeShot(regenerate.dataset.runKeyframeShot);
+      return;
+    }
+    const regenerateBatch = event.target.closest('[data-run-keyframe-shots]');
+    if (regenerateBatch && !regenerateBatch.disabled && keyframeSelected.size) {
+      runKeyframeShots([...keyframeSelected]);
+      return;
+    }
+    const promptSave = event.target.closest('[data-seedance-prompt-save]');
+    if (promptSave && !promptSave.disabled) {
+      saveVideoPrompt(promptSave.dataset.seedancePromptSave);
+      return;
+    }
+    const promptReset = event.target.closest('[data-seedance-prompt-reset]');
+    if (promptReset && !promptReset.disabled) {
+      saveVideoPrompt(promptReset.dataset.seedancePromptReset, true);
+      return;
+    }
+    const runSeedance = event.target.closest('[data-run-seedance-shot]');
+    if (runSeedance && !runSeedance.disabled) {
+      runSeedanceShot(runSeedance.dataset.runSeedanceShot);
+      return;
+    }
+    const runBatch = event.target.closest('[data-run-seedance-batch]');
+    if (runBatch && !runBatch.disabled) {
+      runSeedanceShots(seedanceReadyShots());
+      return;
+    }
+    const runSelected = event.target.closest('[data-run-seedance-selected]');
+    if (runSelected && !runSelected.disabled) {
+      const ready = seedanceReadyShots();
+      runSeedanceShots([...seedanceSelected].filter(id => ready.includes(id)));
+      return;
+    }
+    if (event.target.closest('[data-seedance-select-all]')) {
+      for (const id of seedanceReadyShots()) seedanceSelected.add(id);
+      renderActive();
+      return;
+    }
+    if (event.target.closest('[data-seedance-select-pending]')) {
+      const done = new Set((state.seedanceResult?.results || [])
+        .filter(item => item.status === 'succeeded').map(item => item.shot_id));
+      for (const id of seedanceReadyShots()) if (!done.has(id)) seedanceSelected.add(id);
+      renderActive();
+      return;
+    }
+    if (event.target.closest('[data-seedance-select-clear]')) {
+      seedanceSelected.clear();
+      renderActive();
+      return;
+    }
+    if (event.target.closest('[data-keyframe-select-all]')) {
+      shots().forEach(item => keyframeSelected.add(item.shot_id));
+      renderActive();
+      return;
+    }
+    if (event.target.closest('[data-keyframe-select-pending]')) {
+      shots().forEach(item => { if (keyframeFrameStatus(item.shot_id).tone !== 'ok') keyframeSelected.add(item.shot_id); });
+      renderActive();
+      return;
+    }
+    if (event.target.closest('[data-keyframe-select-clear]')) {
+      keyframeSelected.clear();
+      renderActive();
+      return;
+    }
+    const link = event.target.closest('[data-view]');
+    if (link) selectView(link.dataset.view);
+    const tab = event.target.closest('[data-packet-tab]');
+    if (tab) {
+      tabs[state.activeView] = tab.dataset.packetTab;
+      renderActive();
+    }
+    const preview = event.target.closest('[data-preview]');
+    if (preview) loadScene(true);
+    if (event.target.closest('[data-reload-atlas]')) loadAtlasCatalog();
+  });
+  document.addEventListener('input',event => {
+    const field = event.target.closest('[data-video-field]');
+    if (field) {
+      if (field.tagName !== 'SELECT') editVideoField(field);
+      return;
+    }
+    const editor = event.target.closest('[data-seedance-prompt]');
+    if (!editor) return;
+    // 只记草稿、不重绘：重绘会抢走光标。保存按钮先解锁，等用户点保存或切镜再统一刷新。
+    const shotId = editor.dataset.seedancePrompt;
+    delete videoFieldErrors[shotId];
+    delete videoFieldDurationChanged[shotId];
+    const original = videoPrompts[shotId] ?? generatedPrompt(shots().find(shot => shot.shot_id === shotId));
+    const dirty = editor.value !== original;
+    if (dirty) videoPromptDrafts[shotId] = editor.value;
+    else delete videoPromptDrafts[shotId];
+    const section = editor.closest('section');
+    const save = section?.querySelector('[data-seedance-prompt-save]');
+    if (save) save.disabled = !dirty;
+    const indicator = section?.querySelector('[data-video-prompt-dirty]');
+    if (indicator) indicator.hidden = !dirty;
+    if (state.activeView === 'seedance') renderVideoPromptFields();
+  });
+  document.addEventListener('change',event => {
+    const field = event.target.closest('[data-video-field]');
+    if (field) {
+      if (field.tagName === 'SELECT') editVideoField(field);
+      return;
+    }
+    const durationSelect = event.target.closest('[data-seedance-duration]');
+    if (durationSelect && !durationSelect.disabled) {
+      saveVideoDuration(durationSelect.dataset.seedanceDuration, durationSelect.value);
+      return;
+    }
+    const modeSelect = event.target.closest('[data-seedance-mode]');
+    if (modeSelect && !modeSelect.disabled) {
+      saveVideoMode(modeSelect.dataset.seedanceMode, modeSelect.value);
+      return;
+    }
+    const seedancePick = event.target.closest('[data-seedance-select]');
+    if (seedancePick) {
+      const id = seedancePick.dataset.seedanceSelect;
+      if (seedancePick.checked) seedanceSelected.add(id); else seedanceSelected.delete(id);
+      renderActive();
+      $('seedanceWorkspace')?.querySelector(`[data-seedance-select="${id}"]`)?.focus({ preventScroll:true });
+      return;
+    }
+    const keyframePick = event.target.closest('[data-keyframe-shot]');
+    if (keyframePick) {
+      const id = keyframePick.dataset.keyframeShot;
+      if (keyframePick.checked) keyframeSelected.add(id); else keyframeSelected.delete(id);
+      renderActive();
+      [...($('keyframeWorkspace')?.querySelectorAll('[data-keyframe-shot]') || [])]
+        .find(box => box.dataset.keyframeShot === id)?.focus({ preventScroll:true });
+      return;
+    }
+    if (event.target.matches('[data-atlas-catalog-style]')) {
+      atlasCatalogStyle = event.target.value;
+      renderActive();
+    }
+    if (event.target.matches('#sceneAtlasChoice, #sceneAtlasStyle')) {
+      loadScene(true);
+      return;
+    }
+    if (event.target.dataset.pick) {
+      picked[event.target.dataset.pick] = event.target.value;
+      renderActive();
+    }
+  });
+  buildGraph();
+  mountPanels();
+  return {
+    render,
+    mountTasks,
+    toggleTasks,
+    pickKeyframeShot(shotId) {
+      picked.keyframeShot = shotId;
+      renderActive();
+    },
+    open(key) {
+      render();
+      if (key === 'atlas' && !atlasCatalog && !atlasCatalogLoading) loadAtlasCatalog();
+      if (key === 'atlas' && !state.chainRunning && !state.atlasResult && !previewError) loadScene();
+      if (key === 'keyframe' || key === 'seedance') loadVideoPrompts();
+      if (key === 'camera_fallback') loadTransitionOverrides();
+    },
+    ensureAtlas: () => (state.atlasResult?.all_ready && !previewError) || loadScene(),
+    matchingAtlas: () => Boolean(pending),
+  };
+}

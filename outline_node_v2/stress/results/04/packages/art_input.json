@@ -1,0 +1,17 @@
+{
+  "visual_style": {
+    "label": "温暖3D动画"
+  },
+  "characters": [
+    {
+      "id": "chen_jie",
+      "name": "Chen Jie",
+      "role": "学生"
+    },
+    {
+      "id": "mike",
+      "name": "Mike",
+      "role": "学生"
+    }
+  ]
+}

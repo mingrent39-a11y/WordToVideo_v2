@@ -1,0 +1,89 @@
+{
+  "scene_002_shot_001": {
+    "location_id": "school_corridor",
+    "reference_view_id": "school_corridor-right",
+    "shot_size": "中全景",
+    "composition": {
+      "description": "沿走廊右墙横向取景，画面中排开三扇带竖窗的木门与三块绿色公告板，蓝色踢脚线贴地，水磨石地面有格状天光反光；画面左缘露出一扇窗的窗台和白盆绿植。人物站位在中间公告板与左侧木门之间，走廊向画面左端延伸出纵深。",
+      "must_include": [
+        "两扇以上带竖窗的木门与一块完整绿色公告板",
+        "画面左端的走廊纵深（Mike 入画方向）",
+        "地面光影与蓝色踢脚线"
+      ],
+      "must_exclude": [
+        "拱窗与蓝色坐垫",
+        "玻璃双开门"
+      ],
+      "reserved_space": "画面左端保留约三分之一宽度供 Mike 从纵深走入并停步；John 与 Miss White 身前留出可容一人侧身站立的空地。"
+    }
+  },
+  "scene_002_shot_002": {
+    "location_id": "school_corridor",
+    "reference_view_id": "school_corridor-right",
+    "shot_size": "中景",
+    "composition": {
+      "description": "同一面墙收紧取景，以中间那块绿色公告板为背景，取到两人腰部以上；画面左缘仍留一线走廊纵深，右侧木门只露门框边缘。",
+      "must_include": [
+        "一块完整的绿色公告板作为背景",
+        "Mike 的上半身与双手"
+      ],
+      "must_exclude": [
+        "拱窗与蓝色坐垫",
+        "玻璃双开门"
+      ],
+      "reserved_space": "两人胸前到画面中部留出举起计划、双手交叠的高度；画面左缘保留一条可容 Miss White 半个身子入画的空隙。"
+    }
+  },
+  "scene_002_shot_003": {
+    "location_id": "school_corridor",
+    "reference_view_id": "school_corridor-right",
+    "shot_size": "中近景",
+    "composition": {
+      "description": "取景收到 John 的胸口到额头，绿色公告板占满背景，右上可见公告板木质下沿；画面右半是 John 的上身与双手，画面左缘只留 Mike 的前臂和手进入的位置。",
+      "must_include": [
+        "John 的脸和双手",
+        "两份计划并排时的完整纸面范围"
+      ],
+      "must_exclude": [
+        "走廊纵深",
+        "Miss White"
+      ],
+      "reserved_space": "两人胸前的画面中部留出两张纸并排展开、且手指能点在纸上的空间。"
+    }
+  },
+  "scene_002_shot_004": {
+    "location_id": "school_corridor",
+    "reference_view_id": "school_corridor-right",
+    "shot_size": "中景",
+    "composition": {
+      "description": "同一面墙略放宽，画面中部是两人胸前的两份计划和四只手，左侧露出 Mike 的侧脸与肩，右侧露出 John 的侧脸，右缘纳入 Miss White 的半个上身与身后木门。",
+      "must_include": [
+        "两份计划叠合的过程与四只手",
+        "Mike 和 John 的侧脸",
+        "Miss White 的点头"
+      ],
+      "must_exclude": [
+        "拱窗与蓝色坐垫",
+        "玻璃双开门"
+      ],
+      "reserved_space": "画面中部留出两份纸叠成一叠后的完整范围，纸上边缘上方留出两人低头看纸的头部空间。"
+    }
+  },
+  "scene_002_shot_005": {
+    "location_id": "school_corridor",
+    "reference_view_id": "school_corridor-front",
+    "shot_size": "全景",
+    "composition": {
+      "description": "从走廊近端朝拱窗方向取景，尽头是拱窗与蓝色坐垫，左侧整排窗与盆栽，右侧木门和绿色公告板依次排开，圆形吊灯沿天花板向纵深排列，地面有长条格状光影。人物在画面右前方门前，走廊中轴留出通往拱窗的整条通道。",
+      "must_include": [
+        "尽头的拱窗与蓝色坐垫",
+        "从人物位置到拱窗的完整走廊通道",
+        "右侧木门与公告板"
+      ],
+      "must_exclude": [
+        "玻璃双开门"
+      ],
+      "reserved_space": "画面中轴保留整条可容两人并肩走远的通道；右前方门前留出 Miss White 站立不动的空间。"
+    }
+  }
+}

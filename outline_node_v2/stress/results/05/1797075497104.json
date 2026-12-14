@@ -1,0 +1,43 @@
+{
+  "time": "2026-12-12T11:38:17.104Z",
+  "model": "qwen4-max",
+  "input": {
+    "selected_options": {
+      "target_duration_range": 0
+    },
+    "manual_outline_patch": {
+      "characters": [
+        {
+          "id": "grandpa",
+          "name": "Grandpa",
+          "role": "爷爷",
+          "relationships": [
+            {
+              "target_id": "john",
+              "relation": "孙子"
+            }
+          ]
+        },
+        {
+          "id": "john",
+          "name": "John",
+          "role": "孙子",
+          "relationships": [
+            {
+              "target_id": "grandpa",
+              "relation": "爷爷"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "called": true,
+  "raw": "{\"updates\":{},\"assistant_reply\":\"时长和人物已确定，故事全程在客厅，温暖3D风格。请审阅大纲，确认无误后我们就进入下一步。\",\"option_groups\":[]}",
+  "usage": {
+    "input": 1592,
+    "output": 206
+  },
+  "stage": "ready_to_confirm",
+  "ms": 3612
+}

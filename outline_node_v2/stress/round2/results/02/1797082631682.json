@@ -1,0 +1,14 @@
+{
+  "time": "2026-12-12T13:37:11.682Z",
+  "model": "qwen4-max",
+  "input": {
+    "selected_options": {
+      "camera_feel": 1
+    },
+    "manual_outline_patch": {
+      "logline": "科技艺术节将在两周后举行。Binbin 会做机器人，Oliver 提议两人一起做。Sarah 不会做机器人，但会跳舞，Oliver 对此表示称赞。"
+    }
+  },
+  "stage": "ready_to_confirm",
+  "ms": 2
+}

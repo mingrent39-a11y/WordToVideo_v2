@@ -1,0 +1,428 @@
+```json
+{
+  "status": "ready",
+  "issues": [],
+  "shots": [
+    {
+      "shot_id": "scene_001_shot_001",
+      "opening_camera": {
+        "location_id": "classroom",
+        "reference_view_id": "classroom-right",
+        "shot_size": "中景",
+        "composition": {
+          "description": "机位略高于桌面，画面中下部是一张学生课桌的侧面，桌面横贯画面，椅子在课桌右侧即靠过道一侧；Zhang Peng 坐在桌后面向画面左（黑板方向）。课桌右侧的纵向过道贯穿画面，右后方露出长柜与几何装饰画的局部，左后方只余黑板下缘一角。",
+          "must_include": [
+            "摊着足球队名单的整张桌面",
+            "课桌右侧的纵向过道"
+          ],
+          "must_exclude": [
+            "蓝门与门上的玻璃窗",
+            "窗户全景"
+          ],
+          "reserved_space": "课桌右侧过道保留一人从画面右后方走近并俯身看桌面的全程空间；名单上方留出两人低头的高度。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "zhang_peng": "坐在课桌后，面朝画面左，低头看桌面上的名单，右手食指贴在第一行名字旁，左手压住纸张左缘。"
+        },
+        "offscreen": {
+          "mike": "画面右后方的过道里，正朝课桌走来。",
+          "miss_white": "教室前区蓝门之外，尚未进入。"
+        },
+        "props": {
+          "足球队名单": "在 Zhang Peng 面前桌面上摊开，纸面朝上，末尾两个空行可见。",
+          "中文问候卡片": "尚未出现。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_001",
+          "change": "右手食指沿名单上的名字逐行下移，移到末尾空行后停住；Mike 从画面右侧过道走入，停在 Zhang Peng 右后方俯身看名单。"
+        }
+      ],
+      "end_state": {
+        "visible": {
+          "zhang_peng": "坐姿低头，左手压住纸角，右手食指停在末尾空行旁。",
+          "mike": "站在课桌右后方，俯身看名单末尾的空行。"
+        },
+        "offscreen": {
+          "miss_white": "教室前区蓝门之外，尚未进入。"
+        },
+        "props": {
+          "足球队名单": "在 Zhang Peng 面前桌面上摊开，纸面朝上，末尾两个空行可见。"
+        }
+      },
+      "camera_intent": "固定中景，机位略高于桌面，保证指尖与名单末尾空行清楚，同时用右侧过道容下 Mike 走入和俯身。",
+      "transition_to_next": "cut"
+    },
+    {
+      "shot_id": "scene_001_shot_002",
+      "opening_camera": {
+        "location_id": "classroom",
+        "reference_view_id": "classroom-right",
+        "shot_size": "中全景",
+        "composition": {
+          "description": "画面左侧是黑板下缘与整扇蓝门，门朝室内开；中景为成排课桌的侧面，Zhang Peng 的课桌与站在其右后方的 Mike 位于画面中右；右侧背景是长柜和几何装饰画的下半部分。地面从门边一直延伸到前景课桌脚下。",
+          "must_include": [
+            "完整的蓝门与门前空地",
+            "Zhang Peng 和 Mike 所在的课桌"
+          ],
+          "must_exclude": [
+            "窗墙正面"
+          ],
+          "reserved_space": "蓝门内侧到讲桌之间留出 Miss White 走进、停步并抬起手的空间；她与两张课桌之间保留一段距离，便于她同时面向全班。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "zhang_peng": "坐在课桌后低头看名单，右手食指仍停在末尾空行旁，左手压住纸角。",
+          "mike": "站在课桌右后方俯身看名单。"
+        },
+        "offscreen": {
+          "miss_white": "在画面左侧蓝门之外，门尚未打开。"
+        },
+        "props": {
+          "足球队名单": "在 Zhang Peng 面前桌面上摊开，末尾两个空行可见。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_002",
+          "change": "蓝门被推开，Miss White 走进教室站到前区，抬手示意；Zhang Peng 与 Mike 先后抬头，视线从纸面移到她身上；她面向全班开口说话。"
+        }
+      ],
+      "end_state": {
+        "visible": {
+          "miss_white": "站在教室前区、蓝门前侧，面朝学生方向，一只手刚放下，正在说话。",
+          "zhang_peng": "抬头看向 Miss White，右手仍搭在名单上。",
+          "mike": "直起身，站在课桌右后方抬头看 Miss White。"
+        },
+        "offscreen": {},
+        "props": {
+          "足球队名单": "在 Zhang Peng 桌前摊开，食指尖离开空行。"
+        }
+      },
+      "camera_intent": "固定中全景，门上沿与学生头顶同框，Miss White 站定后三人同画，交代她是从蓝门进入。",
+      "transition_to_next": "cut"
+    },
+    {
+      "shot_id": "scene_001_shot_003",
+      "opening_camera": {
+        "location_id": "classroom",
+        "reference_view_id": "classroom-right",
+        "shot_size": "中近景",
+        "composition": {
+          "description": "过 Mike 的肩背拍 Miss White：画面右前景是 Mike 的肩与后脑局部，画面中部偏左是 Miss White 的上半身和面部，身体略朝画面右；背景是黑板下缘与书架一角。",
+          "must_include": [
+            "Miss White 面部与上半身",
+            "Mike 的肩背轮廓"
+          ],
+          "must_exclude": [
+            "蓝门",
+            "窗户"
+          ],
+          "reserved_space": "Miss White 头部上方留出她抬眼的余量，画面右侧留出 Mike 抬头提问时的头部空间。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "miss_white": "站在前区，正面朝向课桌方向，目光落在 Mike 身上。",
+          "mike": "背对镜头站在课桌旁，头微微抬起看向 Miss White。"
+        },
+        "offscreen": {
+          "zhang_peng": "画面右侧课桌后，仍坐着。"
+        },
+        "props": {
+          "足球队名单": "在画面右下方的桌面上摊开。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_003",
+          "change": "Mike 肩膀略前探，抬头开口提问；Miss White 眼神先向上偏一下像是在想，随即落回 Mike 身上，点头作答。"
+        }
+      ],
+      "end_state": {
+        "visible": {
+          "miss_white": "视线回到 Mike 身上，刚说完话，微微点头。",
+          "mike": "保持抬头看她的姿态。"
+        },
+        "offscreen": {
+          "zhang_peng": "画面右侧课桌后，转头在两人之间看。"
+        },
+        "props": {
+          "足球队名单": "在画面右下方桌面摊开。"
+        }
+      },
+      "camera_intent": "固定中近景，过 Mike 肩拍 Miss White，把\"想了想\"的停顿留在她脸上。",
+      "transition_to_next": "cut"
+    },
+    {
+      "shot_id": "scene_001_shot_004",
+      "opening_camera": {
+        "location_id": "classroom",
+        "reference_view_id": "classroom-right",
+        "shot_size": "近景",
+        "composition": {
+          "description": "机位略低于纸面，画面中部偏右是 Zhang Peng 举起的名单，纸面斜向镜头、朝画面左；画面左侧是 Miss White 的上身与脸，略俯身向纸看；画面右缘露出 Zhang Peng 的手臂和侧脸。背景只剩黑板下缘一线。",
+          "must_include": [
+            "名单末尾的两个空行",
+            "Zhang Peng 指点空行的手指",
+            "Miss White 的面部"
+          ],
+          "must_exclude": [
+            "窗户",
+            "几何装饰画"
+          ],
+          "reserved_space": "纸面上方留出 Miss White 低头看纸的空间，纸面左侧留出她的视线落点。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "zhang_peng": "坐在课桌后转向前区，双手把名单举到胸前，纸面朝向 Miss White。",
+          "miss_white": "站在他面前，略低头看向纸面。"
+        },
+        "offscreen": {
+          "mike": "在 Zhang Peng 右后方，探头看向举起的名单。"
+        },
+        "props": {
+          "足球队名单": "被 Zhang Peng 双手举起，字迹朝向 Miss White，末尾两个空行在画面中清楚可见。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_004",
+          "change": "Zhang Peng 食指在末尾两个空行上点了两下；Miss White 低头看纸，点头，随后抬眼看向他开口回答。"
+        }
+      ],
+      "end_state": {
+        "visible": {
+          "zhang_peng": "名单仍举在胸前，食指停在空行旁，抬头等回答。",
+          "miss_white": "视线从纸面抬起落到 Zhang Peng 脸上，点头后说完话。"
+        },
+        "offscreen": {
+          "mike": "在 Zhang Peng 右后方看着纸面。"
+        },
+        "props": {
+          "足球队名单": "仍举起，末尾两个空行朝向镜头。"
+        }
+      },
+      "camera_intent": "固定近景，纸面与她的脸同框，让空行、指尖和点头同时可读。",
+      "transition_to_next": "cut"
+    },
+    {
+      "shot_id": "scene_001_shot_005",
+      "opening_camera": {
+        "location_id": "classroom",
+        "reference_view_id": "classroom-right",
+        "shot_size": "近景",
+        "composition": {
+          "description": "俯视桌面，名单平摊占画面中下部，纸面正对镜头，末尾两个空行压在纸的下半；画面左上是 Zhang Peng 的侧脸与握笔的右手，画面右缘是 Mike 探头时露出的头与肩。背景是桌沿与地面的一小块。",
+          "must_include": [
+            "平摊的名单与末尾两个空行",
+            "铅笔笔尖",
+            "Zhang Peng 与 Mike 的头部"
+          ],
+          "must_exclude": [
+            "蓝门"
+          ],
+          "reserved_space": "名单第一个空行周围留出笔尖书写与两人头部靠近的空间，纸上缘留出 Mike 探头的位置。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "zhang_peng": "已把名单放回桌面，右手握着铅笔悬在第一个空行上方，抬头笑着说话。",
+          "mike": "在画面右侧俯身，头凑近纸面。"
+        },
+        "offscreen": {
+          "miss_white": "站在前区，在画外左侧。"
+        },
+        "props": {
+          "足球队名单": "在桌面平摊，末尾两个空行仍空。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_005",
+          "change": "Zhang Peng 说完低头，笔尖落在第一个空行，从 O 起逐字写出 Oliver；Mike 探头贴得更近，嘴唇随字母默念，最后点头，Zhang Peng 抬笔。"
+        }
+      ],
+      "end_state": {
+        "visible": {
+          "zhang_peng": "笔尖停在 Oliver 末尾，抬眼与 Mike 对视确认。",
+          "mike": "仍俯身在纸面上方，刚点完头。"
+        },
+        "offscreen": {
+          "miss_white": "站在前区，在画外左侧。"
+        },
+        "props": {
+          "足球队名单": "第一个空行写着完整拼写 Oliver，第二个空行仍空。"
+        }
+      },
+      "camera_intent": "固定近景俯拍，笔尖与字母全程不被头部遮挡，书写结果一眼可读。",
+      "transition_to_next": "cut"
+    },
+    {
+      "shot_id": "scene_001_shot_006",
+      "opening_camera": {
+        "location_id": "classroom",
+        "reference_view_id": "classroom-right",
+        "shot_size": "中景",
+        "composition": {
+          "description": "画面左侧是 Miss White 站立的侧前方身形，画面右侧是坐在课桌后的 Zhang Peng，两人隔着课桌一角相对；两人之间的空白是视线通道，背景为长柜与几何装饰画的局部。",
+          "must_include": [
+            "Miss White 与 Zhang Peng 的面部",
+            "写有 Oliver 的名单一角"
+          ],
+          "must_exclude": [
+            "蓝门"
+          ],
+          "reserved_space": "两人头部之间留出对看的空间，画面右缘留出 Mike 半身入画的余地。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "miss_white": "站在课桌左前方，面朝 Zhang Peng。",
+          "zhang_peng": "坐在课桌后，手里还捏着铅笔，抬头看她。"
+        },
+        "offscreen": {
+          "mike": "站在画面右缘之外的课桌右后方。"
+        },
+        "props": {
+          "足球队名单": "摊在桌面上，第一个空行已写着 Oliver。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_006",
+          "change": "Miss White 先补一句说明，略一停顿、头微侧，继续向 Zhang Peng 发问；Zhang Peng 几乎立刻点头，身体略前倾作答。"
+        }
+      ],
+      "end_state": {
+        "visible": {
+          "miss_white": "问完，目光停在 Zhang Peng 脸上。",
+          "zhang_peng": "点头，脸上带笑，铅笔仍握在手里。"
+        },
+        "offscreen": {
+          "mike": "画面右缘外，站在课桌右后方。"
+        },
+        "props": {
+          "足球队名单": "摊在桌面上，第一个空行写着 Oliver。"
+        }
+      },
+      "camera_intent": "固定中景，两人同框保持问与答的视线关系，桌面名单保留在画内作为线索。",
+      "transition_to_next": "cut"
+    },
+    {
+      "shot_id": "scene_001_shot_007",
+      "opening_camera": {
+        "location_id": "classroom",
+        "reference_view_id": "classroom-left",
+        "shot_size": "近景",
+        "composition": {
+          "description": "改从窗侧拍摄，画面左右随之翻转：黑板方向在画面右，窗户在画面左后方并带窗外树影与逆光。桌面横贯画面中下部，一张空白卡片放在桌面中央，Zhang Peng 坐在桌后朝向画面右，Mike 从画面右侧探身过来。",
+          "must_include": [
+            "桌面中央的空白卡片",
+            "握笔的手与笔尖",
+            "Zhang Peng 侧脸与 Mike 探入的头部"
+          ],
+          "must_exclude": [
+            "蓝门",
+            "长柜与几何装饰画"
+          ],
+          "reserved_space": "卡片四周留出写字与两人手部交叠的空间，画面右侧留出 Mike 俯身的肩线。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "zhang_peng": "坐在桌后朝向画面右，右手握笔，左手把一张空白卡片摆正到桌面中央。",
+          "mike": "在画面右侧俯身靠近桌面。"
+        },
+        "offscreen": {
+          "miss_white": "在前区画外。"
+        },
+        "props": {
+          "中文问候卡片": "空白，摆在桌面中央。",
+          "足球队名单": "已被推到桌角一侧，边缘露出写好的 Oliver。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_007",
+          "change": "Zhang Peng 在卡片上从左往右写下几行中文问候，字迹由淡到实；Mike 凑得更近，用笔沿笔画把字描清楚，同时开口说话。"
+        }
+      ],
+      "end_state": {
+        "visible": {
+          "zhang_peng": "停笔，低头看卡片。",
+          "mike": "头仍靠近卡片上方，刚说完话。"
+        },
+        "offscreen": {
+          "miss_white": "在前区画外。"
+        },
+        "props": {
+          "中文问候卡片": "写满三行中文问候，笔画清晰。",
+          "足球队名单": "在桌角，露出写好的 Oliver。"
+        }
+      },
+      "camera_intent": "固定近景，从窗侧拍既让窗外天光衬出桌面，也让笔尖与卡片始终不被头部挡住。",
+      "transition_to_next": "cut"
+    },
+    {
+      "shot_id": "scene_001_shot_008",
+      "opening_camera": {
+        "location_id": "classroom",
+        "reference_view_id": "classroom-right",
+        "shot_size": "特写",
+        "composition": {
+          "description": "俯视课桌一角：画面中下部是摊开的书包口，左侧并排放着写有 Oliver 的足球队名单和写着中文问候的卡片，右侧是 Zhang Peng 的双手。背景只留桌沿与过道地面。",
+          "must_include": [
+            "写有 Oliver 的足球队名单",
+            "写好的中文问候卡片",
+            "张开的书包口"
+          ],
+          "must_exclude": [
+            "人物面部"
+          ],
+          "reserved_space": "书包口上方留出手把两张纸送进去的空间。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "zhang_peng": "双手在画面右侧，正准备收纸。"
+        },
+        "offscreen": {
+          "mike": "站在桌旁画外。",
+          "miss_white": "在前区画外。"
+        },
+        "props": {
+          "足球队名单": "摊在桌面左侧，写有 Oliver。",
+          "中文问候卡片": "在名单旁，三行中文问候清晰。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_008",
+          "change": "Zhang Peng 把两张纸叠齐、对齐边缘，一起送进张开的书包，压实后把书包口合上。"
+        }
+      ],
+      "end_state": {
+        "visible": {
+          "zhang_peng": "双手按在合上的书包口上。"
+        },
+        "offscreen": {
+          "mike": "站在桌旁画外。",
+          "miss_white": "在前区画外。"
+        },
+        "props": {
+          "足球队名单": "已收入书包内。",
+          "中文问候卡片": "已收入书包内，与名单叠在一起。"
+        }
+      },
+      "camera_intent": "固定特写俯拍，一次收放动作在 3 秒内完成，两张纸的去向交代清楚。",
+      "transition_to_next": "scene_end"
+    }
+  ]
+}
+```

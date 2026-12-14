@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-12T13:37:11.682Z",
+  "model": "qwen4-max",
+  "input": {
+    "manual_outline_patch": {
+      "visual_style": {
+        "style_id": "3d_animation",
+        "label": "3d动漫风",
+        "details": null
+      },
+      "logline": "John 因和 Mike 对项目的想法不同而烦恼，在走廊向 Miss White 倾诉。Mike 道歉并提议两个项目都做，还说 Chen Jie 可以和他们一起做。John 表示赞同。"
+    }
+  },
+  "stage": "ready_to_confirm",
+  "ms": 2
+}

@@ -1,0 +1,164 @@
+{
+  "scene_001_shot_001": {
+    "location_id": "living_room",
+    "reference_view_id": "living_room-left",
+    "shot_size": "全景",
+    "composition": {
+      "description": "以木门为背景的宽景：木门位于画面中后方偏左，门上把手在右侧；门前到茶几之间留出整片木地板，茶几从画面右前方伸向中央，只露左半张桌面和桌面上的马克杯、绿植；沙发占据画面右缘，扶手和搭毯入画；左侧前景是矮柜边缘和唱机一角。",
+      "must_include": [
+        "木门与门前空地",
+        "茶几左半张桌面与桌面绿植",
+        "沙发右缘与扶手"
+      ],
+      "must_exclude": [
+        "正面的窗户与窗帘",
+        "书架正面与落地灯灯罩"
+      ],
+      "reserved_space": "门到茶几之间保留 John 推门、走到沙发、再走到桌边的整条通道；茶几靠沙发一侧留出两人上身高度，桌面上方留出摊开一张纸的横向空间。"
+    }
+  },
+  "scene_001_shot_002": {
+    "location_id": "living_room",
+    "reference_view_id": "living_room-front",
+    "shot_size": "中景",
+    "composition": {
+      "description": "隔着茶几拍摄：茶几前沿横贯画面下方三分之一，摊开的课程表和桌面绿植在中下部，画面上方是沙发靠背与照片墙；John 在画面左侧、Grandpa 在画面右侧隔桌相对，两人肩线都在画面内。",
+      "must_include": [
+        "摊平的课程表与可见的日期竖栏",
+        "John 与 Grandpa 的上半身",
+        "茶几前沿"
+      ],
+      "must_exclude": [
+        "左侧的木门",
+        "右侧的窗户"
+      ],
+      "reserved_space": "画面上方留出两人头顶空间；桌面左、右各留出一只手的活动余地，纸面右侧留出后续画音符的空白。"
+    }
+  },
+  "scene_001_shot_003": {
+    "location_id": "living_room",
+    "reference_view_id": "living_room-front",
+    "shot_size": "中近景",
+    "composition": {
+      "description": "机位压低到接近桌面高度并靠近茶几：课程表斜铺在画面下半部，星期三那一栏正对画面下方，John 的手和脸在同一画面内偏左，Grandpa 的肩与侧脸从画面右缘压住前景，背景是虚化的沙发靠垫。",
+      "must_include": [
+        "课程表星期三那一栏与竖排的格子",
+        "John 的食指与脸",
+        "Grandpa 的侧脸"
+      ],
+      "must_exclude": [
+        "沙发靠背以上与照片墙",
+        "木门与窗户"
+      ],
+      "reserved_space": "纸上星期三一栏上方留出食指逐格下移的路径；画面左侧留出 John 抬头时面部的转动空间。"
+    }
+  },
+  "scene_001_shot_004": {
+    "location_id": "living_room",
+    "reference_view_id": "living_room-right",
+    "shot_size": "中景",
+    "composition": {
+      "description": "从窗侧斜拍桌面：窗户与浅色窗帘在中后景，逆光把两人的轮廓照亮；茶几从画面右下斜伸进来，课程表在桌面中央；John 在画面左侧面朝右，Grandpa 在画面右侧面朝左，两人隔桌形成对角。",
+      "must_include": [
+        "窗户与两侧窗帘作为背景",
+        "摊开的课程表",
+        "两人的侧身与面部轮廓"
+      ],
+      "must_exclude": [
+        "木门",
+        "唱机与矮柜正面"
+      ],
+      "reserved_space": "画面上方留出窗玻璃的透光区域；两人之间留住对视的视线通道，桌面靠右留一支铅笔的位置。"
+    }
+  },
+  "scene_001_shot_005": {
+    "location_id": "living_room",
+    "reference_view_id": "living_room-left",
+    "shot_size": "中全景",
+    "composition": {
+      "description": "画面右侧是沙发及靠门一侧的扶手与搭毯，左侧是木门和门前空地，茶几只露一角在右下角；John 站在门前的空地上，Grandpa 坐在沙发扶手边缘，两人相距约两步。",
+      "must_include": [
+        "门前的空地",
+        "沙发靠门一侧的扶手",
+        "茶几露出一角作为空间参照"
+      ],
+      "must_exclude": [
+        "窗户与窗帘",
+        "书架正面"
+      ],
+      "reserved_space": "两人之间与 John 身前留出可以放开手臂活动的空地；画面上方留出头顶空间，不裁到挥手动作。"
+    }
+  },
+  "scene_001_shot_006": {
+    "location_id": "living_room",
+    "reference_view_id": "living_room-left",
+    "shot_size": "全景",
+    "composition": {
+      "description": "退到矮柜一侧的更宽景：矮柜与唱机在画面左前景，木门在中后方偏右，整张茶几横在画面中部，沙发上摊着的书包和扶手都可见；门前到茶几之间是一整片空地。",
+      "must_include": [
+        "整张茶几与桌面上的课程表",
+        "沙发扶手与合拢的太极扇",
+        "木门前的整片地板"
+      ],
+      "must_exclude": [
+        "窗户与窗帘",
+        "落地灯灯罩以上"
+      ],
+      "reserved_space": "门前空地留出一个人展开太极扇并向侧面移动的完整幅度，画面不去裁掉他伸出去的手和扇面。"
+    }
+  },
+  "scene_001_shot_007": {
+    "location_id": "living_room",
+    "reference_view_id": "living_room-left",
+    "shot_size": "中全景",
+    "composition": {
+      "description": "同一侧的门前空地收紧取景：木门填住画面中后方，门前地板占据画面中间，茶几只露左边缘在画面右侧，John 与 Grandpa 并排站在空地中央，两人之间留一拳距离。",
+      "must_include": [
+        "并排站立的两人",
+        "木门作为背景与地面阴影",
+        "茶几左缘"
+      ],
+      "must_exclude": [
+        "窗户",
+        "低矮柜与唱机"
+      ],
+      "reserved_space": "两人身前和两侧各留出抬手、转身的空地，画面上方留出手臂举过头顶的高度。"
+    }
+  },
+  "scene_001_shot_008": {
+    "location_id": "living_room",
+    "reference_view_id": "living_room-front",
+    "shot_size": "近景",
+    "composition": {
+      "description": "俯看桌面的近景：课程表斜铺满画面，星期三那一栏在画面中部偏右，右下角露出桌面绿植的花盆边缘和一支铅笔；John 的两只手从画面上方进入纸面，背景是虚化的沙发边。",
+      "must_include": [
+        "课程表星期三那一栏右侧的空白",
+        "铅笔与 John 的右手",
+        "桌面绿植花盆边缘作为参照物"
+      ],
+      "must_exclude": [
+        "人脸与沙发靠背",
+        "木门与窗户"
+      ],
+      "reserved_space": "星期三栏右侧保留写画的小块空白，画面右侧留出把纸立起来的活动余地。"
+    }
+  },
+  "scene_001_shot_009": {
+    "location_id": "living_room",
+    "reference_view_id": "living_room-front",
+    "shot_size": "中近景",
+    "composition": {
+      "description": "在同一俯看桌面的位置把画幅略抬高放宽：课程表、John 的手与他的上半身都在画面内，纸的右缘紧挨桌面绿植花盆，画面上方露出 Grandpa 落在纸上的视线和下半个上身。",
+      "must_include": [
+        "课程表上星期二、星期五两栏",
+        "桌面绿植花盆与课程表右缘",
+        "John 握笔的手"
+      ],
+      "must_exclude": [
+        "沙发靠背与照片墙",
+        "木门与窗户"
+      ],
+      "reserved_space": "课程表右缘与花盆之间留出让纸立起来靠住的空间；画面右侧留出 John 后退半步的余地。"
+    }
+  }
+}

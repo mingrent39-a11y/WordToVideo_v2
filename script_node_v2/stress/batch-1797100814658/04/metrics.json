@@ -1,0 +1,7 @@
+{
+  "id": "04",
+  "model": "qwen4-max",
+  "start": 40,
+  "error": "fetch failed ENOTFOUND",
+  "ms": 2
+}

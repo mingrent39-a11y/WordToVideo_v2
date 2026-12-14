@@ -1,0 +1,110 @@
+{
+  "scene_001": {
+    "action_sequence": [
+      {
+        "action_id": "action_001",
+        "duration_sec": 11,
+        "action": "教室里，Binbin 把一张空白的科技艺术节计划表和一支记号笔放在课桌上。Sarah 和 Oliver 走到这张课桌旁，三人一起看着还没有写字的计划表。Binbin 说[D01]。",
+        "dialogues": [
+          {
+            "id": "D01",
+            "speaker": "Binbin",
+            "line": "The Science and Art Festival is in two weeks."
+          }
+        ]
+      },
+      {
+        "action_id": "action_002",
+        "duration_sec": 12,
+        "action": "Sarah 回应并问 Binbin[D02]。Binbin 回答[D03]，随后拿起记号笔，在计划表第一行写下做机器人。Oliver 看完这一行。",
+        "dialogues": [
+          {
+            "id": "D02",
+            "speaker": "Sarah",
+            "line": "Yes. What can you do for the festival?"
+          },
+          {
+            "id": "D03",
+            "speaker": "Binbin",
+            "line": "I can make a robot."
+          }
+        ]
+      },
+      {
+        "action_id": "action_003",
+        "duration_sec": 12,
+        "action": "Oliver 提出自己的想法[D04]。Binbin 把记号笔递给 Oliver，Oliver 在做机器人那一行后面添上自己的名字，两人的节目就此定了下来。Binbin 转向 Sarah 问道[D05]。",
+        "dialogues": [
+          {
+            "id": "D04",
+            "speaker": "Oliver",
+            "line": "Oh! I like making robots too.We can work together."
+          },
+          {
+            "id": "D05",
+            "speaker": "Binbin",
+            "line": "Great! Can you make robots,Sarah?"
+          }
+        ]
+      },
+      {
+        "action_id": "action_004",
+        "duration_sec": 8,
+        "action": "Sarah 摇了摇头，没有去接 Oliver 手里的记号笔，回答[D06]。Oliver 把计划表推到 Sarah 面前，让她看下面还空着的一行，问道[D07]。",
+        "dialogues": [
+          {
+            "id": "D06",
+            "speaker": "Sarah",
+            "line": "No, I can't."
+          },
+          {
+            "id": "D07",
+            "speaker": "Oliver",
+            "line": "What can you do?"
+          }
+        ]
+      },
+      {
+        "action_id": "action_005",
+        "duration_sec": 11,
+        "action": "Sarah 想了一会儿，从座位上站起来，说[D08]。Sarah 在课桌旁跳了一小段舞，跳完停下。",
+        "dialogues": [
+          {
+            "id": "D08",
+            "speaker": "Sarah",
+            "line": "I can dance."
+          }
+        ]
+      },
+      {
+        "action_id": "action_006",
+        "duration_sec": 12,
+        "action": "Binbin 和 Oliver 一起为 Sarah 鼓掌，Oliver 称赞道[D09]，接着说[D10]。Oliver 把记号笔递给 Sarah，这一次 Sarah 接了过来，在计划表空着的那一行写下跳舞，并写上自己的名字。",
+        "dialogues": [
+          {
+            "id": "D09",
+            "speaker": "Oliver",
+            "line": "That's great!"
+          },
+          {
+            "id": "D10",
+            "speaker": "Oliver",
+            "line": "You can dance for the festival."
+          }
+        ]
+      },
+      {
+        "action_id": "action_007",
+        "duration_sec": 9,
+        "action": "Sarah 说[D11]。Binbin 把写满两项节目的计划表贴到教室墙上，Sarah 和 Oliver 站在他两边，看着这张属于三个人的计划表。",
+        "dialogues": [
+          {
+            "id": "D11",
+            "speaker": "Sarah",
+            "line": "Yes! Let's do it together."
+          }
+        ]
+      }
+    ]
+  }
+}

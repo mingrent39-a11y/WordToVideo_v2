@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "shot_spec",
+  "type": "object",
+  "properties": {
+    "scene_layout": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "appearance": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "appearance"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "camera_movement": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "action_sequence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "action_id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "performance_direction": {
+            "type": "string"
+          },
+          "start_sec": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end_sec": {
+            "type": "integer",
+            "minimum": 2
+          },
+          "action": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "dialogues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "speaker": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "line": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "id",
+                "speaker",
+                "line"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "action_id",
+          "performance_direction",
+          "start_sec",
+          "end_sec",
+          "action",
+          "dialogues"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "continuity_locks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0
+    },
+    "duration_sec": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 15
+    }
+  },
+  "required": [
+    "scene_layout",
+    "characters",
+    "camera_movement",
+    "action_sequence",
+    "continuity_locks",
+    "duration_sec"
+  ],
+  "additionalProperties": false
+}

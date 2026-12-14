@@ -1,0 +1,297 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>剧本 V2 | 六篇课文创作对照</title><style>
+*{box-sizing:border-box}body{margin:auto;padding:3% 4%;max-width:1500px;font:16px/1.75 system-ui;color:#1a3430;background:#f5f6f3}
+a{color:#075c51}nav{display:flex;flex-wrap:wrap;gap:12px;position:sticky;top:0;background:#f5f6f3;padding:12px 0;border-bottom:1px solid #ccc}
+nav a{text-decoration:none;font-weight:600}h1,h2,h3,p{margin:.6em 0}small{color:#536761}section{scroll-margin-top:140px;margin:50px auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}article,aside{background:white;padding:16px 22px;border-radius:12px}aside{margin:10px auto;background:#e4eeea}
+article+article{border-top:4px solid #267564}.original{color:#076859;font-weight:600}.added{color:#93460c}.unlabelled,em{color:#ae3022;background:#ffe7df;font-style:normal}
+table{width:100%;text-align:left;border-collapse:collapse;background:white}td,th{padding:9px 14px;border-bottom:1px solid #deded9}tr:last-child{font-weight:bold}
+p{white-space:pre-wrap;overflow-wrap:anywhere}hr{border:none;border-top:1px solid #ddd}summary{cursor:pointer}</style>
+<header id="top"><small>SCRIPT NODE V2　 /　QWEN4-MAX　 /　同题对照</small>
+<h1>六篇课文，换一种讲法</h1>
+<p>旧稿六篇都用到名单、计划书或课程表。新稿六篇都没有靠填写表格或修改计划书推进剧情。第 05 篇仍有台历，第 03 篇的画纸是展示作品。</p>
+<aside><b>暂缓独立剧情 Skill</b>　新稿的起因和结尾已有明显变化。代价是平均耗时增加，且两篇首轮未能发布。下一步优先保证署名、人物指代和剧情级颗粒度。</aside>
+<div style="overflow:auto"><table><tr><th>课文</th><th>旧稿</th><th>新稿</th><th>原文含署名</th><th>新稿交付</th><th>估时 / 目标秒</th></tr>
+<tr><td><a href="#p01">新同学 Oliver</a></td><td>名单与问候卡</td><td>为新同学留座</td><td>8/8</td><td>需修订</td><td>55 / 45–60</td></tr>
+<tr><td><a href="#p02">科技艺术节</a></td><td>登记节目</td><td>把空地让给 Sarah</td><td>8/9</td><td>需修订</td><td>65 / 50–70</td></tr>
+<tr><td><a href="#p03">项目分歧 · 走廊</a></td><td>合并两份计划</td><td>合作完成作品</td><td>7/7</td><td>通过</td><td>62 / 50–70</td></tr>
+<tr><td><a href="#p04">项目分歧 · 教室</a></td><td>把计划表分栏</td><td>从不愿离开到主动约定</td><td>6/6</td><td>通过</td><td>45 / 35–50</td></tr>
+<tr><td><a href="#p05">最喜欢的日子</a></td><td>标注课程表</td><td>祖孙互教</td><td>11/11</td><td>通过</td><td>82 / 60–90</td></tr>
+<tr><td><a href="#p06">周末活动</a></td><td>记录并抄写周末安排</td><td>改约球时间</td><td>8/8</td><td>通过</td><td>60 / 45–65</td></tr>
+</table></div><h2>同一校验器下的原始结果</h2><table><tr><th>批次</th><th>交付</th><th>原文含署名</th><th>新增台词</th><th>输入 / 输出 Token</th><th>平均耗时</th><th>整批耗时</th></tr>
+<tr><td>旧稿</td><td>6/6</td><td>49/49</td><td>9</td><td>13,927 / 11,700</td><td>25.3s</td><td>60.2s</td></tr>
+<tr><td>新稿</td><td>4/6</td><td>48/49</td><td>11</td><td>14,551 / 17,807</td><td>40.5s</td><td>88.7s</td></tr>
+</table>
+<p>六份输入逐份核对一致。两批均并发 3，每篇各生成一次。旧稿当时交付 3/6，按当前规则回放为 6/6。旧稿生成后还改过出镜和道具规则，不能把批次差异全归因于创作示例。秒数为模型估计。</p>
+<details><summary>查看测试方法与提示词版本</summary><p>逐行核对说话人、文字与顺序，台词正文在新稿中均可找到。按阅读判断剧情是否依赖填写、登记、修改或合并纸面计划，不按纸质物件数量评分。审阅修订不计入首轮。</p>
+<a href="../batch-1797100849832/system.txt">旧稿实测提示词</a> · <a href="before.txt">修改创作规则前</a> · <a href="../batch-1797101867520/system.txt">新稿实测提示词</a> · <a href="final.txt">补充自检后（仅离线验证）</a></details>
+</header><nav><a href="#top">汇总</a>
+<a href="#p01">01 新同学 Oliver</a>
+<a href="#p02">02 科技艺术节</a>
+<a href="#p03">03 项目分歧 · 走廊</a>
+<a href="#p04">04 项目分歧 · 教室</a>
+<a href="#p05">05 最喜欢的日子</a>
+<a href="#p06">06 周末活动</a>
+</nav><p><span class="original">原文台词</span>　<span class="added">新增台词</span>　<em>需修订处</em>　左右均为模型首轮原稿。</p>
+<section id="p01"><h2>01　新同学 Oliver</h2><small>Miss White 介绍来自澳大利亚的新同学 Oliver。Mike 和 Zhang Peng 询问他的外貌和运动能力，老师认为他可能擅长足球。Zhang Peng 答应帮助不会说中文的 Oliver。</small><aside>两人传球引出球队缺人。得知 Oliver 不会说中文后，Zhang Peng 把足球留在新同学桌上，还打算坐在他身边。这个结尾回应了老师的请求。<br>末段出现禁词“有人”。审阅版改成 Zhang Peng 本人打算坐在 Oliver 身旁。核对上下文后确认 Oliver 未出镜。</aside>
+<p><a href="reviewed/01/result/script.json">查看单独修订的母版</a>　好让 Oliver 第一天来就有人挨着他坐 → 打算在 Oliver 入学第一天坐在他身旁</p>
+<div class="grid">
+<article><h3>旧稿 · 名单与问候卡</h3><small>56 秒　2 句新增　足球队名单、中文问候卡片　<a href="../batch-1797100849832/01/raw.txt">原始 JSON</a></small>
+<p class="story">Zhang Peng 在教室里数着足球队名单上的名字，名单末尾还空着两个位置。Mike 走过来，和他一起看这份名单。</p>
+<p class="story">Miss White 走进教室，让两人先听她说一件事。</p>
+<p class="original">Miss White: Hi, class. You&#x27;ll have a new classmate.He&#x27;s from Australia. His name is Oliver.</p>
+<p class="original">Mike: What&#x27;s he like?</p>
+<p class="original">Miss White: He&#x27;s tall and strong.</p>
+<p class="story">Zhang Peng 把足球队名单举给 Miss White 看，指着还空着的两个位置。</p>
+<p class="original">Zhang Peng: Is he good at football?</p>
+<p class="original">Miss White: Yes, I think he is. He can run very fast.</p>
+<p class="original">Zhang Peng: Great! Our football team needs more players.</p>
+<p class="story">Zhang Peng 当场在名单的空位上写下 Oliver 的名字，Mike 在旁边帮他核对拼写。</p>
+<p class="added">Miss White: He will come tomorrow.</p>
+<p class="original">Miss White: Oliver can&#x27;t speak Chinese. Would you like to help him, Zhang Peng?</p>
+<p class="original">Zhang Peng: Sure！</p>
+<p class="story">Zhang Peng 找来一张卡片，在上面写下几句中文问候，准备明天读给 Oliver 听。Mike 把卡片上的字帮他写清楚。</p>
+<p class="added">Mike: I can play football with him, too.</p>
+<p class="story">Zhang Peng 把写着 Oliver 名字的足球队名单和中文问候卡片一起收进书包，打算明天 Oliver 一到就交给他。</p>
+<small>待审阅 scene_001 可能漏登记道具 书包 ｜Zhang Peng 把写着 Oliver 名字的足球队名单和中文问候卡片一起收进书包，打算明天 Oliver 一到就交给他。</small>
+</article>
+<article><h3>新稿 · 为新同学留座</h3><small>55 秒　1 句新增　足球、崭新的英语书　<a href="../batch-1797101867520/01/raw.txt">原始 JSON</a></small>
+<p class="story">快上课了，Zhang Peng 在教室后排把足球传给 Mike，Mike 停住球又传回去，来回好几趟都只有他们两个人。Miss White 抱着一本崭新的英语书走进教室，径直走到 Zhang Peng 旁边那张空桌子前，把书端端正正放在桌面上。Mike 抱起足球停下手，Zhang Peng 也盯着那本书看。</p>
+<p class="original">Miss White: Hi, class. You&#x27;ll have a new classmate.He&#x27;s from Australia. His name is Oliver.</p>
+<p class="story">Mike 把足球夹在腋下，回头打量那张空桌子和上面的新书。</p>
+<p class="original">Mike: What&#x27;s he like?</p>
+<p class="original">Miss White: He&#x27;s tall and strong.</p>
+<p class="story">Zhang Peng 一听就伸出手，从 Mike 怀里把足球要了过来。</p>
+<p class="original">Zhang Peng: Is he good at football?</p>
+<p class="original">Miss White: Yes, I think he is. He can run very fast.</p>
+<p class="story">Zhang Peng 抱着足球走到 Miss White 面前。</p>
+<p class="original">Zhang Peng: Great! Our football team needs more players.</p>
+<p class="story">Miss White 没有接着说球队的事，她走到空桌边，把那本新书摆正。</p>
+<p class="original">Miss White: Oliver can&#x27;t speak Chinese. Would you like to help him, Zhang Peng?</p>
+<p class="story">Zhang Peng 看看怀里的足球，再看看桌上给新同学准备的书，把球抱紧了一点。</p>
+<p class="original">Zhang Peng: Sure！</p>
+<p class="story">说完，Zhang Peng 把足球放在新书旁边，当作留给 Oliver 的见面礼，又把自己的椅子搬到空桌旁边，好让 Oliver 第一天来就<em>有人</em>挨着他坐。</p>
+<p class="added">Mike: I can help, too.</p>
+<p class="story">Mike 把空桌前的椅子拉出来摆好，Zhang Peng 顺手把足球往新书那边推了推，让球停在书边。Miss White 看着这张摆好了书和足球的桌子，点了点头，走回讲台开始上课。</p>
+<small>scene_001 出现未指明身份的人物 说完，Zhang Peng 把足球放在新书旁边，当作留给 Oliver 的见面礼，又把自己的椅子搬到空桌旁边，好让 Oliver 第一天来就有人挨着他坐。</small>
+</article>
+</div></section>
+<section id="p02"><h2>02　科技艺术节</h2><small>科技艺术节将在两周后举行。Binbin 会做机器人，Oliver 提议两人一起做。Sarah 不会做机器人，但会跳舞，Oliver 对此表示称赞。</small><aside>Binbin 为试跑机器人腾出的地方，后来成了 Sarah 展示舞蹈的空间。材料箱和场地用来表现合作，机器人没有出镜。<br>第 5 条原句漏掉 Binbin 的署名。程序到下一句才报乱序，Sarah 这句本身没错。审阅版只补署名。</aside>
+<p><a href="reviewed/02/result/script.json">查看单独修订的母版</a>　Great! Can you make robots,Sarah? → Binbin: Great! Can you make robots,Sarah?</p>
+<div class="grid">
+<article><h3>旧稿 · 登记节目</h3><small>62 秒　2 句新增　机器人、科技艺术节计划表、记号笔　<a href="../batch-1797100849832/02/raw.txt">原始 JSON</a></small>
+<p class="story">教室里，Binbin 把一张空白的科技艺术节计划表和一支记号笔放在课桌上。Sarah 和 Oliver 走到这张课桌旁，三人一起看着还没有写字的计划表。</p>
+<p class="original">Binbin: The Science and Art Festival is in two weeks.</p>
+<p class="original">Sarah: Yes. What can you do for the festival?</p>
+<p class="original">Binbin: I can make a robot.</p>
+<p class="story">Binbin 拿起记号笔，在计划表第一行写下做机器人。Oliver 看完这一行，提出自己的想法。</p>
+<p class="original">Oliver: Oh! I like making robots too.We can work together.</p>
+<p class="story">Binbin 把记号笔递给 Oliver，Oliver 在做机器人那一行后面添上自己的名字，两人的节目就此定了下来。</p>
+<p class="original">Binbin: Great! Can you make robots,Sarah?</p>
+<p class="story">Sarah 摇了摇头，没有去接 Oliver 手里的记号笔。</p>
+<p class="original">Sarah: No, I can&#x27;t.</p>
+<p class="story">Oliver 把计划表推到 Sarah 面前，让她看下面还空着的一行。</p>
+<p class="original">Oliver: What can you do?</p>
+<p class="story">Sarah 想了一会儿，从座位上站起来。</p>
+<p class="original">Sarah: I can dance.</p>
+<p class="story">Sarah 在课桌旁跳了一小段舞，跳完停下。Binbin 和 Oliver 一起为她鼓掌。</p>
+<p class="original">Oliver: That&#x27;s great!</p>
+<p class="added">Oliver: You can dance for the festival.</p>
+<p class="story">Oliver 把记号笔递给 Sarah。这一次 Sarah 接了过来，在计划表空着的那一行写下跳舞，并写上自己的名字。</p>
+<p class="added">Sarah: Yes! Let&#x27;s do it together.</p>
+<p class="story">Binbin 把写满两项节目的计划表贴到教室墙上，Sarah 和 Oliver 站在他两边，看着这张属于三个人的计划表。</p>
+<small>已排除仅提及道具 robot（机器人）</small>
+</article>
+<article><h3>新稿 · 把空地让给 Sarah</h3><small>65 秒　1 句新增　手工材料箱、课桌、椅子　<a href="../batch-1797101867520/02/raw.txt">原始 JSON</a></small>
+<p class="story">课间，Binbin 把教室中间的两张课桌一张张推到墙边，又把椅子摞在桌旁，空出一大块地板。Sarah 抱着手工材料箱走进来，把箱子放在留下的那张课桌上，问他为什么要腾出这么大的地方。</p>
+<p class="original">Binbin: The Science and Art Festival is in two weeks.</p>
+<p class="original">Sarah: Yes. What can you do for the festival?</p>
+<p class="original">Binbin: I can make a robot.</p>
+<p class="story">Binbin 站到空地边上，用手比出一个到自己胸口的高度，告诉 Sarah 这块地方是留着组装和试跑的。原本坐在后排的 Oliver 听见了，拉着一把椅子挤到 Binbin 旁边坐下。</p>
+<p class="original">Oliver: Oh! I like making robots too.We can work together.</p>
+<p class="story">Binbin 把材料箱推到自己和 Oliver 中间，两人隔着箱子击了一下掌，算是把合作定下来。接着 Binbin 转向还站在桌边的 Sarah。</p>
+<p class="unlabelled">Great! Can you make robots,Sarah?</p>
+<p class="story">Sarah 摇了头，把已经伸向材料箱的手收了回来。</p>
+<p class="original">Sarah: No, I can&#x27;t.</p>
+<p class="original">Oliver: What can you do?</p>
+<p class="original">Sarah: I can dance.</p>
+<p class="story">Sarah 说完就走进 Binbin 刚腾出来的那块空地，跳了一段短短的舞，转身、抬手，最后稳稳停住。Binbin 看得出神，Oliver 先从椅子上站起来鼓掌。</p>
+<p class="original">Oliver: That&#x27;s great!</p>
+<p class="added">Oliver: Let&#x27;s do both!</p>
+<p class="story">Binbin 和 Oliver 一起把材料箱搬到墙边的课桌上，椅子也搬回墙边，把整块空地留给 Sarah。Sarah 重新跳起开头那几个动作，两人靠在桌边跟着数拍子。教室就这样分成了墙边的手工区和中间的空地，两周后的节目有了两样东西。</p>
+<small>scene_001 原文台词重复或乱序 Sarah: No, I can&#x27;t.</small>
+</article>
+</div></section>
+<section id="p03"><h2>03　项目分歧 · 走廊</h2><small>John 因和 Mike 对项目的想法不同而烦恼，在走廊向 Miss White 倾诉。Mike 道歉并提议两个项目都做，还说 Chen Jie 可以和他们一起做。John 表示赞同。</small><aside>John 帮 Mike 修好机器人，两人把动物画和机器人放在一起展示。比把两张计划合并更能表现和解。<br>动物画与机器人是新增设定。开头卷画、展开、再卷等过程可压缩到剧情级。</aside>
+<div class="grid">
+<article><h3>旧稿 · 合并两份计划</h3><small>59 秒　1 句新增　John 的项目计划、Mike 的项目计划　<a href="../batch-1797100849832/03/raw.txt">原始 JSON</a></small>
+<hr>第 1 场
+<p class="story">学校走廊上，John 拿着自己的项目计划来回走了两步，把计划折起来又展开，没有去找 Mike。Miss White 经过时停在他面前。</p>
+<p class="original">Miss White: What&#x27;s the matter, John? You look worried.</p>
+<p class="story">John 把项目计划交给 Miss White，说明他和 Mike 各有一份计划，谁也不肯换成对方的那个。</p>
+<p class="original">John: It&#x27;s about our project. Mike and I want to do different things.</p>
+<p class="story">Miss White 看完计划，把它还给 John，提醒他刚才没有听 Mike 把想法说完。</p>
+<p class="original">Miss White: I see. It&#x27;s important to listen to each other.</p>
+<p class="original">John: Yes, Miss White. I need to talk to Mike.But I&#x27;m afraid he&#x27;s angry with me.</p>
+<p class="story">John 把计划重新展开，承认自己当时转身就走开了。Miss White 陪他留在走廊上，等 Mike 过来。</p>
+<hr>第 2 场
+<p class="story">Mike 拿着自己的项目计划从走廊另一头走过来，停在 John 和 Miss White 面前。</p>
+<p class="original">Miss White: Look, here he comes. You can talk to him now.</p>
+<p class="story">Mike 先把计划举到 John 面前，表明自己不是来争的。</p>
+<p class="original">Mike: John, I&#x27;m sorry. Let&#x27;s do both projects!Chen Jie can work with us.</p>
+<p class="story">John 把自己的计划和 Mike 的计划并排放在一起，两份都留下了。</p>
+<p class="original">John: That&#x27;s great!</p>
+<p class="added">John: Let&#x27;s ask Chen Jie tomorrow.</p>
+<p class="story">Mike 同意，两人把两份计划合成一份，商定明天先把两个项目一起讲给 Chen Jie 听，再分工。Miss White 认可了这个安排。John 不再为选哪个项目发愁，和 Mike 一起拿着合好的计划离开走廊。</p>
+</article>
+<article><h3>新稿 · 合作完成作品</h3><small>62 秒　1 句新增　John 的动物画、Mike 的纸盒机器人　<a href="../batch-1797101867520/03/raw.txt">原始 JSON</a></small>
+<p class="story">课间，John 一个人站在学校走廊的窗台边，手里攥着一卷画纸。他把画纸展开一半，又卷回去，几次看向教室的门，都没有走过去。Miss White 从走廊那头走来，看见 John 的样子，在他旁边停下。</p>
+<p class="original">Miss White: What&#x27;s the matter, John? You look worried.</p>
+<p class="story">John 把画纸完全展开，举起来让 Miss White 看清上面的熊猫和猴子。</p>
+<p class="original">John: It&#x27;s about our project. Mike and I want to do different things.</p>
+<p class="story">Miss White 接过画纸看了一会儿，又把它还给 John，没有替他们决定该做哪一个。</p>
+<p class="original">Miss White: I see. It&#x27;s important to listen to each other.</p>
+<p class="original">John: Yes, Miss White. I need to talk to Mike.But I&#x27;m afraid he&#x27;s angry with me.</p>
+<p class="story">John 说完把画纸卷紧抱在胸前，还是望着教室的门。这时 Mike 抱着一个纸盒机器人从走廊另一头走过来，机器人的一只手臂垂着，还没装好。Miss White 先看见了他，往旁边退开一步，把窗台前的位置留给两个男孩。</p>
+<p class="original">Miss White: Look, here he comes. You can talk to him now.</p>
+<p class="story">Mike 走到 John 面前，把机器人放在窗台上，先开口。</p>
+<p class="original">Mike: John, I&#x27;m sorry. Let&#x27;s do both projects!Chen Jie can work with us.</p>
+<p class="story">John 看看窗台上的机器人，又看看自己怀里的画，松开了抱着画的手臂。</p>
+<p class="original">John: That&#x27;s great!</p>
+<p class="story">John 把画纸铺在窗台上，伸手扶起机器人垂着的那只手臂，帮 Mike 把它按回纸盒上，Mike 扶稳机器人让他装好。两人把动物画立在机器人后面，正好凑成一组展示。</p>
+<p class="added">John: Let&#x27;s ask Chen Jie after class.</p>
+<p class="story">Mike 答应下来，把机器人交给 John 抱着，自己拿过画纸卷好。两个人各自抱着对方的项目，一起沿走廊走向教室门口，Miss White 留在窗台边看着他们走远。</p>
+</article>
+</div></section>
+<section id="p04"><h2>04　项目分歧 · 教室</h2><small>Mike 和 John 对学校项目的安排有分歧。John 想去儿童中心，Mike 想清理公园，项目要在周一前完成。Chen Jie 提议两件事都做，并表示愿意帮忙，Mike 同意了。</small><aside>Mike 从坐着不肯走，到接受建议、约定时间和 Chen Jie 离开。<br>反复拉动书包拉链仍有填充感。开场已经放学，后面却说放学后再转告 John，时间表达可更清楚。</aside>
+<div class="grid">
+<article><h3>旧稿 · 把计划表分栏</h3><small>45 秒　0 句新增　项目计划表　<a href="../batch-1797100849832/04/raw.txt">原始 JSON</a></small>
+<p class="story">教室的课桌上摊着一张项目计划表，Mike 坐在桌前，两项安排后面一直空着，没有动笔。Chen Jie 走过来在他旁边坐下，发现他对着计划表发愁。</p>
+<p class="original">Chen Jie: Hi, Mike. You look sad. What&#x27;s the matter?</p>
+<p class="story">Mike 把项目计划表推到两人中间，让 Chen Jie 看上面并列写着的两个安排。</p>
+<p class="original">Mike: It&#x27;s about our school project. John wants to go to the children&#x27;s centre, but I want to clean up the park.</p>
+<p class="original">Chen Jie: I see. So you don&#x27;t agree with each other?</p>
+<p class="original">Mike: That&#x27;s right. And we have to finish our project by Monday. I&#x27;m so worried!</p>
+<p class="story">Mike 想把其中一项划掉，只留自己主张的那件事。Chen Jie 拦住他，提出了另一个办法。</p>
+<p class="original">Chen Jie: Why not do both? I can help. We can work together.</p>
+<p class="story">Mike 放下笔，重新把项目计划表摊平在两人面前。</p>
+<p class="original">Mike: That&#x27;s a good idea</p>
+<p class="story">Mike 把计划表改成上下两栏，一栏写去儿童中心要做的事，一栏写清理公园要做的事。Chen Jie 看完两栏，把自己的名字写在两件事后面，表示两件都参加。Mike 接着在每一项后面补上周一前要完成的准备，把空着的部分填满，然后将写好的计划表收进书包，准备明天就开始做第一件事。</p>
+<small>待审阅 scene_001 可能漏登记道具 笔 ｜Mike 放下笔，重新把项目计划表摊平在两人面前。</small>
+<small>待审阅 scene_001 可能漏登记道具 书包 ｜Mike 把计划表改成上下两栏，一栏写去儿童中心要做的事，一栏写清理公园要做的事。Chen Jie 看完两栏，把自己的名字写在两件事后面，表示两件都参加。Mike 接着在每一项后面补上周一前要完成的准备，把空着的部分填满，然后将写好的计划表收进书包，准备明天就开始做第一件事。</small>
+</article>
+<article><h3>新稿 · 从不愿离开到主动约定</h3><small>45 秒　2 句新增　Mike的书包　<a href="../batch-1797101867520/04/raw.txt">原始 JSON</a></small>
+<p class="story">放学后的教室里，Mike一个人坐在座位上，书包摊在桌角。他把拉链拉开又拉上，迟迟没有起身。Chen Jie走到他桌边，看见他皱着眉，停住了脚步。</p>
+<p class="original">Chen Jie: Hi, Mike. You look sad. What&#x27;s the matter?</p>
+<p class="story">Mike松开拉链，抬头看向Chen Jie。</p>
+<p class="original">Mike: It&#x27;s about our school project. John wants to go to the children&#x27;s centre, but I want to clean up the park.</p>
+<p class="story">Chen Jie没有急着走开，而是在Mike旁边的座位上坐下，转身面对他。</p>
+<p class="original">Chen Jie: I see. So you don&#x27;t agree with each other?</p>
+<p class="story">Mike点了点头，把书包往自己身边拉近了一些。</p>
+<p class="original">Mike: That&#x27;s right. And we have to finish our project by Monday. I&#x27;m so worried!</p>
+<p class="story">Chen Jie安静地想了一会儿，忽然坐直了身子。</p>
+<p class="original">Chen Jie: Why not do both? I can help. We can work together.</p>
+<p class="story">Mike愣住，眉头慢慢松开，把书包重新打开。</p>
+<p class="original">Mike: That&#x27;s a good idea</p>
+<p class="story">Mike一口气把书包背到肩上，站了起来。</p>
+<p class="added">Mike: I&#x27;ll tell John after school.</p>
+<p class="story">Chen Jie也跟着站起来。</p>
+<p class="added">Chen Jie: Let&#x27;s start on Saturday.</p>
+<p class="story">两人一前一后走出教室，Mike走在前面，脚步比刚才快了很多。</p>
+</article>
+</div></section>
+<section id="p05"><h2>05　最喜欢的日子</h2><small>爷爷和孙子约翰在客厅聊学校里的一天。约翰最喜欢星期三，有语文、数学、音乐和体育，他喜欢数学老师也爱唱歌；爷爷偏爱星期二和星期五，因为那两天有太极拳课。</small><aside>祖孙各自展示喜欢的活动，John 从学不会到站稳，结尾约定再展示。台历仍然出现，但没有登记或填表。<br>爷爷开头还在挑上课日子，后来却说课程固定在周二和周五。台历开场也提前透露了太极课的答案。</aside>
+<div class="grid">
+<article><h3>旧稿 · 标注课程表</h3><small>78 秒　3 句新增　书包、课程表、太极扇、铅笔　<a href="../batch-1797100849832/05/raw.txt">原始 JSON</a></small>
+<p class="story">John 放学回到客厅，把书包放在沙发上，从里面取出这学期的课程表。Grandpa 正在客厅的桌子旁等他，John 便把课程表摊开在桌上，请他一起看。</p>
+<p class="added">John: Grandpa, look at my new timetable.</p>
+<p class="original">Grandpa: What&#x27;s your favourite day at school, John?</p>
+<p class="original">John: Wednesday.</p>
+<p class="original">Grandpa: What do you have on Wednesdays?</p>
+<p class="story">John 在课程表上找到星期三那一栏，把这一天的课一节一节说给 Grandpa 听。</p>
+<p class="original">John: I have Chinese, maths, music and PE.</p>
+<p class="original">Grandpa: Maths is not easy.</p>
+<p class="original">John: No, but I really Like my maths teacher!</p>
+<p class="original">Grandpa: That&#x27;s good. Is music your favourite subject?</p>
+<p class="original">John: Yes. I really like singing. And I like PE too.</p>
+<p class="story">John 想起音乐课上刚学会的歌，就在客厅里唱了两句给 Grandpa 听。Grandpa 跟着节奏拍手，等他唱完才开口。</p>
+<p class="original">Grandpa: Great! Wednesday is your favourite day.But I like Tuesdays and Fridays.</p>
+<p class="original">John: Why, Grandpa?</p>
+<p class="original">Grandpa: Because I have my taijiquan class！</p>
+<p class="story">Grandpa 从桌边拿起自己的太极扇，在客厅的空处慢慢做了一招给 John 看。John 站到他旁边跟着学，学到一半就跟不上了，Grandpa 停下来又带他做了一遍。</p>
+<p class="added">John: Can I go with you on Friday?</p>
+<p class="added">Grandpa: Yes, you can.</p>
+<p class="story">John 拿起铅笔，在课程表的星期三旁边画了一个音符，又在星期二和星期五旁边写上 Grandpa 的太极课。他把标好的课程表立在桌上，让 Grandpa 一眼就能看到星期五的安排。</p>
+</article>
+<article><h3>新稿 · 祖孙互教</h3><small>82 秒　3 句新增　台历、书包、跳绳　<a href="../batch-1797101867520/05/raw.txt">原始 JSON</a></small>
+<p class="story">客厅里，Grandpa 坐在茶几前，把桌上的台历一页页翻过去，想挑一个下午去上太极拳课，翻了半天也没定下来。John 背着书包从外面回来，把书包放在沙发上。</p>
+<p class="added">John: I&#x27;m home, Grandpa!</p>
+<p class="story">Grandpa 合上台历，先问起孙子在学校的日子。</p>
+<p class="original">Grandpa: What&#x27;s your favourite day at school, John?</p>
+<p class="original">John: Wednesday.</p>
+<p class="story">Grandpa 把台历转过来对着 John，指着今天这一页，想知道这一天究竟排了些什么。</p>
+<p class="original">Grandpa: What do you have on Wednesdays?</p>
+<p class="original">John: I have Chinese, maths, music and PE.</p>
+<p class="story">John 一边说一边拉开书包，把体育课上用的跳绳掏出来，放在台历旁边。Grandpa 拿起跳绳掂了掂，又放回桌面，想起 John 前几天为一道数学题算了整整一晚。</p>
+<p class="original">Grandpa: Maths is not easy.</p>
+<p class="story">John 承认今天那道题他算了三遍才算对，可老师会把同一道题一直讲到他明白为止，所以他一点也不怕上数学课。</p>
+<p class="original">John: No, but I really Like my maths teacher!</p>
+<p class="original">Grandpa: That&#x27;s good. Is music your favourite subject?</p>
+<p class="original">John: Yes. I really like singing. And I like PE too.</p>
+<p class="story">John 抓起跳绳，在茶几旁的空地上连跳了两下，落地后又小声唱起今天音乐课上学的那首歌。Grandpa 把台历往桌子里侧挪了挪，给孙子腾出地方，跟着拍子点头。</p>
+<p class="original">Grandpa: Great! Wednesday is your favourite day.But I like Tuesdays and Fridays.</p>
+<p class="story">John 停下跳绳，把绳子搭在沙发扶手上，不明白爷爷为什么偏挑那两天。</p>
+<p class="original">John: Why, Grandpa?</p>
+<p class="original">Grandpa: Because I have my taijiquan class！</p>
+<p class="story">John 走到爷爷身边，说自己也想学爷爷课上练的那一式。</p>
+<p class="added">John: Can you teach me, Grandpa?</p>
+<p class="added">Grandpa: Sure. Slowly, like this.</p>
+<p class="story">Grandpa 站起来，在客厅空地上慢慢做了一个太极起势。John 跟着比划，动作太快，身子晃了一下没站稳。Grandpa 让他放慢，两人并肩又做了一遍，这回 John 稳稳收住了姿势。</p>
+<p class="story">John 跑回茶几，把台历翻到星期五那一页，摆回 Grandpa 面前，说爷爷星期五上完课回来，他就把这一式打给爷爷看。Grandpa 答应下来，还说星期三放学要听 John 唱那首歌。John 笑着把跳绳收回书包，台历就停在星期五那一页。</p>
+</article>
+</div></section>
+<section id="p06"><h2>06　周末活动</h2><small>怀特老师在教室里问孩子们周末常做什么。张鹏说常踢足球、有时和爸爸下中国象棋；萨拉的妈妈周末上班，她常为家人做午饭；陈杰周六写作业、周日上琵琶课。老师最后祝大家周末愉快。</small><aside>Zhang Peng 的邀约让课文中的周末安排真正影响决定。三个人根据回答改约周日下午，没展示被限制的体育用品和乐器。<br>开头拉袖子和结尾收拾课桌还可以缩短。英文原句中的 everyone 保留正确。</aside>
+<div class="grid">
+<article><h3>旧稿 · 记录并抄写周末安排</h3><small>60 秒　1 句新增　周末计划表、学生笔记本　<a href="../batch-1797100849832/06/raw.txt">原始 JSON</a></small>
+<p class="story">放学前的教室里，Miss White 拿出一张空白的周末计划表，想在放假前记下每个学生周末常做的事。她先问 Zhang Peng、Sarah 和 Chen Jie。</p>
+<p class="original">Miss White: What do you usually do at the weekend,children?</p>
+<p class="story">Zhang Peng 第一个说出自己的周末安排。</p>
+<p class="original">Zhang Peng: I often play football. Sometimes I play Chinese chess with my father.</p>
+<p class="story">Miss White 把 Zhang Peng 说的两项活动写进计划表的第一行。</p>
+<p class="original">Miss White: That&#x27;s nice.</p>
+<p class="story">Sarah 接着讲自己的周末。</p>
+<p class="original">Sarah: My mother works at the weekend, so I often cook lunch for my family.</p>
+<p class="story">Miss White 想弄清 Sarah 的妈妈究竟哪几天上班，才能把她的安排写准确。</p>
+<p class="original">Miss White: Good girl! Does your mother work on Saturdays and Sundays?</p>
+<p class="original">Sarah: Yes, she does.</p>
+<p class="story">Miss White 在 Sarah 的名字后面写下做午饭。表上还空着 Chen Jie 那一行，她便请 Chen Jie 也讲讲。</p>
+<p class="added">Miss White: What about you, Chen Jie?</p>
+<p class="original">Chen Jie: I do my homework on Saturdays. And I usually have pipa lessons on Sundays.</p>
+<p class="story">Miss White 把 Chen Jie 的两项安排补上，三个人的周末都记满了，她把计划表转过来给三人看。</p>
+<p class="original">Miss White: Great! Have a nice weekend, everyone!</p>
+<p class="story">Zhang Peng、Sarah 和 Chen Jie 各自把表上属于自己的安排抄进笔记本，约好照着过这个周末。</p>
+</article>
+<article><h3>新稿 · 改约球时间</h3><small>60 秒　3 句新增　英语课本　<a href="../batch-1797101867520/06/raw.txt">原始 JSON</a></small>
+<p class="story">周五最后一节英语课就要结束了。Miss White 合上讲台上的英语课本，把它放到一边。坐在后排的 Zhang Peng 趁这点空当转过身，隔着过道拉了拉 Chen Jie 的袖子，想赶在放学前把周末一起踢球的约定敲定。</p>
+<p class="added">Zhang Peng: Let&#x27;s play football this weekend!</p>
+<p class="story">Chen Jie 摇了摇头，没有答应，也没有说原因。Miss White 听见了他们的商量，从讲台走到两排课桌之间，把这个问题问给三个孩子。</p>
+<p class="original">Miss White: What do you usually do at the weekend,children?</p>
+<p class="story">Zhang Peng 松开 Chen Jie 的袖子，坐直了身子先回答。</p>
+<p class="original">Zhang Peng: I often play football. Sometimes I play Chinese chess with my father.</p>
+<p class="original">Miss White: That&#x27;s nice.</p>
+<p class="story">Zhang Peng 又转向窗边的 Sarah，正要开口把她也约上。Sarah 却先举起手，她一直想说清楚自己周末为什么总是很忙。</p>
+<p class="original">Sarah: My mother works at the weekend, so I often cook lunch for my family.</p>
+<p class="story">Zhang Peng 把邀请的话收了回去。Miss White 走到 Sarah 的课桌旁，接着追问。</p>
+<p class="original">Miss White: Good girl! Does your mother work on Saturdays and Sundays?</p>
+<p class="original">Sarah: Yes, she does.</p>
+<p class="story">这下 Zhang Peng 明白了，周六和周日 Sarah 都得在家给家人做午饭，能约的只剩 Chen Jie 一个。他重新看向 Chen Jie，Chen Jie 这次把自己的安排说清楚。</p>
+<p class="original">Chen Jie: I do my homework on Saturdays. And I usually have pipa lessons on Sundays.</p>
+<p class="story">Zhang Peng 听完，把两天在心里过了一遍，改了主意，不再要求整个周末都空出来。</p>
+<p class="added">Zhang Peng: Then how about Sunday afternoon?</p>
+<p class="story">Chen Jie 点头答应，Zhang Peng 隔着过道和他击了个掌。Sarah 也转过头来，愿意做完午饭就过去。</p>
+<p class="added">Sarah: I can come after lunch.</p>
+<p class="story">Miss White 看着三个人把时间定下来，回到讲台前拿起英语课本。</p>
+<p class="original">Miss White: Great! Have a nice weekend, everyone!</p>
+<p class="story">Zhang Peng 和 Chen Jie 把椅子推回课桌下，Sarah 收好自己的东西。原本约不成的周末，变成了三个人都同意的周日下午。</p>
+</article>
+</div></section></html>

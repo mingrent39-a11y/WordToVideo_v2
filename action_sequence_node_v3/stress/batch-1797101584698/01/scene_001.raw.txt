@@ -1,0 +1,34 @@
+[
+  {
+    "duration_sec": 6,
+    "action": "教室里，Zhang Peng 低头数着足球队名单上的名字，名单末尾还空着两个位置。Mike 走过来，凑到 Zhang Peng 身边和他一起看这份名单。"
+  },
+  {
+    "duration_sec": 11,
+    "action": "Miss White 走进教室，抬手示意 Zhang Peng 和 Mike 先听她说一件事，两人抬头看向她。Miss White 对全班宣布[D01]。"
+  },
+  {
+    "duration_sec": 4,
+    "action": "Mike 好奇地追问[D02]。Miss White 想了想，回答[D03]。"
+  },
+  {
+    "duration_sec": 11,
+    "action": "Zhang Peng 把足球队名单举给 Miss White 看，手指点着末尾还空着的两个位置，问道[D04]。Miss White 看着名单点头回答[D05]。"
+  },
+  {
+    "duration_sec": 10,
+    "action": "Zhang Peng 高兴地回应[D06]，随即低头在名单的空位上写下 Oliver 的名字。Mike 在旁边探头帮他核对拼写，两人确认无误。"
+  },
+  {
+    "duration_sec": 10,
+    "action": "Miss White 补充说明[D07]，接着看向 Zhang Peng 问道[D08]。Zhang Peng 立刻点头答应[D09]。"
+  },
+  {
+    "duration_sec": 10,
+    "action": "Zhang Peng 找来一张卡片，在上面写下几句中文问候，准备明天读给 Oliver 听。Mike 凑过来把卡片上的字帮他描清楚，边写边说[D10]。"
+  },
+  {
+    "duration_sec": 3,
+    "action": "Zhang Peng 把写着 Oliver 名字的足球队名单和中文问候卡片一起收进书包，打算明天 Oliver 一到就交给他。"
+  }
+]

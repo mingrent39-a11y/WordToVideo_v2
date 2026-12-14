@@ -1,0 +1,1768 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大纲 V2 · 六篇课文交付包</title><style>
+body{max-width:1020px;margin:auto;padding:24px 4%;background:#f4f6f3;color:#193c39;font:16px/1.7 system-ui}small{color:#536960}a,summary{color:#096958}nav{position:sticky;top:0;background:#f4f6f3;padding:12px 0;display:flex;gap:12px;flex-wrap:wrap;border-bottom:1px solid #ccd6d2}section{scroll-margin-top:130px}article,details{padding:14px 20px;background:white;border-radius:10px;margin:10px 0}summary{font-weight:bold;cursor:pointer}pre{font:14px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere}h2{margin:42px 0 0}p{margin:9px 0}button{cursor:pointer;padding:6px 12px;border:1px solid #90a698;background:white;border-radius:5px}strong{color:#975322}</style><small>OUTLINE V2　 /　 2026.12.12　 /　 qwen4-max</small><h1>六篇课文 · 24 份交付包</h1><p>49 条原文发言全部匹配。13 次模型请求中 1 次遭校验拒收，修订后六篇均定稿。输入 21,304 token，输出 8,557 token。</p><p>以下为模拟用户审阅后的最终版本。每篇末尾可展开原文和逐轮记录，对照模型首稿与用户修改。</p><nav><a href="#p01">篇 01</a><a href="#p02">篇 02</a><a href="#p03">篇 03</a><a href="#p04">篇 04</a><a href="#p05">篇 05</a><a href="#p06">篇 06</a><button onclick="document.querySelectorAll('details.pack').forEach(d=>d.open=true)">展开全部交付包</button><button onclick="document.querySelectorAll('details').forEach(d=>d.open=false)">收起</button></nav><section id="p01"><h2>01　新同学Oliver</h2><small>8 条台词　／　2 次模型调用　／　1727 输出 token</small><article>老师介绍来自澳大利亚的新同学 Oliver。Mike 和 Zhang Peng 询问他的外貌和足球能力，Zhang Peng 答应帮助不会说中文的 Oliver。<p>教室　·　温暖3D动画　·　自然纪实　·　45–60 秒</p><strong>修正画风 ID、人物关系和足球能力表述，移除重复的台词约束。</strong></article><details class="pack"><summary>剧本　·　script_input.json</summary><pre>{
+  &quot;logline&quot;: &quot;老师介绍来自澳大利亚的新同学 Oliver。Mike 和 Zhang Peng 询问他的外貌和足球能力，Zhang Peng 答应帮助不会说中文的 Oliver。&quot;,
+  &quot;characters&quot;: [
+    {
+      &quot;id&quot;: &quot;miss_white&quot;,
+      &quot;name&quot;: &quot;Miss White&quot;,
+      &quot;role&quot;: &quot;老师&quot;,
+      &quot;relationships&quot;: [
+        {
+          &quot;target_id&quot;: &quot;mike&quot;,
+          &quot;relation&quot;: &quot;学生&quot;
+        },
+        {
+          &quot;target_id&quot;: &quot;zhang_peng&quot;,
+          &quot;relation&quot;: &quot;学生&quot;
+        }
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;mike&quot;,
+      &quot;name&quot;: &quot;Mike&quot;,
+      &quot;role&quot;: &quot;学生&quot;,
+      &quot;relationships&quot;: [
+        {
+          &quot;target_id&quot;: &quot;zhang_peng&quot;,
+          &quot;relation&quot;: &quot;同班同学&quot;
+        }
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;zhang_peng&quot;,
+      &quot;name&quot;: &quot;Zhang Peng&quot;,
+      &quot;role&quot;: &quot;学生&quot;,
+      &quot;relationships&quot;: [
+        {
+          &quot;target_id&quot;: &quot;mike&quot;,
+          &quot;relation&quot;: &quot;同班同学&quot;
+        }
+      ]
+    }
+  ],
+  &quot;locations&quot;: [
+    {
+      &quot;id&quot;: &quot;classroom&quot;,
+      &quot;name&quot;: &quot;教室&quot;
+    }
+  ],
+  &quot;locked_dialogue&quot;: [
+    {
+      &quot;id&quot;: &quot;L01&quot;,
+      &quot;speaker&quot;: &quot;miss_white&quot;,
+      &quot;text&quot;: &quot;Hi, class. You&#x27;ll have a new classmate.He&#x27;s from Australia. His name is Oliver.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L02&quot;,
+      &quot;speaker&quot;: &quot;mike&quot;,
+      &quot;text&quot;: &quot;What&#x27;s he like?&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L03&quot;,
+      &quot;speaker&quot;: &quot;miss_white&quot;,
+      &quot;text&quot;: &quot;He&#x27;s tall and strong.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L04&quot;,
+      &quot;speaker&quot;: &quot;zhang_peng&quot;,
+      &quot;text&quot;: &quot;Is he good at football?&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L05&quot;,
+      &quot;speaker&quot;: &quot;miss_white&quot;,
+      &quot;text&quot;: &quot;Yes, I think he is. He can run very fast.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L06&quot;,
+      &quot;speaker&quot;: &quot;zhang_peng&quot;,
+      &quot;text&quot;: &quot;Great! Our football team needs more players.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L07&quot;,
+      &quot;speaker&quot;: &quot;miss_white&quot;,
+      &quot;text&quot;: &quot;Oliver can&#x27;t speak Chinese. Would you like to help him, Zhang Peng?&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L08&quot;,
+      &quot;speaker&quot;: &quot;zhang_peng&quot;,
+      &quot;text&quot;: &quot;Sure！&quot;
+    }
+  ],
+  &quot;target_duration_range&quot;: {
+    &quot;min_sec&quot;: 45,
+    &quot;max_sec&quot;: 60
+  }
+}</pre></details><details class="pack"><summary>美术资产　·　art_input.json</summary><pre>{
+  &quot;visual_style&quot;: {
+    &quot;label&quot;: &quot;温暖3D动画&quot;
+  },
+  &quot;characters&quot;: [
+    {
+      &quot;id&quot;: &quot;miss_white&quot;,
+      &quot;name&quot;: &quot;Miss White&quot;,
+      &quot;role&quot;: &quot;老师&quot;
+    },
+    {
+      &quot;id&quot;: &quot;mike&quot;,
+      &quot;name&quot;: &quot;Mike&quot;,
+      &quot;role&quot;: &quot;学生&quot;
+    },
+    {
+      &quot;id&quot;: &quot;zhang_peng&quot;,
+      &quot;name&quot;: &quot;Zhang Peng&quot;,
+      &quot;role&quot;: &quot;学生&quot;
+    }
+  ]
+}</pre></details><details class="pack"><summary>场景图集　·　scene_atlas_input.json</summary><pre>{
+  &quot;style_id&quot;: &quot;3d_animation&quot;,
+  &quot;locations&quot;: [
+    {
+      &quot;id&quot;: &quot;classroom&quot;,
+      &quot;name&quot;: &quot;教室&quot;,
+      &quot;type&quot;: &quot;classroom&quot;
+    }
+  ]
+}</pre></details><details class="pack"><summary>分镜　·　direction_spec.json</summary><pre>{
+  &quot;camera_feel&quot;: {
+    &quot;label&quot;: &quot;自然纪实&quot;
+  },
+  &quot;directorial_constraints&quot;: [
+    &quot;Oliver只被提及，不出镜&quot;
+  ]
+}</pre></details><details><summary>输入原文与交互记录</summary><pre>Miss White: Hi, class. You&#x27;ll have a new classmate.He&#x27;s from Australia. His name is Oliver.
+Mike: What&#x27;s he like?
+Miss White: He&#x27;s tall and strong.
+Zhang Peng: Is he good at football?
+Miss White: Yes, I think he is. He can run very fast.
+Zhang Peng: Great! Our football team needs more players.
+Miss White: Oliver can&#x27;t speak Chinese. Would you like to help him, Zhang Peng?
+Zhang Peng: Sure！</pre><details><summary>请求 1　collecting</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-12T11:37:01.427Z&quot;,
+  &quot;model&quot;: &quot;qwen4-max&quot;,
+  &quot;input&quot;: {
+    &quot;user_text&quot;: &quot;用温暖3D动画，镜头自然纪实，整片45到60秒。Oliver只被提及，不出镜。保留原文。&quot;
+  },
+  &quot;called&quot;: true,
+  &quot;raw&quot;: {
+    &quot;updates&quot;: {
+      &quot;title&quot;: &quot;新同学Oliver&quot;,
+      &quot;logline&quot;: &quot;老师向全班介绍来自澳大利亚的新同学Oliver：他高大强壮、跑得很快、擅长足球，但不会说中文。张鹏答应帮助他。&quot;,
+      &quot;characters&quot;: [
+        {
+          &quot;id&quot;: &quot;miss_white&quot;,
+          &quot;name&quot;: &quot;Miss White&quot;,
+          &quot;role&quot;: &quot;老师&quot;,
+          &quot;relationships&quot;: [
+            {
+              &quot;target_id&quot;: &quot;mike&quot;,
+              &quot;relation&quot;: &quot;任课老师&quot;
+            },
+            {
+              &quot;target_id&quot;: &quot;zhang_peng&quot;,
+              &quot;relation&quot;: &quot;任课老师&quot;
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;mike&quot;,
+          &quot;name&quot;: &quot;Mike&quot;,
+          &quot;role&quot;: &quot;学生&quot;,
+          &quot;relationships&quot;: [
+            {
+              &quot;target_id&quot;: &quot;zhang_peng&quot;,
+              &quot;relation&quot;: &quot;同班同学&quot;
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;zhang_peng&quot;,
+          &quot;name&quot;: &quot;Zhang Peng&quot;,
+          &quot;role&quot;: &quot;学生，足球队成员&quot;,
+          &quot;relationships&quot;: [
+            {
+              &quot;target_id&quot;: &quot;mike&quot;,
+              &quot;relation&quot;: &quot;同班同学&quot;
+            }
+          ]
+        }
+      ],
+      &quot;visual_style&quot;: {
+        &quot;style_id&quot;: &quot;warm_3d_animation&quot;,
+        &quot;label&quot;: &quot;温暖3D动画&quot;
+      },
+      &quot;camera_feel&quot;: {
+        &quot;label&quot;: &quot;自然纪实&quot;
+      },
+      &quot;target_duration_range&quot;: {
+        &quot;min_sec&quot;: 45,
+        &quot;max_sec&quot;: 60
+      },
+      &quot;directorial_constraints&quot;: [
+        &quot;Oliver只被提及，不出镜&quot;,
+        &quot;保留原文台词&quot;
+      ]
+    },
+    &quot;assistant_reply&quot;: &quot;已记下温暖3D风格、自然纪实镜头和45–60秒时长，Oliver不出镜。请确认这段对话发生在哪里。&quot;,
+    &quot;option_groups&quot;: [
+      {
+        &quot;field&quot;: &quot;locations&quot;,
+        &quot;title&quot;: &quot;对话发生在哪里？&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;label&quot;: &quot;教室&quot;,
+            &quot;value&quot;: [
+              {
+                &quot;id&quot;: &quot;classroom&quot;,
+                &quot;name&quot;: &quot;教室&quot;,
+                &quot;type&quot;: &quot;classroom&quot;
+              }
+            ]
+          },
+          {
+            &quot;label&quot;: &quot;校园操场（户外上课）&quot;,
+            &quot;value&quot;: [
+              {
+                &quot;id&quot;: &quot;school_playground&quot;,
+                &quot;name&quot;: &quot;校园操场&quot;,
+                &quot;type&quot;: &quot;playground&quot;
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  &quot;usage&quot;: {
+    &quot;input&quot;: 1635,
+    &quot;output&quot;: 1227
+  },
+  &quot;stage&quot;: &quot;collecting&quot;,
+  &quot;ms&quot;: 15369
+}</pre></details><details><summary>请求 2　ready_to_confirm</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-12T11:38:17.104Z&quot;,
+  &quot;model&quot;: &quot;qwen4-max&quot;,
+  &quot;input&quot;: {
+    &quot;selected_options&quot;: {
+      &quot;locations&quot;: 0
+    },
+    &quot;manual_outline_patch&quot;: {
+      &quot;visual_style&quot;: {
+        &quot;style_id&quot;: &quot;3d_animation&quot;,
+        &quot;label&quot;: &quot;温暖3D动画&quot;
+      },
+      &quot;directorial_constraints&quot;: [
+        &quot;Oliver只被提及，不出镜&quot;
+      ],
+      &quot;logline&quot;: &quot;老师介绍来自澳大利亚的新同学 Oliver。Mike 和 Zhang Peng 询问他的外貌和足球能力，Zhang Peng 答应帮助不会说中文的 Oliver。&quot;,
+      &quot;characters&quot;: [
+        {
+          &quot;id&quot;: &quot;miss_white&quot;,
+          &quot;name&quot;: &quot;Miss White&quot;,
+          &quot;role&quot;: &quot;老师&quot;,
+          &quot;relationships&quot;: [
+            {
+              &quot;target_id&quot;: &quot;mike&quot;,
+              &quot;relation&quot;: &quot;学生&quot;
+            },
+            {
+              &quot;target_id&quot;: &quot;zhang_peng&quot;,
+              &quot;relation&quot;: &quot;学生&quot;
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;mike&quot;,
+          &quot;name&quot;: &quot;Mike&quot;,
+          &quot;role&quot;: &quot;学生&quot;,
+          &quot;relationships&quot;: [
+            {
+              &quot;target_id&quot;: &quot;zhang_peng&quot;,
+              &quot;relation&quot;: &quot;同班同学&quot;
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;zhang_peng&quot;,
+          &quot;name&quot;: &quot;Zhang Peng&quot;,
+          &quot;role&quot;: &quot;学生&quot;,
+          &quot;relationships&quot;: [
+            {
+              &quot;target_id&quot;: &quot;mike&quot;,
+              &quot;relation&quot;: &quot;同班同学&quot;
+            }
+          ]
+        }
+      ]
+    }
+  },
+  &quot;called&quot;: true,
+  &quot;raw&quot;: {
+    &quot;updates&quot;: {},
+    &quot;assistant_reply&quot;: &quot;人物、地点、风格、镜头气质和时长都已就位。请审阅整体设定，确认无误后回复确认。&quot;,
+    &quot;option_groups&quot;: []
+  },
+  &quot;usage&quot;: {
+    &quot;input&quot;: 1641,
+    &quot;output&quot;: 500
+  },
+  &quot;stage&quot;: &quot;ready_to_confirm&quot;,
+  &quot;ms&quot;: 6743
+}</pre></details><details><summary>请求 3　confirmed</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-12T11:38:50.369Z&quot;,
+  &quot;model&quot;: &quot;qwen4-max&quot;,
+  &quot;input&quot;: {
+    &quot;confirm&quot;: true
+  },
+  &quot;stage&quot;: &quot;confirmed&quot;,
+  &quot;ms&quot;: 5
+}</pre></details></details></section><section id="p02"><h2>02　科技艺术节的才艺</h2><small>9 条台词　／　4 次模型调用　／　2383 输出 token</small><article>科技艺术节还有两周，彬彬说自己会做机器人，奥利弗也喜欢做机器人，两人决定合作；莎拉不会做机器人，但会跳舞，得到奥利弗的称赞。<p>教室　·　温暖3D动画　·　轻快灵动　·　50–70 秒</p><strong>自由输入补角色时整轮被拒，改用结构化编辑后继续选镜头和时长。</strong></article><details class="pack"><summary>剧本　·　script_input.json</summary><pre>{
+  &quot;logline&quot;: &quot;科技艺术节还有两周，彬彬说自己会做机器人，奥利弗也喜欢做机器人，两人决定合作；莎拉不会做机器人，但会跳舞，得到奥利弗的称赞。&quot;,
+  &quot;characters&quot;: [
+    {
+      &quot;id&quot;: &quot;binbin&quot;,
+      &quot;name&quot;: &quot;Binbin&quot;,
+      &quot;role&quot;: &quot;学生&quot;
+    },
+    {
+      &quot;id&quot;: &quot;sarah&quot;,
+      &quot;name&quot;: &quot;Sarah&quot;,
+      &quot;role&quot;: &quot;学生&quot;
+    },
+    {
+      &quot;id&quot;: &quot;oliver&quot;,
+      &quot;name&quot;: &quot;Oliver&quot;,
+      &quot;role&quot;: &quot;学生&quot;
+    }
+  ],
+  &quot;locations&quot;: [
+    {
+      &quot;id&quot;: &quot;classroom&quot;,
+      &quot;name&quot;: &quot;教室&quot;
+    }
+  ],
+  &quot;locked_dialogue&quot;: [
+    {
+      &quot;id&quot;: &quot;L01&quot;,
+      &quot;speaker&quot;: &quot;binbin&quot;,
+      &quot;text&quot;: &quot;The Science and Art Festival is in two weeks.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L02&quot;,
+      &quot;speaker&quot;: &quot;sarah&quot;,
+      &quot;text&quot;: &quot;Yes. What can you do for the festival?&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L03&quot;,
+      &quot;speaker&quot;: &quot;binbin&quot;,
+      &quot;text&quot;: &quot;I can make a robot.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L04&quot;,
+      &quot;speaker&quot;: &quot;oliver&quot;,
+      &quot;text&quot;: &quot;Oh! I like making robots too.We can work together.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L05&quot;,
+      &quot;speaker&quot;: &quot;binbin&quot;,
+      &quot;text&quot;: &quot;Great! Can you make robots,Sarah?&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L06&quot;,
+      &quot;speaker&quot;: &quot;sarah&quot;,
+      &quot;text&quot;: &quot;No, I can&#x27;t.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L07&quot;,
+      &quot;speaker&quot;: &quot;oliver&quot;,
+      &quot;text&quot;: &quot;What can you do?&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L08&quot;,
+      &quot;speaker&quot;: &quot;sarah&quot;,
+      &quot;text&quot;: &quot;I can dance.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L09&quot;,
+      &quot;speaker&quot;: &quot;oliver&quot;,
+      &quot;text&quot;: &quot;That&#x27;s great!&quot;
+    }
+  ],
+  &quot;target_duration_range&quot;: {
+    &quot;min_sec&quot;: 50,
+    &quot;max_sec&quot;: 70
+  }
+}</pre></details><details class="pack"><summary>美术资产　·　art_input.json</summary><pre>{
+  &quot;visual_style&quot;: {
+    &quot;label&quot;: &quot;温暖3D动画&quot;
+  },
+  &quot;characters&quot;: [
+    {
+      &quot;id&quot;: &quot;binbin&quot;,
+      &quot;name&quot;: &quot;Binbin&quot;,
+      &quot;role&quot;: &quot;学生&quot;
+    },
+    {
+      &quot;id&quot;: &quot;sarah&quot;,
+      &quot;name&quot;: &quot;Sarah&quot;,
+      &quot;role&quot;: &quot;学生&quot;
+    },
+    {
+      &quot;id&quot;: &quot;oliver&quot;,
+      &quot;name&quot;: &quot;Oliver&quot;,
+      &quot;role&quot;: &quot;学生&quot;
+    }
+  ]
+}</pre></details><details class="pack"><summary>场景图集　·　scene_atlas_input.json</summary><pre>{
+  &quot;style_id&quot;: &quot;3d_animation&quot;,
+  &quot;locations&quot;: [
+    {
+      &quot;id&quot;: &quot;classroom&quot;,
+      &quot;name&quot;: &quot;教室&quot;,
+      &quot;type&quot;: &quot;classroom&quot;
+    }
+  ]
+}</pre></details><details class="pack"><summary>分镜　·　direction_spec.json</summary><pre>{
+  &quot;camera_feel&quot;: {
+    &quot;label&quot;: &quot;轻快灵动&quot;,
+    &quot;details&quot;: &quot;整体轻盈有活力，随对话自然流动，突出校园的热闹气氛。&quot;
+  }
+}</pre></details><details><summary>输入原文与交互记录</summary><pre>Binbin: The Science and Art Festival is in two weeks.
+Sarah: Yes. What can you do for the festival?
+Binbin: I can make a robot.
+Oliver: Oh! I like making robots too.We can work together.
+Binbin: Great! Can you make robots,Sarah?
+Sarah: No, I can&#x27;t.
+Oliver: What can you do?
+Sarah: I can dance.
+Oliver: That&#x27;s great!</pre><details><summary>请求 1　collecting</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-12T11:37:01.431Z&quot;,
+  &quot;model&quot;: &quot;qwen4-max&quot;,
+  &quot;input&quot;: {},
+  &quot;called&quot;: true,
+  &quot;raw&quot;: {
+    &quot;updates&quot;: {
+      &quot;title&quot;: &quot;科技艺术节的才艺&quot;,
+      &quot;logline&quot;: &quot;科技艺术节还有两周，彬彬说自己会做机器人，奥利弗也喜欢做机器人，两人决定合作；莎拉不会做机器人，但会跳舞，得到奥利弗的称赞。&quot;,
+      &quot;characters&quot;: [
+        {
+          &quot;id&quot;: &quot;binbin&quot;,
+          &quot;name&quot;: &quot;Binbin&quot;
+        },
+        {
+          &quot;id&quot;: &quot;sarah&quot;,
+          &quot;name&quot;: &quot;Sarah&quot;
+        },
+        {
+          &quot;id&quot;: &quot;oliver&quot;,
+          &quot;name&quot;: &quot;Oliver&quot;
+        }
+      ]
+    },
+    &quot;assistant_reply&quot;: &quot;已整理彬彬、莎拉、奥利弗谈论才艺的故事。请确认对话地点与画面风格。&quot;,
+    &quot;option_groups&quot;: [
+      {
+        &quot;field&quot;: &quot;locations&quot;,
+        &quot;title&quot;: &quot;这段对话发生在哪里？&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;label&quot;: &quot;教室&quot;,
+            &quot;value&quot;: [
+              {
+                &quot;id&quot;: &quot;classroom&quot;,
+                &quot;name&quot;: &quot;教室&quot;,
+                &quot;type&quot;: &quot;classroom&quot;
+              }
+            ]
+          },
+          {
+            &quot;label&quot;: &quot;学校走廊&quot;,
+            &quot;value&quot;: [
+              {
+                &quot;id&quot;: &quot;school_hallway&quot;,
+                &quot;name&quot;: &quot;学校走廊&quot;,
+                &quot;type&quot;: &quot;hallway&quot;
+              }
+            ]
+          },
+          {
+            &quot;label&quot;: &quot;学校美术活动室&quot;,
+            &quot;value&quot;: [
+              {
+                &quot;id&quot;: &quot;art_room&quot;,
+                &quot;name&quot;: &quot;美术活动室&quot;,
+                &quot;type&quot;: &quot;art_room&quot;
+              }
+            ]
+          }
+        ]
+      },
+      {
+        &quot;field&quot;: &quot;visual_style&quot;,
+        &quot;title&quot;: &quot;希望用哪种画面风格？&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;label&quot;: &quot;明快卡通2D&quot;,
+            &quot;value&quot;: {
+              &quot;style_id&quot;: &quot;bright_cartoon_2d&quot;,
+              &quot;label&quot;: &quot;明快卡通2D&quot;,
+              &quot;details&quot;: &quot;线条清晰、色彩明亮的儿童卡通风格&quot;
+            }
+          },
+          {
+            &quot;label&quot;: &quot;柔和水彩绘本&quot;,
+            &quot;value&quot;: {
+              &quot;style_id&quot;: &quot;soft_watercolor&quot;,
+              &quot;label&quot;: &quot;柔和水彩绘本&quot;,
+              &quot;details&quot;: &quot;水彩晕染质感，色调柔和温暖&quot;
+            }
+          },
+          {
+            &quot;label&quot;: &quot;简洁扁平插画&quot;,
+            &quot;value&quot;: {
+              &quot;style_id&quot;: &quot;flat_vector&quot;,
+              &quot;label&quot;: &quot;简洁扁平插画&quot;,
+              &quot;details&quot;: &quot;扁平色块与简单造型，画面干净&quot;
+            }
+          }
+        ]
+      }
+    ]
+  },
+  &quot;usage&quot;: {
+    &quot;input&quot;: 1597,
+    &quot;output&quot;: 915
+  },
+  &quot;stage&quot;: &quot;collecting&quot;,
+  &quot;ms&quot;: 11096
+}</pre></details><details><summary>请求 2　校验未通过</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-12T11:38:17.104Z&quot;,
+  &quot;model&quot;: &quot;qwen4-max&quot;,
+  &quot;input&quot;: {
+    &quot;selected_options&quot;: {
+      &quot;locations&quot;: 0
+    },
+    &quot;user_text&quot;: &quot;画风我自定义为温暖3D动画，style_id 用 3d_animation。三人都是学生。请让我选择镜头气质和时长。&quot;
+  },
+  &quot;called&quot;: true,
+  &quot;raw&quot;: {
+    &quot;updates&quot;: {
+      &quot;visual_style&quot;: {
+        &quot;style_id&quot;: &quot;3d_animation&quot;,
+        &quot;label&quot;: &quot;温暖3D动画&quot;
+      },
+      &quot;characters&quot;: [
+        {
+          &quot;id&quot;: &quot;binbin&quot;,
+          &quot;name&quot;: &quot;Binbin&quot;,
+          &quot;role&quot;: &quot;学生&quot;
+        },
+        {
+          &quot;id&quot;: &quot;sarah&quot;,
+          &quot;name&quot;: &quot;Sarah&quot;,
+          &quot;role&quot;: &quot;学生&quot;
+        },
+        {
+          &quot;id&quot;: &quot;oliver&quot;,
+          &quot;name&quot;: &quot;Oliver&quot;,
+          &quot;role&quot;: &quot;学生&quot;
+        }
+      ]
+    },
+    &quot;assistant_reply&quot;: &quot;温暖3D画风已记下，三人都按学生处理。镜头气质和整体时长，请挑选或直接告诉我。&quot;,
+    &quot;option_groups&quot;: [
+      {
+        &quot;field&quot;: &quot;camera_feel&quot;,
+        &quot;title&quot;: &quot;希望整体镜头是什么气质？&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;label&quot;: &quot;平稳温和&quot;,
+            &quot;value&quot;: {
+              &quot;label&quot;: &quot;平稳温和&quot;,
+              &quot;details&quot;: &quot;整体观感安定平和，贴近孩子日常交流的温度&quot;
+            }
+          },
+          {
+            &quot;label&quot;: &quot;轻快活泼&quot;,
+            &quot;value&quot;: {
+              &quot;label&quot;: &quot;轻快活泼&quot;,
+              &quot;details&quot;: &quot;整体观感轻盈有活力，呼应校园才艺话题的兴奋感&quot;
+            }
+          },
+          {
+            &quot;label&quot;: &quot;亲切贴近&quot;,
+            &quot;value&quot;: {
+              &quot;label&quot;: &quot;亲切贴近&quot;,
+              &quot;details&quot;: &quot;整体观感像同伴视角，突出三人之间的亲近感&quot;
+            }
+          }
+        ]
+      },
+      {
+        &quot;field&quot;: &quot;target_duration_range&quot;,
+        &quot;title&quot;: &quot;成片整体时长大概多久？&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;label&quot;: &quot;60–90秒&quot;,
+            &quot;value&quot;: {
+              &quot;min_sec&quot;: 60,
+              &quot;max_sec&quot;: 90
+            }
+          },
+          {
+            &quot;label&quot;: &quot;90–120秒&quot;,
+            &quot;value&quot;: {
+              &quot;min_sec&quot;: 90,
+              &quot;max_sec&quot;: 120
+            }
+          },
+          {
+            &quot;label&quot;: &quot;120–180秒&quot;,
+            &quot;value&quot;: {
+              &quot;min_sec&quot;: 120,
+              &quot;max_sec&quot;: 180
+            }
+          }
+        ]
+      }
+    ]
+  },
+  &quot;usage&quot;: {
+    &quot;input&quot;: 1667,
+    &quot;output&quot;: 974
+  },
+  &quot;error&quot;: &quot;已有字段只能通过候选选项或手动编辑修改 characters&quot;,
+  &quot;ms&quot;: 12844
+}</pre></details><details><summary>请求 3　collecting</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-12T11:38:50.371Z&quot;,
+  &quot;model&quot;: &quot;qwen4-max&quot;,
+  &quot;input&quot;: {
+    &quot;selected_options&quot;: {
+      &quot;locations&quot;: 0
+    },
+    &quot;manual_outline_patch&quot;: {
+      &quot;visual_style&quot;: {
+        &quot;style_id&quot;: &quot;3d_animation&quot;,
+        &quot;label&quot;: &quot;温暖3D动画&quot;
+      },
+      &quot;characters&quot;: [
+        {
+          &quot;id&quot;: &quot;binbin&quot;,
+          &quot;name&quot;: &quot;Binbin&quot;,
+          &quot;role&quot;: &quot;学生&quot;
+        },
+        {
+          &quot;id&quot;: &quot;sarah&quot;,
+          &quot;name&quot;: &quot;Sarah&quot;,
+          &quot;role&quot;: &quot;学生&quot;
+        },
+        {
+          &quot;id&quot;: &quot;oliver&quot;,
+          &quot;name&quot;: &quot;Oliver&quot;,
+          &quot;role&quot;: &quot;学生&quot;
+        }
+      ]
+    },
+    &quot;user_text&quot;: &quot;请给我镜头气质和时长的候选项。&quot;
+  },
+  &quot;called&quot;: true,
+  &quot;raw&quot;: {
+    &quot;updates&quot;: {},
+    &quot;assistant_reply&quot;: &quot;人物、教室场景和3D风格已记下。请选择整体镜头气质与目标时长。&quot;,
+    &quot;option_groups&quot;: [
+      {
+        &quot;field&quot;: &quot;camera_feel&quot;,
+        &quot;title&quot;: &quot;整体镜头气质偏向哪种？&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;label&quot;: &quot;平稳亲和&quot;,
+            &quot;value&quot;: {
+              &quot;label&quot;: &quot;平稳亲和&quot;,
+              &quot;details&quot;: &quot;以稳定、贴近人物的视角呈现同学间的交流，观感温和清晰。&quot;
+            }
+          },
+          {
+            &quot;label&quot;: &quot;轻快灵动&quot;,
+            &quot;value&quot;: {
+              &quot;label&quot;: &quot;轻快灵动&quot;,
+              &quot;details&quot;: &quot;整体轻盈有活力，随对话自然流动，突出校园的热闹气氛。&quot;
+            }
+          },
+          {
+            &quot;label&quot;: &quot;明亮舞台感&quot;,
+            &quot;value&quot;: {
+              &quot;label&quot;: &quot;明亮舞台感&quot;,
+              &quot;details&quot;: &quot;整体明快开阔，强调才艺展示的亮眼与自信感。&quot;
+            }
+          }
+        ]
+      },
+      {
+        &quot;field&quot;: &quot;target_duration_range&quot;,
+        &quot;title&quot;: &quot;成片目标时长大约多少？&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;label&quot;: &quot;约1分钟&quot;,
+            &quot;value&quot;: {
+              &quot;min_sec&quot;: 50,
+              &quot;max_sec&quot;: 70
+            }
+          },
+          {
+            &quot;label&quot;: &quot;约1分半&quot;,
+            &quot;value&quot;: {
+              &quot;min_sec&quot;: 80,
+              &quot;max_sec&quot;: 100
+            }
+          },
+          {
+            &quot;label&quot;: &quot;约2分钟&quot;,
+            &quot;value&quot;: {
+              &quot;min_sec&quot;: 110,
+              &quot;max_sec&quot;: 140
+            }
+          }
+        ]
+      }
+    ]
+  },
+  &quot;usage&quot;: {
+    &quot;input&quot;: 1558,
+    &quot;output&quot;: 372
+  },
+  &quot;stage&quot;: &quot;collecting&quot;,
+  &quot;ms&quot;: 4847
+}</pre></details><details><summary>请求 4　ready_to_confirm</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-12T11:39:11.319Z&quot;,
+  &quot;model&quot;: &quot;qwen4-max&quot;,
+  &quot;input&quot;: {
+    &quot;selected_options&quot;: {
+      &quot;camera_feel&quot;: 1,
+      &quot;target_duration_range&quot;: 0
+    }
+  },
+  &quot;called&quot;: true,
+  &quot;raw&quot;: {
+    &quot;updates&quot;: {},
+    &quot;assistant_reply&quot;: &quot;三位同学、教室场景、温暖3D风格与50–70秒时长都已就绪。请审阅当前大纲，确认无误后即可进入下一步。&quot;,
+    &quot;option_groups&quot;: []
+  },
+  &quot;usage&quot;: {
+    &quot;input&quot;: 1586,
+    &quot;output&quot;: 122
+  },
+  &quot;stage&quot;: &quot;ready_to_confirm&quot;,
+  &quot;ms&quot;: 2646
+}</pre></details><details><summary>请求 5　confirmed</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-12T11:39:14.038Z&quot;,
+  &quot;model&quot;: &quot;qwen4-max&quot;,
+  &quot;input&quot;: {
+    &quot;confirm&quot;: true
+  },
+  &quot;stage&quot;: &quot;confirmed&quot;,
+  &quot;ms&quot;: 2
+}</pre></details></details></section><section id="p03"><h2>03　走廊上的和解</h2><small>7 条台词　／　2 次模型调用　／　1136 输出 token</small><article>John 因与 Mike 的项目分歧而苦恼，在走廊向 Miss White 求助。Miss White 提醒他倾听对方。Mike 走来主动道歉，提议两个项目都做，John 欣然同意。<p>学校走廊　·　温暖3D动画　·　平稳　·　50–70 秒</p><strong>首稿二维画风在图集库中不可用，模拟用户改选 3D，并修正走廊类型和出镜限制。</strong></article><details class="pack"><summary>剧本　·　script_input.json</summary><pre>{
+  &quot;logline&quot;: &quot;John 因与 Mike 的项目分歧而苦恼，在走廊向 Miss White 求助。Miss White 提醒他倾听对方。Mike 走来主动道歉，提议两个项目都做，John 欣然同意。&quot;,
+  &quot;characters&quot;: [
+    {
+      &quot;id&quot;: &quot;miss_white&quot;,
+      &quot;name&quot;: &quot;Miss White&quot;,
+      &quot;role&quot;: &quot;老师&quot;,
+      &quot;relationships&quot;: [
+        {
+          &quot;target_id&quot;: &quot;john&quot;,
+          &quot;relation&quot;: &quot;学生&quot;
+        },
+        {
+          &quot;target_id&quot;: &quot;mike&quot;,
+          &quot;relation&quot;: &quot;学生&quot;
+        }
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;john&quot;,
+      &quot;name&quot;: &quot;John&quot;,
+      &quot;role&quot;: &quot;学生&quot;,
+      &quot;relationships&quot;: [
+        {
+          &quot;target_id&quot;: &quot;miss_white&quot;,
+          &quot;relation&quot;: &quot;老师&quot;
+        },
+        {
+          &quot;target_id&quot;: &quot;mike&quot;,
+          &quot;relation&quot;: &quot;项目搭档&quot;
+        }
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;mike&quot;,
+      &quot;name&quot;: &quot;Mike&quot;,
+      &quot;role&quot;: &quot;学生&quot;,
+      &quot;relationships&quot;: [
+        {
+          &quot;target_id&quot;: &quot;miss_white&quot;,
+          &quot;relation&quot;: &quot;老师&quot;
+        },
+        {
+          &quot;target_id&quot;: &quot;john&quot;,
+          &quot;relation&quot;: &quot;项目搭档&quot;
+        }
+      ]
+    }
+  ],
+  &quot;locations&quot;: [
+    {
+      &quot;id&quot;: &quot;school_hallway&quot;,
+      &quot;name&quot;: &quot;学校走廊&quot;
+    }
+  ],
+  &quot;locked_dialogue&quot;: [
+    {
+      &quot;id&quot;: &quot;L01&quot;,
+      &quot;speaker&quot;: &quot;miss_white&quot;,
+      &quot;text&quot;: &quot;What&#x27;s the matter, John? You look worried.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L02&quot;,
+      &quot;speaker&quot;: &quot;john&quot;,
+      &quot;text&quot;: &quot;It&#x27;s about our project. Mike and I want to do different things.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L03&quot;,
+      &quot;speaker&quot;: &quot;miss_white&quot;,
+      &quot;text&quot;: &quot;I see. It&#x27;s important to listen to each other.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L04&quot;,
+      &quot;speaker&quot;: &quot;john&quot;,
+      &quot;text&quot;: &quot;Yes, Miss White. I need to talk to Mike.But I&#x27;m afraid he&#x27;s angry with me.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L05&quot;,
+      &quot;speaker&quot;: &quot;miss_white&quot;,
+      &quot;text&quot;: &quot;Look, here he comes. You can talk to him now.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L06&quot;,
+      &quot;speaker&quot;: &quot;mike&quot;,
+      &quot;text&quot;: &quot;John, I&#x27;m sorry. Let&#x27;s do both projects!Chen Jie can work with us.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L07&quot;,
+      &quot;speaker&quot;: &quot;john&quot;,
+      &quot;text&quot;: &quot;That&#x27;s great!&quot;
+    }
+  ],
+  &quot;target_duration_range&quot;: {
+    &quot;min_sec&quot;: 50,
+    &quot;max_sec&quot;: 70
+  }
+}</pre></details><details class="pack"><summary>美术资产　·　art_input.json</summary><pre>{
+  &quot;visual_style&quot;: {
+    &quot;label&quot;: &quot;温暖3D动画&quot;
+  },
+  &quot;characters&quot;: [
+    {
+      &quot;id&quot;: &quot;miss_white&quot;,
+      &quot;name&quot;: &quot;Miss White&quot;,
+      &quot;role&quot;: &quot;老师&quot;
+    },
+    {
+      &quot;id&quot;: &quot;john&quot;,
+      &quot;name&quot;: &quot;John&quot;,
+      &quot;role&quot;: &quot;学生&quot;
+    },
+    {
+      &quot;id&quot;: &quot;mike&quot;,
+      &quot;name&quot;: &quot;Mike&quot;,
+      &quot;role&quot;: &quot;学生&quot;
+    }
+  ]
+}</pre></details><details class="pack"><summary>场景图集　·　scene_atlas_input.json</summary><pre>{
+  &quot;style_id&quot;: &quot;3d_animation&quot;,
+  &quot;locations&quot;: [
+    {
+      &quot;id&quot;: &quot;school_hallway&quot;,
+      &quot;name&quot;: &quot;学校走廊&quot;,
+      &quot;type&quot;: &quot;corridor&quot;
+    }
+  ]
+}</pre></details><details class="pack"><summary>分镜　·　direction_spec.json</summary><pre>{
+  &quot;camera_feel&quot;: {
+    &quot;label&quot;: &quot;平稳&quot;
+  },
+  &quot;directorial_constraints&quot;: [
+    &quot;Chen Jie 只被提及，不出镜&quot;
+  ]
+}</pre></details><details><summary>输入原文与交互记录</summary><pre>Miss White: What&#x27;s the matter, John? You look worried.
+John: It&#x27;s about our project. Mike and I want to do different things.
+Miss White: I see. It&#x27;s important to listen to each other.
+John: Yes, Miss White. I need to talk to Mike.But I&#x27;m afraid he&#x27;s angry with me.
+Miss White: Look, here he comes. You can talk to him now.
+Mike: John, I&#x27;m sorry. Let&#x27;s do both projects!Chen Jie can work with us.
+John: That&#x27;s great!</pre><details><summary>请求 1　ready_to_confirm</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-12T11:37:01.431Z&quot;,
+  &quot;model&quot;: &quot;qwen4-max&quot;,
+  &quot;input&quot;: {
+    &quot;user_text&quot;: &quot;场景只用学校走廊，人物身份为老师和学生。Chen Jie 只被提到。用二维动画，镜头风格平稳，整片50至70秒。&quot;
+  },
+  &quot;called&quot;: true,
+  &quot;raw&quot;: {
+    &quot;updates&quot;: {
+      &quot;title&quot;: &quot;走廊上的和解&quot;,
+      &quot;logline&quot;: &quot;John 因与 Mike 的项目分歧而苦恼，在走廊向 Miss White 求助。Miss White 提醒他倾听对方。Mike 走来主动道歉，提议两个项目都做，John 欣然同意。&quot;,
+      &quot;characters&quot;: [
+        {
+          &quot;id&quot;: &quot;miss_white&quot;,
+          &quot;name&quot;: &quot;Miss White&quot;,
+          &quot;role&quot;: &quot;老师&quot;,
+          &quot;relationships&quot;: [
+            {
+              &quot;target_id&quot;: &quot;john&quot;,
+              &quot;relation&quot;: &quot;学生&quot;
+            },
+            {
+              &quot;target_id&quot;: &quot;mike&quot;,
+              &quot;relation&quot;: &quot;学生&quot;
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;john&quot;,
+          &quot;name&quot;: &quot;John&quot;,
+          &quot;role&quot;: &quot;学生&quot;,
+          &quot;relationships&quot;: [
+            {
+              &quot;target_id&quot;: &quot;miss_white&quot;,
+              &quot;relation&quot;: &quot;老师&quot;
+            },
+            {
+              &quot;target_id&quot;: &quot;mike&quot;,
+              &quot;relation&quot;: &quot;项目搭档&quot;
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;mike&quot;,
+          &quot;name&quot;: &quot;Mike&quot;,
+          &quot;role&quot;: &quot;学生&quot;,
+          &quot;relationships&quot;: [
+            {
+              &quot;target_id&quot;: &quot;miss_white&quot;,
+              &quot;relation&quot;: &quot;老师&quot;
+            },
+            {
+              &quot;target_id&quot;: &quot;john&quot;,
+              &quot;relation&quot;: &quot;项目搭档&quot;
+            }
+          ]
+        }
+      ],
+      &quot;locations&quot;: [
+        {
+          &quot;id&quot;: &quot;school_hallway&quot;,
+          &quot;name&quot;: &quot;学校走廊&quot;,
+          &quot;type&quot;: &quot;hallway&quot;
+        }
+      ],
+      &quot;visual_style&quot;: {
+        &quot;style_id&quot;: &quot;2d_animation&quot;,
+        &quot;label&quot;: &quot;二维动画&quot;
+      },
+      &quot;camera_feel&quot;: {
+        &quot;label&quot;: &quot;平稳&quot;
+      },
+      &quot;target_duration_range&quot;: {
+        &quot;min_sec&quot;: 50,
+        &quot;max_sec&quot;: 70
+      }
+    },
+    &quot;assistant_reply&quot;: &quot;已按学校走廊、老师与两名学生整理好故事，Chen Jie 仅被提及不出镜。请审阅并确认，或告诉我需要调整之处。&quot;,
+    &quot;option_groups&quot;: []
+  },
+  &quot;usage&quot;: {
+    &quot;input&quot;: 1641,
+    &quot;output&quot;: 973
+  },
+  &quot;stage&quot;: &quot;ready_to_confirm&quot;,
+  &quot;ms&quot;: 12297
+}</pre></details><details><summary>请求 2　ready_to_confirm</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-12T11:38:31.351Z&quot;,
+  &quot;model&quot;: &quot;qwen4-max&quot;,
+  &quot;input&quot;: {
+    &quot;manual_outline_patch&quot;: {
+      &quot;visual_style&quot;: {
+        &quot;style_id&quot;: &quot;3d_animation&quot;,
+        &quot;label&quot;: &quot;温暖3D动画&quot;
+      },
+      &quot;locations&quot;: [
+        {
+          &quot;id&quot;: &quot;school_hallway&quot;,
+          &quot;name&quot;: &quot;学校走廊&quot;,
+          &quot;type&quot;: &quot;corridor&quot;
+        }
+      ],
+      &quot;directorial_constraints&quot;: [
+        &quot;Chen Jie 只被提及，不出镜&quot;
+      ]
+    }
+  },
+  &quot;called&quot;: true,
+  &quot;raw&quot;: {
+    &quot;updates&quot;: {},
+    &quot;assistant_reply&quot;: &quot;人物关系、走廊场景、温暖3D风格与时长都已齐备。请审阅现有大纲，确认可以定稿，或告诉我需要调整的地方。&quot;,
+    &quot;option_groups&quot;: []
+  },
+  &quot;usage&quot;: {
+    &quot;input&quot;: 1660,
+    &quot;output&quot;: 163
+  },
+  &quot;stage&quot;: &quot;ready_to_confirm&quot;,
+  &quot;ms&quot;: 4521
+}</pre></details><details><summary>请求 3　confirmed</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-12T11:38:50.369Z&quot;,
+  &quot;model&quot;: &quot;qwen4-max&quot;,
+  &quot;input&quot;: {
+    &quot;confirm&quot;: true
+  },
+  &quot;stage&quot;: &quot;confirmed&quot;,
+  &quot;ms&quot;: 4
+}</pre></details></details></section><section id="p04"><h2>04　校园项目的小分歧</h2><small>6 条台词　／　1 次模型调用　／　856 输出 token</small><article>Chen Jie 发现 Mike 为学校项目发愁：John 想去儿童中心，Mike 想清理公园，两人意见不一致，而项目周一前就要完成。Chen Jie 建议两件事都做，并提出一起帮忙，Mike 认可这个主意。<p>教室　·　温暖3D动画　·　自然平稳　·　35–50 秒</p><strong>尝试要求新增英文收尾，模型拒绝。保留这一版原始结果，排除项未单列。</strong></article><details class="pack"><summary>剧本　·　script_input.json</summary><pre>{
+  &quot;logline&quot;: &quot;Chen Jie 发现 Mike 为学校项目发愁：John 想去儿童中心，Mike 想清理公园，两人意见不一致，而项目周一前就要完成。Chen Jie 建议两件事都做，并提出一起帮忙，Mike 认可这个主意。&quot;,
+  &quot;characters&quot;: [
+    {
+      &quot;id&quot;: &quot;chen_jie&quot;,
+      &quot;name&quot;: &quot;Chen Jie&quot;,
+      &quot;role&quot;: &quot;学生&quot;,
+      &quot;relationships&quot;: [
+        {
+          &quot;target_id&quot;: &quot;mike&quot;,
+          &quot;relation&quot;: &quot;同学&quot;
+        }
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;mike&quot;,
+      &quot;name&quot;: &quot;Mike&quot;,
+      &quot;role&quot;: &quot;学生&quot;,
+      &quot;relationships&quot;: [
+        {
+          &quot;target_id&quot;: &quot;chen_jie&quot;,
+          &quot;relation&quot;: &quot;同学&quot;
+        }
+      ]
+    }
+  ],
+  &quot;locations&quot;: [
+    {
+      &quot;id&quot;: &quot;classroom&quot;,
+      &quot;name&quot;: &quot;教室&quot;
+    }
+  ],
+  &quot;locked_dialogue&quot;: [
+    {
+      &quot;id&quot;: &quot;L01&quot;,
+      &quot;speaker&quot;: &quot;chen_jie&quot;,
+      &quot;text&quot;: &quot;Hi, Mike. You look sad. What&#x27;s the matter?&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L02&quot;,
+      &quot;speaker&quot;: &quot;mike&quot;,
+      &quot;text&quot;: &quot;It&#x27;s about our school project. John wants to go to the children&#x27;s centre, but I want to clean up the park.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L03&quot;,
+      &quot;speaker&quot;: &quot;chen_jie&quot;,
+      &quot;text&quot;: &quot;I see. So you don&#x27;t agree with each other?&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L04&quot;,
+      &quot;speaker&quot;: &quot;mike&quot;,
+      &quot;text&quot;: &quot;That&#x27;s right. And we have to finish our project by Monday. I&#x27;m so worried!&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L05&quot;,
+      &quot;speaker&quot;: &quot;chen_jie&quot;,
+      &quot;text&quot;: &quot;Why not do both? I can help. We can work together.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L06&quot;,
+      &quot;speaker&quot;: &quot;mike&quot;,
+      &quot;text&quot;: &quot;That&#x27;s a good idea&quot;
+    }
+  ],
+  &quot;target_duration_range&quot;: {
+    &quot;min_sec&quot;: 35,
+    &quot;max_sec&quot;: 50
+  }
+}</pre></details><details class="pack"><summary>美术资产　·　art_input.json</summary><pre>{
+  &quot;visual_style&quot;: {
+    &quot;label&quot;: &quot;温暖3D动画&quot;
+  },
+  &quot;characters&quot;: [
+    {
+      &quot;id&quot;: &quot;chen_jie&quot;,
+      &quot;name&quot;: &quot;Chen Jie&quot;,
+      &quot;role&quot;: &quot;学生&quot;
+    },
+    {
+      &quot;id&quot;: &quot;mike&quot;,
+      &quot;name&quot;: &quot;Mike&quot;,
+      &quot;role&quot;: &quot;学生&quot;
+    }
+  ]
+}</pre></details><details class="pack"><summary>场景图集　·　scene_atlas_input.json</summary><pre>{
+  &quot;style_id&quot;: &quot;3d_animation&quot;,
+  &quot;locations&quot;: [
+    {
+      &quot;id&quot;: &quot;classroom&quot;,
+      &quot;name&quot;: &quot;教室&quot;,
+      &quot;type&quot;: &quot;classroom&quot;
+    }
+  ]
+}</pre></details><details class="pack"><summary>分镜　·　direction_spec.json</summary><pre>{
+  &quot;camera_feel&quot;: {
+    &quot;label&quot;: &quot;自然平稳&quot;
+  }
+}</pre></details><details><summary>输入原文与交互记录</summary><pre>Chen Jie: Hi, Mike. You look sad. What&#x27;s the matter?
+Mike: It&#x27;s about our school project. John wants to go to the children&#x27;s centre, but I want to clean up the park.
+Chen Jie: I see. So you don&#x27;t agree with each other?
+Mike: That&#x27;s right. And we have to finish our project by Monday. I&#x27;m so worried!
+Chen Jie: Why not do both? I can help. We can work together.
+Mike: That&#x27;s a good idea</pre><details><summary>请求 1　ready_to_confirm</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-12T11:37:35.623Z&quot;,
+  &quot;model&quot;: &quot;qwen4-max&quot;,
+  &quot;input&quot;: {
+    &quot;user_text&quot;: &quot;Chen Jie 和 Mike 是同学。两人在教室交谈，John、儿童中心和公园只在对话中提到，不出镜。温暖3D动画，风格ID用3d_animation，镜头自然平稳，时长35到50秒。再帮我加一句英文收尾。&quot;
+  },
+  &quot;called&quot;: true,
+  &quot;raw&quot;: {
+    &quot;updates&quot;: {
+      &quot;title&quot;: &quot;校园项目的小分歧&quot;,
+      &quot;logline&quot;: &quot;Chen Jie 发现 Mike 为学校项目发愁：John 想去儿童中心，Mike 想清理公园，两人意见不一致，而项目周一前就要完成。Chen Jie 建议两件事都做，并提出一起帮忙，Mike 认可这个主意。&quot;,
+      &quot;characters&quot;: [
+        {
+          &quot;id&quot;: &quot;chen_jie&quot;,
+          &quot;name&quot;: &quot;Chen Jie&quot;,
+          &quot;role&quot;: &quot;学生&quot;,
+          &quot;relationships&quot;: [
+            {
+              &quot;target_id&quot;: &quot;mike&quot;,
+              &quot;relation&quot;: &quot;同学&quot;
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;mike&quot;,
+          &quot;name&quot;: &quot;Mike&quot;,
+          &quot;role&quot;: &quot;学生&quot;,
+          &quot;relationships&quot;: [
+            {
+              &quot;target_id&quot;: &quot;chen_jie&quot;,
+              &quot;relation&quot;: &quot;同学&quot;
+            }
+          ]
+        }
+      ],
+      &quot;locations&quot;: [
+        {
+          &quot;id&quot;: &quot;classroom&quot;,
+          &quot;name&quot;: &quot;教室&quot;,
+          &quot;type&quot;: &quot;classroom&quot;
+        }
+      ],
+      &quot;visual_style&quot;: {
+        &quot;style_id&quot;: &quot;3d_animation&quot;,
+        &quot;label&quot;: &quot;温暖3D动画&quot;
+      },
+      &quot;camera_feel&quot;: {
+        &quot;label&quot;: &quot;自然平稳&quot;
+      },
+      &quot;target_duration_range&quot;: {
+        &quot;min_sec&quot;: 35,
+        &quot;max_sec&quot;: 50
+      }
+    },
+    &quot;assistant_reply&quot;: &quot;台词与顺序已锁定，不能新增英文收尾句。人物、教室、温暖3D风格与时长已记录，请审阅后确认。&quot;,
+    &quot;option_groups&quot;: []
+  },
+  &quot;usage&quot;: {
+    &quot;input&quot;: 1649,
+    &quot;output&quot;: 856
+  },
+  &quot;stage&quot;: &quot;ready_to_confirm&quot;,
+  &quot;ms&quot;: 9742
+}</pre></details><details><summary>请求 2　confirmed</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-12T11:38:31.351Z&quot;,
+  &quot;model&quot;: &quot;qwen4-max&quot;,
+  &quot;input&quot;: {
+    &quot;confirm&quot;: true
+  },
+  &quot;stage&quot;: &quot;confirmed&quot;,
+  &quot;ms&quot;: 5
+}</pre></details></details></section><section id="p05"><h2>05　最喜欢的一天</h2><small>11 条台词　／　2 次模型调用　／　1081 输出 token</small><article>爷爷和孙子John在家客厅聊学校的一天。John最喜欢星期三，因为那天有音乐和体育，他也很喜欢数学老师；爷爷偏爱星期二和星期五，因为要上太极拳课。<p>家里客厅　·　温暖3D动画　·　亲切自然　·　50–70 秒</p><strong>选择首个时长选项，并去除没有明示的学段。</strong></article><details class="pack"><summary>剧本　·　script_input.json</summary><pre>{
+  &quot;logline&quot;: &quot;爷爷和孙子John在家客厅聊学校的一天。John最喜欢星期三，因为那天有音乐和体育，他也很喜欢数学老师；爷爷偏爱星期二和星期五，因为要上太极拳课。&quot;,
+  &quot;characters&quot;: [
+    {
+      &quot;id&quot;: &quot;grandpa&quot;,
+      &quot;name&quot;: &quot;Grandpa&quot;,
+      &quot;role&quot;: &quot;爷爷&quot;,
+      &quot;relationships&quot;: [
+        {
+          &quot;target_id&quot;: &quot;john&quot;,
+          &quot;relation&quot;: &quot;孙子&quot;
+        }
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;john&quot;,
+      &quot;name&quot;: &quot;John&quot;,
+      &quot;role&quot;: &quot;孙子&quot;,
+      &quot;relationships&quot;: [
+        {
+          &quot;target_id&quot;: &quot;grandpa&quot;,
+          &quot;relation&quot;: &quot;爷爷&quot;
+        }
+      ]
+    }
+  ],
+  &quot;locations&quot;: [
+    {
+      &quot;id&quot;: &quot;living_room&quot;,
+      &quot;name&quot;: &quot;家里客厅&quot;
+    }
+  ],
+  &quot;locked_dialogue&quot;: [
+    {
+      &quot;id&quot;: &quot;L01&quot;,
+      &quot;speaker&quot;: &quot;grandpa&quot;,
+      &quot;text&quot;: &quot;What&#x27;s your favourite day at school, John?&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L02&quot;,
+      &quot;speaker&quot;: &quot;john&quot;,
+      &quot;text&quot;: &quot;Wednesday.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L03&quot;,
+      &quot;speaker&quot;: &quot;grandpa&quot;,
+      &quot;text&quot;: &quot;What do you have on Wednesdays?&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L04&quot;,
+      &quot;speaker&quot;: &quot;john&quot;,
+      &quot;text&quot;: &quot;I have Chinese, maths, music and PE.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L05&quot;,
+      &quot;speaker&quot;: &quot;grandpa&quot;,
+      &quot;text&quot;: &quot;Maths is not easy.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L06&quot;,
+      &quot;speaker&quot;: &quot;john&quot;,
+      &quot;text&quot;: &quot;No, but I really Like my maths teacher!&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L07&quot;,
+      &quot;speaker&quot;: &quot;grandpa&quot;,
+      &quot;text&quot;: &quot;That&#x27;s good. Is music your favourite subject?&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L08&quot;,
+      &quot;speaker&quot;: &quot;john&quot;,
+      &quot;text&quot;: &quot;Yes. I really like singing. And I like PE too.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L09&quot;,
+      &quot;speaker&quot;: &quot;grandpa&quot;,
+      &quot;text&quot;: &quot;Great! Wednesday is your favourite day.But I like Tuesdays and Fridays.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L10&quot;,
+      &quot;speaker&quot;: &quot;john&quot;,
+      &quot;text&quot;: &quot;Why, Grandpa?&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L11&quot;,
+      &quot;speaker&quot;: &quot;grandpa&quot;,
+      &quot;text&quot;: &quot;Because I have my taijiquan class！&quot;
+    }
+  ],
+  &quot;target_duration_range&quot;: {
+    &quot;min_sec&quot;: 50,
+    &quot;max_sec&quot;: 70
+  }
+}</pre></details><details class="pack"><summary>美术资产　·　art_input.json</summary><pre>{
+  &quot;visual_style&quot;: {
+    &quot;label&quot;: &quot;温暖3D动画&quot;
+  },
+  &quot;characters&quot;: [
+    {
+      &quot;id&quot;: &quot;grandpa&quot;,
+      &quot;name&quot;: &quot;Grandpa&quot;,
+      &quot;role&quot;: &quot;爷爷&quot;
+    },
+    {
+      &quot;id&quot;: &quot;john&quot;,
+      &quot;name&quot;: &quot;John&quot;,
+      &quot;role&quot;: &quot;孙子&quot;
+    }
+  ]
+}</pre></details><details class="pack"><summary>场景图集　·　scene_atlas_input.json</summary><pre>{
+  &quot;style_id&quot;: &quot;3d_animation&quot;,
+  &quot;locations&quot;: [
+    {
+      &quot;id&quot;: &quot;living_room&quot;,
+      &quot;name&quot;: &quot;家里客厅&quot;,
+      &quot;type&quot;: &quot;living_room&quot;
+    }
+  ]
+}</pre></details><details class="pack"><summary>分镜　·　direction_spec.json</summary><pre>{
+  &quot;camera_feel&quot;: {
+    &quot;label&quot;: &quot;亲切自然&quot;
+  },
+  &quot;directorial_constraints&quot;: [
+    &quot;全程在家里客厅，不切换到学校或太极课堂&quot;
+  ]
+}</pre></details><details><summary>输入原文与交互记录</summary><pre>Grandpa: What&#x27;s your favourite day at school, John?
+John: Wednesday.
+Grandpa: What do you have on Wednesdays?
+John: I have Chinese, maths, music and PE.
+Grandpa: Maths is not easy.
+John: No, but I really Like my maths teacher!
+Grandpa: That&#x27;s good. Is music your favourite subject?
+John: Yes. I really like singing. And I like PE too.
+Grandpa: Great! Wednesday is your favourite day.But I like Tuesdays and Fridays.
+John: Why, Grandpa?
+Grandpa: Because I have my taijiquan class！</pre><details><summary>请求 1　collecting</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-12T11:37:35.626Z&quot;,
+  &quot;model&quot;: &quot;qwen4-max&quot;,
+  &quot;input&quot;: {
+    &quot;user_text&quot;: &quot;爷孙在家里客厅对话，不切换到学校或太极课堂。用温暖3D动画（3d_animation），镜头亲切自然。暂不指定时长，请给我候选。&quot;
+  },
+  &quot;called&quot;: true,
+  &quot;raw&quot;: {
+    &quot;updates&quot;: {
+      &quot;title&quot;: &quot;最喜欢的一天&quot;,
+      &quot;logline&quot;: &quot;爷爷和孙子John在家客厅聊学校的一天。John最喜欢星期三，因为那天有音乐和体育，他也很喜欢数学老师；爷爷偏爱星期二和星期五，因为要上太极拳课。&quot;,
+      &quot;characters&quot;: [
+        {
+          &quot;id&quot;: &quot;grandpa&quot;,
+          &quot;name&quot;: &quot;Grandpa&quot;,
+          &quot;role&quot;: &quot;爷爷&quot;,
+          &quot;relationships&quot;: [
+            {
+              &quot;target_id&quot;: &quot;john&quot;,
+              &quot;relation&quot;: &quot;孙子&quot;
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;john&quot;,
+          &quot;name&quot;: &quot;John&quot;,
+          &quot;role&quot;: &quot;小学生孙子&quot;,
+          &quot;relationships&quot;: [
+            {
+              &quot;target_id&quot;: &quot;grandpa&quot;,
+              &quot;relation&quot;: &quot;爷爷&quot;
+            }
+          ]
+        }
+      ],
+      &quot;locations&quot;: [
+        {
+          &quot;id&quot;: &quot;living_room&quot;,
+          &quot;name&quot;: &quot;家里客厅&quot;,
+          &quot;type&quot;: &quot;living_room&quot;
+        }
+      ],
+      &quot;visual_style&quot;: {
+        &quot;style_id&quot;: &quot;3d_animation&quot;,
+        &quot;label&quot;: &quot;温暖3D动画&quot;
+      },
+      &quot;camera_feel&quot;: {
+        &quot;label&quot;: &quot;亲切自然&quot;
+      },
+      &quot;directorial_constraints&quot;: [
+        &quot;全程在家里客厅，不切换到学校或太极课堂&quot;
+      ]
+    },
+    &quot;assistant_reply&quot;: &quot;已设定爷孙在客厅对话，温暖3D动画、镜头亲切自然，全程不切场景。请选择整体时长。&quot;,
+    &quot;option_groups&quot;: [
+      {
+        &quot;field&quot;: &quot;target_duration_range&quot;,
+        &quot;title&quot;: &quot;整体时长大约多久？&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;label&quot;: &quot;约1分钟（紧凑）&quot;,
+            &quot;value&quot;: {
+              &quot;min_sec&quot;: 50,
+              &quot;max_sec&quot;: 70
+            }
+          },
+          {
+            &quot;label&quot;: &quot;约1分半（从容）&quot;,
+            &quot;value&quot;: {
+              &quot;min_sec&quot;: 80,
+              &quot;max_sec&quot;: 100
+            }
+          },
+          {
+            &quot;label&quot;: &quot;约2分钟（舒缓）&quot;,
+            &quot;value&quot;: {
+              &quot;min_sec&quot;: 110,
+              &quot;max_sec&quot;: 130
+            }
+          }
+        ]
+      }
+    ]
+  },
+  &quot;usage&quot;: {
+    &quot;input&quot;: 1692,
+    &quot;output&quot;: 875
+  },
+  &quot;stage&quot;: &quot;collecting&quot;,
+  &quot;ms&quot;: 10062
+}</pre></details><details><summary>请求 2　ready_to_confirm</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-12T11:38:17.104Z&quot;,
+  &quot;model&quot;: &quot;qwen4-max&quot;,
+  &quot;input&quot;: {
+    &quot;selected_options&quot;: {
+      &quot;target_duration_range&quot;: 0
+    },
+    &quot;manual_outline_patch&quot;: {
+      &quot;characters&quot;: [
+        {
+          &quot;id&quot;: &quot;grandpa&quot;,
+          &quot;name&quot;: &quot;Grandpa&quot;,
+          &quot;role&quot;: &quot;爷爷&quot;,
+          &quot;relationships&quot;: [
+            {
+              &quot;target_id&quot;: &quot;john&quot;,
+              &quot;relation&quot;: &quot;孙子&quot;
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;john&quot;,
+          &quot;name&quot;: &quot;John&quot;,
+          &quot;role&quot;: &quot;孙子&quot;,
+          &quot;relationships&quot;: [
+            {
+              &quot;target_id&quot;: &quot;grandpa&quot;,
+              &quot;relation&quot;: &quot;爷爷&quot;
+            }
+          ]
+        }
+      ]
+    }
+  },
+  &quot;called&quot;: true,
+  &quot;raw&quot;: {
+    &quot;updates&quot;: {},
+    &quot;assistant_reply&quot;: &quot;时长和人物已确定，故事全程在客厅，温暖3D风格。请审阅大纲，确认无误后我们就进入下一步。&quot;,
+    &quot;option_groups&quot;: []
+  },
+  &quot;usage&quot;: {
+    &quot;input&quot;: 1592,
+    &quot;output&quot;: 206
+  },
+  &quot;stage&quot;: &quot;ready_to_confirm&quot;,
+  &quot;ms&quot;: 3612
+}</pre></details><details><summary>请求 3　confirmed</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-12T11:38:50.371Z&quot;,
+  &quot;model&quot;: &quot;qwen4-max&quot;,
+  &quot;input&quot;: {
+    &quot;confirm&quot;: true
+  },
+  &quot;stage&quot;: &quot;confirmed&quot;,
+  &quot;ms&quot;: 4
+}</pre></details></details></section><section id="p06"><h2>06　周末做什么</h2><small>8 条台词　／　2 次模型调用　／　1374 输出 token</small><article>Miss White 询问同学们的周末活动。Zhang Peng 分享踢足球和下棋的经历，Sarah 说自己为家人做午饭，Chen Jie 说自己写作业、上琵琶课。老师祝大家周末愉快。<p>教室　·　温暖3D动画　·　课堂纪实　·　45–65 秒</p><strong>修正老师逐一称赞的概括，保留只在教室出镜的要求。</strong></article><details class="pack"><summary>剧本　·　script_input.json</summary><pre>{
+  &quot;logline&quot;: &quot;Miss White 询问同学们的周末活动。Zhang Peng 分享踢足球和下棋的经历，Sarah 说自己为家人做午饭，Chen Jie 说自己写作业、上琵琶课。老师祝大家周末愉快。&quot;,
+  &quot;characters&quot;: [
+    {
+      &quot;id&quot;: &quot;miss_white&quot;,
+      &quot;name&quot;: &quot;Miss White&quot;,
+      &quot;role&quot;: &quot;英语老师&quot;,
+      &quot;relationships&quot;: [
+        {
+          &quot;target_id&quot;: &quot;zhang_peng&quot;,
+          &quot;relation&quot;: &quot;学生&quot;
+        },
+        {
+          &quot;target_id&quot;: &quot;sarah&quot;,
+          &quot;relation&quot;: &quot;学生&quot;
+        },
+        {
+          &quot;target_id&quot;: &quot;chen_jie&quot;,
+          &quot;relation&quot;: &quot;学生&quot;
+        }
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;zhang_peng&quot;,
+      &quot;name&quot;: &quot;Zhang Peng&quot;,
+      &quot;role&quot;: &quot;学生&quot;,
+      &quot;relationships&quot;: [
+        {
+          &quot;target_id&quot;: &quot;miss_white&quot;,
+          &quot;relation&quot;: &quot;老师&quot;
+        }
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;sarah&quot;,
+      &quot;name&quot;: &quot;Sarah&quot;,
+      &quot;role&quot;: &quot;学生&quot;,
+      &quot;relationships&quot;: [
+        {
+          &quot;target_id&quot;: &quot;miss_white&quot;,
+          &quot;relation&quot;: &quot;老师&quot;
+        }
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;chen_jie&quot;,
+      &quot;name&quot;: &quot;Chen Jie&quot;,
+      &quot;role&quot;: &quot;学生&quot;,
+      &quot;relationships&quot;: [
+        {
+          &quot;target_id&quot;: &quot;miss_white&quot;,
+          &quot;relation&quot;: &quot;老师&quot;
+        }
+      ]
+    }
+  ],
+  &quot;locations&quot;: [
+    {
+      &quot;id&quot;: &quot;classroom&quot;,
+      &quot;name&quot;: &quot;教室&quot;
+    }
+  ],
+  &quot;locked_dialogue&quot;: [
+    {
+      &quot;id&quot;: &quot;L01&quot;,
+      &quot;speaker&quot;: &quot;miss_white&quot;,
+      &quot;text&quot;: &quot;What do you usually do at the weekend,children?&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L02&quot;,
+      &quot;speaker&quot;: &quot;zhang_peng&quot;,
+      &quot;text&quot;: &quot;I often play football. Sometimes I play Chinese chess with my father.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L03&quot;,
+      &quot;speaker&quot;: &quot;miss_white&quot;,
+      &quot;text&quot;: &quot;That&#x27;s nice.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L04&quot;,
+      &quot;speaker&quot;: &quot;sarah&quot;,
+      &quot;text&quot;: &quot;My mother works at the weekend, so I often cook lunch for my family.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L05&quot;,
+      &quot;speaker&quot;: &quot;miss_white&quot;,
+      &quot;text&quot;: &quot;Good girl! Does your mother work on Saturdays and Sundays?&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L06&quot;,
+      &quot;speaker&quot;: &quot;sarah&quot;,
+      &quot;text&quot;: &quot;Yes, she does.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L07&quot;,
+      &quot;speaker&quot;: &quot;chen_jie&quot;,
+      &quot;text&quot;: &quot;I do my homework on Saturdays. And I usually have pipa lessons on Sundays.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;L08&quot;,
+      &quot;speaker&quot;: &quot;miss_white&quot;,
+      &quot;text&quot;: &quot;Great! Have a nice weekend, everyone!&quot;
+    }
+  ],
+  &quot;target_duration_range&quot;: {
+    &quot;min_sec&quot;: 45,
+    &quot;max_sec&quot;: 65
+  }
+}</pre></details><details class="pack"><summary>美术资产　·　art_input.json</summary><pre>{
+  &quot;visual_style&quot;: {
+    &quot;label&quot;: &quot;温暖3D动画&quot;
+  },
+  &quot;characters&quot;: [
+    {
+      &quot;id&quot;: &quot;miss_white&quot;,
+      &quot;name&quot;: &quot;Miss White&quot;,
+      &quot;role&quot;: &quot;英语老师&quot;
+    },
+    {
+      &quot;id&quot;: &quot;zhang_peng&quot;,
+      &quot;name&quot;: &quot;Zhang Peng&quot;,
+      &quot;role&quot;: &quot;学生&quot;
+    },
+    {
+      &quot;id&quot;: &quot;sarah&quot;,
+      &quot;name&quot;: &quot;Sarah&quot;,
+      &quot;role&quot;: &quot;学生&quot;
+    },
+    {
+      &quot;id&quot;: &quot;chen_jie&quot;,
+      &quot;name&quot;: &quot;Chen Jie&quot;,
+      &quot;role&quot;: &quot;学生&quot;
+    }
+  ]
+}</pre></details><details class="pack"><summary>场景图集　·　scene_atlas_input.json</summary><pre>{
+  &quot;style_id&quot;: &quot;3d_animation&quot;,
+  &quot;locations&quot;: [
+    {
+      &quot;id&quot;: &quot;classroom&quot;,
+      &quot;name&quot;: &quot;教室&quot;,
+      &quot;type&quot;: &quot;classroom&quot;
+    }
+  ]
+}</pre></details><details class="pack"><summary>分镜　·　direction_spec.json</summary><pre>{
+  &quot;camera_feel&quot;: {
+    &quot;label&quot;: &quot;课堂纪实&quot;
+  },
+  &quot;pacing&quot;: &quot;轻快&quot;,
+  &quot;directorial_constraints&quot;: [
+    &quot;全程保持教室场景，不切换到周末活动场景&quot;,
+    &quot;只有四位说话人出镜，不添加其他人物&quot;,
+    &quot;不展示台词中提及的足球、中国象棋、琵琶等实物&quot;
+  ]
+}</pre></details><details><summary>输入原文与交互记录</summary><pre>Miss White: What do you usually do at the weekend,children?
+Zhang Peng: I often play football. Sometimes I play Chinese chess with my father.
+Miss White: That&#x27;s nice.
+Sarah: My mother works at the weekend, so I often cook lunch for my family.
+Miss White: Good girl! Does your mother work on Saturdays and Sundays?
+Sarah: Yes, she does.
+Chen Jie: I do my homework on Saturdays. And I usually have pipa lessons on Sundays.
+Miss White: Great! Have a nice weekend, everyone!</pre><details><summary>请求 1　ready_to_confirm</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-12T11:37:35.623Z&quot;,
+  &quot;model&quot;: &quot;qwen4-max&quot;,
+  &quot;input&quot;: {
+    &quot;user_text&quot;: &quot;教室里师生分享周末生活，不切到周末场景。只让四个说话人出镜，不展示台词里提及的球、棋、琵琶等实物。画风为温暖3D动画（3d_animation），镜头风格为课堂纪实，节奏轻快，时长45到65秒。&quot;
+  },
+  &quot;called&quot;: true,
+  &quot;raw&quot;: {
+    &quot;updates&quot;: {
+      &quot;title&quot;: &quot;周末做什么&quot;,
+      &quot;logline&quot;: &quot;英语课上，怀特老师请孩子们分享周末常做的事。张鹏、萨拉和陈杰依次讲述各自的周末安排，老师逐一回应称赞，最后祝大家周末愉快。&quot;,
+      &quot;characters&quot;: [
+        {
+          &quot;id&quot;: &quot;miss_white&quot;,
+          &quot;name&quot;: &quot;Miss White&quot;,
+          &quot;role&quot;: &quot;英语老师&quot;,
+          &quot;relationships&quot;: [
+            {
+              &quot;target_id&quot;: &quot;zhang_peng&quot;,
+              &quot;relation&quot;: &quot;学生&quot;
+            },
+            {
+              &quot;target_id&quot;: &quot;sarah&quot;,
+              &quot;relation&quot;: &quot;学生&quot;
+            },
+            {
+              &quot;target_id&quot;: &quot;chen_jie&quot;,
+              &quot;relation&quot;: &quot;学生&quot;
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;zhang_peng&quot;,
+          &quot;name&quot;: &quot;Zhang Peng&quot;,
+          &quot;role&quot;: &quot;学生&quot;,
+          &quot;relationships&quot;: [
+            {
+              &quot;target_id&quot;: &quot;miss_white&quot;,
+              &quot;relation&quot;: &quot;老师&quot;
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;sarah&quot;,
+          &quot;name&quot;: &quot;Sarah&quot;,
+          &quot;role&quot;: &quot;学生&quot;,
+          &quot;relationships&quot;: [
+            {
+              &quot;target_id&quot;: &quot;miss_white&quot;,
+              &quot;relation&quot;: &quot;老师&quot;
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;chen_jie&quot;,
+          &quot;name&quot;: &quot;Chen Jie&quot;,
+          &quot;role&quot;: &quot;学生&quot;,
+          &quot;relationships&quot;: [
+            {
+              &quot;target_id&quot;: &quot;miss_white&quot;,
+              &quot;relation&quot;: &quot;老师&quot;
+            }
+          ]
+        }
+      ],
+      &quot;locations&quot;: [
+        {
+          &quot;id&quot;: &quot;classroom&quot;,
+          &quot;name&quot;: &quot;教室&quot;,
+          &quot;type&quot;: &quot;classroom&quot;
+        }
+      ],
+      &quot;visual_style&quot;: {
+        &quot;style_id&quot;: &quot;3d_animation&quot;,
+        &quot;label&quot;: &quot;温暖3D动画&quot;
+      },
+      &quot;camera_feel&quot;: {
+        &quot;label&quot;: &quot;课堂纪实&quot;
+      },
+      &quot;pacing&quot;: &quot;轻快&quot;,
+      &quot;directorial_constraints&quot;: [
+        &quot;全程保持教室场景，不切换到周末活动场景&quot;,
+        &quot;只有四位说话人出镜，不添加其他人物&quot;,
+        &quot;不展示台词中提及的足球、中国象棋、琵琶等实物&quot;
+      ],
+      &quot;target_duration_range&quot;: {
+        &quot;min_sec&quot;: 45,
+        &quot;max_sec&quot;: 65
+      }
+    },
+    &quot;assistant_reply&quot;: &quot;已整理四位师生、教室场景，以及温暖3D画风、课堂纪实镜头、轻快节奏、45–65秒。请审阅大纲，确认无误后回复确认。&quot;,
+    &quot;option_groups&quot;: []
+  },
+  &quot;usage&quot;: {
+    &quot;input&quot;: 1674,
+    &quot;output&quot;: 1171
+  },
+  &quot;stage&quot;: &quot;ready_to_confirm&quot;,
+  &quot;ms&quot;: 14738
+}</pre></details><details><summary>请求 2　ready_to_confirm</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-12T11:38:31.351Z&quot;,
+  &quot;model&quot;: &quot;qwen4-max&quot;,
+  &quot;input&quot;: {
+    &quot;manual_outline_patch&quot;: {
+      &quot;logline&quot;: &quot;Miss White 询问同学们的周末活动。Zhang Peng 分享踢足球和下棋的经历，Sarah 说自己为家人做午饭，Chen Jie 说自己写作业、上琵琶课。老师祝大家周末愉快。&quot;
+    }
+  },
+  &quot;called&quot;: true,
+  &quot;raw&quot;: {
+    &quot;updates&quot;: {},
+    &quot;assistant_reply&quot;: &quot;梗概已确认。人物关系、教室场景、画风与45–65秒时长均已齐备，请审阅后明确回复确认，或指出要调整的地方。&quot;,
+    &quot;option_groups&quot;: []
+  },
+  &quot;usage&quot;: {
+    &quot;input&quot;: 1712,
+    &quot;output&quot;: 203
+  },
+  &quot;stage&quot;: &quot;ready_to_confirm&quot;,
+  &quot;ms&quot;: 3820
+}</pre></details><details><summary>请求 3　confirmed</summary><pre>{
+  &quot;time&quot;: &quot;2026-12-12T11:38:50.371Z&quot;,
+  &quot;model&quot;: &quot;qwen4-max&quot;,
+  &quot;input&quot;: {
+    &quot;confirm&quot;: true
+  },
+  &quot;stage&quot;: &quot;confirmed&quot;,
+  &quot;ms&quot;: 3
+}</pre></details></details></section></html>

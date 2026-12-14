@@ -1,0 +1,15 @@
+{
+  "visual_style": {
+    "label": "温暖3D"
+  },
+  "characters": [
+    {
+      "id": "mike",
+      "name": "Mike"
+    },
+    {
+      "id": "john",
+      "name": "John"
+    }
+  ]
+}

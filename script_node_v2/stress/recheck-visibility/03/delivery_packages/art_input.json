@@ -1,0 +1,47 @@
+{
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "3d动漫风",
+    "details": null
+  },
+  "characters": [
+    {
+      "id": "miss_white",
+      "name": "Miss White",
+      "role": "老师",
+      "age": null,
+      "gender": "女",
+      "appearance": null
+    },
+    {
+      "id": "john",
+      "name": "John",
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    },
+    {
+      "id": "mike",
+      "name": "Mike",
+      "role": "学生",
+      "age": null,
+      "gender": "男",
+      "appearance": null
+    }
+  ],
+  "props": [
+    {
+      "id": "john_project_plan",
+      "name": "John 的项目计划",
+      "story_function": "John 一直坚持的那份项目计划，先被他独自收着，向 Miss White 倾诉后重新展开，最后与 Mike 的计划合在一起",
+      "appearance": null
+    },
+    {
+      "id": "mike_project_plan",
+      "name": "Mike 的项目计划",
+      "story_function": "Mike 想做的另一个项目的计划，由 Mike 拿到走廊上，和 John 的计划并排合成一份，成为两人共同的新方案",
+      "appearance": null
+    }
+  ]
+}

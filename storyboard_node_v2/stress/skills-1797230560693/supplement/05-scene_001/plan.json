@@ -1,0 +1,573 @@
+{
+  "status": "ready",
+  "issues": [],
+  "shots": [
+    {
+      "shot_id": "scene_001_shot_001",
+      "opening_camera": {
+        "location_id": "living_room",
+        "reference_view_id": "living_room-left",
+        "shot_size": "全景",
+        "composition": {
+          "description": "以木门为背景的宽景：木门位于画面中后方偏左，门上把手在右侧；门前到茶几之间留出整片木地板，茶几从画面右前方伸向中央，只露左半张桌面和桌面上的马克杯、绿植；沙发占据画面右缘，扶手和搭毯入画；左侧前景是矮柜边缘和唱机一角。",
+          "must_include": [
+            "木门与门前空地",
+            "茶几左半张桌面与桌面绿植",
+            "沙发右缘与扶手"
+          ],
+          "must_exclude": [
+            "正面的窗户与窗帘",
+            "书架正面与落地灯灯罩"
+          ],
+          "reserved_space": "门到茶几之间保留 John 推门、走到沙发、再走到桌边的整条通道；茶几靠沙发一侧留出两人上身高度，桌面上方留出摊开一张纸的横向空间。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "grandpa": "站在茶几靠沙发的一侧，右手扶在桌沿，身体半转向木门方向，视线看向门。"
+        },
+        "offscreen": {
+          "john": "门外，肩上背着书包，手里能腾出一只手推门。"
+        },
+        "props": {
+          "书包": "在门外的 John 身上。",
+          "课程表": "折好放在书包里。",
+          "太极扇": "合拢着靠在沙发靠门一侧的扶手上。",
+          "铅笔": "横放在茶几靠门一侧的桌面上，靠近桌沿。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_001",
+          "change": "John 推门进屋，把书包放到沙发座面上并拉开取出折起的课程表，走到茶几前把它摊平在桌面中央，抬手示意 Grandpa 过来看，Grandpa 从对侧俯身低头。",
+          "duration_sec": 8,
+          "action": "John 放学回到客厅，把书包放在沙发上，从里面取出这学期的课程表。Grandpa 正在客厅的桌子旁等他，John 走过去把课程表摊开在桌上，请他一起看[D01]。",
+          "dialogues": [
+            {
+              "id": "D01",
+              "speaker": "John",
+              "line": "Grandpa, look at my new timetable."
+            }
+          ]
+        }
+      ],
+      "end_state": {
+        "visible": {
+          "john": "站在茶几靠门的一侧，身体略前倾，双手还压在摊开的课程表两角上，抬头看 Grandpa。",
+          "grandpa": "站在茶几靠沙发的一侧，上身俯下，视线落在桌面课程表上。"
+        },
+        "offscreen": {},
+        "props": {
+          "书包": "侧倒在沙发座面上，袋口敞开。",
+          "课程表": "在茶几中央完全摊平，纸面朝上，周一到周五的竖栏可见。",
+          "太极扇": "仍靠在沙发靠门一侧的扶手上。",
+          "铅笔": "在茶几靠门一侧的桌面上，课程表左下方。"
+        }
+      },
+      "camera_intent": "固定全景，机位不推不摇，靠门到桌的整条走道和整张桌面都在框内，John 从门口走到桌边的过程不切不断。",
+      "transition_to_next": "cut"
+    },
+    {
+      "shot_id": "scene_001_shot_002",
+      "opening_camera": {
+        "location_id": "living_room",
+        "reference_view_id": "living_room-front",
+        "shot_size": "中景",
+        "composition": {
+          "description": "隔着茶几拍摄：茶几前沿横贯画面下方三分之一，摊开的课程表和桌面绿植在中下部，画面上方是沙发靠背与照片墙；John 在画面左侧、Grandpa 在画面右侧隔桌相对，两人肩线都在画面内。",
+          "must_include": [
+            "摊平的课程表与可见的日期竖栏",
+            "John 与 Grandpa 的上半身",
+            "茶几前沿"
+          ],
+          "must_exclude": [
+            "左侧的木门",
+            "右侧的窗户"
+          ],
+          "reserved_space": "画面上方留出两人头顶空间；桌面左、右各留出一只手的活动余地，纸面右侧留出后续画音符的空白。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "john": "站在茶几左侧，双手刚离开纸角，上身微前倾，抬头看 Grandpa。",
+          "grandpa": "站在茶几右侧，上身前倾，视线从纸面抬起到 John 脸上。"
+        },
+        "offscreen": {},
+        "props": {
+          "课程表": "摊在茶几中央，纸面朝上，星期一到星期五的竖栏全部可见。",
+          "铅笔": "在课程表左下角的桌面上。",
+          "太极扇": "靠在画面右外的沙发扶手上。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_002",
+          "change": "Grandpa 抬手指向纸面发问，John 先抬眼想了一下再开口回答；Grandpa 追问后 John 低下头，右手食指从纸面中部移到星期三那一栏并停住。",
+          "duration_sec": 11,
+          "action": "Grandpa 看着摊开的课程表问 John[D02]。John 想了一下，回答[D03]。Grandpa 接着问[D04]。John 低头在课程表上找到星期三那一栏。",
+          "dialogues": [
+            {
+              "id": "D02",
+              "speaker": "Grandpa",
+              "line": "What's your favourite day at school, John?"
+            },
+            {
+              "id": "D03",
+              "speaker": "John",
+              "line": "Wednesday."
+            },
+            {
+              "id": "D04",
+              "speaker": "Grandpa",
+              "line": "What do you have on Wednesdays?"
+            }
+          ]
+        }
+      ],
+      "end_state": {
+        "visible": {
+          "john": "低头看纸，右手食指按在课程表星期三那一栏的上端，左手扶在纸左侧。",
+          "grandpa": "上身前倾，视线顺着 John 的手指落到星期三那一栏。"
+        },
+        "offscreen": {},
+        "props": {
+          "课程表": "在茶几中央摊平，星期三一栏被食指压住上端。",
+          "铅笔": "仍在课程表左下角的桌面上，未被拿起。"
+        }
+      },
+      "camera_intent": "固定中景，不做推拉，保证两人的脸和纸面的星期栏同框，手指移动全程可见。",
+      "transition_to_next": "cut"
+    },
+    {
+      "shot_id": "scene_001_shot_003",
+      "opening_camera": {
+        "location_id": "living_room",
+        "reference_view_id": "living_room-front",
+        "shot_size": "中近景",
+        "composition": {
+          "description": "机位压低到接近桌面高度并靠近茶几：课程表斜铺在画面下半部，星期三那一栏正对画面下方，John 的手和脸在同一画面内偏左，Grandpa 的肩与侧脸从画面右缘压住前景，背景是虚化的沙发靠垫。",
+          "must_include": [
+            "课程表星期三那一栏与竖排的格子",
+            "John 的食指与脸",
+            "Grandpa 的侧脸"
+          ],
+          "must_exclude": [
+            "沙发靠背以上与照片墙",
+            "木门与窗户"
+          ],
+          "reserved_space": "纸上星期三一栏上方留出食指逐格下移的路径；画面左侧留出 John 抬头时面部的转动空间。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "john": "低头，右手食指停在星期三那一栏最上面一格，左手扶纸。",
+          "grandpa": "侧脸在画面右缘，低眼看着纸面，嘴微张刚问完话。"
+        },
+        "offscreen": {},
+        "props": {
+          "课程表": "纸面占据画面下半部，星期三一栏的四个格子从上到下完整可见。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_003",
+          "change": "John 的食指沿星期三一栏从上往下一格一格点过去，嘴里逐科教出，点到底部时 Grandpa 缓缓摇了一下头；John 手指仍停在纸面上，头却抬起来正对 Grandpa。",
+          "duration_sec": 11,
+          "action": "John 手指点着星期三那一栏，把这一天的课一节一节说给 Grandpa 听[D05]。Grandpa 听完摇摇头说[D06]。John 立刻回应[D07]。",
+          "dialogues": [
+            {
+              "id": "D05",
+              "speaker": "John",
+              "line": "I have Chinese, maths, music and PE."
+            },
+            {
+              "id": "D06",
+              "speaker": "Grandpa",
+              "line": "Maths is not easy."
+            },
+            {
+              "id": "D07",
+              "speaker": "John",
+              "line": "No, but I really Like my maths teacher!"
+            }
+          ]
+        }
+      ],
+      "end_state": {
+        "visible": {
+          "john": "头抬起，眼睛看向 Grandpa，右手食指停在星期三一栏最下面一格。",
+          "grandpa": "头略偏，刚停住摇头的动作，视线落回 John 脸上。"
+        },
+        "offscreen": {},
+        "props": {
+          "课程表": "纸面不动，星期三一栏被食指压在最后一格。"
+        }
+      },
+      "camera_intent": "固定中近景，机位贴桌，全程不切不给反打，靠手指下移和两人视线完成信息；不推近，避免纸面格子在移动中失焦。",
+      "transition_to_next": "cut"
+    },
+    {
+      "shot_id": "scene_001_shot_004",
+      "opening_camera": {
+        "location_id": "living_room",
+        "reference_view_id": "living_room-right",
+        "shot_size": "中景",
+        "composition": {
+          "description": "从窗侧斜拍桌面：窗户与浅色窗帘在中后景，逆光把两人的轮廓照亮；茶几从画面右下斜伸进来，课程表在桌面中央；John 在画面左侧面朝右，Grandpa 在画面右侧面朝左，两人隔桌形成对角。",
+          "must_include": [
+            "窗户与两侧窗帘作为背景",
+            "摊开的课程表",
+            "两人的侧身与面部轮廓"
+          ],
+          "must_exclude": [
+            "木门",
+            "唱机与矮柜正面"
+          ],
+          "reserved_space": "画面上方留出窗玻璃的透光区域；两人之间留住对视的视线通道，桌面靠右留一支铅笔的位置。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "john": "站在茶几一侧，手还搭在纸上，脸朝向 Grandpa。",
+          "grandpa": "站在对侧，头刚点下去。"
+        },
+        "offscreen": {},
+        "props": {
+          "课程表": "摊在桌面中央，星期三一栏可见。",
+          "铅笔": "在课程表靠外一侧的桌面上。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_004",
+          "change": "Grandpa 点完头开口发问，上身略微直起；John 先笑出来再回答，右手从纸面抬起做了个肯定的手势，两人对视。",
+          "duration_sec": 10,
+          "action": "Grandpa 点点头，又问 John[D08]。John 笑着回答[D09]。",
+          "dialogues": [
+            {
+              "id": "D08",
+              "speaker": "Grandpa",
+              "line": "That's good. Is music your favourite subject?"
+            },
+            {
+              "id": "D09",
+              "speaker": "John",
+              "line": "Yes. I really like singing. And I like PE too."
+            }
+          ]
+        }
+      ],
+      "end_state": {
+        "visible": {
+          "john": "笑着，右手抬在胸前，身体比刚才直了一些。",
+          "grandpa": "直起上身，脸上带笑看着 John。"
+        },
+        "offscreen": {},
+        "props": {
+          "课程表": "仍摊在桌面上，无人按压。"
+        }
+      },
+      "camera_intent": "固定中景，借窗光形成侧逆光，机位不再贴近桌面，让两人从纸面抬起头的动作有空间。",
+      "transition_to_next": "cut"
+    },
+    {
+      "shot_id": "scene_001_shot_005",
+      "opening_camera": {
+        "location_id": "living_room",
+        "reference_view_id": "living_room-left",
+        "shot_size": "中全景",
+        "composition": {
+          "description": "画面右侧是沙发及靠门一侧的扶手与搭毯，左侧是木门和门前空地，茶几只露一角在右下角；John 站在门前的空地上，Grandpa 坐在沙发扶手边缘，两人相距约两步。",
+          "must_include": [
+            "门前的空地",
+            "沙发靠门一侧的扶手",
+            "茶几露出一角作为空间参照"
+          ],
+          "must_exclude": [
+            "窗户与窗帘",
+            "书架正面"
+          ],
+          "reserved_space": "两人之间与 John 身前留出可以放开手臂活动的空地；画面上方留出头顶空间，不裁到挥手动作。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "john": "从桌边退开两步站到门前的空地上，身体仍朝 Grandpa 一侧。",
+          "grandpa": "转身坐到沙发靠门一侧的扶手边缘，双手自然放在膝上。"
+        },
+        "offscreen": {},
+        "props": {
+          "课程表": "留在茶几桌面上摊开。",
+          "太极扇": "仍在 Grandpa 身边的沙发扶手上，未拿起。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_005",
+          "change": "John 站定后抬手打拍子，开口唱了两句并跟着轻轻摆身；Grandpa 抬手在身前一下一下拍着节奏，等 John 收声才开口说话。",
+          "duration_sec": 11,
+          "action": "John 想起音乐课上刚学会的歌，就在客厅里唱了两句给 Grandpa 听。Grandpa 跟着节奏拍手，等他唱完才开口[D10]。",
+          "dialogues": [
+            {
+              "id": "D10",
+              "speaker": "Grandpa",
+              "line": "Great! Wednesday is your favourite day.But I like Tuesdays and Fridays."
+            }
+          ]
+        }
+      ],
+      "end_state": {
+        "visible": {
+          "john": "站在空地上，双臂已放低，面带得意地看着 Grandpa。",
+          "grandpa": "坐在扶手边缘，双手停在身前尚未合上，嘴张开正在说话。"
+        },
+        "offscreen": {},
+        "props": {
+          "课程表": "仍摊在茶几上。",
+          "太极扇": "靠在手边的沙发扶手上，未动。"
+        }
+      },
+      "camera_intent": "固定中全景，机位不动，靠两人之间的距离把唱歌和拍手收进同一画面，不跟着 John 推近。",
+      "transition_to_next": "cut"
+    },
+    {
+      "shot_id": "scene_001_shot_006",
+      "opening_camera": {
+        "location_id": "living_room",
+        "reference_view_id": "living_room-left",
+        "shot_size": "全景",
+        "composition": {
+          "description": "退到矮柜一侧的更宽景：矮柜与唱机在画面左前景，木门在中后方偏右，整张茶几横在画面中部，沙发上摊着的书包和扶手都可见；门前到茶几之间是一整片空地。",
+          "must_include": [
+            "整张茶几与桌面上的课程表",
+            "沙发扶手与合拢的太极扇",
+            "木门前的整片地板"
+          ],
+          "must_exclude": [
+            "窗户与窗帘",
+            "落地灯灯罩以上"
+          ],
+          "reserved_space": "门前空地留出一个人展开太极扇并向侧面移动的完整幅度，画面不去裁掉他伸出去的手和扇面。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "john": "站在门前空地上，面对沙发方向。",
+          "grandpa": "坐在沙发靠门一侧的扶手边缘，右手已经碰到扶手边合拢的太极扇。"
+        },
+        "offscreen": {},
+        "props": {
+          "太极扇": "合拢着靠在沙发扶手上，Grandpa 的右手刚握住扇柄。",
+          "课程表": "在茶几上摊开。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_006",
+          "change": "John 问完话，Grandpa 起身把太极扇拿到身前，走到门前的空地上站定，把扇子慢慢展开并做出一招；John 原地侧过身，眼睛跟着扇子的走向。",
+          "duration_sec": 13,
+          "action": "John 不解地问 Grandpa[D11]。Grandpa 回答[D12]，随即从桌边拿起自己的太极扇，走到客厅的空处，慢慢做了一招给 John 看。",
+          "dialogues": [
+            {
+              "id": "D11",
+              "speaker": "John",
+              "line": "Why, Grandpa?"
+            },
+            {
+              "id": "D12",
+              "speaker": "Grandpa",
+              "line": "Because I have my taijiquan class！"
+            }
+          ]
+        }
+      ],
+      "end_state": {
+        "visible": {
+          "john": "站在茶几靠门一角，侧身面向门前空地，视线跟着扇面。",
+          "grandpa": "站在门前空地上，扇子已展开，手臂停在招式结束的位置，重心偏低。"
+        },
+        "offscreen": {},
+        "props": {
+          "太极扇": "在 Grandpa 手中完全展开，扇面朝向画面右侧。",
+          "课程表": "仍摊在茶几上。",
+          "书包": "侧倒在沙发上。"
+        }
+      },
+      "camera_intent": "固定全景，框住茶几到门前的整段距离；Grandpa 起身走到空地属于同一镜内移动，机位只为保证收手和展扇不越界而略放宽，不跟摇。",
+      "transition_to_next": "cut"
+    },
+    {
+      "shot_id": "scene_001_shot_007",
+      "opening_camera": {
+        "location_id": "living_room",
+        "reference_view_id": "living_room-left",
+        "shot_size": "中全景",
+        "composition": {
+          "description": "同一侧的门前空地收紧取景：木门填住画面中后方，门前地板占据画面中间，茶几只露左边缘在画面右侧，John 与 Grandpa 并排站在空地中央，两人之间留一拳距离。",
+          "must_include": [
+            "并排站立的两人",
+            "木门作为背景与地面阴影",
+            "茶几左缘"
+          ],
+          "must_exclude": [
+            "窗户",
+            "低矮柜与唱机"
+          ],
+          "reserved_space": "两人身前和两侧各留出抬手、转身的空地，画面上方留出手臂举过头顶的高度。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "john": "走到 Grandpa 右后方半步处停下，双手已经抬起一半。",
+          "grandpa": "站在空地里，扇子收在手侧，手臂停在上一个动作的结束位。"
+        },
+        "offscreen": {},
+        "props": {
+          "太极扇": "在 Grandpa 手上半收，扇面斜对地面。",
+          "课程表": "在画面外右侧的茶几上摊开。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_007",
+          "change": "Grandpa 起手，John 跟着抬手，转到一半时手停在半空接不上，Grandpa 随即收势停住，回到起手位重新慢慢带做一遍，John 跟着走完整套，两人最后手臂停在同一个位置。",
+          "duration_sec": 10,
+          "action": "John 站到 Grandpa 旁边跟着学，学到一半就跟不上了，动作停在半路。Grandpa 停下来，又带他做了一遍。",
+          "dialogues": []
+        }
+      ],
+      "end_state": {
+        "visible": {
+          "john": "与 Grandpa 并排，手臂停在刚做完的收势位置，呼吸略乱。",
+          "grandpa": "同样收势站定，扇子合拢在手中，转头看 John。"
+        },
+        "offscreen": {},
+        "props": {
+          "太极扇": "合拢在 Grandpa 手中。"
+        }
+      },
+      "camera_intent": "固定中全景，全程不切，让\"跟丢—停住—重来\"这一串动作在一个机位内读完；不推近，保留两人身体的完整幅度。",
+      "transition_to_next": "cut"
+    },
+    {
+      "shot_id": "scene_001_shot_008",
+      "opening_camera": {
+        "location_id": "living_room",
+        "reference_view_id": "living_room-front",
+        "shot_size": "近景",
+        "composition": {
+          "description": "俯看桌面的近景：课程表斜铺满画面，星期三那一栏在画面中部偏右，右下角露出桌面绿植的花盆边缘和一支铅笔；John 的两只手从画面上方进入纸面，背景是虚化的沙发边。",
+          "must_include": [
+            "课程表星期三那一栏右侧的空白",
+            "铅笔与 John 的右手",
+            "桌面绿植花盆边缘作为参照物"
+          ],
+          "must_exclude": [
+            "人脸与沙发靠背",
+            "木门与窗户"
+          ],
+          "reserved_space": "星期三栏右侧保留写画的小块空白，画面右侧留出把纸立起来的活动余地。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "john": "画面上方只入画从画外俯下来的两只小臂与手，人物其余部分在画外。右手垂在铅笔旁，掌心朝下、手指尚未合拢；左手按住纸的左上角，手背绷紧。"
+        },
+        "offscreen": {
+          "grandpa": "站在茶几对侧稍后方，手里拿着合拢的太极扇。"
+        },
+        "props": {
+          "课程表": "摊在桌面，星期三一栏在画面中部偏右。",
+          "铅笔": "横放在课程表右下方的桌面上。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_008",
+          "change": "John 的右手拿起铅笔，握好后把笔尖落在星期三那一栏旁边的空白上，画出一个一个小音符，画完把手抬离纸面，铅笔仍捏在指间。",
+          "duration_sec": 9,
+          "action": "John 问 Grandpa[D13]。Grandpa 答应他[D14]。John 拿起铅笔，在课程表的星期三旁边画了一个音符。",
+          "dialogues": [
+            {
+              "id": "D13",
+              "speaker": "John",
+              "line": "Can I go with you on Friday?"
+            },
+            {
+              "id": "D14",
+              "speaker": "Grandpa",
+              "line": "Yes, you can."
+            }
+          ]
+        }
+      ],
+      "end_state": {
+        "visible": {},
+        "offscreen": {
+          "john": "手停在纸上方，身体仍俯着。",
+          "grandpa": "站在对侧，视线落在新画的音符上。"
+        },
+        "props": {
+          "课程表": "星期三一栏右侧多了一个铅笔画的音符。",
+          "铅笔": "在 John 右手手指间，笔尖离纸。"
+        }
+      },
+      "camera_intent": "固定俯拍近景，机位不动，只用手的进出和笔尖的落点交代位置；画音符的路径完整留在框内。",
+      "transition_to_next": "cut"
+    },
+    {
+      "shot_id": "scene_001_shot_009",
+      "opening_camera": {
+        "location_id": "living_room",
+        "reference_view_id": "living_room-front",
+        "shot_size": "中近景",
+        "composition": {
+          "description": "在同一俯看桌面的位置把画幅略抬高放宽：课程表、John 的手与他的上半身都在画面内，纸的右缘紧挨桌面绿植花盆，画面上方露出 Grandpa 落在纸上的视线和下半个上身。",
+          "must_include": [
+            "课程表上星期二、星期五两栏",
+            "桌面绿植花盆与课程表右缘",
+            "John 握笔的手"
+          ],
+          "must_exclude": [
+            "沙发靠背与照片墙",
+            "木门与窗户"
+          ],
+          "reserved_space": "课程表右缘与花盆之间留出让纸立起来靠住的空间；画面右侧留出 John 后退半步的余地。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "john": "俯身对着桌面，右手捏着铅笔悬在课程表上方。",
+          "grandpa": "站在对侧，上身朝桌面倾着，视线落在纸上。"
+        },
+        "offscreen": {},
+        "props": {
+          "课程表": "摊在桌面上，星期三旁已有一个小音符。",
+          "铅笔": "在 John 右手手指间。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_009",
+          "change": "John 把笔尖先后移到星期二和星期五两栏，各写下几个字，写完放下铅笔，双手捏住课程表下缘把它立起来靠在花盆边，退开一点让纸面正对 Grandpa。",
+          "duration_sec": 7,
+          "action": "John 又在课程表的星期二和星期五旁边写上 Grandpa 的太极课，然后把标好的课程表立在桌上，让 Grandpa 一眼就能看到星期五的安排。",
+          "dialogues": []
+        }
+      ],
+      "end_state": {
+        "visible": {
+          "john": "直起身退开半步，双手刚离开纸边，看向立起来的课程表。",
+          "grandpa": "身体直起，正面朝向立在桌上的课程表，视线落在星期五那一栏。"
+        },
+        "offscreen": {},
+        "props": {
+          "课程表": "立在桌面，下缘抵住桌面、上缘靠在绿植花盆边，纸面朝向 Grandpa，星期三的音符和星期二、星期五的字迹都可见。",
+          "铅笔": "横放在课程表前方的桌面上。"
+        }
+      },
+      "camera_intent": "机位与上一镜衔接，只小幅放宽并抬高以纳入 John 的上半身和立起的纸；不移动，靠 John 的进退完成落幅。",
+      "transition_to_next": "scene_end"
+    }
+  ]
+}

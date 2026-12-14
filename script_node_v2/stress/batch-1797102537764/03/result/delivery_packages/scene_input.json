@@ -1,0 +1,13 @@
+{
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "3d动漫风",
+    "details": null
+  },
+  "locations": [
+    {
+      "id": "school_corridor",
+      "name": "学校走廊"
+    }
+  ]
+}

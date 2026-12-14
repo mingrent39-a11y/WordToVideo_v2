@@ -1,0 +1,34 @@
+{
+  "characters": [
+    {
+      "id": "mike",
+      "age": 10,
+      "gender": "male",
+      "appearance": "圆脸，深棕色短卷发，穿橙色连帽卫衣、深蓝牛仔裤和白色运动鞋"
+    },
+    {
+      "id": "john",
+      "age": 10,
+      "gender": "male",
+      "appearance": "瘦长脸，黑色直发，刘海向左分，穿浅蓝衬衫、藏青针织背心和卡其长裤"
+    }
+  ],
+  "locations": [
+    {
+      "id": "classroom",
+      "name": "教室"
+    }
+  ],
+  "props": [
+    {
+      "id": "project_notebook",
+      "name": "项目记录本",
+      "story_function": "记录两人一起修改的项目计划",
+      "appearance": null
+    }
+  ],
+  "scene_001": {
+    "script": "John 在教室里又划掉了一个项目方案。Mike 见他收起记录本，便过来询问。\n\nMike: What's the matter?\n\nJohn: I'm worried about our school project.\n\nMike: Can I help?\n\nJohn 重新打开项目记录本，把没写完的计划拿给 Mike 看。两人一起补上了第一步。",
+    "estimated_duration_sec": 22
+  }
+}

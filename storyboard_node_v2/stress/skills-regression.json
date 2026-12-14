@@ -1,0 +1,60 @@
+{
+  "source": "skills-1797230560693 含修复与补测副本，仅回放历史输出",
+  "shots": 45,
+  "findings": [
+    {
+      "scene": "01-scene_001",
+      "shot": 4,
+      "stage": "首帧",
+      "reason": "scene_001_shot_004 物件留在举起或拿出之前，对照上镜与原文修正首帧"
+    },
+    {
+      "scene": "01-scene_001",
+      "shot": 7,
+      "stage": "首帧",
+      "reason": "scene_001_shot_007 保留找卡动作，对照上镜与原文修正首帧"
+    },
+    {
+      "scene": "01-scene_001",
+      "shot": 7,
+      "stage": "表演",
+      "reason": "action_007 执行人不符，请核对 mike 的动作"
+    },
+    {
+      "scene": "03-scene_002",
+      "shot": 5,
+      "stage": "衔接",
+      "reason": "scene_002_shot_005 John 背向镜头，先调整朝向或机位才能展示眉眼"
+    },
+    {
+      "scene": "04-scene_001",
+      "shot": 5,
+      "stage": "表演",
+      "reason": "action_005 按原文先放笔、再摊平、最后分栏书写"
+    },
+    {
+      "scene": "05-scene_001",
+      "shot": 7,
+      "stage": "首帧",
+      "reason": "scene_001_shot_007 应从走到对方身边之前的站位开始，对照上镜与原文修正首帧"
+    },
+    {
+      "scene": "06-scene_001",
+      "shot": 1,
+      "stage": "首帧",
+      "reason": "scene_001_shot_001 物件留在举起或拿出之前，对照上镜与原文修正首帧"
+    },
+    {
+      "scene": "06-scene_001",
+      "shot": 2,
+      "stage": "首帧",
+      "reason": "scene_001_shot_002 举手前手臂应仍有完整抬升空间，对照上镜与原文修正首帧"
+    },
+    {
+      "scene": "06-scene_001",
+      "shot": 4,
+      "stage": "衔接",
+      "reason": "scene_001_shot_004 Miss White 笔尖已经接触纸面，不能重复落笔"
+    }
+  ]
+}

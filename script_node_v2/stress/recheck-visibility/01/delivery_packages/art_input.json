@@ -1,0 +1,47 @@
+{
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "3d动漫风",
+    "details": "用户指定温暖3D动画，整体色调温暖亲和。"
+  },
+  "characters": [
+    {
+      "id": "miss_white",
+      "name": "Miss White",
+      "role": "老师",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    },
+    {
+      "id": "mike",
+      "name": "Mike",
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    },
+    {
+      "id": "zhang_peng",
+      "name": "Zhang Peng",
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    }
+  ],
+  "props": [
+    {
+      "id": "football_team_roster",
+      "name": "足球队名单",
+      "story_function": "Zhang Peng 数出球队还缺人，听到 Oliver 跑得快后在空位上写下 Oliver 的名字",
+      "appearance": null
+    },
+    {
+      "id": "chinese_greeting_card",
+      "name": "中文问候卡片",
+      "story_function": "Zhang Peng 答应帮助 Oliver 后写下几句中文问候，准备第二天读给 Oliver 听",
+      "appearance": null
+    }
+  ]
+}

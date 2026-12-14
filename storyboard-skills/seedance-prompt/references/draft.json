@@ -1,0 +1,21 @@
+{
+  "scene_layout": "Zhang Peng 坐在课桌后，名单平摊在面前，右侧过道通到座位旁。",
+  "camera_movement": "固定中景，保留右侧过道和桌面，两人同框时仍看清指尖与名单。",
+  "characters": [
+    {
+      "id": "zhang_peng"
+    },
+    {
+      "id": "mike"
+    }
+  ],
+  "action_sequence": [
+    {
+      "action_id": "action_001",
+      "performance_direction": "右手食指从第一行逐行下移，视线跟着指尖。指尖停在空行旁时，Mike 从画右入画，在座位右后方俯身，目光落到同一处。"
+    }
+  ],
+  "continuity_locks": [
+    "左手压住名单左上角，纸张留在桌面原位。"
+  ]
+}

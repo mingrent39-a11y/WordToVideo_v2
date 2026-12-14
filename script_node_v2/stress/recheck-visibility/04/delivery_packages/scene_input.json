@@ -1,0 +1,13 @@
+{
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "3d动漫风",
+    "details": "温暖明亮的3D动画质感"
+  },
+  "locations": [
+    {
+      "id": "classroom",
+      "name": "教室"
+    }
+  ]
+}

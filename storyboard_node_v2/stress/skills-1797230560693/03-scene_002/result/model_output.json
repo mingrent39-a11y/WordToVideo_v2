@@ -1,0 +1,354 @@
+{
+  "status": "ready",
+  "issues": [],
+  "shots": [
+    {
+      "opening_camera": {
+        "location_id": "school_corridor",
+        "reference_view_id": "school_corridor-right",
+        "shot_size": "中全景",
+        "composition": {
+          "description": "沿走廊右墙横向取景，画面中排开三扇带竖窗的木门与三块绿色公告板，蓝色踢脚线贴地，水磨石地面有格状天光反光；画面左缘露出一扇窗的窗台和白盆绿植。人物站位在中间公告板与左侧木门之间，走廊向画面左端延伸出纵深。",
+          "must_include": [
+            "两扇以上带竖窗的木门与一块完整绿色公告板",
+            "画面左端的走廊纵深（Mike 入画方向）",
+            "地面光影与蓝色踢脚线"
+          ],
+          "must_exclude": [
+            "拱窗与蓝色坐垫",
+            "玻璃双开门"
+          ],
+          "reserved_space": "画面左端保留约三分之一宽度供 Mike 从纵深走入并停步；John 与 Miss White 身前留出可容一人侧身站立的空地。"
+        }
+      },
+      "first_frame": {
+        "content": "John 站在中间那块绿色公告板前方偏画面右侧，侧身朝向画面左端的走廊纵深，右手垂在身侧握着自己的计划；Miss White 在他左后方半步、更贴近墙面，与他朝同一方向望。画面左端约三分之一宽度只有空的走廊和地面光影。",
+        "characters": [
+          {
+            "name": "john",
+            "position": "画面中右，中间绿色公告板正前方，全身入画，脚下是格状光影的水磨石地面，身后墙面与蓝色踢脚线可见。",
+            "pose": "侧身面朝画面左端，头同向转过去；右手垂在右腿外侧握纸，左手自然下垂，眉头微皱，视线投向走廊深处。"
+          },
+          {
+            "name": "miss_white",
+            "position": "John 左侧约半步、比 John 更贴近墙面一点，画面中偏左，全身入画，右侧身被 John 的肩臂遮去少许。",
+            "pose": "侧身面朝画面左端，与 John 同向；双手自然垂在身前，头略抬，视线越过走廊落在纵深。"
+          }
+        ],
+        "props": [
+          {
+            "item": "John 的项目计划",
+            "state": "捏在 John 右手，垂在右腿外侧，纸面向内贴着身体，镜头只见纸背与折边，内容不可见。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "走廊右墙横向取景，中间绿色公告板前 John 站在偏画右，Miss White 在他左侧半步、更贴墙；画面左端三分之一是空的走廊纵深，水磨石地面的格状光影一直铺到纵深处。",
+        "camera_movement": "固定中全景，机位平视不动，始终保住画面左端的走廊纵深与右墙的门、公告板同框；Mike 走近和停步的过程中不推不拉，只随人物站位保留地面光影与蓝色踢脚线。",
+        "characters": [
+          {
+            "id": "john"
+          },
+          {
+            "id": "miss_white"
+          },
+          {
+            "id": "mike"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_001",
+            "performance_direction": "Mike 从画面左缘的走廊深处走入，沿右墙一侧走近，在两人身前约一步处停住，停步的同一拍把身体转向画右正对 John，双手把计划收到腹前；他最后两步时，Miss White 的头从纵深转回 John 脸上，等 Mike 站稳才开口讲 [D01]，说完视线仍停在 John 身上。"
+          }
+        ],
+        "continuity_locks": [
+          "John 右手始终垂在身侧握着自己的计划，纸背朝外，不抬到胸前。",
+          "Miss White 全程站在 John 左侧靠墙半步处，脚下不移动。"
+        ]
+      },
+      "transition_to_next": "cut"
+    },
+    {
+      "opening_camera": {
+        "location_id": "school_corridor",
+        "reference_view_id": "school_corridor-right",
+        "shot_size": "中景",
+        "composition": {
+          "description": "同一面墙收紧取景，以中间那块绿色公告板为背景，取到两人腰部以上；画面左缘仍留一线走廊纵深，右侧木门只露门框边缘。",
+          "must_include": [
+            "一块完整的绿色公告板作为背景",
+            "Mike 的上半身与双手"
+          ],
+          "must_exclude": [
+            "拱窗与蓝色坐垫",
+            "玻璃双开门"
+          ],
+          "reserved_space": "两人胸前到画面中部留出举起计划、双手交叠的高度；画面左缘保留一条可容 Miss White 半个身子入画的空隙。"
+        }
+      },
+      "first_frame": {
+        "content": "Mike 站在画面左侧，双手把计划拿在腹前，纸面朝下微倾对着画右的 John；John 站在画面右侧，右手垂在身侧握着自己的计划，只有纸背朝外。Miss White 在画面左缘、Mike 身后侧身入画，仅显出半个上身。",
+        "characters": [
+          {
+            "name": "mike",
+            "position": "画面左侧，中间绿色公告板背景前，腰部以上入画，身体正对画面右。",
+            "pose": "面朝画面右对着 John，双手在腹前托住计划，两拇指压在纸上缘；头略前伸，视线落在 John 脸上。"
+          },
+          {
+            "name": "john",
+            "position": "画面右侧，同一块公告板前，腰部以上入画，身体侧对画面左。",
+            "pose": "面朝画面左对着 Mike，右手垂在右侧身侧握住自己的计划，左臂松垂，下巴微收看向 Mike。"
+          },
+          {
+            "name": "miss_white",
+            "position": "画面左缘、Mike 身后偏侧，只露半个上身，被 Mike 的肩背遮住前胸一部分。",
+            "pose": "侧身面朝画面右，视线越过 Mike 的肩落在两人之间，双臂垂在身前。"
+          }
+        ],
+        "props": [
+          {
+            "item": "John 的项目计划",
+            "state": "在 John 右手，垂在右侧身侧，纸面朝内贴着手臂，只露纸背。"
+          },
+          {
+            "item": "Mike 的项目计划",
+            "state": "双手托在 Mike 腹前，纸面朝上微向 John 一侧倾斜，上缘被拇指压住，字迹看不全。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "同一块绿色公告板占满背景，Mike 在画左侧身对 John，John 在画右，两人之间留出一臂宽；Miss White 在 Mike 身后偏画左边缘，只入画半个上身。",
+        "camera_movement": "固定中景，机位与上一镜同一面墙不动，只收紧构图；纸张从腹前抬到胸前、手摊开、John 抬纸，三个动作全部留在画框内，纸面不被画框切掉。",
+        "characters": [
+          {
+            "id": "mike"
+          },
+          {
+            "id": "john"
+          },
+          {
+            "id": "miss_white"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_002",
+            "performance_direction": "Mike 双手把计划从腹前抬到胸前，纸面转正朝向 John，随即左手离开纸面、在身侧摊开掌心对着 John，上身跟着微微前倾；John 的眉头在纸面转正时松开，视线先落到纸上，再抬回 Mike 脸上，末了右手把自己的计划从身侧抬到腰际，纸面转向自己。"
+          }
+        ],
+        "continuity_locks": [
+          "Mike 右手始终托住计划的右侧，纸面保持朝向 John。",
+          "Miss White 只入画半个上身，姿态不动，不进入两人之间的空隙。"
+        ]
+      },
+      "transition_to_next": "cut"
+    },
+    {
+      "opening_camera": {
+        "location_id": "school_corridor",
+        "reference_view_id": "school_corridor-right",
+        "shot_size": "中近景",
+        "composition": {
+          "description": "取景收到 John 的胸口到额头，绿色公告板占满背景，右上可见公告板木质下沿；画面右半是 John 的上身与双手，画面左缘只留 Mike 的前臂和手进入的位置。",
+          "must_include": [
+            "John 的脸和双手",
+            "两份计划并排时的完整纸面范围"
+          ],
+          "must_exclude": [
+            "走廊纵深",
+            "Miss White"
+          ],
+          "reserved_space": "两人胸前的画面中部留出两张纸并排展开、且手指能点在纸上的空间。"
+        }
+      },
+      "first_frame": {
+        "content": "John 的脸与上身占画面右半，面朝画面左，右手正把自己的计划抬到腰际、纸面朝向自己，视线落在画面左缘外举来的那份计划上。绿色公告板铺满背景，右上可见公告板木质下沿。",
+        "characters": [
+          {
+            "name": "john",
+            "position": "画面右半，胸口到额头入画，背景整面绿色公告板，右上角纳入公告板木质下沿；画面左缘留出另一人的前臂与手的位置。",
+            "pose": "头略偏向画面左，目光下压落在左缘外举着的纸上；右手把自己的计划端在腰际、纸面朝内朝自己，左手抬起搭在纸的下缘，指尖自然分开。"
+          }
+        ],
+        "props": [
+          {
+            "item": "Mike 的项目计划",
+            "state": "在画面左缘外被举起，纸面朝向 John，只有纸的右半张与托在纸下的手指进入画面。"
+          },
+          {
+            "item": "John 的项目计划",
+            "state": "端在 John 右手腰际，纸面转向他自己，镜头看到的是背面与卷起的下缘。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "画面右半只容 John 一人，绿色公告板铺满背景，右上可见木质下沿；画面左缘留出另一人的手与前臂进入的空隙，两人之间约一臂宽。",
+        "camera_movement": "固定中近景，平视 John，不跟随手部动作移动；两份纸并排时停在画面中部，上缘与下沿都不出画，John 低头点纸时构图不变。",
+        "characters": [
+          {
+            "id": "john"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_003",
+            "performance_direction": "John 右手把自己的计划从腰际转出，纸面朝外，抬到与画面左缘举来的那份齐平并排，两份上缘对齐；他抬头看向 Mike 说出 [D03]，尾音落下略停一拍，仍看着 Mike 接 [D04]，说完低头用食指点了点两份计划的下沿。"
+          }
+        ],
+        "continuity_locks": [
+          "两份计划并排时上缘保持齐平，纸面朝镜头，互不遮挡。",
+          "John 扶纸的手指只压边沿，两份计划的正文都留在可见范围。"
+        ]
+      },
+      "transition_to_next": "cut"
+    },
+    {
+      "opening_camera": {
+        "location_id": "school_corridor",
+        "reference_view_id": "school_corridor-right",
+        "shot_size": "中景",
+        "composition": {
+          "description": "同一面墙略放宽，画面中部是两人胸前的两份计划和四只手，左侧露出 Mike 的侧脸与肩，右侧露出 John 的侧脸，右缘纳入 Miss White 的半个上身与身后木门。",
+          "must_include": [
+            "两份计划叠合的过程与四只手",
+            "Mike 和 John 的侧脸",
+            "Miss White 的点头"
+          ],
+          "must_exclude": [
+            "拱窗与蓝色坐垫",
+            "玻璃双开门"
+          ],
+          "reserved_space": "画面中部留出两份纸叠成一叠后的完整范围，纸上边缘上方留出两人低头看纸的头部空间。"
+        }
+      },
+      "first_frame": {
+        "content": "画面中部是两人胸前的两份计划，纸边并排对齐，四只手各扶一侧；左侧露出 Mike 的侧脸与肩，右侧露出 John 的侧脸，两人都低头盯着纸面。画面右缘 Miss White 的半个上身立在木门边，头微微低着看向纸上。",
+        "characters": [
+          {
+            "name": "john",
+            "position": "画面右侧，腰部以上入画，右手与右肩贴近画右边缘，身后是绿色公告板与门框的一部分。",
+            "pose": "侧身面朝画面左，头低下去看纸；双手扶在两份计划的下半与右侧边，左手指尖搭在纸缘上。"
+          },
+          {
+            "name": "mike",
+            "position": "画面左侧，腰部以上入画，左肩贴近画左边缘，身后是公告板。",
+            "pose": "侧身面朝画面右，头略低看向纸；右手扶在自己那份计划的左侧边，左手托在纸下缘。"
+          },
+          {
+            "name": "miss_white",
+            "position": "画面右缘，半个上身入画，身后是木门与门框，被 John 的肩背遮住一部分。",
+            "pose": "面朝画面左，头略低，视线落在两人手中的纸上，双手交叠在身前。"
+          }
+        ],
+        "props": [
+          {
+            "item": "John 的项目计划",
+            "state": "并在右侧，与另一张边缘相接、上缘齐平，纸面朝镜头略微下倾。"
+          },
+          {
+            "item": "Mike 的项目计划",
+            "state": "并在左侧，与 John 的一张紧贴对齐，纸面同样朝镜头略微下倾。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "Mike 在画左、John 在画右相对而立，中间是一臂宽的纸面空间；Miss White 在 John 右后方的木门边，相距两步。",
+        "camera_movement": "固定中景，机位不动，把两人叠纸的整段手部动作与身后 Miss White 的点头收在同一画框；纸叠合后仍完整留在画面中部，两人的头部和纸叠同框。",
+        "characters": [
+          {
+            "id": "john"
+          },
+          {
+            "id": "mike"
+          },
+          {
+            "id": "miss_white"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_004",
+            "performance_direction": "Mike 轻轻点头，John 随即右手把自己那份沿边对齐压到 Mike 的计划上合成一叠，两人各执一边托住；Mike 用食指在合好的计划上沿点了两下，再抬起左手朝 John 比出分工的手势，John 低头看纸；台边两人身后的 Miss White 同时缓缓点头，视线落在纸上。"
+          }
+        ],
+        "continuity_locks": [
+          "合成一叠后 John 的纸始终在上、Mike 的在下，四边保持对齐。",
+          "两人的手各执纸叠的一边，纸张完整留在画面中部，不下垂出画。"
+        ]
+      },
+      "transition_to_next": "cut"
+    },
+    {
+      "opening_camera": {
+        "location_id": "school_corridor",
+        "reference_view_id": "school_corridor-front",
+        "shot_size": "全景",
+        "composition": {
+          "description": "从走廊近端朝拱窗方向取景，尽头是拱窗与蓝色坐垫，左侧整排窗与盆栽，右侧木门和绿色公告板依次排开，圆形吊灯沿天花板向纵深排列，地面有长条格状光影。人物在画面右前方门前，走廊中轴留出通往拱窗的整条通道。",
+          "must_include": [
+            "尽头的拱窗与蓝色坐垫",
+            "从人物位置到拱窗的完整走廊通道",
+            "右侧木门与公告板"
+          ],
+          "must_exclude": [
+            "玻璃双开门"
+          ],
+          "reserved_space": "画面中轴保留整条可容两人并肩走远的通道；右前方门前留出 Miss White 站立不动的空间。"
+        }
+      },
+      "first_frame": {
+        "content": "John 与 Mike 并肩站在画面右前方的木门前，两人同朝走廊深处，合好的一份计划被他们共执在身前偏下；Miss White 立在两人右后方的门边不动。走廊中轴通往尽头拱窗与蓝色坐垫的整条通道空着，地面铺满长条格状光影。",
+        "characters": [
+          {
+            "name": "john",
+            "position": "画面右前方门前，全身入画，站在 Mike 左侧，身后是右侧最近的木门与绿色公告板。",
+            "pose": "背对镜头、头朝走廊纵深，肩线略转露出一点右颊；左手扶在身前纸叠的左边，右臂垂在身侧，重心落在前脚。"
+          },
+          {
+            "name": "mike",
+            "position": "画面右前方，与 John 并肩在其右侧半步，全身入画，比 John 略靠近门框。",
+            "pose": "背对镜头、头与 John 同朝走廊纵深；右手扶在身前纸叠的右边，左臂垂在身侧。"
+          },
+          {
+            "name": "miss_white",
+            "position": "画面右侧靠门处、两人右后方，腰部以上入画，被 John 与 Mike 的肩背遮住左侧一部分。",
+            "pose": "身体朝走廊纵深，头略偏向左看着两人的背影，双臂自然垂在身前，站定不动。"
+          }
+        ],
+        "props": [
+          {
+            "item": "John 的项目计划",
+            "state": "与 Mike 的计划对齐叠成一份，由两人各执一边举在 John 身前腰腹高度；John 的一张在上，Mike 的一张在下，纸面朝内贴向两人，背面对镜头。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "走廊从画面近端通向尽头的拱窗与蓝色坐垫，中轴是一条空通道；John 与 Mike 在画面右前方门前并肩，Miss White 站位在他们右后方的门边，门前到拱窗之间没有遮挡。",
+        "camera_movement": "固定全景，机位留在走廊近端不动，不做推拉；两人沿中轴走远时保持门、公告板与尽头拱窗的同框关系，地面长条光影与吊灯维持平稳。",
+        "characters": [
+          {
+            "id": "john"
+          },
+          {
+            "id": "mike"
+          },
+          {
+            "id": "miss_white"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_005",
+            "performance_direction": "John 眉头舒展，与 Mike 并肩沿走廊中轴朝拱窗方向迈步，两人身影在纵深里逐渐变小，合好的计划一直夹在两人之间随步伐轻晃；Miss White 留在门前不动，目送两人时轻轻点头。"
+          }
+        ],
+        "continuity_locks": [
+          "两人并肩以同一速度走远，合好的计划始终在两人之间被各执一边。",
+          "Miss White 全程站在门前不移动，也不跟进走廊。"
+        ]
+      },
+      "transition_to_next": "scene_end"
+    }
+  ]
+}

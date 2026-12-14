@@ -1,0 +1,52 @@
+{
+  "status": "ready",
+  "issues": [],
+  "shots": [
+    {
+      "source_action_indices": [
+        0,
+        1,
+        2
+      ],
+      "shot_spec": {
+        "camera_movement": "平稳跟拍跟随棕发男孩的跑动轨迹同步移动",
+        "scene_layout": "白天校园田径训练操场场景，地面放置训练用跨栏",
+        "music": false,
+        "shot": {
+          "action_sequence": [
+            {
+              "start_seconds": 0,
+              "end_seconds": 2,
+              "action": "棕发男孩跑近第一个跨栏",
+              "props": "第一个跨栏"
+            },
+            {
+              "start_seconds": 2,
+              "end_seconds": 4,
+              "action": "棕发男孩跨过第一个跨栏",
+              "props": "第一个跨栏"
+            },
+            {
+              "start_seconds": 4,
+              "end_seconds": 6,
+              "action": "棕发男孩继续向前跑",
+              "props": ""
+            }
+          ],
+          "continuity_locks": [
+            "棕发男孩运动状态连贯",
+            "第一个跨栏位置固定无位移",
+            "校园操场场景环境保持一致"
+          ],
+          "duration_seconds": 6,
+          "characters": [
+            {
+              "id": "boy_brown",
+              "appearance": "棕发男孩"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

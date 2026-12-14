@@ -1,0 +1,41 @@
+{
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "3d动漫风",
+    "details": "用户指定温暖3D动画，整体色调温暖亲和。"
+  },
+  "characters": [
+    {
+      "id": "miss_white",
+      "name": "Miss White",
+      "role": "老师",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    },
+    {
+      "id": "mike",
+      "name": "Mike",
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    },
+    {
+      "id": "zhang_peng",
+      "name": "Zhang Peng",
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    }
+  ],
+  "props": [
+    {
+      "id": "football",
+      "name": "足球",
+      "story_function": "Mike 课间抱来约下午训练用球，Zhang Peng 一直抱着它；听到新同学可能擅长足球后举起球发问，最后把它放到为 Oliver 留出的空课桌上，成为把 Oliver 拉进球队的凭据。",
+      "appearance": null
+    }
+  ]
+}

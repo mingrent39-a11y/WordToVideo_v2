@@ -1,0 +1,47 @@
+{
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "温暖3D动画",
+    "details": null
+  },
+  "characters": [
+    {
+      "id": "binbin",
+      "name": "Binbin",
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    },
+    {
+      "id": "sarah",
+      "name": "Sarah",
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    },
+    {
+      "id": "oliver",
+      "name": "Oliver",
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    }
+  ],
+  "props": [
+    {
+      "id": "parts_box",
+      "name": "零件盒",
+      "story_function": "Binbin 带来准备做机器人的零件，打开后让 Sarah 看清里面的马达和轮子；他收下 Oliver 的马达放进盒里，表示两人合作，后来把盒子推到桌角给 Sarah 让出跳舞的地方",
+      "appearance": "敞开的小纸盒，里面装着小马达、齿轮和轮子"
+    },
+    {
+      "id": "motor",
+      "name": "小马达",
+      "story_function": "Oliver 随身带来的马达，他掏出来放在桌上并被 Binbin 收进零件盒，成为两人合作做机器人的凭据",
+      "appearance": null
+    }
+  ]
+}

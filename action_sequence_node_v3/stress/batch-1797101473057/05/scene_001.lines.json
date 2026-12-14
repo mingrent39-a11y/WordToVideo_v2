@@ -1,0 +1,72 @@
+[
+  {
+    "id": "D01",
+    "speaker": "John",
+    "line": "Grandpa, look at my new timetable."
+  },
+  {
+    "id": "D02",
+    "speaker": "Grandpa",
+    "line": "What's your favourite day at school, John?"
+  },
+  {
+    "id": "D03",
+    "speaker": "John",
+    "line": "Wednesday."
+  },
+  {
+    "id": "D04",
+    "speaker": "Grandpa",
+    "line": "What do you have on Wednesdays?"
+  },
+  {
+    "id": "D05",
+    "speaker": "John",
+    "line": "I have Chinese, maths, music and PE."
+  },
+  {
+    "id": "D06",
+    "speaker": "Grandpa",
+    "line": "Maths is not easy."
+  },
+  {
+    "id": "D07",
+    "speaker": "John",
+    "line": "No, but I really Like my maths teacher!"
+  },
+  {
+    "id": "D08",
+    "speaker": "Grandpa",
+    "line": "That's good. Is music your favourite subject?"
+  },
+  {
+    "id": "D09",
+    "speaker": "John",
+    "line": "Yes. I really like singing. And I like PE too."
+  },
+  {
+    "id": "D10",
+    "speaker": "Grandpa",
+    "line": "Great! Wednesday is your favourite day.But I like Tuesdays and Fridays."
+  },
+  {
+    "id": "D11",
+    "speaker": "John",
+    "line": "Why, Grandpa?"
+  },
+  {
+    "id": "D12",
+    "speaker": "Grandpa",
+    "line": "Because I have my taijiquan class！"
+  },
+  {
+    "id": "D13",
+    "speaker": "John",
+    "line": "Can I go with you on Friday?"
+  },
+  {
+    "id": "D14",
+    "speaker": "Grandpa",
+    "line": "Yes, you can."
+  }
+]

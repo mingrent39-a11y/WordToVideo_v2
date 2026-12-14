@@ -1,0 +1,49 @@
+{
+  "label": "03-scene_002",
+  "official": false,
+  "model": "claude-fable-5-2",
+  "attempts": [
+    {
+      "stage": 0,
+      "start": 1797230702068,
+      "http": 200,
+      "tokens": 17104,
+      "valid": true,
+      "ms": 79024
+    },
+    {
+      "stage": 1,
+      "start": 1797230781099,
+      "http": 200,
+      "tokens": 8910,
+      "invalid": "scene_002_shot_001 应为对象",
+      "ms": 16797
+    },
+    {
+      "stage": 1,
+      "start": 1797230797897,
+      "feedback": "scene_002_shot_001 应为对象",
+      "http": 200,
+      "tokens": 11794,
+      "valid": true,
+      "ms": 32752
+    },
+    {
+      "stage": 2,
+      "start": 1797230830649,
+      "http": 200,
+      "tokens": 11515,
+      "valid": true,
+      "ms": 19455
+    }
+  ],
+  "start": 1797230702049,
+  "mock": "ready",
+  "status": "needs_input",
+  "issues": [
+    "缺少角色外观 john、miss_white、mike"
+  ],
+  "draft": "ready",
+  "shots": 5,
+  "ms": 148065
+}

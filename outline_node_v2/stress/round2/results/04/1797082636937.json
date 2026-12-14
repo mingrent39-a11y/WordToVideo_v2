@@ -1,0 +1,12 @@
+{
+  "time": "2026-12-12T13:37:16.937Z",
+  "model": "qwen4-max",
+  "input": {
+    "manual_outline_patch": {
+      "title": "学校项目的两个主意",
+      "logline": "Mike 和 John 对学校项目的安排有分歧。John 想去儿童中心，Mike 想清理公园，项目要在周一前完成。Chen Jie 提议两件事都做，并表示愿意帮忙，Mike 同意了。"
+    }
+  },
+  "stage": "ready_to_confirm",
+  "ms": 4
+}

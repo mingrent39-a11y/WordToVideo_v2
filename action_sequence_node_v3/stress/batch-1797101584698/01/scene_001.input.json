@@ -1,0 +1,7 @@
+{
+  "logline": "Miss White 介绍来自澳大利亚的新同学 Oliver。Mike 和 Zhang Peng 询问他的外貌和运动能力，老师认为他可能擅长足球。Zhang Peng 答应帮助不会说中文的 Oliver。",
+  "scene_001": {
+    "script": "Zhang Peng 在教室里数着足球队名单上的名字，名单末尾还空着两个位置。Mike 走过来，和他一起看这份名单。\n\nMiss White 走进教室，让两人先听她说一件事。\n\n[D01] Miss White: Hi, class. You'll have a new classmate.He's from Australia. His name is Oliver.\n\n[D02] Mike: What's he like?\n\n[D03] Miss White: He's tall and strong.\n\nZhang Peng 把足球队名单举给 Miss White 看，指着还空着的两个位置。\n\n[D04] Zhang Peng: Is he good at football?\n\n[D05] Miss White: Yes, I think he is. He can run very fast.\n\n[D06] Zhang Peng: Great! Our football team needs more players.\n\nZhang Peng 当场在名单的空位上写下 Oliver 的名字，Mike 在旁边帮他核对拼写。\n\n[D07] Miss White: He will come tomorrow.\n\n[D08] Miss White: Oliver can't speak Chinese. Would you like to help him, Zhang Peng?\n\n[D09] Zhang Peng: Sure！\n\nZhang Peng 找来一张卡片，在上面写下几句中文问候，准备明天读给 Oliver 听。Mike 把卡片上的字帮他写清楚。\n\n[D10] Mike: I can play football with him, too.\n\nZhang Peng 把写着 Oliver 名字的足球队名单和中文问候卡片一起收进书包，打算明天 Oliver 一到就交给他。",
+    "estimated_duration_sec": 56
+  }
+}

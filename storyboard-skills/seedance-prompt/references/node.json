@@ -1,0 +1,30 @@
+{
+  "scene_layout": "Zhang Peng 坐在课桌后，名单平摊在面前，右侧过道通到座位旁。",
+  "camera_movement": "固定中景，保留右侧过道和桌面，两人同框时仍看清指尖与名单。",
+  "shot": {
+    "duration_seconds": 6,
+    "characters": [
+      {
+        "id": "zhang_peng",
+        "appearance": "短发、白色运动上衣的男孩"
+      },
+      {
+        "id": "mike",
+        "appearance": "穿藏蓝色校服外套的男孩"
+      }
+    ],
+    "action_sequence": [
+      {
+        "start_seconds": 0,
+        "end_seconds": 6,
+        "action": "Zhang Peng 默数名字，右手食指从第一行逐行下移，视线跟着指尖，在末尾两个空位旁停住。Mike 从右侧过道走到他右后方，俯身看向指尖所指的空行。",
+        "speaker": "",
+        "line": "",
+        "props": "足球队名单平摊在桌上，末尾有两个空位"
+      }
+    ],
+    "continuity_locks": [
+      "左手压住名单左上角，纸张留在桌面原位。"
+    ]
+  }
+}

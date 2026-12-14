@@ -1,0 +1,22 @@
+{
+  "visual_style": {
+    "label": "温暖3D动画"
+  },
+  "characters": [
+    {
+      "id": "miss_white",
+      "name": "Miss White",
+      "role": "老师"
+    },
+    {
+      "id": "john",
+      "name": "John",
+      "role": "学生"
+    },
+    {
+      "id": "mike",
+      "name": "Mike",
+      "role": "学生"
+    }
+  ]
+}

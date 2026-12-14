@@ -1,0 +1,53 @@
+{
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "温暖3D动画",
+    "details": null
+  },
+  "characters": [
+    {
+      "id": "binbin",
+      "name": "Binbin",
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    },
+    {
+      "id": "sarah",
+      "name": "Sarah",
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    },
+    {
+      "id": "oliver",
+      "name": "Oliver",
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null
+    }
+  ],
+  "props": [
+    {
+      "id": "craft_box",
+      "name": "手工材料箱",
+      "story_function": "Sarah 搬进教室放在课桌上的材料箱，Binbin 把它推到自己与 Oliver 中间当作合作的工作台，最后两人把它搬到墙边课桌上，腾出中间的空地",
+      "appearance": null
+    },
+    {
+      "id": "desk",
+      "name": "课桌",
+      "story_function": "Binbin 开场把教室中间的课桌推到墙边腾出空地，结尾材料箱被放到墙边的课桌上，形成手工区",
+      "appearance": null
+    },
+    {
+      "id": "chair",
+      "name": "椅子",
+      "story_function": "Binbin 开场把椅子摞到墙边，Oliver 拉一把椅子坐到 Binbin 旁边表示加入，结尾椅子被搬回墙边让出表演空地",
+      "appearance": null
+    }
+  ]
+}

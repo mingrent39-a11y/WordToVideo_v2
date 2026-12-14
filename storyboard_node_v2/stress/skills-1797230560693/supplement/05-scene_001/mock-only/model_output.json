@@ -1,0 +1,597 @@
+{
+  "status": "ready",
+  "issues": [],
+  "shots": [
+    {
+      "opening_camera": {
+        "location_id": "living_room",
+        "reference_view_id": "living_room-left",
+        "shot_size": "全景",
+        "composition": {
+          "description": "以木门为背景的宽景：木门位于画面中后方偏左，门上把手在右侧；门前到茶几之间留出整片木地板，茶几从画面右前方伸向中央，只露左半张桌面和桌面上的马克杯、绿植；沙发占据画面右缘，扶手和搭毯入画；左侧前景是矮柜边缘和唱机一角。",
+          "must_include": [
+            "木门与门前空地",
+            "茶几左半张桌面与桌面绿植",
+            "沙发右缘与扶手"
+          ],
+          "must_exclude": [
+            "正面的窗户与窗帘",
+            "书架正面与落地灯灯罩"
+          ],
+          "reserved_space": "门到茶几之间保留 John 推门、走到沙发、再走到桌边的整条通道；茶几靠沙发一侧留出两人上身高度，桌面上方留出摊开一张纸的横向空间。"
+        }
+      },
+      "first_frame": {
+        "content": "Grandpa 独自站在茶几靠沙发的一侧，右手搭在桌沿，身体半转向画面中后方的木门，门前到茶几之间的木地板空着。",
+        "characters": [
+          {
+            "name": "grandpa",
+            "position": "画面中右侧、沙发与茶几之间，膝部以上入画，身后是沙发靠门一侧的扶手与垂落到坐垫上的搭毯。",
+            "pose": "上身半转向木门，右手掌心搭在茶几桌沿上，左手垂在身侧，头抬起，视线越过门前地板落在门把手上。"
+          }
+        ],
+        "props": [
+          {
+            "item": "太极扇",
+            "state": "合拢着靠在沙发靠门一侧的扶手上，扇柄朝上，无人触碰。"
+          },
+          {
+            "item": "铅笔",
+            "state": "横放在茶几靠门一侧的桌面上，紧挨桌沿，笔尖朝画面右方。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "木门在画面中后方偏左、门把在右侧，门前到茶几之间是一整片空木地板；茶几从右前方伸向中央，只露左半张桌面与桌上的绿植、马克杯；沙发占右缘，扶手与搭毯入画；左前景是矮柜边缘与唱机一角。Grandpa 在茶几靠沙发一侧，John 在门外。",
+        "camera_movement": "固定全景，机位不推不摇，门到茶几的整条走道与整张桌面始终在框内，John 从门口走到桌边的过程不切不断，尾段 Grandpa 俯身时仍保留两人头顶空间。",
+        "characters": [
+          {
+            "id": "john"
+          },
+          {
+            "id": "grandpa"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_001",
+            "performance_direction": "John 左手推门，门向内开过半，他从门前地板走进来，顺手把肩上书包放到沙发座面上，拉开袋口抽出折好的课程表；转身走到茶几靠门一侧，双手把纸按在桌面中央向两侧摊平，掌心压着两角不放。纸摊平的同一拍他抬眼看向 Grandpa 并抬起右手示意，[D01] 随抬手开口，尾音落下时手收回纸沿；Grandpa 从对侧俯下上身，视线落到纸面，不再动。"
+          }
+        ],
+        "continuity_locks": [
+          "课程表从书包里取出后始终是同一张纸，摊开后星期一到星期五的竖栏朝上。",
+          "书包留在沙发座面上，John 走到茶几后不再碰它。"
+        ]
+      },
+      "transition_to_next": "cut"
+    },
+    {
+      "opening_camera": {
+        "location_id": "living_room",
+        "reference_view_id": "living_room-front",
+        "shot_size": "中景",
+        "composition": {
+          "description": "隔着茶几拍摄：茶几前沿横贯画面下方三分之一，摊开的课程表和桌面绿植在中下部，画面上方是沙发靠背与照片墙；John 在画面左侧、Grandpa 在画面右侧隔桌相对，两人肩线都在画面内。",
+          "must_include": [
+            "摊平的课程表与可见的日期竖栏",
+            "John 与 Grandpa 的上半身",
+            "茶几前沿"
+          ],
+          "must_exclude": [
+            "左侧的木门",
+            "右侧的窗户"
+          ],
+          "reserved_space": "画面上方留出两人头顶空间；桌面左、右各留出一只手的活动余地，纸面右侧留出后续画音符的空白。"
+        }
+      },
+      "first_frame": {
+        "content": "John 在画面左侧、Grandpa 在画面右侧隔茶几相对，两人上半身在画面上部对峙而立，摊开的课程表压在茶几前缘内侧，绿植与书本留在桌面右部既往位置。",
+        "characters": [
+          {
+            "name": "john",
+            "position": "画面左侧茶几外，腰部以上入画，身后是沙发左端与搭毯垂落的一角，茶几前沿从他的小腹前横过。",
+            "pose": "上身前倾，两手刚离开纸的左下角、抬到胸前，头抬起看向右前方 Grandpa 的脸，重心落在前脚。"
+          },
+          {
+            "name": "grandpa",
+            "position": "画面右侧茶几外，腰部以上入画，肩线与沙发右端扶手齐平，身体略偏左朝向 John。",
+            "pose": "上身前倾，头微低后正抬起，视线从纸面移到 John 脸上，双手垂在身前，未触桌面。"
+          }
+        ],
+        "props": [
+          {
+            "item": "课程表",
+            "state": "摊平在茶几中央偏前，纸面朝上，星期一到星期五的竖栏自上而下完整可见。"
+          },
+          {
+            "item": "铅笔",
+            "state": "横放在课程表左下角的桌面上，笔尖朝左，未被手握住。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "隔茶几拍摄，茶几前沿横贯画面下方三分之一，摊开的课程表与绿植在中下部，上方是沙发靠背与照片墙；John 在画面左侧茶几外，Grandpa 在画面右侧茶几外，两人隔桌相对，相距一张桌面的宽度。",
+        "camera_movement": "固定中景，不推不拉，两人的脸与纸面的星期栏同框，右侧纸面留白始终不被裁掉。",
+        "characters": [
+          {
+            "id": "john"
+          },
+          {
+            "id": "grandpa"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_002",
+            "performance_direction": "Grandpa 右手从身侧抬起，食指指向纸面中部，同时开口问 [D02]，指尖在纸上方停住；John 先抬眼看 Grandpa，视线偏开想了一拍，再落回对方脸上答 [D03]，声音不大。Grandpa 手指收回、上身前倾一点，接着问 [D04]；John 随即低头看纸，右手食指从纸面中部横移到星期三那一栏，点在栏头停住，左手扶住纸的左侧。"
+          }
+        ],
+        "continuity_locks": [
+          "铅笔留在课程表左下角的桌面原位，本镜没有人拿起。",
+          "课程表全程不离开茶几中央，不被拖动。"
+        ]
+      },
+      "transition_to_next": "cut"
+    },
+    {
+      "opening_camera": {
+        "location_id": "living_room",
+        "reference_view_id": "living_room-front",
+        "shot_size": "中近景",
+        "composition": {
+          "description": "机位压低到接近桌面高度并靠近茶几：课程表斜铺在画面下半部，星期三那一栏正对画面下方，John 的手和脸在同一画面内偏左，Grandpa 的肩与侧脸从画面右缘压住前景，背景是虚化的沙发靠垫。",
+          "must_include": [
+            "课程表星期三那一栏与竖排的格子",
+            "John 的食指与脸",
+            "Grandpa 的侧脸"
+          ],
+          "must_exclude": [
+            "沙发靠背以上与照片墙",
+            "木门与窗户"
+          ],
+          "reserved_space": "纸上星期三一栏上方留出食指逐格下移的路径；画面左侧留出 John 抬头时面部的转动空间。"
+        }
+      },
+      "first_frame": {
+        "content": "课程表斜铺在画面下半部，星期三一栏正对画面下方，John 低头的脸与右手在画面左上，Grandpa 的侧脸与肩从右缘压住前景。",
+        "characters": [
+          {
+            "name": "john",
+            "position": "画面左侧偏上，只入画低下的脸与右手，身体其余部分在画外，背景是虚化的沙发靠垫。",
+            "pose": "低头看着纸面，右手食指指腹压在星期三最上一格，左手扶住纸的左下角，眉心微皱。"
+          },
+          {
+            "name": "grandpa",
+            "position": "画面右缘，只见侧脸、下颌与半侧肩，压在前景的虚焦里。",
+            "pose": "头低向纸面，嘴微张，视线落在 John 的指尖上方。"
+          }
+        ],
+        "props": [
+          {
+            "item": "课程表",
+            "state": "铺在茶几上占据画面下半部，星期三一栏四个格子自上而下排列，右缘被绿植花盆的阴影斜切。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "机位贴桌面高度靠近茶几，课程表斜铺在画面下半部，星期三一栏正对画面下方；John 的脸与右手在画面左上，Grandpa 的侧脸与肩从右缘压住前景，两人隔着桌面形成前后层次。",
+        "camera_movement": "固定中近景，全程不切不给反打，机位始终贴桌，靠手指下移与两人视线传递信息；不给推近，纸面格子在整镜内保持清晰。",
+        "characters": [
+          {
+            "id": "john"
+          },
+          {
+            "id": "grandpa"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_003",
+            "performance_direction": "John 的食指从星期三一栏最上一格起，按节拍一格一格往下点，每落一格报一科，[D05] 的四个科目与四次落点对齐，报完指尖停在最下一格。Grandpa 视线跟着指尖走，听完先停一拍，才缓缓摇一次头，摇到一半开口说 [D06]。John 的指尖不离纸面，头却抬起来正对 Grandpa，眼睛亮着接 [D07]，语速比刚才快。"
+          }
+        ],
+        "continuity_locks": [
+          "食指全程停留在星期三一栏的格子内，从头格移到末格，不跳到别的栏。",
+          "左手始终扶住纸的左侧，纸面位置不变。"
+        ]
+      },
+      "transition_to_next": "cut"
+    },
+    {
+      "opening_camera": {
+        "location_id": "living_room",
+        "reference_view_id": "living_room-right",
+        "shot_size": "中景",
+        "composition": {
+          "description": "从窗侧斜拍桌面：窗户与浅色窗帘在中后景，逆光把两人的轮廓照亮；茶几从画面右下斜伸进来，课程表在桌面中央；John 在画面左侧面朝右，Grandpa 在画面右侧面朝左，两人隔桌形成对角。",
+          "must_include": [
+            "窗户与两侧窗帘作为背景",
+            "摊开的课程表",
+            "两人的侧身与面部轮廓"
+          ],
+          "must_exclude": [
+            "木门",
+            "唱机与矮柜正面"
+          ],
+          "reserved_space": "画面上方留出窗玻璃的透光区域；两人之间留住对视的视线通道，桌面靠右留一支铅笔的位置。"
+        }
+      },
+      "first_frame": {
+        "content": "窗户与两侧浅色窗帘立在画面中后景，逆光勾出两人轮廓；课程表摊在桌面中央，John 在左侧面朝右，Grandpa 在右侧面朝左，隔桌成对角。",
+        "characters": [
+          {
+            "name": "john",
+            "position": "画面左侧茶几外，腰部以上入画，身后是沙发左端与格纹靠垫，窗光从右后方打亮他的半边脸。",
+            "pose": "站直，右手仍搭在纸的左缘，脸转向右方对着 Grandpa。"
+          },
+          {
+            "name": "grandpa",
+            "position": "画面右侧茶几外，腰部以上入画，身后是窗帘边缘与书架的暗部。",
+            "pose": "站直，头刚点下去，双手垂在身侧，视线朝左对着 John。"
+          }
+        ],
+        "props": [
+          {
+            "item": "课程表",
+            "state": "摊在桌面中央，纸面朝上，星期三一栏朝画面下方可见。"
+          },
+          {
+            "item": "铅笔",
+            "state": "横在课程表靠外一侧的桌面上，笔身被窗光打出细影。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "从窗侧斜拍桌面，窗户与浅色窗帘在中后景逆光勾出轮廓；茶几从右下斜伸进来，课程表在桌面中央；John 在画面左侧面朝右，Grandpa 在画面右侧面朝左，两人隔桌成对角。",
+        "camera_movement": "固定中景，机位离桌略远，给两人直起上身留出空间，窗光形成的侧逆光保持稳定，不摇不推。",
+        "characters": [
+          {
+            "id": "john"
+          },
+          {
+            "id": "grandpa"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_004",
+            "performance_direction": "Grandpa 头点下去，点到第二下时上身开始直起，点头收住的同时开口问 [D08]，问句末尾手在身前摊了一下。John 先笑出来，笑在话前面，答 [D09] 时右手从纸面抬起，抬到胸前做了个肯定的手势，手指朝自己一点；两人视线保持相接，谁都没有再看纸。"
+          }
+        ],
+        "continuity_locks": []
+      },
+      "transition_to_next": "cut"
+    },
+    {
+      "opening_camera": {
+        "location_id": "living_room",
+        "reference_view_id": "living_room-left",
+        "shot_size": "中全景",
+        "composition": {
+          "description": "画面右侧是沙发及靠门一侧的扶手与搭毯，左侧是木门和门前空地，茶几只露一角在右下角；John 站在门前的空地上，Grandpa 坐在沙发扶手边缘，两人相距约两步。",
+          "must_include": [
+            "门前的空地",
+            "沙发靠门一侧的扶手",
+            "茶几露出一角作为空间参照"
+          ],
+          "must_exclude": [
+            "窗户与窗帘",
+            "书架正面"
+          ],
+          "reserved_space": "两人之间与 John 身前留出可以放开手臂活动的空地；画面上方留出头顶空间，不裁到挥手动作。"
+        }
+      },
+      "first_frame": {
+        "content": "John 站在木门前的空地上，Grandpa 坐在画面右侧沙发靠门一侧的扶手边缘，两人相距约两步，茶几的一角从右下角露进画面。",
+        "characters": [
+          {
+            "name": "john",
+            "position": "画面左侧偏中，站在门前的木地板上，全身入画，身后是关闭的木门与右侧门把手。",
+            "pose": "刚退开站定，身体仍侧向右侧的 Grandpa，双臂松垂在身侧，脸朝右。"
+          },
+          {
+            "name": "grandpa",
+            "position": "画面右侧，臀部坐在沙发靠门一侧扶手转角的边缘，全身入画，双腿朝画面左前方垂着。",
+            "pose": "上身前倾，双手自然放在膝上，头转向左侧看着 John。"
+          }
+        ],
+        "props": [
+          {
+            "item": "课程表",
+            "state": "留在画面右下角露出的茶几桌面上摊开，只看得见纸的一角。"
+          },
+          {
+            "item": "太极扇",
+            "state": "合拢着靠在 Grandpa 身侧的沙发扶手上，扇柄朝上，未被拿起。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "画面右侧是沙发及靠门一侧的扶手与搭毯，左侧是木门和门前空地，茶几只露一角在右下角；John 已站在门前空地上，Grandpa 坐在沙发扶手边缘，两人相距约两步。",
+        "camera_movement": "固定中全景，机位不动，两人之间的距离与 John 挥手的完整幅度始终在框内，不跟着 John 推近，头顶留出空间不裁手。",
+        "characters": [
+          {
+            "id": "john"
+          },
+          {
+            "id": "grandpa"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_005",
+            "performance_direction": "John 站定后抬起双手到胸前打拍子，开口唱两句，肩膀跟着节奏轻轻摆两下，唱到第二句末尾手收低。Grandpa 坐在扶手边缘，右手在身前一下一下拍着，拍子跟 John 的节奏；John 一收声，他的手停在半空未合上，头转向 John 开口说 [D10]，说到 \"Tuesdays and Fridays\" 时下巴朝沙发方向抬了一下。"
+          }
+        ],
+        "continuity_locks": [
+          "太极扇始终靠在 Grandpa 身侧的沙发扶手上，本镜未被拿起。"
+        ]
+      },
+      "transition_to_next": "cut"
+    },
+    {
+      "opening_camera": {
+        "location_id": "living_room",
+        "reference_view_id": "living_room-left",
+        "shot_size": "全景",
+        "composition": {
+          "description": "退到矮柜一侧的更宽景：矮柜与唱机在画面左前景，木门在中后方偏右，整张茶几横在画面中部，沙发上摊着的书包和扶手都可见；门前到茶几之间是一整片空地。",
+          "must_include": [
+            "整张茶几与桌面上的课程表",
+            "沙发扶手与合拢的太极扇",
+            "木门前的整片地板"
+          ],
+          "must_exclude": [
+            "窗户与窗帘",
+            "落地灯灯罩以上"
+          ],
+          "reserved_space": "门前空地留出一个人展开太极扇并向侧面移动的完整幅度，画面不去裁掉他伸出去的手和扇面。"
+        }
+      },
+      "first_frame": {
+        "content": "更宽的景别下，矮柜与唱机压在左前景，木门在中后方偏右，整张茶几横贯画面中部；John 站在门前空地上，Grandpa 坐在沙发扶手边缘，右手已握住合拢的太极扇。",
+        "characters": [
+          {
+            "name": "john",
+            "position": "画面中后方木门前的空地上，全身入画，木门在他身后偏左，茶几位于他前方。",
+            "pose": "站定，双臂垂在身侧，面朝画面右侧沙发方向的 Grandpa。"
+          },
+          {
+            "name": "grandpa",
+            "position": "画面右侧，坐在沙发靠门一侧扶手转角的边缘，全身入画。",
+            "pose": "上身略前倾，右手伸到扶手边握住太极扇的扇柄，头转向 John。"
+          }
+        ],
+        "props": [
+          {
+            "item": "太极扇",
+            "state": "合拢着靠在沙发靠门一侧的扶手上，扇柄朝上，正被 Grandpa 的右手握住。"
+          },
+          {
+            "item": "课程表",
+            "state": "在画面中部的茶几桌面上摊开，纸面朝上。"
+          },
+          {
+            "item": "书包",
+            "state": "摊放在沙发上 Grandpa 身旁的坐垫上，背带垂在坐垫前沿。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "矮柜与唱机在左前景，木门在中后方偏右，整张茶几横在画面中部，沙发上摊着书包；John 在门前空地上面对沙发方向，Grandpa 坐在沙发靠门一侧的扶手边缘，门前到茶几之间是一整片空地。",
+        "camera_movement": "固定全景，框住茶几到门前的整段距离；Grandpa 起身、走到空地、展扇属于同一镜内移动，机位只为展扇与收手不越界而略放宽，不跟摇。",
+        "characters": [
+          {
+            "id": "john"
+          },
+          {
+            "id": "grandpa"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_006",
+            "performance_direction": "John 朝 Grandpa 方向偏一下头，开口问 [D11]。Grandpa 答 [D12] 的同时右手从扶手上把合拢的太极扇提起，起身离开扶手，走到门前的空地上，先站稳再慢慢把扇子展开到最大，接着做出一招，手臂停在招式结束的位置，重心压低。John 原地侧过身面向空地，眼睛跟着扇面走，扇子展开时不自觉地退了半步。"
+          }
+        ],
+        "continuity_locks": [
+          "太极扇始终在 Grandpa 的右手，从合拢到展开是同一把，中途不换手。",
+          "课程表留在茶几上摊开，本镜无人触碰。"
+        ]
+      },
+      "transition_to_next": "cut"
+    },
+    {
+      "opening_camera": {
+        "location_id": "living_room",
+        "reference_view_id": "living_room-left",
+        "shot_size": "中全景",
+        "composition": {
+          "description": "同一侧的门前空地收紧取景：木门填住画面中后方，门前地板占据画面中间，茶几只露左边缘在画面右侧，John 与 Grandpa 并排站在空地中央，两人之间留一拳距离。",
+          "must_include": [
+            "并排站立的两人",
+            "木门作为背景与地面阴影",
+            "茶几左缘"
+          ],
+          "must_exclude": [
+            "窗户",
+            "低矮柜与唱机"
+          ],
+          "reserved_space": "两人身前和两侧各留出抬手、转身的空地，画面上方留出手臂举过头顶的高度。"
+        }
+      },
+      "first_frame": {
+        "content": "John 与 Grandpa 并排站在木门前的地板上，两人之间隔着约一拳距离，木门在身后填满画面中后方，茶几只露左缘在右侧。",
+        "characters": [
+          {
+            "name": "john",
+            "position": "画面偏左，比 Grandpa 后半步，全身入画，肩线略高于对方。",
+            "pose": "站定，双手已抬到胸前高度、掌心朝下，脸朝正前方。"
+          },
+          {
+            "name": "grandpa",
+            "position": "画面偏右，全身入画，木门正压在他身后。",
+            "pose": "手臂停在上个动作的结束位，太极扇半收在右手侧，身体朝正前方。"
+          }
+        ],
+        "props": [
+          {
+            "item": "太极扇",
+            "state": "在 Grandpa 右手中半收拢，扇骨收合，扇面前端斜指地面。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "木门填住画面中后方，门前地板占画面中间，茶几只露左缘在右侧；John 与 Grandpa 并排站在空地中央，两人之间留一拳距离，John 在左后半步。",
+        "camera_movement": "固定中全景，全程不切，让跟丢、停住、重来这一串动作在同一机位内读完；不推近，保留两人抬手与转身的完整幅度，画面上方留出手臂举过头顶的高度。",
+        "characters": [
+          {
+            "id": "john"
+          },
+          {
+            "id": "grandpa"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_007",
+            "performance_direction": "Grandpa 起手，动作放慢；John 跟着抬手，转到第二拍时手停在半空，接不上下一式，身体僵在原地。Grandpa 从眼角看到，收势停住，把半收的扇子合拢，回到起手位，重新慢慢带一遍；这一遍 John 跟上了，两人手臂同时落到同一个收势位置。收势后 John 呼吸略乱，Grandpa 转头看他。"
+          }
+        ],
+        "continuity_locks": [
+          "扇子在起手时半收、重来前已完全合拢，此后不再展开。",
+          "两人并排位置不变，John 始终在 Grandpa 的右后侧。"
+        ]
+      },
+      "transition_to_next": "cut"
+    },
+    {
+      "opening_camera": {
+        "location_id": "living_room",
+        "reference_view_id": "living_room-front",
+        "shot_size": "近景",
+        "composition": {
+          "description": "俯看桌面的近景：课程表斜铺满画面，星期三那一栏在画面中部偏右，右下角露出桌面绿植的花盆边缘和一支铅笔；John 的两只手从画面上方进入纸面，背景是虚化的沙发边。",
+          "must_include": [
+            "课程表星期三那一栏右侧的空白",
+            "铅笔与 John 的右手",
+            "桌面绿植花盆边缘作为参照物"
+          ],
+          "must_exclude": [
+            "人脸与沙发靠背",
+            "木门与窗户"
+          ],
+          "reserved_space": "星期三栏右侧保留写画的小块空白，画面右侧留出把纸立起来的活动余地。"
+        }
+      },
+      "first_frame": {
+        "content": "课程表斜铺满画面，星期三一栏落在中部偏右，右下角露出绿植花盆的一小段盆沿，铅笔横在纸下方桌面上。",
+        "characters": [
+          {
+            "name": "john",
+            "position": "画面上方只入画从画外俯下来的两只小臂与手，人物其余部分在画外。",
+            "pose": "右手垂在铅笔旁，掌心朝下、手指尚未合拢；左手按住纸的左上角，手背绷紧。"
+          }
+        ],
+        "props": [
+          {
+            "item": "课程表",
+            "state": "斜铺在桌面上，星期三一栏的中段与右侧空白清晰，纸面其余部分接受窗口斜进来的光斑。"
+          },
+          {
+            "item": "铅笔",
+            "state": "横放在课程表右下方的桌面上，笔尖朝左上，未与手指接触。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "俯看桌面的近景，课程表斜铺满画面，星期三一栏在画面中部偏右，右下角露出绿植花盆盆沿与一支铅笔，背景是虚化的沙发边。",
+        "camera_movement": "固定俯拍近景，机位不动，只靠手的进出与笔尖落点交代位置，画音符的整条路径留在框内。",
+        "characters": [
+          {
+            "id": "john"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_008",
+            "performance_direction": "画面上方只有 John 的两只小臂入画。画外先响起 John 的问话 [D13]，按住纸左上的左手不动；画外 Grandpa 的答话 [D14] 落下后，右手才合拢手指握住铅笔，提起来把笔尖落到星期三一栏右侧的空白上，一笔一笔画出小音符，画完把手抬离纸面，铅笔仍捏在指间，笔尖朝下悬着。"
+          }
+        ],
+        "continuity_locks": [
+          "左手始终压住纸的左上角，纸面不滑动。",
+          "音符只画在星期三一栏右侧的空白处，不压到格子里的字。"
+        ]
+      },
+      "transition_to_next": "cut"
+    },
+    {
+      "opening_camera": {
+        "location_id": "living_room",
+        "reference_view_id": "living_room-front",
+        "shot_size": "中近景",
+        "composition": {
+          "description": "在同一俯看桌面的位置把画幅略抬高放宽：课程表、John 的手与他的上半身都在画面内，纸的右缘紧挨桌面绿植花盆，画面上方露出 Grandpa 落在纸上的视线和下半个上身。",
+          "must_include": [
+            "课程表上星期二、星期五两栏",
+            "桌面绿植花盆与课程表右缘",
+            "John 握笔的手"
+          ],
+          "must_exclude": [
+            "沙发靠背与照片墙",
+            "木门与窗户"
+          ],
+          "reserved_space": "课程表右缘与花盆之间留出让纸立起来靠住的空间；画面右侧留出 John 后退半步的余地。"
+        }
+      },
+      "first_frame": {
+        "content": "课程表摊在桌面，右缘贴着绿植花盆；John 从画面上方俯身伸手，Grandpa 的下半个上身与垂在桌前的手压入画面上方。",
+        "characters": [
+          {
+            "name": "john",
+            "position": "画面左侧偏上，腰部以上入画，身体前倾俯向桌面，背景是虚化的沙发左端靠背。",
+            "pose": "右手捏着铅笔悬在星期三栏右侧的纸面上方，左手撑住纸的左缘，眼睛看向笔尖。"
+          },
+          {
+            "name": "grandpa",
+            "position": "画面上方偏右，只入画胸部以下与衣摆，面部在画外。",
+            "pose": "上身前倾，一只手臂垂在桌前、手扶住茶几右缘外沿。"
+          }
+        ],
+        "props": [
+          {
+            "item": "课程表",
+            "state": "摊在桌面上，右缘挨着绿植花盆底沿，星期二与星期五两栏完整可见，星期三旁已有一个小音符。"
+          },
+          {
+            "item": "铅笔",
+            "state": "被 John 右手拇指与食指捏住，笔身斜指纸面，笔尖离纸约一寸。"
+          }
+        ]
+      },
+      "shot_spec": {
+        "scene_layout": "俯看桌面的机位略抬高放宽，课程表、John 的手与上半身都在画面内，纸的右缘紧挨绿植花盆；Grandpa 在画面上方对侧，只入画下半身与扶在茶几外沿的手。",
+        "camera_movement": "机位与上一镜衔接，只小幅放宽并抬高以纳入 John 的上半身与立起的纸；全程不动，靠 John 的进退完成落幅。",
+        "characters": [
+          {
+            "id": "john"
+          },
+          {
+            "id": "grandpa"
+          }
+        ],
+        "action_sequence": [
+          {
+            "action_id": "action_009",
+            "performance_direction": "John 捏着铅笔，笔尖先移到星期二那一栏旁写下几个字，再横移到星期五那一栏旁写下一行，写完把铅笔平放到纸前方的桌面上，手掌松开。接着他双手捏住课程表下缘把纸立起来，下缘抵住桌面、上缘靠到绿植花盆边，扶稳后松开手退开半步。Grandpa 在画面上方直起上身，正面朝向立起的纸，视线落到星期五那一栏。"
+          }
+        ],
+        "continuity_locks": [
+          "课程表立起时星期三旁已有的音符与星期二、星期五的字迹都在同一面纸上，纸不翻面。",
+          "铅笔放下后横在课程表前方桌面，不再被拿起。"
+        ]
+      },
+      "transition_to_next": "scene_end"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "official": true,
+  "upstream": {
+    "id": "06",
+    "model": "qwen4-max",
+    "start": 36971,
+    "seconds": 60,
+    "warnings": [],
+    "ms": 23265,
+    "usage": {
+      "input": 2616,
+      "output": 1824
+    }
+  }
+}

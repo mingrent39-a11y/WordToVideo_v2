@@ -1,0 +1,22 @@
+[
+  {
+    "duration_sec": 6,
+    "action": "Mike 拿着自己的项目计划从走廊另一头走过来，停在 John 和 Miss White 面前。Miss White 在他走近时提醒 John[D01]。"
+  },
+  {
+    "duration_sec": 9,
+    "action": "Mike 先把计划举到 John 面前，表明自己不是来争的，随后向 John 道歉并提出建议[D02]。"
+  },
+  {
+    "duration_sec": 6,
+    "action": "John 把自己的计划和 Mike 的计划并排放在一起，两份都留下了，高兴地回应[D03]，接着提议[D04]。"
+  },
+  {
+    "duration_sec": 8,
+    "action": "Mike 点头同意，两人把两份计划合成一份，指着合好的计划商定明天先把两个项目一起讲给 Chen Jie 听，再分工。Miss White 点头认可了这个安排。"
+  },
+  {
+    "duration_sec": 5,
+    "action": "John 眉头舒展，不再为选哪个项目发愁，和 Mike 一起拿着合好的计划离开走廊。"
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "action_input",
+  "type": "object",
+  "properties": {
+    "logline": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150,
+      "pattern": "\\S"
+    },
+    "scene_001": {
+      "type": "object",
+      "properties": {
+        "script": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "estimated_duration_sec": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "script",
+        "estimated_duration_sec"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "logline",
+    "scene_001"
+  ],
+  "additionalProperties": false,
+  "patternProperties": {
+    "^scene_(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$": {
+      "type": "object",
+      "properties": {
+        "script": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "estimated_duration_sec": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "script",
+        "estimated_duration_sec"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

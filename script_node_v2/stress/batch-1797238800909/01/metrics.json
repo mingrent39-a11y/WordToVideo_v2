@@ -1,0 +1,11 @@
+{
+  "id": "01",
+  "model": "gpt-6-3-astra",
+  "start": 1,
+  "error": "scene_001 仅提及人物进入剧情 Oliver ｜Miss White 见 Zhang Peng 这么盼着 Oliver 加入球队，便把一件还需要帮忙的事告诉他。",
+  "ms": 17259,
+  "usage": {
+    "input": 6637,
+    "output": 751
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "locations": [
+    {
+      "id": "living_room",
+      "name": "客厅"
+    }
+  ],
+  "props": [
+    {
+      "id": "desk_calendar",
+      "name": "台历",
+      "story_function": "摆在茶几上，爷爷原本用它挑去上太极拳课的下午；约翰把它转向自己核对星期三，最后翻到星期五那页摆回爷爷面前，定下两人的约定",
+      "appearance": null
+    },
+    {
+      "id": "schoolbag",
+      "name": "书包",
+      "story_function": "约翰放学背进客厅，从里面取出跳绳，最后又把跳绳收回去",
+      "appearance": null
+    },
+    {
+      "id": "jump_rope",
+      "name": "跳绳",
+      "story_function": "约翰体育课用的跳绳，他拿出来在茶几旁跳了两下证明自己喜欢体育， afterward 搭在沙发扶手上",
+      "appearance": null
+    }
+  ],
+  "scene_001": {
+    "script": "客厅里，Grandpa 坐在茶几前，把桌上的台历一页页翻过去，想挑一个下午去上太极拳课，翻了半天也没定下来。John 背着书包从外面回来，把书包放在沙发上。\n\nJohn: I'm home, Grandpa!\n\nGrandpa 合上台历，先问起孙子在学校的日子。\n\nGrandpa: What's your favourite day at school, John?\n\nJohn: Wednesday.\n\nGrandpa 把台历转过来对着 John，指着今天这一页，想知道这一天究竟排了些什么。\n\nGrandpa: What do you have on Wednesdays?\n\nJohn: I have Chinese, maths, music and PE.\n\nJohn 一边说一边拉开书包，把体育课上用的跳绳掏出来，放在台历旁边。Grandpa 拿起跳绳掂了掂，又放回桌面，想起 John 前几天为一道数学题算了整整一晚。\n\nGrandpa: Maths is not easy.\n\nJohn 承认今天那道题他算了三遍才算对，可老师会把同一道题一直讲到他明白为止，所以他一点也不怕上数学课。\n\nJohn: No, but I really Like my maths teacher!\n\nGrandpa: That's good. Is music your favourite subject?\n\nJohn: Yes. I really like singing. And I like PE too.\n\nJohn 抓起跳绳，在茶几旁的空地上连跳了两下，落地后又小声唱起今天音乐课上学的那首歌。Grandpa 把台历往桌子里侧挪了挪，给孙子腾出地方，跟着拍子点头。\n\nGrandpa: Great! Wednesday is your favourite day.But I like Tuesdays and Fridays.\n\nJohn 停下跳绳，把绳子搭在沙发扶手上，不明白爷爷为什么偏挑那两天。\n\nJohn: Why, Grandpa?\n\nGrandpa: Because I have my taijiquan class！\n\nJohn 走到爷爷身边，说自己也想学爷爷课上练的那一式。\n\nJohn: Can you teach me, Grandpa?\n\nGrandpa: Sure. Slowly, like this.\n\nGrandpa 站起来，在客厅空地上慢慢做了一个太极起势。John 跟着比划，动作太快，身子晃了一下没站稳。Grandpa 让他放慢，两人并肩又做了一遍，这回 John 稳稳收住了姿势。\n\nJohn 跑回茶几，把台历翻到星期五那一页，摆回 Grandpa 面前，说爷爷星期五上完课回来，他就把这一式打给爷爷看。Grandpa 答应下来，还说星期三放学要听 John 唱那首歌。John 笑着把跳绳收回书包，台历就停在星期五那一页。",
+    "estimated_duration_sec": 82
+  }
+}

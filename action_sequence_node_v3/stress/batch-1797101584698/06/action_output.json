@@ -1,0 +1,93 @@
+{
+  "scene_001": {
+    "action_sequence": [
+      {
+        "action_id": "action_001",
+        "duration_sec": 8,
+        "action": "放学前的教室里，Miss White 拿出一张空白的周末计划表，向学生展示表格，想在放假前记下每个人周末常做的事。她先看向 Zhang Peng、Sarah 和 Chen Jie，开口询问[D01]。",
+        "dialogues": [
+          {
+            "id": "D01",
+            "speaker": "Miss White",
+            "line": "What do you usually do at the weekend,children?"
+          }
+        ]
+      },
+      {
+        "action_id": "action_002",
+        "duration_sec": 13,
+        "action": "Zhang Peng 第一个举手起身，说出自己的周末安排[D02]。Miss White 一边听一边在计划表的第一行写下踢足球和与爸爸下中国象棋这两项活动，写完后抬头对 Zhang Peng 赞许道[D03]。",
+        "dialogues": [
+          {
+            "id": "D02",
+            "speaker": "Zhang Peng",
+            "line": "I often play football. Sometimes I play Chinese chess with my father."
+          },
+          {
+            "id": "D03",
+            "speaker": "Miss White",
+            "line": "That's nice."
+          }
+        ]
+      },
+      {
+        "action_id": "action_003",
+        "duration_sec": 14,
+        "action": "Sarah 接着讲自己的周末[D04]。Miss White 停下笔，想弄清 Sarah 的妈妈究竟哪几天上班，才能把安排写准确，于是先夸奖再追问[D05]。",
+        "dialogues": [
+          {
+            "id": "D04",
+            "speaker": "Sarah",
+            "line": "My mother works at the weekend, so I often cook lunch for my family."
+          },
+          {
+            "id": "D05",
+            "speaker": "Miss White",
+            "line": "Good girl! Does your mother work on Saturdays and Sundays?"
+          }
+        ]
+      },
+      {
+        "action_id": "action_004",
+        "duration_sec": 9,
+        "action": "Sarah 点头确认[D06]。Miss White 在 Sarah 的名字后面写下做午饭，随后发现表上还空着 Chen Jie 那一行，便把目光转向 Chen Jie，请他也讲讲[D07]。",
+        "dialogues": [
+          {
+            "id": "D06",
+            "speaker": "Sarah",
+            "line": "Yes, she does."
+          },
+          {
+            "id": "D07",
+            "speaker": "Miss White",
+            "line": "What about you, Chen Jie?"
+          }
+        ]
+      },
+      {
+        "action_id": "action_005",
+        "duration_sec": 12,
+        "action": "Chen Jie 说出自己周六和周日的安排[D08]。Miss White 把 Chen Jie 的两项安排补进表里，三个人的周末都记满了，她低头看了一遍填满的计划表。",
+        "dialogues": [
+          {
+            "id": "D08",
+            "speaker": "Chen Jie",
+            "line": "I do my homework on Saturdays. And I usually have pipa lessons on Sundays."
+          }
+        ]
+      },
+      {
+        "action_id": "action_006",
+        "duration_sec": 12,
+        "action": "Miss White 把计划表转过来给 Zhang Peng、Sarah 和 Chen Jie 看，笑着对大家说[D09]。三人各自把表上属于自己的安排抄进笔记本，互相点头约好照着过这个周末。",
+        "dialogues": [
+          {
+            "id": "D09",
+            "speaker": "Miss White",
+            "line": "Great! Have a nice weekend, everyone!"
+          }
+        ]
+      }
+    ]
+  }
+}

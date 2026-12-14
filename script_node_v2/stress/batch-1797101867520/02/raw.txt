@@ -1,0 +1,32 @@
+{
+  "locations": [
+    {
+      "id": "classroom",
+      "name": "教室"
+    }
+  ],
+  "props": [
+    {
+      "id": "craft_box",
+      "name": "手工材料箱",
+      "story_function": "Sarah 搬进教室放在课桌上的材料箱，Binbin 把它推到自己与 Oliver 中间当作合作的工作台，最后两人把它搬到墙边课桌上，腾出中间的空地",
+      "appearance": null
+    },
+    {
+      "id": "desk",
+      "name": "课桌",
+      "story_function": "Binbin 开场把教室中间的课桌推到墙边腾出空地，结尾材料箱被放到墙边的课桌上，形成手工区",
+      "appearance": null
+    },
+    {
+      "id": "chair",
+      "name": "椅子",
+      "story_function": "Binbin 开场把椅子摞到墙边，Oliver 拉一把椅子坐到 Binbin 旁边表示加入，结尾椅子被搬回墙边让出表演空地",
+      "appearance": null
+    }
+  ],
+  "scene_001": {
+    "script": "课间，Binbin 把教室中间的两张课桌一张张推到墙边，又把椅子摞在桌旁，空出一大块地板。Sarah 抱着手工材料箱走进来，把箱子放在留下的那张课桌上，问他为什么要腾出这么大的地方。\n\nBinbin: The Science and Art Festival is in two weeks.\n\nSarah: Yes. What can you do for the festival?\n\nBinbin: I can make a robot.\n\nBinbin 站到空地边上，用手比出一个到自己胸口的高度，告诉 Sarah 这块地方是留着组装和试跑的。原本坐在后排的 Oliver 听见了，拉着一把椅子挤到 Binbin 旁边坐下。\n\nOliver: Oh! I like making robots too.We can work together.\n\nBinbin 把材料箱推到自己和 Oliver 中间，两人隔着箱子击了一下掌，算是把合作定下来。接着 Binbin 转向还站在桌边的 Sarah。\n\nGreat! Can you make robots,Sarah?\n\nSarah 摇了头，把已经伸向材料箱的手收了回来。\n\nSarah: No, I can't.\n\nOliver: What can you do?\n\nSarah: I can dance.\n\nSarah 说完就走进 Binbin 刚腾出来的那块空地，跳了一段短短的舞，转身、抬手，最后稳稳停住。Binbin 看得出神，Oliver 先从椅子上站起来鼓掌。\n\nOliver: That's great!\n\nOliver: Let's do both!\n\nBinbin 和 Oliver 一起把材料箱搬到墙边的课桌上，椅子也搬回墙边，把整块空地留给 Sarah。Sarah 重新跳起开头那几个动作，两人靠在桌边跟着数拍子。教室就这样分成了墙边的手工区和中间的空地，两周后的节目有了两样东西。",
+    "estimated_duration_sec": 65
+  }
+}

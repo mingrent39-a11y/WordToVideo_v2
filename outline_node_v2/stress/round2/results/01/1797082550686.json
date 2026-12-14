@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-12T13:35:50.686Z",
+  "model": "qwen4-max",
+  "input": {
+    "user_text": "用温暖3D动画，镜头自然纪实，整片45到60秒。Oliver只被提及，不出镜。保留原文。",
+    "source_text": "Miss White: Hi, class. You'll have a new classmate.He's from Australia. His name is Oliver.\nMike: What's he like?\nMiss White: He's tall and strong.\nZhang Peng: Is he good at football?\nMiss White: Yes, I think he is. He can run very fast.\nZhang Peng: Great! Our football team needs more players.\nMiss White: Oliver can't speak Chinese. Would you like to help him, Zhang Peng?\nZhang Peng: Sure！"
+  },
+  "called": true,
+  "raw": "{\"updates\":{\"title\":\"新同学奥利弗\",\"logline\":\"怀特老师向全班介绍来自澳大利亚的新同学奥利弗：高大强壮、擅长足球、跑得很快。张鹏想到球队缺人，得知奥利弗不会说中文后，答应帮助他。\",\"characters\":[{\"id\":\"miss_white\",\"name\":\"Miss White\",\"role\":\"老师\",\"visibility\":\"on_screen\",\"age\":null,\"gender\":null,\"appearance\":null,\"costume\":null,\"accessories\":[]},{\"id\":\"mike\",\"name\":\"Mike\",\"role\":\"学生\",\"visibility\":\"on_screen\",\"age\":null,\"gender\":null,\"appearance\":null,\"costume\":null,\"accessories\":[]},{\"id\":\"zhang_peng\",\"name\":\"Zhang Peng\",\"role\":\"学生\",\"visibility\":\"on_screen\",\"age\":null,\"gender\":null,\"appearance\":null,\"costume\":null,\"accessories\":[]},{\"id\":\"oliver\",\"name\":\"Oliver\",\"role\":\"来自澳大利亚的新同学\",\"visibility\":\"mentioned_only\",\"age\":null,\"gender\":\"男\",\"appearance\":\"高大强壮（原文描述）\",\"costume\":null,\"accessories\":[]}],\"relationships\":[{\"subject_id\":\"miss_white\",\"relation\":\"teacher_of\",\"object_id\":\"mike\"},{\"subject_id\":\"miss_white\",\"relation\":\"teacher_of\",\"object_id\":\"zhang_peng\"},{\"subject_id\":\"mike\",\"relation\":\"classmate_of\",\"object_id\":\"zhang_peng\"},{\"subject_id\":\"oliver\",\"relation\":\"classmate_of\",\"object_id\":\"mike\"},{\"subject_id\":\"oliver\",\"relation\":\"classmate_of\",\"object_id\":\"zhang_peng\"}],\"visual_style\":{\"style_id\":\"3d_animation\",\"label\":\"3d动漫风\",\"details\":\"用户指定温暖3D动画，整体色调温暖亲和。\"},\"camera_feel\":{\"label\":\"自然纪实\",\"details\":\"整体镜头气质自然、贴近真实观察，不做夸张炫技。\"},\"directorial_constraints\":[\"Oliver 仅被提及，不出镜\",\"保留原文台词，不改写\"],\"target_duration_range\":{\"min_sec\":45,\"max_sec\":60}},\"assistant_reply\":\"已按温暖3D动画、自然纪实镜头、45–60秒设定，Oliver只提及不出镜。这段对话发生在哪里？\",\"option_groups\":[{\"field\":\"locations\",\"title\":\"对话发生在哪里？\",\"options\":[{\"label\":\"教室（上课中）\",\"value\":[{\"id\":\"classroom\",\"name\":\"教室\",\"type\":\"classroom\",\"time_of_day\":null,\"requirements\":[],\"visibility\":\"on_screen\"}]},{\"label\":\"操场（户外集合）\",\"value\":[{\"id\":\"playground\",\"name\":\"操场\",\"type\":\"playground\",\"time_of_day\":null,\"requirements\":[],\"visibility\":\"on_screen\"}]}]}]}",
+  "usage": {
+    "input": 2257,
+    "output": 1516
+  },
+  "stage": "collecting",
+  "ms": 19704
+}

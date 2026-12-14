@@ -1,0 +1,7 @@
+{
+  "logline": "爷爷和孙子约翰在客厅聊学校里的一天。约翰最喜欢星期三，有语文、数学、音乐和体育，他喜欢数学老师也爱唱歌；爷爷偏爱星期二和星期五，因为那两天有太极拳课。",
+  "scene_001": {
+    "script": "John 放学回到客厅，把书包放在沙发上，从里面取出这学期的课程表。Grandpa 正在客厅的桌子旁等他，John 便把课程表摊开在桌上，请他一起看。\n\nJohn: Grandpa, look at my new timetable.\n\nGrandpa: What's your favourite day at school, John?\n\nJohn: Wednesday.\n\nGrandpa: What do you have on Wednesdays?\n\nJohn 在课程表上找到星期三那一栏，把这一天的课一节一节说给 Grandpa 听。\n\nJohn: I have Chinese, maths, music and PE.\n\nGrandpa: Maths is not easy.\n\nJohn: No, but I really Like my maths teacher!\n\nGrandpa: That's good. Is music your favourite subject?\n\nJohn: Yes. I really like singing. And I like PE too.\n\nJohn 想起音乐课上刚学会的歌，就在客厅里唱了两句给 Grandpa 听。Grandpa 跟着节奏拍手，等他唱完才开口。\n\nGrandpa: Great! Wednesday is your favourite day.But I like Tuesdays and Fridays.\n\nJohn: Why, Grandpa?\n\nGrandpa: Because I have my taijiquan class！\n\nGrandpa 从桌边拿起自己的太极扇，在客厅的空处慢慢做了一招给 John 看。John 站到他旁边跟着学，学到一半就跟不上了，Grandpa 停下来又带他做了一遍。\n\nJohn: Can I go with you on Friday?\n\nGrandpa: Yes, you can.\n\nJohn 拿起铅笔，在课程表的星期三旁边画了一个音符，又在星期二和星期五旁边写上 Grandpa 的太极课。他把标好的课程表立在桌上，让 Grandpa 一眼就能看到星期五的安排。",
+    "estimated_duration_sec": 78
+  }
+}

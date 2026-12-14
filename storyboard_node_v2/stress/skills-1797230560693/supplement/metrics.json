@@ -1,0 +1,50 @@
+[
+  {
+    "label": "04-scene_001",
+    "official": true,
+    "model": "claude-fable-5-2",
+    "attempts": [
+      {
+        "stage": 2,
+        "start": 1797230946052,
+        "http": 200,
+        "tokens": 11734,
+        "valid": true,
+        "ms": 20004
+      }
+    ],
+    "start": 1797230946050,
+    "mock": "ready",
+    "status": "needs_input",
+    "issues": [
+      "缺少角色外观 mike、chen_jie"
+    ],
+    "draft": "ready",
+    "shots": 6,
+    "ms": 20019
+  },
+  {
+    "label": "05-scene_001",
+    "official": true,
+    "model": "claude-fable-5-2",
+    "attempts": [
+      {
+        "stage": 2,
+        "start": 1797230946061,
+        "http": 200,
+        "tokens": 18471,
+        "valid": true,
+        "ms": 33722
+      }
+    ],
+    "start": 1797230946051,
+    "mock": "ready",
+    "status": "needs_input",
+    "issues": [
+      "缺少角色外观 john、grandpa"
+    ],
+    "draft": "ready",
+    "shots": 9,
+    "ms": 33742
+  }
+]

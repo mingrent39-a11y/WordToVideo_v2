@@ -1,0 +1,219 @@
+{
+  "scene_001_shot_001": {
+    "scene_layout": "靠窗一侧的学生课桌横贯画面中下部，椅子在桌后，右侧过道留空通到画外；左侧是长柜与几何装饰画的墙面局部。",
+    "camera_movement": "固定中全景，桌右侧过道始终留在画内；两人站定后仅作极小横移，把三人与桌面收进同一构图，最后稳住不动。",
+    "characters": [
+      {
+        "id": "binbin",
+        "action_id": "action_001",
+        "performance_direction": "先松开左手，用右手把纸卷从中间向两端推开，手掌贴住纸面往桌沿方向抹平；纸平后把笔横放到纸右侧、靠近自己手边，指尖离开笔。随后从纸面抬头，右手食指指向纸中央，停住不动，等两人的视线落下来。"
+      },
+      {
+        "id": "sarah",
+        "action_id": "action_001",
+        "performance_direction": "从右侧过道走入，走几步到课桌右端，脚步在桌旁自然放慢，身体从转向桌到低头看纸一次完成，双手在身前放松，不抢先入座。"
+      },
+      {
+        "id": "oliver",
+        "action_id": "action_001",
+        "performance_direction": "与 Sarah 从同一侧先后入画，走她的右侧半步，在桌边停下后上身微前倾，头低下把纸面看一遍，再随着 Binbin 的手指向纸中央看。"
+      }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_001",
+        "performance_direction": "先把纸摊平、把笔放下，两个动作一气做完且不重复；两人入画后各自低头看纸，Binbin 等两人都站定再抬头、抬手指纸中央。三人视线在最后一拍同时落到纸中央，位置关系的改变在纸摊平后才发生。台词 [D01] 在两人低头看纸之后由 Binbin 说出，说时手仍指着纸面。"
+      }
+    ],
+    "continuity_locks": [
+      "计划表始终留在桌面中央朝上，纸面没有离开桌面。",
+      "记号笔从 Binbin 右手指间移到纸右侧后不再被拿起。"
+    ]
+  },
+  "scene_001_shot_002": {
+    "scene_layout": "越 Binbin 右肩俯看桌面，他的右肩右臂在画面右下，计划表在画面下中部、第一行横线朝向镜头，Sarah 与 Oliver 的上半身在画面上部偏左。",
+    "camera_movement": "固定中近景，机位不动，焦点从 Sarah 的脸随握笔的手移到第一行左端，并跟住笔尖向右，保证第一行写字全程完整可读。",
+    "characters": [
+      {
+        "id": "binbin",
+        "action_id": "action_002",
+        "performance_direction": "回答 [D03] 时头仍朝 Sarah，说完话才把目光落回纸面；笔尖从悬空降到第一行左端，落笔后手腕沿行向右移，连笔不停顿，写到最后收笔停在行尾，身体不后仰。"
+      },
+      {
+        "id": "sarah",
+        "action_id": "action_002",
+        "performance_direction": "提问 [D02] 前先把视线从纸面抬到 Binbin 脸上，问句尾音落下后保持看他，不再追着笔走。"
+      },
+      {
+        "id": "oliver",
+        "action_id": "action_002",
+        "performance_direction": "在 Binbin 落笔后侧头，头随笔尖从左往右缓慢转过去，视线停在行尾，不点头不插话。"
+      }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_002",
+        "performance_direction": "节奏按三轮走：Sarah 抬眼提问 [D02]、Binbin 回答 [D03]、然后才低头落笔写字。写字占本镜后半段，笔尖一路向右不停顿不重写；Oliver 的侧头跟随发生在笔已经动起来之后，不抢在提问之前。"
+      }
+    ],
+    "continuity_locks": [
+      "笔始终在 Binbin 右手，笔尖从第一行左端走到右端，不离开第一行。",
+      "纸面第一行以下保持空白。"
+    ]
+  },
+  "scene_001_shot_003": {
+    "scene_layout": "机位在课桌短边一侧，桌面横贯画面中部，纸面斜对镜头；Binbin 在画面左侧桌边，Oliver 在画面右侧桌边，Sarah 坐在画面右前偏外的椅子上，背景是整排窗户。",
+    "camera_movement": "固定中景，交递时把两只手同时框在桌面中部；结尾随 Binbin 转头向右小幅摇，落幅停在三人侧脸，不推近。",
+    "characters": [
+      {
+        "id": "oliver",
+        "action_id": "action_003",
+        "performance_direction": "说 [D04] 两句时食指保持指向第一行行尾，不收回；说完把右臂放平伸到桌面中部张开手掌等笔，握稳后落笔在自己名字的位置，写完直起身，笔仍握在手里。"
+      },
+      {
+        "id": "binbin",
+        "action_id": "action_003",
+        "performance_direction": "听完 [D04] 后把笔横过来、笔身朝向 Oliver，手托住笔的下侧，感到对方握稳才松手；随后上身转向画面右前的 Sarah，问 [D05] 时双手离开桌面。"
+      },
+      {
+        "id": "sarah",
+        "action_id": "action_003",
+        "performance_direction": "全程安静看着纸面，只在笔递过去时视线跟着移动；听到 [D05] 才坐直、转向 Binbin，双手从桌沿收到膝上。"
+      }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_003",
+        "performance_direction": "先由 Oliver 指纸说 [D04]，再交接笔——递出者托底、接收者握稳才松开，两只手在桌面上方同时可见；Oliver 写完名字直起身，最后一拍才轮到 Binbin 转向 Sarah 说 [D05]。次序不可颠倒，问句不在写字过程中插入。"
+      }
+    ],
+    "continuity_locks": [
+      "笔从 Binbin 右手交到 Oliver 右手，中间不落到桌面。",
+      "第一行文字写完名字后不再添加其他内容。"
+    ]
+  },
+  "scene_001_shot_004": {
+    "scene_layout": "机位压到桌面高度，从 Sarah 右前方侧拍：她的侧脸到胸口在画面左侧，计划表贴着画面下缘占下部三分之一，Oliver 的手臂自画面右侧伸入桌面。",
+    "camera_movement": "固定中近景，纸面靠画面下缘；推纸时焦点由 Oliver 的手带到下面那一行空白，全程保留 Sarah 摇头的完整幅度，不切镜不推近。",
+    "characters": [
+      {
+        "id": "sarah",
+        "action_id": "action_004",
+        "performance_direction": "看着递来的笔摇头两次，幅度小而清楚，同时双手往回收，贴到膝上不伸向笔；摇完头才说 [D06]，说完视线落到被推过来的纸上。"
+      },
+      {
+        "id": "oliver",
+        "action_id": "action_004",
+        "performance_direction": "在 Sarah 摇头后把伸出的右臂收回，换成左手按住纸的上缘，沿桌面把纸朝 Sarah 方向推，推到近她一侧桌沿时手停住搭在纸边，上身略前倾问 [D07]。"
+      },
+      {
+        "id": "binbin",
+        "action_id": "action_004",
+        "performance_direction": "双手撑桌不动，视线先在 Sarah 脸上，纸推过去后才移到纸面，不发问也不插话。"
+      }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_004",
+        "performance_direction": "拒绝先于劝说：Sarah 的两次摇头和收手要完整做完，说 [D06] 之后 Oliver 才收臂换手推纸；纸停稳露出空白行，Oliver 才抬眼问 [D07]。结尾 Sarah 低头看空白行、双手留在膝上，没有伸手接笔。"
+      }
+    ],
+    "continuity_locks": [
+      "记号笔始终在 Oliver 手里，从未到 Sarah 手中。",
+      "纸的移动方向是朝 Sarah 一侧，不离开桌面。"
+    ]
+  },
+  "scene_001_shot_005": {
+    "scene_layout": "画面左下是课桌与旁边的椅子，桌右侧到画面右缘是一段空旷木地板过道直通后排课桌，背景是黑板右端与书架下沿。",
+    "camera_movement": "固定全景，机位退到容得下整段舞蹈的距离，不作推镜；她起身时取景轻微上抬，起跳和收势时脚部始终在画内。",
+    "characters": [
+      {
+        "id": "sarah",
+        "action_id": "action_005",
+        "performance_direction": "先坐着停一拍，双手撑膝起身，同时把椅子向后推开不撞到旁人；跨两步到桌右侧空地，站定后说 [D08]，说完才起跳。舞蹈在原地完成一小段，动作收住时双脚并拢、双手自然垂在身侧，胸口起伏。"
+      },
+      {
+        "id": "binbin",
+        "action_id": "action_005",
+        "performance_direction": "一只手始终按在纸边，头和上身随她起身转向右侧，视线跟住她直到她站定，不站起来。"
+      },
+      {
+        "id": "oliver",
+        "action_id": "action_005",
+        "performance_direction": "身体从朝桌转到朝她，握笔的手收到胸前停住，视线跟着她的移动走。"
+      }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_005",
+        "performance_direction": "起身、推椅、走到空地、说 [D08]、跳舞、收势，按这个顺序单向推进，不回头也不重复起跳。椅子在后半段整段留在她身后，三人视线在舞蹈结束后都落在她身上。"
+      }
+    ],
+    "continuity_locks": [
+      "纸上文字在两行之间保持不变，无人再动笔。",
+      "记号笔始终在 Oliver 右手，不随舞蹈移动。"
+    ]
+  },
+  "scene_001_shot_006": {
+    "scene_layout": "越 Sarah 右后方看桌面，她的肩与手臂在画面下缘，计划表在画面中下部、空白行朝向镜头，Binbin 与 Oliver 的上半身在画面上部偏左。",
+    "camera_movement": "固定中近景，鼓掌时构图保住两人上半身；她落笔时取景轻微下压，把空白行移到画面中央，机位本身不横移。",
+    "characters": [
+      {
+        "id": "binbin",
+        "action_id": "action_006",
+        "performance_direction": "双手抬到胸前拍几下即止，拍手时视线始终朝 Sarah；她接笔俯身后，双手放下、身体前倾看纸。"
+      },
+      {
+        "id": "oliver",
+        "action_id": "action_006",
+        "performance_direction": "边鼓掌边连说 [D09] 和 [D10]，两句之间不停手；说完停手，把笔递到 Sarah 面前，等她握稳才松开，随后双手离开桌面低头看她写。"
+      },
+      {
+        "id": "sarah",
+        "action_id": "action_006",
+        "performance_direction": "在 [D10] 之后才伸手接笔，握稳后俯身向桌，笔尖落到空白行左端向右写“dance”，接着在行内空一格写自己的名字，写完笔尖停在名字末尾并抬眼看向两位同伴，不直起身。"
+      }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_006",
+        "performance_direction": "鼓掌并说完 [D09]、[D10] 之后才递笔；这次接笔与上一镜的摇头形成对照，接的动作要明确——伸手、握住、笔离手。写字占后段，一行写满后停在末尾抬眼，情绪落在抬眼这一拍上。"
+      }
+    ],
+    "continuity_locks": [
+      "笔从 Oliver 右手交到 Sarah 手里一次完成，中途不放下。",
+      "新写的字落在第一行下面那一行，两行各占一行不串行。"
+    ]
+  },
+  "scene_001_shot_007": {
+    "scene_layout": "长柜与墙上四幅几何装饰画在画面中部，柜面与画之间留出一条空白墙面，画左可见蓝门边缘，画右是窗光与课桌一角，地面有窗格光斑。",
+    "camera_movement": "固定中全景，墙面保持平正不倾斜；他抹平时不作推镜，落幅停在三人和墙上的纸完整同框。",
+    "characters": [
+      {
+        "id": "binbin",
+        "action_id": "action_007",
+        "performance_direction": "在 [D11] 说完后把纸按到空白墙面，先用掌根压住上缘，再用手掌从中间向四角抹平，抹完退开半步，双手离开纸面，抬头看纸。"
+      },
+      {
+        "id": "sarah",
+        "action_id": "action_007",
+        "performance_direction": "说完 [D11] 后向他左侧走到与他肩与肩相齐的位置站定，抬头看墙上的纸，双手垂在身侧不再靠近纸面。"
+      },
+      {
+        "id": "oliver",
+        "action_id": "action_007",
+        "performance_direction": "从右侧走到他右边半步站定，双手垂下，抬头随两人的视线看纸，不伸手帮忙。"
+      }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_007",
+        "performance_direction": "Sarah 说完 [D11] 之后 Binbin 才把纸按上墙，抹平的动作从中间到四角走一遍不重复；他退开半步后两人才分别走到左右两侧站定。最后一拍三人静止抬头，视线同落在纸上。"
+      }
+    ],
+    "continuity_locks": [
+      "计划表整镜留在墙面空白处，四角服帖，两行字朝外。",
+      "记号笔始终横放在长柜柜面，无人拿起。"
+    ]
+  }
+}

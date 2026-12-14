@@ -1,0 +1,128 @@
+[
+  {
+    "label": "01-scene_001",
+    "title": "01 新同学",
+    "src": false,
+    "actions": 8,
+    "shots": 8,
+    "calls": 3,
+    "ms": 146349,
+    "tokens": 48166,
+    "status": "needs_input",
+    "draft": "ready",
+    "issues": [
+      "缺少角色外观 zhang_peng、mike、miss_white"
+    ],
+    "cuts": 7,
+    "continuous": 0,
+    "verified": true
+  },
+  {
+    "label": "02-scene_001",
+    "title": "02 科技艺术节",
+    "src": false,
+    "actions": 7,
+    "shots": 0,
+    "calls": 4,
+    "ms": 209848,
+    "tokens": 74092,
+    "status": "error",
+    "draft": "error",
+    "issues": [
+      "model_output.shots[0].shot_spec.characters[0] 禁止字段 performance_direction "
+    ],
+    "cuts": 0,
+    "continuous": 0,
+    "verified": false
+  },
+  {
+    "label": "03-scene_001",
+    "title": "03 走廊谈话 · 第1场",
+    "src": false,
+    "actions": 4,
+    "shots": 0,
+    "calls": 5,
+    "ms": 141350,
+    "tokens": 51409,
+    "status": "error",
+    "draft": "error",
+    "issues": [
+      "model_output.shots[0].shot_spec 禁止字段 transition_to_next "
+    ],
+    "cuts": 0,
+    "continuous": 0,
+    "verified": false
+  },
+  {
+    "label": "03-scene_002",
+    "title": "03 走廊谈话 · 第2场",
+    "src": false,
+    "actions": 5,
+    "shots": 5,
+    "calls": 4,
+    "ms": 148065,
+    "tokens": 49323,
+    "status": "needs_input",
+    "draft": "ready",
+    "issues": [
+      "缺少角色外观 john、miss_white、mike"
+    ],
+    "cuts": 4,
+    "continuous": 0,
+    "verified": true
+  },
+  {
+    "label": "04-scene_001",
+    "title": "04 学校项目",
+    "src": true,
+    "actions": 6,
+    "shots": 0,
+    "calls": 4,
+    "ms": 151419,
+    "tokens": 56763,
+    "status": "error",
+    "draft": "error",
+    "issues": [
+      "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n-   'chen_jie',\n    'mike'\n  ]\n "
+    ],
+    "cuts": 0,
+    "continuous": 0,
+    "verified": false
+  },
+  {
+    "label": "05-scene_001",
+    "title": "05 客厅里的课程表",
+    "src": true,
+    "actions": 9,
+    "shots": 0,
+    "calls": 3,
+    "ms": 142950,
+    "tokens": 51663,
+    "status": "error",
+    "draft": "error",
+    "issues": [
+      "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'john'\n+ ]\n- []\n "
+    ],
+    "cuts": 0,
+    "continuous": 0,
+    "verified": false
+  },
+  {
+    "label": "06-scene_001",
+    "title": "06 周末计划",
+    "src": true,
+    "actions": 6,
+    "shots": 6,
+    "calls": 3,
+    "ms": 201261,
+    "tokens": 43578,
+    "status": "needs_input",
+    "draft": "ready",
+    "issues": [
+      "缺少角色外观 miss_white、zhang_peng、sarah、chen_jie"
+    ],
+    "cuts": 5,
+    "continuous": 0,
+    "verified": true
+  }
+]

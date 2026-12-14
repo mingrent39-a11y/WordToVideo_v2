@@ -1,0 +1,13 @@
+{
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "3d动漫风",
+    "details": "温暖的家庭氛围"
+  },
+  "locations": [
+    {
+      "id": "living_room",
+      "name": "客厅"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "storyboard-node-v2",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "exports": "./node.mjs",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "test": "node --test test.mjs skills.test.mjs",
+    "demo": "node cli.mjs examples/input.json --replay examples/model_output.json",
+    "schemas": "node schemas.mjs"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-12T11:37:01.431Z",
+  "model": "qwen4-max",
+  "input": {
+    "source_text": "Binbin: The Science and Art Festival is in two weeks.\nSarah: Yes. What can you do for the festival?\nBinbin: I can make a robot.\nOliver: Oh! I like making robots too.We can work together.\nBinbin: Great! Can you make robots,Sarah?\nSarah: No, I can't.\nOliver: What can you do?\nSarah: I can dance.\nOliver: That's great!"
+  },
+  "called": true,
+  "raw": "{\"updates\":{\"title\":\"科技艺术节的才艺\",\"logline\":\"科技艺术节还有两周，彬彬说自己会做机器人，奥利弗也喜欢做机器人，两人决定合作；莎拉不会做机器人，但会跳舞，得到奥利弗的称赞。\",\"characters\":[{\"id\":\"binbin\",\"name\":\"Binbin\"},{\"id\":\"sarah\",\"name\":\"Sarah\"},{\"id\":\"oliver\",\"name\":\"Oliver\"}]},\"assistant_reply\":\"已整理彬彬、莎拉、奥利弗谈论才艺的故事。请确认对话地点与画面风格。\",\"option_groups\":[{\"field\":\"locations\",\"title\":\"这段对话发生在哪里？\",\"options\":[{\"label\":\"教室\",\"value\":[{\"id\":\"classroom\",\"name\":\"教室\",\"type\":\"classroom\"}]},{\"label\":\"学校走廊\",\"value\":[{\"id\":\"school_hallway\",\"name\":\"学校走廊\",\"type\":\"hallway\"}]},{\"label\":\"学校美术活动室\",\"value\":[{\"id\":\"art_room\",\"name\":\"美术活动室\",\"type\":\"art_room\"}]}]},{\"field\":\"visual_style\",\"title\":\"希望用哪种画面风格？\",\"options\":[{\"label\":\"明快卡通2D\",\"value\":{\"style_id\":\"bright_cartoon_2d\",\"label\":\"明快卡通2D\",\"details\":\"线条清晰、色彩明亮的儿童卡通风格\"}},{\"label\":\"柔和水彩绘本\",\"value\":{\"style_id\":\"soft_watercolor\",\"label\":\"柔和水彩绘本\",\"details\":\"水彩晕染质感，色调柔和温暖\"}},{\"label\":\"简洁扁平插画\",\"value\":{\"style_id\":\"flat_vector\",\"label\":\"简洁扁平插画\",\"details\":\"扁平色块与简单造型，画面干净\"}}]}]}",
+  "usage": {
+    "input": 1597,
+    "output": 915
+  },
+  "stage": "collecting",
+  "ms": 11096
+}

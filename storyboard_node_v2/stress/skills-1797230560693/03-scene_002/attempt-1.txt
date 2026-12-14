@@ -1,0 +1,284 @@
+{
+  "status": "ready",
+  "issues": [],
+  "shots": [
+    {
+      "shot_id": "scene_002_shot_001",
+      "opening_camera": {
+        "location_id": "school_corridor",
+        "reference_view_id": "school_corridor-right",
+        "shot_size": "中全景",
+        "composition": {
+          "description": "沿走廊右墙横向取景，画面中排开三扇带竖窗的木门与三块绿色公告板，蓝色踢脚线贴地，水磨石地面有格状天光反光；画面左缘露出一扇窗的窗台和白盆绿植。人物站位在中间公告板与左侧木门之间，走廊向画面左端延伸出纵深。",
+          "must_include": [
+            "两扇以上带竖窗的木门与一块完整绿色公告板",
+            "画面左端的走廊纵深（Mike 入画方向）",
+            "地面光影与蓝色踢脚线"
+          ],
+          "must_exclude": [
+            "拱窗与蓝色坐垫",
+            "玻璃双开门"
+          ],
+          "reserved_space": "画面左端保留约三分之一宽度供 Mike 从纵深走入并停步；John 与 Miss White 身前留出可容一人侧身站立的空地。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "john": "站在中间公告板前偏画右，身体朝画面左侧（走廊纵深方向），右手垂在身侧握着自己的计划，眉头微皱。",
+          "miss_white": "站在 John 左侧半步、稍靠墙，同样朝画面左侧，视线投向走廊纵深。"
+        },
+        "offscreen": {
+          "mike": "在画面左端走廊深处，正朝两人走来，尚未入画。",
+          "chen_jie": "不在场，仅在台词中被提到。"
+        },
+        "props": {
+          "John 的项目计划": "被 John 右手握在身侧，纸面对内，看不出内容。",
+          "Mike 的项目计划": "由画外的 Mike 拿在手中。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_001",
+          "change": "Mike 从画面左缘入画，沿走廊走到两人面前停步并转身面对 John；Miss White 说话时头部转向 John，视线从纵深移到他脸上。"
+        }
+      ],
+      "end_state": {
+        "visible": {
+          "john": "站在公告板前偏画右，面朝画面左侧对着 Mike，右手仍握着自己的计划。",
+          "miss_white": "站在两人之间稍靠墙，头转向 John，一只手轻抬示意。",
+          "mike": "停在两人正前方偏画左，面朝画右对着 John，双手把计划拿在腹前。"
+        },
+        "offscreen": {
+          "chen_jie": "不在场，仅在台词中被提到。"
+        },
+        "props": {
+          "John 的项目计划": "在 John 右手，垂在身侧。",
+          "Mike 的项目计划": "在 Mike 双手，拿在腹前，纸面朝向他胸口。"
+        }
+      },
+      "camera_intent": "固定中全景，机位平视，完整留住走廊左端的纵深，让 Mike 从远处走近的过程与停步位置一目了然；三人站定后仍能看到门与公告板的环境关系。",
+      "transition_to_next": "cut"
+    },
+    {
+      "shot_id": "scene_002_shot_002",
+      "opening_camera": {
+        "location_id": "school_corridor",
+        "reference_view_id": "school_corridor-right",
+        "shot_size": "中景",
+        "composition": {
+          "description": "同一面墙收紧取景，以中间那块绿色公告板为背景，取到两人腰部以上；画面左缘仍留一线走廊纵深，右侧木门只露门框边缘。",
+          "must_include": [
+            "一块完整的绿色公告板作为背景",
+            "Mike 的上半身与双手"
+          ],
+          "must_exclude": [
+            "拱窗与蓝色坐垫",
+            "玻璃双开门"
+          ],
+          "reserved_space": "两人胸前到画面中部留出举起计划、双手交叠的高度；画面左缘保留一条可容 Miss White 半个身子入画的空隙。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "mike": "站在画左，面朝画右对着 John，双手把计划拿在腹前。",
+          "john": "站在画右，面朝画左，右手垂在身侧握着自己的计划。",
+          "miss_white": "在画左边缘、Mike 身后侧身站着，视线落在两人之间。"
+        },
+        "offscreen": {
+          "chen_jie": "不在场，仅在台词中被提到。"
+        },
+        "props": {
+          "John 的项目计划": "在 John 右手，垂在身侧。",
+          "Mike 的项目计划": "在 Mike 双手，拿在腹前。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_002",
+          "change": "Mike 双手把计划抬到胸前，纸面转向 John，随后左手离开纸面摊开掌心朝向 John，上身微微前倾；John 的眉头松开，视线落到纸上又抬回 Mike 脸上。"
+        }
+      ],
+      "end_state": {
+        "visible": {
+          "mike": "面朝画右，右手仍举着计划在胸前，左手摊开在身侧。",
+          "john": "面朝画左，视线在计划和 Mike 之间，右手把自己的计划抬到腰际。",
+          "miss_white": "在画左边缘看着两人，姿态放松。"
+        },
+        "offscreen": {
+          "chen_jie": "不在场，仅在台词中被提到。"
+        },
+        "props": {
+          "Mike 的项目计划": "被 Mike 右手举在胸前，纸面朝 John。",
+          "John 的项目计划": "被 John 抬到腰际，纸面朝向自己。"
+        }
+      },
+      "camera_intent": "固定中景，机位与上一镜同一面墙，只收紧构图，把注意力从走位转到 Mike 举起计划的动作和 John 的表情变化上。",
+      "transition_to_next": "cut"
+    },
+    {
+      "shot_id": "scene_002_shot_003",
+      "opening_camera": {
+        "location_id": "school_corridor",
+        "reference_view_id": "school_corridor-right",
+        "shot_size": "中近景",
+        "composition": {
+          "description": "取景收到 John 的胸口到额头，绿色公告板占满背景，右上可见公告板木质下沿；画面右半是 John 的上身与双手，画面左缘只留 Mike 的前臂和手进入的位置。",
+          "must_include": [
+            "John 的脸和双手",
+            "两份计划并排时的完整纸面范围"
+          ],
+          "must_exclude": [
+            "走廊纵深",
+            "Miss White"
+          ],
+          "reserved_space": "两人胸前的画面中部留出两张纸并排展开、且手指能点在纸上的空间。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "john": "面朝画左，右手把自己的计划抬在腰际，视线落在 Mike 举着的计划上。"
+        },
+        "offscreen": {
+          "mike": "在画面左缘外，右手仍举着计划，纸面朝 John。",
+          "miss_white": "在 Mike 身后画外。",
+          "chen_jie": "不在场，仅在对话中被提到。"
+        },
+        "props": {
+          "Mike 的项目计划": "被 Mike 举在两人之间，纸面朝向 John，画面左缘可见其右半张。",
+          "John 的项目计划": "在 John 右手中，纸面朝向自己。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_003",
+          "change": "John 把手里的计划转到纸面朝外，抬到与 Mike 那份齐平并排靠拢，两份纸面上缘对齐；他抬头看向 Mike，嘴角上扬，说完又低头用食指点了点两份计划的下沿。"
+        }
+      ],
+      "end_state": {
+        "visible": {
+          "john": "面朝画左，双手各扶一份计划的边，两份纸并排举在胸前，抬头看着 Mike。"
+        },
+        "offscreen": {
+          "mike": "在画面左缘外，手仍扶着计划。",
+          "miss_white": "在画外 Mike 身后。",
+          "chen_jie": "不在场，仅在对话中被提到。"
+        },
+        "props": {
+          "John 的项目计划": "与 Mike 的计划并排举在两人之间，纸面朝外，位于并排位置的右侧。",
+          "Mike 的项目计划": "与 John 的计划并排，纸面朝外，位于并排位置的左侧。"
+        }
+      },
+      "camera_intent": "固定中近景，平视 John，让两份纸并排对齐的瞬间和 John 的表情同框；纸面保持在画面中部不被手挡。",
+      "transition_to_next": "cut"
+    },
+    {
+      "shot_id": "scene_002_shot_004",
+      "opening_camera": {
+        "location_id": "school_corridor",
+        "reference_view_id": "school_corridor-right",
+        "shot_size": "中景",
+        "composition": {
+          "description": "同一面墙略放宽，画面中部是两人胸前的两份计划和四只手，左侧露出 Mike 的侧脸与肩，右侧露出 John 的侧脸，右缘纳入 Miss White 的半个上身与身后木门。",
+          "must_include": [
+            "两份计划叠合的过程与四只手",
+            "Mike 和 John 的侧脸",
+            "Miss White 的点头"
+          ],
+          "must_exclude": [
+            "拱窗与蓝色坐垫",
+            "玻璃双开门"
+          ],
+          "reserved_space": "画面中部留出两份纸叠成一叠后的完整范围，纸上边缘上方留出两人低头看纸的头部空间。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "john": "站在画右，面朝画左，双手扶着并排的两份计划。",
+          "mike": "站在画左，面朝画右，手扶着自己那份计划的边。",
+          "miss_white": "在画右后侧门边，面朝画左看着两人。"
+        },
+        "offscreen": {
+          "chen_jie": "不在场，仅在对话中被提到。"
+        },
+        "props": {
+          "John 的项目计划": "并排靠右，纸面朝外。",
+          "Mike 的项目计划": "并排靠左，纸面朝外。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_004",
+          "change": "Mike 点头，John 把自己那份沿边对齐压到 Mike 的计划上合成一叠，两人各执一边；Mike 用食指在合好的计划上沿点了两下，再朝 John 比出分工的手势；Miss White 在两人身后点头。"
+        }
+      ],
+      "end_state": {
+        "visible": {
+          "john": "面朝画左，右手扶合好的计划右缘，低头看纸，神情放松。",
+          "mike": "面朝画右，左手扶计划左缘，食指点在纸上边缘。",
+          "miss_white": "在画右门边微微点头，视线落在合好的计划上。"
+        },
+        "offscreen": {
+          "chen_jie": "不在场，仅在对话中被提到。"
+        },
+        "props": {
+          "John 的项目计划": "叠在 Mike 的计划之上，合成一叠，纸面朝外。",
+          "Mike 的项目计划": "在合好的那一叠下层，纸面朝外，边缘与 John 的纸对齐。"
+        }
+      },
+      "camera_intent": "固定中景，把两份纸叠合的整段动作和 Miss White 的点头收进同一画框，机位不动，靠人物手部动作交代方案合并。",
+      "transition_to_next": "cut"
+    },
+    {
+      "shot_id": "scene_002_shot_005",
+      "opening_camera": {
+        "location_id": "school_corridor",
+        "reference_view_id": "school_corridor-front",
+        "shot_size": "全景",
+        "composition": {
+          "description": "从走廊近端朝拱窗方向取景，尽头是拱窗与蓝色坐垫，左侧整排窗与盆栽，右侧木门和绿色公告板依次排开，圆形吊灯沿天花板向纵深排列，地面有长条格状光影。人物在画面右前方门前，走廊中轴留出通往拱窗的整条通道。",
+          "must_include": [
+            "尽头的拱窗与蓝色坐垫",
+            "从人物位置到拱窗的完整走廊通道",
+            "右侧木门与公告板"
+          ],
+          "must_exclude": [
+            "玻璃双开门"
+          ],
+          "reserved_space": "画面中轴保留整条可容两人并肩走远的通道；右前方门前留出 Miss White 站立不动的空间。"
+        }
+      },
+      "start_state": {
+        "visible": {
+          "john": "站在画面右前方门前，身体已转向画面深处，左手扶合好的计划一边。",
+          "mike": "在 John 右侧并肩，同样朝画面深处，右手扶计划的另一边。",
+          "miss_white": "站在两人右后方门边，面朝画面深处看着两人。"
+        },
+        "offscreen": {},
+        "props": {
+          "John 的项目计划": "与 Mike 的计划叠成一份，由两人共执，纸面朝内。",
+          "Mike 的项目计划": "在合好的那一叠中，与 John 的纸对齐。"
+        }
+      },
+      "beats": [
+        {
+          "action_id": "action_005",
+          "change": "John 眉头舒展，与 Mike 并肩沿走廊中轴走向拱窗，两人的身影在纵深中逐渐变小，合好的计划一直夹在两人之间；Miss White 留在门前目送，轻轻点头。"
+        }
+      ],
+      "end_state": {
+        "visible": {
+          "john": "在走廊中段以远，背影朝画面深处，与 Mike 并肩。",
+          "mike": "在 John 右侧并肩走远。",
+          "miss_white": "仍在画面右前方门前，面朝画面深处。"
+        },
+        "offscreen": {},
+        "props": {
+          "John 的项目计划": "与 Mike 的计划叠在一起，被两人各执一边带向拱窗方向。",
+          "Mike 的项目计划": "同上，随两人远离。"
+        }
+      },
+      "camera_intent": "固定全景，保持在走廊近端不动，让两人从右前方走到画面深处的拱窗前，用纵深收束这场戏；不做推拉，光影与吊灯维持平稳。",
+      "transition_to_next": "scene_end"
+    }
+  ]
+}

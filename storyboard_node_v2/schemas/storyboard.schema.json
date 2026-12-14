@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "storyboard",
+  "type": "object",
+  "properties": {
+    "scene_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "shot_id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "opening_camera": {
+            "type": "object",
+            "properties": {
+              "location_id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "reference_view_id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "shot_size": {
+                "type": "string",
+                "enum": [
+                  "大远景",
+                  "远景",
+                  "全景",
+                  "中全景",
+                  "中景",
+                  "中近景",
+                  "近景",
+                  "特写"
+                ]
+              },
+              "composition": {
+                "type": "object",
+                "properties": {
+                  "description": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "must_include": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "minItems": 0
+                  },
+                  "must_exclude": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "minItems": 0
+                  },
+                  "reserved_space": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "description",
+                  "must_include",
+                  "must_exclude",
+                  "reserved_space"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "location_id",
+              "reference_view_id",
+              "shot_size",
+              "composition"
+            ],
+            "additionalProperties": false
+          },
+          "first_frame": {
+            "type": "object",
+            "properties": {
+              "content": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "characters": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "pose": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "position": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "pose",
+                    "position"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0
+              },
+              "props": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "item": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "state": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "item",
+                    "state"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0
+              }
+            },
+            "required": [
+              "content",
+              "characters",
+              "props"
+            ],
+            "additionalProperties": false
+          },
+          "shot_spec": {
+            "type": "object",
+            "properties": {
+              "scene_layout": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "characters": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "appearance": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "appearance"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0
+              },
+              "camera_movement": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "action_sequence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "action_id": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "performance_direction": {
+                      "type": "string"
+                    },
+                    "start_sec": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "end_sec": {
+                      "type": "integer",
+                      "minimum": 2
+                    },
+                    "action": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "dialogues": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "\\S"
+                          },
+                          "speaker": {
+                            "type": "string",
+                            "pattern": "\\S"
+                          },
+                          "line": {
+                            "type": "string",
+                            "pattern": "\\S"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "speaker",
+                          "line"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 0
+                    }
+                  },
+                  "required": [
+                    "action_id",
+                    "performance_direction",
+                    "start_sec",
+                    "end_sec",
+                    "action",
+                    "dialogues"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              },
+              "continuity_locks": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "minItems": 0
+              },
+              "duration_sec": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 15
+              }
+            },
+            "required": [
+              "scene_layout",
+              "characters",
+              "camera_movement",
+              "action_sequence",
+              "continuity_locks",
+              "duration_sec"
+            ],
+            "additionalProperties": false
+          },
+          "transition_to_next": {
+            "type": "string",
+            "enum": [
+              "continuous",
+              "cut",
+              "scene_end"
+            ]
+          }
+        },
+        "required": [
+          "shot_id",
+          "opening_camera",
+          "first_frame",
+          "shot_spec",
+          "transition_to_next"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "scene_id",
+    "shots"
+  ],
+  "additionalProperties": false
+}

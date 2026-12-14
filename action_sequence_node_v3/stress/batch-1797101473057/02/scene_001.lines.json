@@ -1,0 +1,57 @@
+[
+  {
+    "id": "D01",
+    "speaker": "Binbin",
+    "line": "The Science and Art Festival is in two weeks."
+  },
+  {
+    "id": "D02",
+    "speaker": "Sarah",
+    "line": "Yes. What can you do for the festival?"
+  },
+  {
+    "id": "D03",
+    "speaker": "Binbin",
+    "line": "I can make a robot."
+  },
+  {
+    "id": "D04",
+    "speaker": "Oliver",
+    "line": "Oh! I like making robots too.We can work together."
+  },
+  {
+    "id": "D05",
+    "speaker": "Binbin",
+    "line": "Great! Can you make robots,Sarah?"
+  },
+  {
+    "id": "D06",
+    "speaker": "Sarah",
+    "line": "No, I can't."
+  },
+  {
+    "id": "D07",
+    "speaker": "Oliver",
+    "line": "What can you do?"
+  },
+  {
+    "id": "D08",
+    "speaker": "Sarah",
+    "line": "I can dance."
+  },
+  {
+    "id": "D09",
+    "speaker": "Oliver",
+    "line": "That's great!"
+  },
+  {
+    "id": "D10",
+    "speaker": "Oliver",
+    "line": "You can dance for the festival."
+  },
+  {
+    "id": "D11",
+    "speaker": "Sarah",
+    "line": "Yes! Let's do it together."
+  }
+]

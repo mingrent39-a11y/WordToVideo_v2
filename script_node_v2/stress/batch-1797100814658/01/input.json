@@ -1,0 +1,141 @@
+{
+  "logline": "Miss White 介绍来自澳大利亚的新同学 Oliver。Mike 和 Zhang Peng 询问他的外貌和运动能力，老师认为他可能擅长足球。Zhang Peng 答应帮助不会说中文的 Oliver。",
+  "characters": [
+    {
+      "role": "老师",
+      "age": null,
+      "gender": null,
+      "appearance": null,
+      "costume": null,
+      "accessories": [],
+      "visibility": "on_screen",
+      "id": "miss_white",
+      "name": "Miss White"
+    },
+    {
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null,
+      "costume": null,
+      "accessories": [],
+      "visibility": "on_screen",
+      "id": "mike",
+      "name": "Mike"
+    },
+    {
+      "role": "学生",
+      "age": null,
+      "gender": null,
+      "appearance": null,
+      "costume": null,
+      "accessories": [],
+      "visibility": "on_screen",
+      "id": "zhang_peng",
+      "name": "Zhang Peng"
+    },
+    {
+      "role": "来自澳大利亚的新同学",
+      "age": null,
+      "gender": "男",
+      "appearance": "高大强壮（原文描述）",
+      "costume": null,
+      "accessories": [],
+      "visibility": "mentioned_only",
+      "id": "oliver",
+      "name": "Oliver"
+    }
+  ],
+  "relationships": [
+    {
+      "subject_id": "miss_white",
+      "relation": "teacher_of",
+      "object_id": "mike"
+    },
+    {
+      "subject_id": "miss_white",
+      "relation": "teacher_of",
+      "object_id": "zhang_peng"
+    },
+    {
+      "subject_id": "mike",
+      "relation": "classmate_of",
+      "object_id": "zhang_peng"
+    },
+    {
+      "subject_id": "oliver",
+      "relation": "classmate_of",
+      "object_id": "mike"
+    },
+    {
+      "subject_id": "oliver",
+      "relation": "classmate_of",
+      "object_id": "zhang_peng"
+    }
+  ],
+  "locations": [
+    {
+      "time_of_day": null,
+      "type": "classroom",
+      "requirements": [],
+      "visibility": "on_screen",
+      "id": "classroom",
+      "name": "教室"
+    }
+  ],
+  "props": [],
+  "visual_style": {
+    "style_id": "3d_animation",
+    "label": "3d动漫风",
+    "details": "用户指定温暖3D动画，整体色调温暖亲和。"
+  },
+  "locked_dialogue": [
+    {
+      "id": "L01",
+      "speaker": "miss_white",
+      "text": "Hi, class. You'll have a new classmate.He's from Australia. His name is Oliver."
+    },
+    {
+      "id": "L02",
+      "speaker": "mike",
+      "text": "What's he like?"
+    },
+    {
+      "id": "L03",
+      "speaker": "miss_white",
+      "text": "He's tall and strong."
+    },
+    {
+      "id": "L04",
+      "speaker": "zhang_peng",
+      "text": "Is he good at football?"
+    },
+    {
+      "id": "L05",
+      "speaker": "miss_white",
+      "text": "Yes, I think he is. He can run very fast."
+    },
+    {
+      "id": "L06",
+      "speaker": "zhang_peng",
+      "text": "Great! Our football team needs more players."
+    },
+    {
+      "id": "L07",
+      "speaker": "miss_white",
+      "text": "Oliver can't speak Chinese. Would you like to help him, Zhang Peng?"
+    },
+    {
+      "id": "L08",
+      "speaker": "zhang_peng",
+      "text": "Sure！"
+    }
+  ],
+  "target_duration_range": {
+    "min_sec": 45,
+    "max_sec": 60
+  },
+  "directorial_constraints": [
+    "Oliver 仅被提及，不出镜"
+  ]
+}

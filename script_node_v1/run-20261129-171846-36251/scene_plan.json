@@ -1,0 +1,120 @@
+{
+  "scene_plan": [
+    {
+      "id": "scene_001",
+      "location": {
+        "id": "classroom",
+        "name": "小学教室"
+      },
+      "characters": [
+        {
+          "id": "miss_white",
+          "appearance": "棕色齐肩卷发、戴细框眼镜、穿米色针织开衫的女老师"
+        },
+        {
+          "id": "mike",
+          "appearance": "黑色短发、穿藏蓝白条纹运动校服外套的男孩"
+        },
+        {
+          "id": "chen_jie",
+          "appearance": "扎双马尾、穿浅粉色长袖卫衣和深蓝校服裤的女孩"
+        }
+      ],
+      "opening_state": "上午的小学教室里，阳光照在窗边墙角的黑白足球上；Miss White 抱着蓝色英语课本走上讲台，讲台上放着照片卡片，Mike 坐在中排，Chen Jie 与他同桌，全班同学已就座。",
+      "events": [
+        "Miss White 抱着蓝色英语课本站上讲台，笑着告诉全班同学今天来了一位新体育老师。",
+        "Mike 立刻举手，好奇地询问新体育老师是谁。",
+        "Miss White 拿起讲台上的照片卡片展示给大家，介绍照片中的人是 Mr Zhao，并说明他是一名很棒的足球运动员。",
+        "同桌 Chen Jie 兴奋地探身追问 Mr Zhao 是什么样的人。",
+        "Miss White 放下卡片，微笑着伸手高高比划身高，又屈臂展示力量，回答他高大强壮，而且非常和善。",
+        "Mike 脑海里短暂闪过几秒 Mr Zhao 在绿茵场上凌空射门的画面，随即回过神来，托着下巴俏皮地举手询问 Mr Zhao 是否严格。",
+        "Miss White 拿起白色粉笔在绿黑板上工整写下 tall、strong、kind、strict 四个单词，转身俏皮眨眼回答，并说明不热身时才会严格。",
+        "周围同学们发出善意的笑声并低头记笔记。",
+        "Mike 瞥了一眼墙角的黑白足球，期待地询问 Mr Zhao 课后能否和他们一起踢球。",
+        "Miss White 晃了晃银色口哨，笑着点头确认。",
+        "下课前，Mike 开心地抱起墙角的黑白足球，准备放学后去操场。"
+      ],
+      "locked_dialogue": [
+        {
+          "speaker": "mike",
+          "line": "Really? Who is he?"
+        },
+        {
+          "speaker": "miss_white",
+          "line": "He's Mr Zhao, a great football player."
+        },
+        {
+          "speaker": "chen_jie",
+          "line": "What's he like?"
+        },
+        {
+          "speaker": "miss_white",
+          "line": "He's tall and strong. And he's very kind."
+        },
+        {
+          "speaker": "mike",
+          "line": "Is he strict?"
+        },
+        {
+          "speaker": "miss_white",
+          "line": "Sometimes! When you don't warm up, he is strict."
+        },
+        {
+          "speaker": "mike",
+          "line": "Can he play football with us after class?"
+        },
+        {
+          "speaker": "miss_white",
+          "line": "Yes, of course!"
+        }
+      ],
+      "closing_state": "Miss White 已确认 Mr Zhao 课后可以和学生一起踢球；学生们记下四个描述词；下课前 Mike 已把墙角的黑白足球抱在怀里，准备放学后去操场。",
+      "target_duration_range": {
+        "min_sec": 65,
+        "max_sec": 80
+      }
+    },
+    {
+      "id": "scene_002",
+      "location": {
+        "id": "playground",
+        "name": "校园操场"
+      },
+      "characters": [
+        {
+          "id": "mike",
+          "appearance": "黑色短发、穿藏蓝白条纹运动校服外套的男孩"
+        },
+        {
+          "id": "chen_jie",
+          "appearance": "扎双马尾、穿浅粉色长袖卫衣和深蓝校服裤的女孩"
+        },
+        {
+          "id": "mr_zhao",
+          "appearance": "身材高大健壮、黑色短发、穿亮橙配深蓝运动套装的男体育老师"
+        }
+      ],
+      "opening_state": "放学后，阳光柔和的校园操场上，Mike 抱着那只黑白足球，和 Chen Jie 以及同学们已经在草地边列队热身。",
+      "events": [
+        "高大健壮的 Mr Zhao 穿着运动服，面带笑容小跑过来，和大家击掌打招呼。",
+        "Mike 把黑白足球传到 Mr Zhao 脚边，和 Chen Jie 一起欢呼回应。",
+        "Mr Zhao 稳稳停住球，笑着点头，带领大家开心地开始踢球。"
+      ],
+      "locked_dialogue": [
+        {
+          "speaker": "mr_zhao",
+          "line": "Hello, everyone! Ready to play?"
+        },
+        {
+          "speaker": "mike",
+          "line": "Yes! Let's play football!"
+        }
+      ],
+      "closing_state": "Mr Zhao 已稳稳停住黑白足球并带领大家开始踢球，Mike、Chen Jie 和同学们进入踢球活动。",
+      "target_duration_range": {
+        "min_sec": 25,
+        "max_sec": 35
+      }
+    }
+  ]
+}

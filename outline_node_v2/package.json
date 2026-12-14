@@ -1,0 +1,9 @@
+{
+  "name": "outline-node-v2",
+  "version": "2.0.0",
+  "type": "module",
+  "private": true,
+  "engines": {"node": ">=22"},
+  "exports": "./node.mjs",
+  "scripts": {"test":"node --test test.mjs handoff.test.mjs", "schemas":"node schemas.mjs", "demo":"node demo.mjs"}
+}

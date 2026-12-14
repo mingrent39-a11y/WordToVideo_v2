@@ -1,0 +1,27 @@
+{
+  "visual_style": {
+    "label": "温暖3D动画"
+  },
+  "characters": [
+    {
+      "id": "miss_white",
+      "name": "Miss White",
+      "role": "英语老师"
+    },
+    {
+      "id": "zhang_peng",
+      "name": "Zhang Peng",
+      "role": "学生"
+    },
+    {
+      "id": "sarah",
+      "name": "Sarah",
+      "role": "学生"
+    },
+    {
+      "id": "chen_jie",
+      "name": "Chen Jie",
+      "role": "学生"
+    }
+  ]
+}

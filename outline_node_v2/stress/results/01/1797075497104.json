@@ -1,0 +1,66 @@
+{
+  "time": "2026-12-12T11:38:17.104Z",
+  "model": "qwen4-max",
+  "input": {
+    "selected_options": {
+      "locations": 0
+    },
+    "manual_outline_patch": {
+      "visual_style": {
+        "style_id": "3d_animation",
+        "label": "温暖3D动画"
+      },
+      "directorial_constraints": [
+        "Oliver只被提及，不出镜"
+      ],
+      "logline": "老师介绍来自澳大利亚的新同学 Oliver。Mike 和 Zhang Peng 询问他的外貌和足球能力，Zhang Peng 答应帮助不会说中文的 Oliver。",
+      "characters": [
+        {
+          "id": "miss_white",
+          "name": "Miss White",
+          "role": "老师",
+          "relationships": [
+            {
+              "target_id": "mike",
+              "relation": "学生"
+            },
+            {
+              "target_id": "zhang_peng",
+              "relation": "学生"
+            }
+          ]
+        },
+        {
+          "id": "mike",
+          "name": "Mike",
+          "role": "学生",
+          "relationships": [
+            {
+              "target_id": "zhang_peng",
+              "relation": "同班同学"
+            }
+          ]
+        },
+        {
+          "id": "zhang_peng",
+          "name": "Zhang Peng",
+          "role": "学生",
+          "relationships": [
+            {
+              "target_id": "mike",
+              "relation": "同班同学"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "called": true,
+  "raw": "{\"updates\":{},\"assistant_reply\":\"人物、地点、风格、镜头气质和时长都已就位。请审阅整体设定，确认无误后回复确认。\",\"option_groups\":[]}",
+  "usage": {
+    "input": 1641,
+    "output": 500
+  },
+  "stage": "ready_to_confirm",
+  "ms": 6743
+}

@@ -1,0 +1,11 @@
+{
+  "id": "01",
+  "model": "qwen4-max",
+  "start": 1,
+  "error": "scene_001 出现未指明身份的人物 说完，Zhang Peng 把足球放在新书旁边，当作留给 Oliver 的见面礼，又把自己的椅子搬到空桌旁边，好让 Oliver 第一天来就有人挨着他坐。",
+  "ms": 43742,
+  "usage": {
+    "input": 2427,
+    "output": 3430
+  }
+}

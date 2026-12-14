@@ -1,0 +1,17 @@
+{
+  "time": "2026-12-12T11:38:31.351Z",
+  "model": "qwen4-max",
+  "input": {
+    "manual_outline_patch": {
+      "logline": "Miss White 询问同学们的周末活动。Zhang Peng 分享踢足球和下棋的经历，Sarah 说自己为家人做午饭，Chen Jie 说自己写作业、上琵琶课。老师祝大家周末愉快。"
+    }
+  },
+  "called": true,
+  "raw": "{\"updates\":{},\"assistant_reply\":\"梗概已确认。人物关系、教室场景、画风与45–65秒时长均已齐备，请审阅后明确回复确认，或指出要调整的地方。\",\"option_groups\":[]}",
+  "usage": {
+    "input": 1712,
+    "output": 203
+  },
+  "stage": "ready_to_confirm",
+  "ms": 3820
+}

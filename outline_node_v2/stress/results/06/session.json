@@ -1,0 +1,101 @@
+{
+  "session_id": "outline-v2-f38f2b6e-fe41-4921-a8fe-e63f38ac86b9",
+  "source_text": "Miss White: What do you usually do at the weekend,children?\nZhang Peng: I often play football. Sometimes I play Chinese chess with my father.\nMiss White: That's nice.\nSarah: My mother works at the weekend, so I often cook lunch for my family.\nMiss White: Good girl! Does your mother work on Saturdays and Sundays?\nSarah: Yes, she does.\nChen Jie: I do my homework on Saturdays. And I usually have pipa lessons on Sundays.\nMiss White: Great! Have a nice weekend, everyone!",
+  "turn_number": 3,
+  "stage": "confirmed",
+  "draft": {
+    "title": "周末做什么",
+    "logline": "Miss White 询问同学们的周末活动。Zhang Peng 分享踢足球和下棋的经历，Sarah 说自己为家人做午饭，Chen Jie 说自己写作业、上琵琶课。老师祝大家周末愉快。",
+    "characters": [
+      {
+        "id": "miss_white",
+        "name": "Miss White",
+        "role": "英语老师",
+        "relationships": [
+          {
+            "target_id": "zhang_peng",
+            "relation": "学生"
+          },
+          {
+            "target_id": "sarah",
+            "relation": "学生"
+          },
+          {
+            "target_id": "chen_jie",
+            "relation": "学生"
+          }
+        ]
+      },
+      {
+        "id": "zhang_peng",
+        "name": "Zhang Peng",
+        "role": "学生",
+        "relationships": [
+          {
+            "target_id": "miss_white",
+            "relation": "老师"
+          }
+        ]
+      },
+      {
+        "id": "sarah",
+        "name": "Sarah",
+        "role": "学生",
+        "relationships": [
+          {
+            "target_id": "miss_white",
+            "relation": "老师"
+          }
+        ]
+      },
+      {
+        "id": "chen_jie",
+        "name": "Chen Jie",
+        "role": "学生",
+        "relationships": [
+          {
+            "target_id": "miss_white",
+            "relation": "老师"
+          }
+        ]
+      }
+    ],
+    "locations": [
+      {
+        "id": "classroom",
+        "name": "教室",
+        "type": "classroom"
+      }
+    ],
+    "visual_style": {
+      "style_id": "3d_animation",
+      "label": "温暖3D动画"
+    },
+    "camera_feel": {
+      "label": "课堂纪实"
+    },
+    "pacing": "轻快",
+    "directorial_constraints": [
+      "全程保持教室场景，不切换到周末活动场景",
+      "只有四位说话人出镜，不添加其他人物",
+      "不展示台词中提及的足球、中国象棋、琵琶等实物"
+    ],
+    "target_duration_range": {
+      "min_sec": 45,
+      "max_sec": 65
+    }
+  },
+  "provenance": {
+    "title": "confirmed",
+    "logline": "user",
+    "characters": "confirmed",
+    "locations": "confirmed",
+    "visual_style": "confirmed",
+    "camera_feel": "confirmed",
+    "pacing": "confirmed",
+    "directorial_constraints": "confirmed",
+    "target_duration_range": "confirmed"
+  },
+  "option_groups": [],
+  "assistant_reply": "大纲已定稿，已生成四份交付包。"
+}

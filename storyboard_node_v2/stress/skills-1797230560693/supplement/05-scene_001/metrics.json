@@ -1,0 +1,24 @@
+{
+  "label": "05-scene_001",
+  "official": true,
+  "model": "claude-fable-5-2",
+  "attempts": [
+    {
+      "stage": 2,
+      "start": 1797230946061,
+      "http": 200,
+      "tokens": 18471,
+      "valid": true,
+      "ms": 33722
+    }
+  ],
+  "start": 1797230946051,
+  "mock": "ready",
+  "status": "needs_input",
+  "issues": [
+    "缺少角色外观 john、grandpa"
+  ],
+  "draft": "ready",
+  "shots": 9,
+  "ms": 33742
+}

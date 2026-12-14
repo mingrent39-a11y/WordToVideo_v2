@@ -1,0 +1,2114 @@
+{
+  "total": [
+    {
+      "batch": "batch-1797101867520",
+      "success": 4,
+      "matched": 48,
+      "added": 11,
+      "timed": 6,
+      "scenes": 6,
+      "input": 14551,
+      "output": 17807,
+      "avg": 40.46516666666667,
+      "wall": 88.704
+    },
+    {
+      "batch": "batch-1797102537764",
+      "success": 6,
+      "matched": 49,
+      "added": 16,
+      "timed": 6,
+      "scenes": 6,
+      "input": 15013,
+      "output": 18873,
+      "avg": 41.469166666666666,
+      "wall": 115.134
+    }
+  ],
+  "pairs": [
+    {
+      "id": "01",
+      "title": "新同学 Oliver",
+      "input": {
+        "logline": "Miss White 介绍来自澳大利亚的新同学 Oliver。Mike 和 Zhang Peng 询问他的外貌和运动能力，老师认为他可能擅长足球。Zhang Peng 答应帮助不会说中文的 Oliver。",
+        "characters": [
+          {
+            "role": "老师",
+            "age": null,
+            "gender": null,
+            "appearance": null,
+            "costume": null,
+            "accessories": [],
+            "visibility": "on_screen",
+            "id": "miss_white",
+            "name": "Miss White"
+          },
+          {
+            "role": "学生",
+            "age": null,
+            "gender": null,
+            "appearance": null,
+            "costume": null,
+            "accessories": [],
+            "visibility": "on_screen",
+            "id": "mike",
+            "name": "Mike"
+          },
+          {
+            "role": "学生",
+            "age": null,
+            "gender": null,
+            "appearance": null,
+            "costume": null,
+            "accessories": [],
+            "visibility": "on_screen",
+            "id": "zhang_peng",
+            "name": "Zhang Peng"
+          },
+          {
+            "role": "来自澳大利亚的新同学",
+            "age": null,
+            "gender": "男",
+            "appearance": "高大强壮（原文描述）",
+            "costume": null,
+            "accessories": [],
+            "visibility": "mentioned_only",
+            "id": "oliver",
+            "name": "Oliver"
+          }
+        ],
+        "relationships": [
+          {
+            "subject_id": "miss_white",
+            "relation": "teacher_of",
+            "object_id": "mike"
+          },
+          {
+            "subject_id": "miss_white",
+            "relation": "teacher_of",
+            "object_id": "zhang_peng"
+          },
+          {
+            "subject_id": "mike",
+            "relation": "classmate_of",
+            "object_id": "zhang_peng"
+          },
+          {
+            "subject_id": "oliver",
+            "relation": "classmate_of",
+            "object_id": "mike"
+          },
+          {
+            "subject_id": "oliver",
+            "relation": "classmate_of",
+            "object_id": "zhang_peng"
+          }
+        ],
+        "locations": [
+          {
+            "time_of_day": null,
+            "type": "classroom",
+            "requirements": [],
+            "visibility": "on_screen",
+            "id": "classroom",
+            "name": "教室"
+          }
+        ],
+        "props": [],
+        "visual_style": {
+          "style_id": "3d_animation",
+          "label": "3d动漫风",
+          "details": "用户指定温暖3D动画，整体色调温暖亲和。"
+        },
+        "locked_dialogue": [
+          {
+            "id": "L01",
+            "speaker": "miss_white",
+            "text": "Hi, class. You'll have a new classmate.He's from Australia. His name is Oliver."
+          },
+          {
+            "id": "L02",
+            "speaker": "mike",
+            "text": "What's he like?"
+          },
+          {
+            "id": "L03",
+            "speaker": "miss_white",
+            "text": "He's tall and strong."
+          },
+          {
+            "id": "L04",
+            "speaker": "zhang_peng",
+            "text": "Is he good at football?"
+          },
+          {
+            "id": "L05",
+            "speaker": "miss_white",
+            "text": "Yes, I think he is. He can run very fast."
+          },
+          {
+            "id": "L06",
+            "speaker": "zhang_peng",
+            "text": "Great! Our football team needs more players."
+          },
+          {
+            "id": "L07",
+            "speaker": "miss_white",
+            "text": "Oliver can't speak Chinese. Would you like to help him, Zhang Peng?"
+          },
+          {
+            "id": "L08",
+            "speaker": "zhang_peng",
+            "text": "Sure！"
+          }
+        ],
+        "target_duration_range": {
+          "min_sec": 45,
+          "max_sec": 60
+        },
+        "directorial_constraints": [
+          "Oliver 仅被提及，不出镜"
+        ]
+      },
+      "runs": [
+        {
+          "dir": "../../batch-1797101867520/01",
+          "missing": [],
+          "matched": 8,
+          "added": 1,
+          "sec": 55,
+          "timed": true,
+          "scenes": 1,
+          "props": [
+            "足球",
+            "崭新的英语书"
+          ],
+          "warnings": [],
+          "error": "scene_001 出现未指明身份的人物 说完，Zhang Peng 把足球放在新书旁边，当作留给 Oliver 的见面礼，又把自己的椅子搬到空桌旁边，好让 Oliver 第一天来就有人挨着他坐。",
+          "ms": 43742,
+          "start": 1,
+          "usage": {
+            "input": 2427,
+            "output": 3430
+          },
+          "model": "qwen4-max",
+          "paragraphs": [
+            [
+              {
+                "text": "快上课了，Zhang Peng 在教室后排把足球传给 Mike，Mike 停住球又传回去，来回好几趟都只有他们两个人。Miss White 抱着一本崭新的英语书走进教室，径直走到 Zhang Peng 旁边那张空桌子前，把书端端正正放在桌面上。Mike 抱起足球停下手，Zhang Peng 也盯着那本书看。",
+                "kind": "story"
+              },
+              {
+                "text": "Miss White: Hi, class. You'll have a new classmate.He's from Australia. His name is Oliver.",
+                "kind": "original"
+              },
+              {
+                "text": "Mike 把足球夹在腋下，回头打量那张空桌子和上面的新书。",
+                "kind": "story"
+              },
+              {
+                "text": "Mike: What's he like?",
+                "kind": "original"
+              },
+              {
+                "text": "Miss White: He's tall and strong.",
+                "kind": "original"
+              },
+              {
+                "text": "Zhang Peng 一听就伸出手，从 Mike 怀里把足球要了过来。",
+                "kind": "story"
+              },
+              {
+                "text": "Zhang Peng: Is he good at football?",
+                "kind": "original"
+              },
+              {
+                "text": "Miss White: Yes, I think he is. He can run very fast.",
+                "kind": "original"
+              },
+              {
+                "text": "Zhang Peng 抱着足球走到 Miss White 面前。",
+                "kind": "story"
+              },
+              {
+                "text": "Zhang Peng: Great! Our football team needs more players.",
+                "kind": "original"
+              },
+              {
+                "text": "Miss White 没有接着说球队的事，她走到空桌边，把那本新书摆正。",
+                "kind": "story"
+              },
+              {
+                "text": "Miss White: Oliver can't speak Chinese. Would you like to help him, Zhang Peng?",
+                "kind": "original"
+              },
+              {
+                "text": "Zhang Peng 看看怀里的足球，再看看桌上给新同学准备的书，把球抱紧了一点。",
+                "kind": "story"
+              },
+              {
+                "text": "Zhang Peng: Sure！",
+                "kind": "original"
+              },
+              {
+                "text": "说完，Zhang Peng 把足球放在新书旁边，当作留给 Oliver 的见面礼，又把自己的椅子搬到空桌旁边，好让 Oliver 第一天来就有人挨着他坐。",
+                "kind": "story"
+              },
+              {
+                "text": "Mike: I can help, too.",
+                "kind": "added"
+              },
+              {
+                "text": "Mike 把空桌前的椅子拉出来摆好，Zhang Peng 顺手把足球往新书那边推了推，让球停在书边。Miss White 看着这张摆好了书和足球的桌子，点了点头，走回讲台开始上课。",
+                "kind": "story"
+              }
+            ]
+          ]
+        },
+        {
+          "dir": "../../batch-1797102537764/01",
+          "missing": [],
+          "matched": 8,
+          "added": 0,
+          "sec": 52,
+          "timed": true,
+          "scenes": 1,
+          "props": [
+            "足球"
+          ],
+          "warnings": [
+            "待审阅 scene_001 请核对人物是否出镜 Oliver ｜Miss White 把那个位置定为 Oliver 的座位。Mike 帮着把空桌推近，让足球正好摆在两张桌子中间，等于把下午训练的一个名额留给了 Oliver。Zhang Peng 打算一下课就带 Oliver 去球场，先从中文的“加油”教起。"
+          ],
+          "error": null,
+          "ms": 39278,
+          "start": 1,
+          "usage": {
+            "input": 2504,
+            "output": 2996
+          },
+          "model": "qwen4-max",
+          "paragraphs": [
+            [
+              {
+                "text": "课间的教室里，Mike 抱着足球走到 Zhang Peng 的课桌前，把球放在桌面上，和 Zhang Peng 约好下午一起去球队训练。球顺着桌面滚过去，Zhang Peng 伸手接住，抱在怀里。Miss White 走进教室，Mike 和 Zhang Peng 各自坐回座位。",
+                "kind": "story"
+              },
+              {
+                "text": "Miss White: Hi, class. You'll have a new classmate.He's from Australia. His name is Oliver.",
+                "kind": "original"
+              },
+              {
+                "text": "Mike: What's he like?",
+                "kind": "original"
+              },
+              {
+                "text": "Miss White: He's tall and strong.",
+                "kind": "original"
+              },
+              {
+                "text": "Zhang Peng 把怀里的足球举到胸前，让 Miss White 看清他手里抱着的是什么。",
+                "kind": "story"
+              },
+              {
+                "text": "Zhang Peng: Is he good at football?",
+                "kind": "original"
+              },
+              {
+                "text": "Miss White: Yes, I think he is. He can run very fast.",
+                "kind": "original"
+              },
+              {
+                "text": "Zhang Peng 把足球往上一抛，又稳稳接住，抱得更紧了。",
+                "kind": "story"
+              },
+              {
+                "text": "Zhang Peng: Great! Our football team needs more players.",
+                "kind": "original"
+              },
+              {
+                "text": "Miss White: Oliver can't speak Chinese. Would you like to help him, Zhang Peng?",
+                "kind": "original"
+              },
+              {
+                "text": "Zhang Peng 把足球放到自己旁边那张空课桌上，又把配套的椅子往外拉开一些。",
+                "kind": "story"
+              },
+              {
+                "text": "Zhang Peng: Sure！",
+                "kind": "original"
+              },
+              {
+                "text": "Miss White 把那个位置定为 Oliver 的座位。Mike 帮着把空桌推近，让足球正好摆在两张桌子中间，等于把下午训练的一个名额留给了 Oliver。Zhang Peng 打算一下课就带 Oliver 去球场，先从中文的“加油”教起。",
+                "kind": "story"
+              }
+            ]
+          ],
+          "dialogueMinimum": 28,
+          "narrationCharacters": 193
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "title": "科技艺术节",
+      "input": {
+        "logline": "科技艺术节将在两周后举行。Binbin 会做机器人，Oliver 提议两人一起做。Sarah 不会做机器人，但会跳舞，Oliver 对此表示称赞。",
+        "characters": [
+          {
+            "role": "学生",
+            "age": null,
+            "gender": null,
+            "appearance": null,
+            "costume": null,
+            "accessories": [],
+            "visibility": "on_screen",
+            "id": "binbin",
+            "name": "Binbin"
+          },
+          {
+            "role": "学生",
+            "age": null,
+            "gender": null,
+            "appearance": null,
+            "costume": null,
+            "accessories": [],
+            "visibility": "on_screen",
+            "id": "sarah",
+            "name": "Sarah"
+          },
+          {
+            "role": "学生",
+            "age": null,
+            "gender": null,
+            "appearance": null,
+            "costume": null,
+            "accessories": [],
+            "visibility": "on_screen",
+            "id": "oliver",
+            "name": "Oliver"
+          }
+        ],
+        "relationships": [],
+        "locations": [
+          {
+            "time_of_day": null,
+            "type": "classroom",
+            "requirements": [],
+            "visibility": "on_screen",
+            "id": "classroom",
+            "name": "教室"
+          }
+        ],
+        "props": [
+          {
+            "story_function": "宾宾和奥利弗计划为科技艺术节制作的作品，对话中仅被提及",
+            "appearance": null,
+            "needs_reference_image": null,
+            "visibility": "mentioned_only",
+            "id": "robot",
+            "name": "机器人"
+          }
+        ],
+        "visual_style": {
+          "style_id": "3d_animation",
+          "label": "温暖3D动画",
+          "details": null
+        },
+        "locked_dialogue": [
+          {
+            "id": "L01",
+            "speaker": "binbin",
+            "text": "The Science and Art Festival is in two weeks."
+          },
+          {
+            "id": "L02",
+            "speaker": "sarah",
+            "text": "Yes. What can you do for the festival?"
+          },
+          {
+            "id": "L03",
+            "speaker": "binbin",
+            "text": "I can make a robot."
+          },
+          {
+            "id": "L04",
+            "speaker": "oliver",
+            "text": "Oh! I like making robots too.We can work together."
+          },
+          {
+            "id": "L05",
+            "speaker": "binbin",
+            "text": "Great! Can you make robots,Sarah?"
+          },
+          {
+            "id": "L06",
+            "speaker": "sarah",
+            "text": "No, I can't."
+          },
+          {
+            "id": "L07",
+            "speaker": "oliver",
+            "text": "What can you do?"
+          },
+          {
+            "id": "L08",
+            "speaker": "sarah",
+            "text": "I can dance."
+          },
+          {
+            "id": "L09",
+            "speaker": "oliver",
+            "text": "That's great!"
+          }
+        ],
+        "target_duration_range": {
+          "min_sec": 50,
+          "max_sec": 70
+        },
+        "directorial_constraints": []
+      },
+      "runs": [
+        {
+          "dir": "../../batch-1797101867520/02",
+          "missing": [
+            "Binbin: Great! Can you make robots,Sarah?"
+          ],
+          "matched": 8,
+          "added": 1,
+          "sec": 65,
+          "timed": true,
+          "scenes": 1,
+          "props": [
+            "手工材料箱",
+            "课桌",
+            "椅子"
+          ],
+          "warnings": [],
+          "error": "scene_001 原文台词重复或乱序 Sarah: No, I can't.",
+          "ms": 40612,
+          "start": 13,
+          "usage": {
+            "input": 2304,
+            "output": 2810
+          },
+          "model": "qwen4-max",
+          "paragraphs": [
+            [
+              {
+                "text": "课间，Binbin 把教室中间的两张课桌一张张推到墙边，又把椅子摞在桌旁，空出一大块地板。Sarah 抱着手工材料箱走进来，把箱子放在留下的那张课桌上，问他为什么要腾出这么大的地方。",
+                "kind": "story"
+              },
+              {
+                "text": "Binbin: The Science and Art Festival is in two weeks.",
+                "kind": "original"
+              },
+              {
+                "text": "Sarah: Yes. What can you do for the festival?",
+                "kind": "original"
+              },
+              {
+                "text": "Binbin: I can make a robot.",
+                "kind": "original"
+              },
+              {
+                "text": "Binbin 站到空地边上，用手比出一个到自己胸口的高度，告诉 Sarah 这块地方是留着组装和试跑的。原本坐在后排的 Oliver 听见了，拉着一把椅子挤到 Binbin 旁边坐下。",
+                "kind": "story"
+              },
+              {
+                "text": "Oliver: Oh! I like making robots too.We can work together.",
+                "kind": "original"
+              },
+              {
+                "text": "Binbin 把材料箱推到自己和 Oliver 中间，两人隔着箱子击了一下掌，算是把合作定下来。接着 Binbin 转向还站在桌边的 Sarah。",
+                "kind": "story"
+              },
+              {
+                "text": "Great! Can you make robots,Sarah?",
+                "kind": "unlabelled"
+              },
+              {
+                "text": "Sarah 摇了头，把已经伸向材料箱的手收了回来。",
+                "kind": "story"
+              },
+              {
+                "text": "Sarah: No, I can't.",
+                "kind": "original"
+              },
+              {
+                "text": "Oliver: What can you do?",
+                "kind": "original"
+              },
+              {
+                "text": "Sarah: I can dance.",
+                "kind": "original"
+              },
+              {
+                "text": "Sarah 说完就走进 Binbin 刚腾出来的那块空地，跳了一段短短的舞，转身、抬手，最后稳稳停住。Binbin 看得出神，Oliver 先从椅子上站起来鼓掌。",
+                "kind": "story"
+              },
+              {
+                "text": "Oliver: That's great!",
+                "kind": "original"
+              },
+              {
+                "text": "Oliver: Let's do both!",
+                "kind": "added"
+              },
+              {
+                "text": "Binbin 和 Oliver 一起把材料箱搬到墙边的课桌上，椅子也搬回墙边，把整块空地留给 Sarah。Sarah 重新跳起开头那几个动作，两人靠在桌边跟着数拍子。教室就这样分成了墙边的手工区和中间的空地，两周后的节目有了两样东西。",
+                "kind": "story"
+              }
+            ]
+          ]
+        },
+        {
+          "dir": "../../batch-1797102537764/02",
+          "missing": [],
+          "matched": 9,
+          "added": 4,
+          "sec": 62,
+          "timed": true,
+          "scenes": 1,
+          "props": [
+            "零件盒",
+            "小马达"
+          ],
+          "warnings": [],
+          "error": null,
+          "ms": 66152,
+          "start": 21,
+          "usage": {
+            "input": 2381,
+            "output": 5123
+          },
+          "model": "qwen4-max",
+          "paragraphs": [
+            [
+              {
+                "text": "课间，Binbin 把一只零件盒放到教室中间的课桌上，打开盒盖，检查里面的小马达和轮子。Sarah 从座位那边走了过来。",
+                "kind": "story"
+              },
+              {
+                "text": "Binbin: The Science and Art Festival is in two weeks.",
+                "kind": "original"
+              },
+              {
+                "text": "Sarah 在桌前停下，低头看盒里的零件。",
+                "kind": "story"
+              },
+              {
+                "text": "Sarah: Yes. What can you do for the festival?",
+                "kind": "original"
+              },
+              {
+                "text": "Binbin 把盒子转向她，让她看清里面的马达和轮子。",
+                "kind": "story"
+              },
+              {
+                "text": "Binbin: I can make a robot.",
+                "kind": "original"
+              },
+              {
+                "text": "Binbin: But two weeks is short.",
+                "kind": "added"
+              },
+              {
+                "text": "Oliver 从后排走到这张桌边，从口袋里掏出一只小马达，放在零件盒旁边。",
+                "kind": "story"
+              },
+              {
+                "text": "Oliver: Oh! I like making robots too.We can work together.",
+                "kind": "original"
+              },
+              {
+                "text": "Binbin 把 Oliver 的马达放进自己的盒子里，然后转向还站在桌边的 Sarah。",
+                "kind": "story"
+              },
+              {
+                "text": "Binbin: Great! Can you make robots,Sarah?",
+                "kind": "original"
+              },
+              {
+                "text": "Sarah 摇了摇头，往后退开半步。",
+                "kind": "story"
+              },
+              {
+                "text": "Sarah: No, I can't.",
+                "kind": "original"
+              },
+              {
+                "text": "Oliver: What can you do?",
+                "kind": "original"
+              },
+              {
+                "text": "Sarah: I can dance.",
+                "kind": "original"
+              },
+              {
+                "text": "Oliver: That's great!",
+                "kind": "original"
+              },
+              {
+                "text": "Binbin 把零件盒推到桌角，给 Sarah 让出课桌间的空地。Sarah 跳了一段四拍的舞步，收脚站定，看着他们两个。",
+                "kind": "story"
+              },
+              {
+                "text": "Binbin: Our robot can dance with you!",
+                "kind": "added"
+              },
+              {
+                "text": "Sarah: Good idea!",
+                "kind": "added"
+              },
+              {
+                "text": "Sarah 把刚才的舞步拆成四拍，慢慢示范给 Oliver。Oliver 学着她的样子跳起来，慢了半拍。",
+                "kind": "story"
+              },
+              {
+                "text": "Binbin: One, two, three, four!",
+                "kind": "added"
+              },
+              {
+                "text": "Oliver 跟上拍子，和 Sarah 跳齐了同一段舞步。Binbin 按住桌角的零件盒，跟着他们的拍子点头。",
+                "kind": "story"
+              }
+            ]
+          ],
+          "dialogueMinimum": 33.5,
+          "narrationCharacters": 226
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "title": "项目分歧 · 走廊",
+      "input": {
+        "logline": "John 因和 Mike 对项目的想法不同而烦恼，在走廊向 Miss White 倾诉。Mike 道歉并提议两个项目都做，还说 Chen Jie 可以和他们一起做。John 表示赞同。",
+        "characters": [
+          {
+            "role": "老师",
+            "age": null,
+            "gender": "女",
+            "appearance": null,
+            "costume": null,
+            "accessories": [],
+            "visibility": "on_screen",
+            "id": "miss_white",
+            "name": "Miss White"
+          },
+          {
+            "role": "学生",
+            "age": null,
+            "gender": null,
+            "appearance": null,
+            "costume": null,
+            "accessories": [],
+            "visibility": "on_screen",
+            "id": "john",
+            "name": "John"
+          },
+          {
+            "role": "学生",
+            "age": null,
+            "gender": "男",
+            "appearance": null,
+            "costume": null,
+            "accessories": [],
+            "visibility": "on_screen",
+            "id": "mike",
+            "name": "Mike"
+          },
+          {
+            "role": null,
+            "age": null,
+            "gender": null,
+            "appearance": null,
+            "costume": null,
+            "accessories": [],
+            "visibility": "mentioned_only",
+            "id": "chen_jie",
+            "name": "Chen Jie"
+          }
+        ],
+        "relationships": [
+          {
+            "subject_id": "miss_white",
+            "relation": "teacher_of",
+            "object_id": "john"
+          },
+          {
+            "subject_id": "miss_white",
+            "relation": "teacher_of",
+            "object_id": "mike"
+          },
+          {
+            "subject_id": "john",
+            "relation": "classmate_of",
+            "object_id": "mike"
+          }
+        ],
+        "locations": [
+          {
+            "time_of_day": null,
+            "type": "corridor",
+            "requirements": [],
+            "visibility": "on_screen",
+            "id": "school_corridor",
+            "name": "学校走廊"
+          }
+        ],
+        "props": [],
+        "visual_style": {
+          "style_id": "3d_animation",
+          "label": "3d动漫风",
+          "details": null
+        },
+        "locked_dialogue": [
+          {
+            "id": "L01",
+            "speaker": "miss_white",
+            "text": "What's the matter, John? You look worried."
+          },
+          {
+            "id": "L02",
+            "speaker": "john",
+            "text": "It's about our project. Mike and I want to do different things."
+          },
+          {
+            "id": "L03",
+            "speaker": "miss_white",
+            "text": "I see. It's important to listen to each other."
+          },
+          {
+            "id": "L04",
+            "speaker": "john",
+            "text": "Yes, Miss White. I need to talk to Mike.But I'm afraid he's angry with me."
+          },
+          {
+            "id": "L05",
+            "speaker": "miss_white",
+            "text": "Look, here he comes. You can talk to him now."
+          },
+          {
+            "id": "L06",
+            "speaker": "mike",
+            "text": "John, I'm sorry. Let's do both projects!Chen Jie can work with us."
+          },
+          {
+            "id": "L07",
+            "speaker": "john",
+            "text": "That's great!"
+          }
+        ],
+        "target_duration_range": {
+          "min_sec": 50,
+          "max_sec": 70
+        },
+        "directorial_constraints": [
+          "场景只用学校走廊",
+          "Chen Jie 只被提到，不出镜"
+        ]
+      },
+      "runs": [
+        {
+          "dir": "../../batch-1797101867520/03",
+          "missing": [],
+          "matched": 7,
+          "added": 1,
+          "sec": 62,
+          "timed": true,
+          "scenes": 1,
+          "props": [
+            "John 的动物画",
+            "Mike 的纸盒机器人"
+          ],
+          "warnings": [],
+          "error": null,
+          "ms": 47084,
+          "start": 15,
+          "usage": {
+            "input": 2375,
+            "output": 3517
+          },
+          "model": "qwen4-max",
+          "paragraphs": [
+            [
+              {
+                "text": "课间，John 一个人站在学校走廊的窗台边，手里攥着一卷画纸。他把画纸展开一半，又卷回去，几次看向教室的门，都没有走过去。Miss White 从走廊那头走来，看见 John 的样子，在他旁边停下。",
+                "kind": "story"
+              },
+              {
+                "text": "Miss White: What's the matter, John? You look worried.",
+                "kind": "original"
+              },
+              {
+                "text": "John 把画纸完全展开，举起来让 Miss White 看清上面的熊猫和猴子。",
+                "kind": "story"
+              },
+              {
+                "text": "John: It's about our project. Mike and I want to do different things.",
+                "kind": "original"
+              },
+              {
+                "text": "Miss White 接过画纸看了一会儿，又把它还给 John，没有替他们决定该做哪一个。",
+                "kind": "story"
+              },
+              {
+                "text": "Miss White: I see. It's important to listen to each other.",
+                "kind": "original"
+              },
+              {
+                "text": "John: Yes, Miss White. I need to talk to Mike.But I'm afraid he's angry with me.",
+                "kind": "original"
+              },
+              {
+                "text": "John 说完把画纸卷紧抱在胸前，还是望着教室的门。这时 Mike 抱着一个纸盒机器人从走廊另一头走过来，机器人的一只手臂垂着，还没装好。Miss White 先看见了他，往旁边退开一步，把窗台前的位置留给两个男孩。",
+                "kind": "story"
+              },
+              {
+                "text": "Miss White: Look, here he comes. You can talk to him now.",
+                "kind": "original"
+              },
+              {
+                "text": "Mike 走到 John 面前，把机器人放在窗台上，先开口。",
+                "kind": "story"
+              },
+              {
+                "text": "Mike: John, I'm sorry. Let's do both projects!Chen Jie can work with us.",
+                "kind": "original"
+              },
+              {
+                "text": "John 看看窗台上的机器人，又看看自己怀里的画，松开了抱着画的手臂。",
+                "kind": "story"
+              },
+              {
+                "text": "John: That's great!",
+                "kind": "original"
+              },
+              {
+                "text": "John 把画纸铺在窗台上，伸手扶起机器人垂着的那只手臂，帮 Mike 把它按回纸盒上，Mike 扶稳机器人让他装好。两人把动物画立在机器人后面，正好凑成一组展示。",
+                "kind": "story"
+              },
+              {
+                "text": "John: Let's ask Chen Jie after class.",
+                "kind": "added"
+              },
+              {
+                "text": "Mike 答应下来，把机器人交给 John 抱着，自己拿过画纸卷好。两个人各自抱着对方的项目，一起沿走廊走向教室门口，Miss White 留在窗台边看着他们走远。",
+                "kind": "story"
+              }
+            ]
+          ]
+        },
+        {
+          "dir": "../../batch-1797102537764/03",
+          "missing": [],
+          "matched": 7,
+          "added": 1,
+          "sec": 60,
+          "timed": true,
+          "scenes": 1,
+          "props": [
+            "John 的动物画草稿",
+            "Mike 的海报纸"
+          ],
+          "warnings": [],
+          "error": null,
+          "ms": 28660,
+          "start": 22,
+          "usage": {
+            "input": 2452,
+            "output": 2147
+          },
+          "model": "qwen4-max",
+          "paragraphs": [
+            [
+              {
+                "text": "学校走廊的窗台边，John 把那张动物画草稿摊开又合上，最后捏在手里。Miss White 走到他面前停下。",
+                "kind": "story"
+              },
+              {
+                "text": "Miss White: What's the matter, John? You look worried.",
+                "kind": "original"
+              },
+              {
+                "text": "John 把捏皱的画纸抹平，递到 Miss White 面前，让她看清上面画的动物。",
+                "kind": "story"
+              },
+              {
+                "text": "John: It's about our project. Mike and I want to do different things.",
+                "kind": "original"
+              },
+              {
+                "text": "Miss White 看完画纸，把它交回 John 手里。",
+                "kind": "story"
+              },
+              {
+                "text": "Miss White: I see. It's important to listen to each other.",
+                "kind": "original"
+              },
+              {
+                "text": "John: Yes, Miss White. I need to talk to Mike.But I'm afraid he's angry with me.",
+                "kind": "original"
+              },
+              {
+                "text": "走廊另一头，Mike 夹着一张卷起来的海报纸朝窗台这边走来。Miss White 往旁边让开半步，把窗台前的位置留给 John。",
+                "kind": "story"
+              },
+              {
+                "text": "Miss White: Look, here he comes. You can talk to him now.",
+                "kind": "original"
+              },
+              {
+                "text": "Mike 在 John 面前停下，把海报纸展开，压在窗台上 John 的画纸旁边。",
+                "kind": "story"
+              },
+              {
+                "text": "Mike: John, I'm sorry. Let's do both projects!Chen Jie can work with us.",
+                "kind": "original"
+              },
+              {
+                "text": "John 看看自己的画纸，又看看 Mike 的海报纸，把画纸摆正，和海报纸并排靠在一起。",
+                "kind": "story"
+              },
+              {
+                "text": "John: That's great!",
+                "kind": "original"
+              },
+              {
+                "text": "John: Let's ask Chen Jie tomorrow.",
+                "kind": "added"
+              },
+              {
+                "text": "Mike 点头，伸手压平海报纸翘起的一角，John 也松开一直捏着画纸的手。两张纸并排留在窗台上，谁也没有把自己的那张收回去。Miss White 看着并排的两张纸点了点头。",
+                "kind": "story"
+              }
+            ]
+          ],
+          "dialogueMinimum": 37,
+          "narrationCharacters": 215
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "title": "项目分歧 · 教室",
+      "input": {
+        "logline": "Mike 和 John 对学校项目的安排有分歧。John 想去儿童中心，Mike 想清理公园，项目要在周一前完成。Chen Jie 提议两件事都做，并表示愿意帮忙，Mike 同意了。",
+        "characters": [
+          {
+            "role": "同学",
+            "age": null,
+            "gender": null,
+            "appearance": null,
+            "costume": null,
+            "accessories": [],
+            "visibility": "on_screen",
+            "id": "chen_jie",
+            "name": "Chen Jie"
+          },
+          {
+            "role": "同学",
+            "age": null,
+            "gender": null,
+            "appearance": null,
+            "costume": null,
+            "accessories": [],
+            "visibility": "on_screen",
+            "id": "mike",
+            "name": "Mike"
+          },
+          {
+            "role": "同组成员",
+            "age": null,
+            "gender": null,
+            "appearance": null,
+            "costume": null,
+            "accessories": [],
+            "visibility": "mentioned_only",
+            "id": "john",
+            "name": "John"
+          }
+        ],
+        "relationships": [
+          {
+            "subject_id": "chen_jie",
+            "relation": "classmate_of",
+            "object_id": "mike"
+          }
+        ],
+        "locations": [
+          {
+            "time_of_day": null,
+            "type": "classroom",
+            "requirements": [],
+            "visibility": "on_screen",
+            "id": "classroom",
+            "name": "教室"
+          },
+          {
+            "time_of_day": null,
+            "type": null,
+            "requirements": [],
+            "visibility": "mentioned_only",
+            "id": "children_centre",
+            "name": "儿童中心"
+          },
+          {
+            "time_of_day": null,
+            "type": null,
+            "requirements": [],
+            "visibility": "mentioned_only",
+            "id": "park",
+            "name": "公园"
+          }
+        ],
+        "props": [],
+        "visual_style": {
+          "style_id": "3d_animation",
+          "label": "3d动漫风",
+          "details": "温暖明亮的3D动画质感"
+        },
+        "locked_dialogue": [
+          {
+            "id": "L01",
+            "speaker": "chen_jie",
+            "text": "Hi, Mike. You look sad. What's the matter?"
+          },
+          {
+            "id": "L02",
+            "speaker": "mike",
+            "text": "It's about our school project. John wants to go to the children's centre, but I want to clean up the park."
+          },
+          {
+            "id": "L03",
+            "speaker": "chen_jie",
+            "text": "I see. So you don't agree with each other?"
+          },
+          {
+            "id": "L04",
+            "speaker": "mike",
+            "text": "That's right. And we have to finish our project by Monday. I'm so worried!"
+          },
+          {
+            "id": "L05",
+            "speaker": "chen_jie",
+            "text": "Why not do both? I can help. We can work together."
+          },
+          {
+            "id": "L06",
+            "speaker": "mike",
+            "text": "That's a good idea"
+          }
+        ],
+        "target_duration_range": {
+          "min_sec": 35,
+          "max_sec": 50
+        },
+        "directorial_constraints": [
+          "John、儿童中心、公园仅在对话中提及，不出镜"
+        ]
+      },
+      "runs": [
+        {
+          "dir": "../../batch-1797101867520/04",
+          "missing": [],
+          "matched": 6,
+          "added": 2,
+          "sec": 45,
+          "timed": true,
+          "scenes": 1,
+          "props": [
+            "Mike的书包"
+          ],
+          "warnings": [],
+          "error": null,
+          "ms": 30766,
+          "start": 40626,
+          "usage": {
+            "input": 2347,
+            "output": 2121
+          },
+          "model": "qwen4-max",
+          "paragraphs": [
+            [
+              {
+                "text": "放学后的教室里，Mike一个人坐在座位上，书包摊在桌角。他把拉链拉开又拉上，迟迟没有起身。Chen Jie走到他桌边，看见他皱着眉，停住了脚步。",
+                "kind": "story"
+              },
+              {
+                "text": "Chen Jie: Hi, Mike. You look sad. What's the matter?",
+                "kind": "original"
+              },
+              {
+                "text": "Mike松开拉链，抬头看向Chen Jie。",
+                "kind": "story"
+              },
+              {
+                "text": "Mike: It's about our school project. John wants to go to the children's centre, but I want to clean up the park.",
+                "kind": "original"
+              },
+              {
+                "text": "Chen Jie没有急着走开，而是在Mike旁边的座位上坐下，转身面对他。",
+                "kind": "story"
+              },
+              {
+                "text": "Chen Jie: I see. So you don't agree with each other?",
+                "kind": "original"
+              },
+              {
+                "text": "Mike点了点头，把书包往自己身边拉近了一些。",
+                "kind": "story"
+              },
+              {
+                "text": "Mike: That's right. And we have to finish our project by Monday. I'm so worried!",
+                "kind": "original"
+              },
+              {
+                "text": "Chen Jie安静地想了一会儿，忽然坐直了身子。",
+                "kind": "story"
+              },
+              {
+                "text": "Chen Jie: Why not do both? I can help. We can work together.",
+                "kind": "original"
+              },
+              {
+                "text": "Mike愣住，眉头慢慢松开，把书包重新打开。",
+                "kind": "story"
+              },
+              {
+                "text": "Mike: That's a good idea",
+                "kind": "original"
+              },
+              {
+                "text": "Mike一口气把书包背到肩上，站了起来。",
+                "kind": "story"
+              },
+              {
+                "text": "Mike: I'll tell John after school.",
+                "kind": "added"
+              },
+              {
+                "text": "Chen Jie也跟着站起来。",
+                "kind": "story"
+              },
+              {
+                "text": "Chen Jie: Let's start on Saturday.",
+                "kind": "added"
+              },
+              {
+                "text": "两人一前一后走出教室，Mike走在前面，脚步比刚才快了很多。",
+                "kind": "story"
+              }
+            ]
+          ]
+        },
+        {
+          "dir": "../../batch-1797102537764/04",
+          "missing": [],
+          "matched": 6,
+          "added": 2,
+          "sec": 46,
+          "timed": true,
+          "scenes": 1,
+          "props": [
+            "劳动手套",
+            "图画书",
+            "书包"
+          ],
+          "warnings": [],
+          "error": null,
+          "ms": 36317,
+          "start": 28683,
+          "usage": {
+            "input": 2424,
+            "output": 2697
+          },
+          "model": "qwen4-max",
+          "paragraphs": [
+            [
+              {
+                "text": "放学后的教室里，Mike 坐在座位上，把一双劳动手套摊在桌面上，书包拉到身边却一直没有收拾。Chen Jie 拿着一本图画书走到他旁边，看见他盯着手套发愁。",
+                "kind": "story"
+              },
+              {
+                "text": "Chen Jie: Hi, Mike. You look sad. What's the matter?",
+                "kind": "original"
+              },
+              {
+                "text": "Mike 把手套往桌角推了推。",
+                "kind": "story"
+              },
+              {
+                "text": "Mike: It's about our school project. John wants to go to the children's centre, but I want to clean up the park.",
+                "kind": "original"
+              },
+              {
+                "text": "Chen Jie: I see. So you don't agree with each other?",
+                "kind": "original"
+              },
+              {
+                "text": "Mike: That's right. And we have to finish our project by Monday. I'm so worried!",
+                "kind": "original"
+              },
+              {
+                "text": "Chen Jie 把桌角的手套拿回来，放在桌面正中，又把自己的图画书并排摆在手套旁边，让两样东西一起留在 Mike 面前。",
+                "kind": "story"
+              },
+              {
+                "text": "Chen Jie: Why not do both? I can help. We can work together.",
+                "kind": "original"
+              },
+              {
+                "text": "Mike 伸手把手套和图画书拢到一处。",
+                "kind": "story"
+              },
+              {
+                "text": "Mike: That's a good idea",
+                "kind": "original"
+              },
+              {
+                "text": "Mike: Let's go to the children's centre on Saturday and clean up the park on Sunday.",
+                "kind": "added"
+              },
+              {
+                "text": "Chen Jie 把图画书往 Mike 手边推近一点。",
+                "kind": "story"
+              },
+              {
+                "text": "Chen Jie: OK! We can finish before Monday.",
+                "kind": "added"
+              },
+              {
+                "text": "Mike 把手套和图画书一起装进书包，拉好拉链，背起来等 Chen Jie 一起走。他打算见到 John 就把这个两天的安排告诉他。",
+                "kind": "story"
+              }
+            ]
+          ],
+          "dialogueMinimum": 44,
+          "narrationCharacters": 174
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "title": "最喜欢的日子",
+      "input": {
+        "logline": "爷爷和孙子约翰在客厅聊学校里的一天。约翰最喜欢星期三，有语文、数学、音乐和体育，他喜欢数学老师也爱唱歌；爷爷偏爱星期二和星期五，因为那两天有太极拳课。",
+        "characters": [
+          {
+            "role": "爷爷",
+            "age": null,
+            "gender": "male",
+            "appearance": null,
+            "costume": null,
+            "accessories": [],
+            "visibility": "on_screen",
+            "id": "grandpa",
+            "name": "Grandpa"
+          },
+          {
+            "role": "孙子，在校学生",
+            "age": null,
+            "gender": null,
+            "appearance": null,
+            "costume": null,
+            "accessories": [],
+            "visibility": "on_screen",
+            "id": "john",
+            "name": "John"
+          }
+        ],
+        "relationships": [
+          {
+            "subject_id": "grandpa",
+            "relation": "grandparent_of",
+            "object_id": "john"
+          }
+        ],
+        "locations": [
+          {
+            "time_of_day": null,
+            "type": "living_room",
+            "requirements": [],
+            "visibility": "on_screen",
+            "id": "living_room",
+            "name": "客厅"
+          },
+          {
+            "time_of_day": null,
+            "type": null,
+            "requirements": [],
+            "visibility": "mentioned_only",
+            "id": "school",
+            "name": "学校"
+          },
+          {
+            "time_of_day": null,
+            "type": null,
+            "requirements": [],
+            "visibility": "mentioned_only",
+            "id": "taiji_class",
+            "name": "太极拳课堂"
+          }
+        ],
+        "props": [],
+        "visual_style": {
+          "style_id": "3d_animation",
+          "label": "3d动漫风",
+          "details": "温暖的家庭氛围"
+        },
+        "locked_dialogue": [
+          {
+            "id": "L01",
+            "speaker": "grandpa",
+            "text": "What's your favourite day at school, John?"
+          },
+          {
+            "id": "L02",
+            "speaker": "john",
+            "text": "Wednesday."
+          },
+          {
+            "id": "L03",
+            "speaker": "grandpa",
+            "text": "What do you have on Wednesdays?"
+          },
+          {
+            "id": "L04",
+            "speaker": "john",
+            "text": "I have Chinese, maths, music and PE."
+          },
+          {
+            "id": "L05",
+            "speaker": "grandpa",
+            "text": "Maths is not easy."
+          },
+          {
+            "id": "L06",
+            "speaker": "john",
+            "text": "No, but I really Like my maths teacher!"
+          },
+          {
+            "id": "L07",
+            "speaker": "grandpa",
+            "text": "That's good. Is music your favourite subject?"
+          },
+          {
+            "id": "L08",
+            "speaker": "john",
+            "text": "Yes. I really like singing. And I like PE too."
+          },
+          {
+            "id": "L09",
+            "speaker": "grandpa",
+            "text": "Great! Wednesday is your favourite day.But I like Tuesdays and Fridays."
+          },
+          {
+            "id": "L10",
+            "speaker": "john",
+            "text": "Why, Grandpa?"
+          },
+          {
+            "id": "L11",
+            "speaker": "grandpa",
+            "text": "Because I have my taijiquan class！"
+          }
+        ],
+        "target_duration_range": {
+          "min_sec": 60,
+          "max_sec": 90
+        },
+        "directorial_constraints": [
+          "全程只在客厅，不切换到学校或太极课堂",
+          "学校与太极拳课堂仅提及，不出镜"
+        ]
+      },
+      "runs": [
+        {
+          "dir": "../../batch-1797101867520/05",
+          "missing": [],
+          "matched": 11,
+          "added": 3,
+          "sec": 82,
+          "timed": true,
+          "scenes": 1,
+          "props": [
+            "台历",
+            "书包",
+            "跳绳"
+          ],
+          "warnings": [],
+          "error": null,
+          "ms": 38984,
+          "start": 43745,
+          "usage": {
+            "input": 2378,
+            "output": 2893
+          },
+          "model": "qwen4-max",
+          "paragraphs": [
+            [
+              {
+                "text": "客厅里，Grandpa 坐在茶几前，把桌上的台历一页页翻过去，想挑一个下午去上太极拳课，翻了半天也没定下来。John 背着书包从外面回来，把书包放在沙发上。",
+                "kind": "story"
+              },
+              {
+                "text": "John: I'm home, Grandpa!",
+                "kind": "added"
+              },
+              {
+                "text": "Grandpa 合上台历，先问起孙子在学校的日子。",
+                "kind": "story"
+              },
+              {
+                "text": "Grandpa: What's your favourite day at school, John?",
+                "kind": "original"
+              },
+              {
+                "text": "John: Wednesday.",
+                "kind": "original"
+              },
+              {
+                "text": "Grandpa 把台历转过来对着 John，指着今天这一页，想知道这一天究竟排了些什么。",
+                "kind": "story"
+              },
+              {
+                "text": "Grandpa: What do you have on Wednesdays?",
+                "kind": "original"
+              },
+              {
+                "text": "John: I have Chinese, maths, music and PE.",
+                "kind": "original"
+              },
+              {
+                "text": "John 一边说一边拉开书包，把体育课上用的跳绳掏出来，放在台历旁边。Grandpa 拿起跳绳掂了掂，又放回桌面，想起 John 前几天为一道数学题算了整整一晚。",
+                "kind": "story"
+              },
+              {
+                "text": "Grandpa: Maths is not easy.",
+                "kind": "original"
+              },
+              {
+                "text": "John 承认今天那道题他算了三遍才算对，可老师会把同一道题一直讲到他明白为止，所以他一点也不怕上数学课。",
+                "kind": "story"
+              },
+              {
+                "text": "John: No, but I really Like my maths teacher!",
+                "kind": "original"
+              },
+              {
+                "text": "Grandpa: That's good. Is music your favourite subject?",
+                "kind": "original"
+              },
+              {
+                "text": "John: Yes. I really like singing. And I like PE too.",
+                "kind": "original"
+              },
+              {
+                "text": "John 抓起跳绳，在茶几旁的空地上连跳了两下，落地后又小声唱起今天音乐课上学的那首歌。Grandpa 把台历往桌子里侧挪了挪，给孙子腾出地方，跟着拍子点头。",
+                "kind": "story"
+              },
+              {
+                "text": "Grandpa: Great! Wednesday is your favourite day.But I like Tuesdays and Fridays.",
+                "kind": "original"
+              },
+              {
+                "text": "John 停下跳绳，把绳子搭在沙发扶手上，不明白爷爷为什么偏挑那两天。",
+                "kind": "story"
+              },
+              {
+                "text": "John: Why, Grandpa?",
+                "kind": "original"
+              },
+              {
+                "text": "Grandpa: Because I have my taijiquan class！",
+                "kind": "original"
+              },
+              {
+                "text": "John 走到爷爷身边，说自己也想学爷爷课上练的那一式。",
+                "kind": "story"
+              },
+              {
+                "text": "John: Can you teach me, Grandpa?",
+                "kind": "added"
+              },
+              {
+                "text": "Grandpa: Sure. Slowly, like this.",
+                "kind": "added"
+              },
+              {
+                "text": "Grandpa 站起来，在客厅空地上慢慢做了一个太极起势。John 跟着比划，动作太快，身子晃了一下没站稳。Grandpa 让他放慢，两人并肩又做了一遍，这回 John 稳稳收住了姿势。",
+                "kind": "story"
+              },
+              {
+                "text": "John 跑回茶几，把台历翻到星期五那一页，摆回 Grandpa 面前，说爷爷星期五上完课回来，他就把这一式打给爷爷看。Grandpa 答应下来，还说星期三放学要听 John 唱那首歌。John 笑着把跳绳收回书包，台历就停在星期五那一页。",
+                "kind": "story"
+              }
+            ]
+          ]
+        },
+        {
+          "dir": "../../batch-1797102537764/05",
+          "missing": [],
+          "matched": 11,
+          "added": 4,
+          "sec": 80,
+          "timed": true,
+          "scenes": 1,
+          "props": [
+            "John的书包"
+          ],
+          "warnings": [],
+          "error": null,
+          "ms": 28275,
+          "start": 39279,
+          "usage": {
+            "input": 2455,
+            "output": 2103
+          },
+          "model": "qwen4-max",
+          "paragraphs": [
+            [
+              {
+                "text": "客厅里，Grandpa 站在茶几前，两臂慢慢抬起又慢慢落下，正练着太极。John 背着书包推门进来，把书包放在沙发上。",
+                "kind": "story"
+              },
+              {
+                "text": "John: Grandpa, I'm home!",
+                "kind": "added"
+              },
+              {
+                "text": "Grandpa 收势站直，转向孙子。",
+                "kind": "story"
+              },
+              {
+                "text": "Grandpa: What's your favourite day at school, John?",
+                "kind": "original"
+              },
+              {
+                "text": "John: Wednesday.",
+                "kind": "original"
+              },
+              {
+                "text": "John 一说到这天就从沙发上站了起来，Grandpa 顺着往下问。",
+                "kind": "story"
+              },
+              {
+                "text": "Grandpa: What do you have on Wednesdays?",
+                "kind": "original"
+              },
+              {
+                "text": "John: I have Chinese, maths, music and PE.",
+                "kind": "original"
+              },
+              {
+                "text": "Grandpa 替孙子担心起其中一门课。",
+                "kind": "story"
+              },
+              {
+                "text": "Grandpa: Maths is not easy.",
+                "kind": "original"
+              },
+              {
+                "text": "John: No, but I really Like my maths teacher!",
+                "kind": "original"
+              },
+              {
+                "text": "Grandpa 听完放下心来，点点头，又猜起另一门课。",
+                "kind": "story"
+              },
+              {
+                "text": "Grandpa: That's good. Is music your favourite subject?",
+                "kind": "original"
+              },
+              {
+                "text": "John: Yes. I really like singing. And I like PE too.",
+                "kind": "original"
+              },
+              {
+                "text": "John 当场唱了两句音乐课上刚学的调子，Grandpa 跟着拍了两下手。",
+                "kind": "story"
+              },
+              {
+                "text": "Grandpa: Great! Wednesday is your favourite day.But I like Tuesdays and Fridays.",
+                "kind": "original"
+              },
+              {
+                "text": "John 没想到爷爷也有自己偏爱的日子，凑到他身边。",
+                "kind": "story"
+              },
+              {
+                "text": "John: Why, Grandpa?",
+                "kind": "original"
+              },
+              {
+                "text": "Grandpa: Because I have my taijiquan class！",
+                "kind": "original"
+              },
+              {
+                "text": "Grandpa 说着又摆出刚才那个抬手落手的动作，John 这才明白爷爷开门前在练什么。他站到爷爷旁边跟着比划，胳膊抬得太高，Grandpa 伸手把他的手臂压低了一点。",
+                "kind": "story"
+              },
+              {
+                "text": "John: Can I come with you on Tuesday?",
+                "kind": "added"
+              },
+              {
+                "text": "Grandpa: Yes. Come with me on Tuesday.",
+                "kind": "added"
+              },
+              {
+                "text": "John 答应下来，把书包挪到沙发一角，腾出地方和爷爷并排站好。",
+                "kind": "story"
+              },
+              {
+                "text": "John: And I'll sing my new song for you.",
+                "kind": "added"
+              },
+              {
+                "text": "Grandpa 笑着重新抬起手臂，John 跟着他一起慢慢落下，这一次两人的动作对上了。",
+                "kind": "story"
+              }
+            ]
+          ],
+          "dialogueMinimum": 47,
+          "narrationCharacters": 245
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "title": "周末活动",
+      "input": {
+        "logline": "怀特老师在教室里问孩子们周末常做什么。张鹏说常踢足球、有时和爸爸下中国象棋；萨拉的妈妈周末上班，她常为家人做午饭；陈杰周六写作业、周日上琵琶课。老师最后祝大家周末愉快。",
+        "characters": [
+          {
+            "role": "老师",
+            "age": null,
+            "gender": "female",
+            "appearance": null,
+            "costume": null,
+            "accessories": [],
+            "visibility": "on_screen",
+            "id": "miss_white",
+            "name": "Miss White"
+          },
+          {
+            "role": "学生",
+            "age": null,
+            "gender": null,
+            "appearance": null,
+            "costume": null,
+            "accessories": [],
+            "visibility": "on_screen",
+            "id": "zhang_peng",
+            "name": "Zhang Peng"
+          },
+          {
+            "role": "学生",
+            "age": null,
+            "gender": "female",
+            "appearance": null,
+            "costume": null,
+            "accessories": [],
+            "visibility": "on_screen",
+            "id": "sarah",
+            "name": "Sarah"
+          },
+          {
+            "role": "学生",
+            "age": null,
+            "gender": null,
+            "appearance": null,
+            "costume": null,
+            "accessories": [],
+            "visibility": "on_screen",
+            "id": "chen_jie",
+            "name": "Chen Jie"
+          },
+          {
+            "role": "张鹏的父亲",
+            "age": null,
+            "gender": "male",
+            "appearance": null,
+            "costume": null,
+            "accessories": [],
+            "visibility": "mentioned_only",
+            "id": "zhang_peng_father",
+            "name": "张鹏的爸爸"
+          },
+          {
+            "role": "萨拉的母亲",
+            "age": null,
+            "gender": "female",
+            "appearance": null,
+            "costume": null,
+            "accessories": [],
+            "visibility": "mentioned_only",
+            "id": "sarah_mother",
+            "name": "萨拉的妈妈"
+          }
+        ],
+        "relationships": [
+          {
+            "subject_id": "miss_white",
+            "relation": "teacher_of",
+            "object_id": "zhang_peng"
+          },
+          {
+            "subject_id": "miss_white",
+            "relation": "teacher_of",
+            "object_id": "sarah"
+          },
+          {
+            "subject_id": "miss_white",
+            "relation": "teacher_of",
+            "object_id": "chen_jie"
+          },
+          {
+            "subject_id": "zhang_peng",
+            "relation": "classmate_of",
+            "object_id": "sarah"
+          },
+          {
+            "subject_id": "zhang_peng",
+            "relation": "classmate_of",
+            "object_id": "chen_jie"
+          },
+          {
+            "subject_id": "sarah",
+            "relation": "classmate_of",
+            "object_id": "chen_jie"
+          },
+          {
+            "subject_id": "zhang_peng_father",
+            "relation": "parent_of",
+            "object_id": "zhang_peng"
+          },
+          {
+            "subject_id": "sarah_mother",
+            "relation": "parent_of",
+            "object_id": "sarah"
+          }
+        ],
+        "locations": [
+          {
+            "time_of_day": null,
+            "type": "classroom",
+            "requirements": [],
+            "visibility": "on_screen",
+            "id": "classroom",
+            "name": "教室"
+          }
+        ],
+        "props": [
+          {
+            "story_function": "张鹏提到的周末活动，仅台词提及",
+            "appearance": null,
+            "needs_reference_image": false,
+            "visibility": "mentioned_only",
+            "id": "football",
+            "name": "足球"
+          },
+          {
+            "story_function": "张鹏提到与爸爸下的棋，仅台词提及",
+            "appearance": null,
+            "needs_reference_image": false,
+            "visibility": "mentioned_only",
+            "id": "chinese_chess",
+            "name": "中国象棋"
+          },
+          {
+            "story_function": "陈杰提到周日琵琶课，仅台词提及",
+            "appearance": null,
+            "needs_reference_image": false,
+            "visibility": "mentioned_only",
+            "id": "pipa",
+            "name": "琵琶"
+          }
+        ],
+        "visual_style": {
+          "style_id": "3d_animation",
+          "label": "3d动漫风",
+          "details": "温暖的3D动画质感"
+        },
+        "locked_dialogue": [
+          {
+            "id": "L01",
+            "speaker": "miss_white",
+            "text": "What do you usually do at the weekend,children?"
+          },
+          {
+            "id": "L02",
+            "speaker": "zhang_peng",
+            "text": "I often play football. Sometimes I play Chinese chess with my father."
+          },
+          {
+            "id": "L03",
+            "speaker": "miss_white",
+            "text": "That's nice."
+          },
+          {
+            "id": "L04",
+            "speaker": "sarah",
+            "text": "My mother works at the weekend, so I often cook lunch for my family."
+          },
+          {
+            "id": "L05",
+            "speaker": "miss_white",
+            "text": "Good girl! Does your mother work on Saturdays and Sundays?"
+          },
+          {
+            "id": "L06",
+            "speaker": "sarah",
+            "text": "Yes, she does."
+          },
+          {
+            "id": "L07",
+            "speaker": "chen_jie",
+            "text": "I do my homework on Saturdays. And I usually have pipa lessons on Sundays."
+          },
+          {
+            "id": "L08",
+            "speaker": "miss_white",
+            "text": "Great! Have a nice weekend, everyone!"
+          }
+        ],
+        "target_duration_range": {
+          "min_sec": 45,
+          "max_sec": 65
+        },
+        "directorial_constraints": [
+          "全程留在教室，不切到周末场景",
+          "仅四位说话人出镜",
+          "不展示台词中提及的足球、中国象棋、琵琶等实物"
+        ]
+      },
+      "runs": [
+        {
+          "dir": "../../batch-1797101867520/06",
+          "missing": [],
+          "matched": 8,
+          "added": 3,
+          "sec": 60,
+          "timed": true,
+          "scenes": 1,
+          "props": [
+            "英语课本"
+          ],
+          "warnings": [],
+          "error": null,
+          "ms": 41603,
+          "start": 47101,
+          "usage": {
+            "input": 2720,
+            "output": 3036
+          },
+          "model": "qwen4-max",
+          "paragraphs": [
+            [
+              {
+                "text": "周五最后一节英语课就要结束了。Miss White 合上讲台上的英语课本，把它放到一边。坐在后排的 Zhang Peng 趁这点空当转过身，隔着过道拉了拉 Chen Jie 的袖子，想赶在放学前把周末一起踢球的约定敲定。",
+                "kind": "story"
+              },
+              {
+                "text": "Zhang Peng: Let's play football this weekend!",
+                "kind": "added"
+              },
+              {
+                "text": "Chen Jie 摇了摇头，没有答应，也没有说原因。Miss White 听见了他们的商量，从讲台走到两排课桌之间，把这个问题问给三个孩子。",
+                "kind": "story"
+              },
+              {
+                "text": "Miss White: What do you usually do at the weekend,children?",
+                "kind": "original"
+              },
+              {
+                "text": "Zhang Peng 松开 Chen Jie 的袖子，坐直了身子先回答。",
+                "kind": "story"
+              },
+              {
+                "text": "Zhang Peng: I often play football. Sometimes I play Chinese chess with my father.",
+                "kind": "original"
+              },
+              {
+                "text": "Miss White: That's nice.",
+                "kind": "original"
+              },
+              {
+                "text": "Zhang Peng 又转向窗边的 Sarah，正要开口把她也约上。Sarah 却先举起手，她一直想说清楚自己周末为什么总是很忙。",
+                "kind": "story"
+              },
+              {
+                "text": "Sarah: My mother works at the weekend, so I often cook lunch for my family.",
+                "kind": "original"
+              },
+              {
+                "text": "Zhang Peng 把邀请的话收了回去。Miss White 走到 Sarah 的课桌旁，接着追问。",
+                "kind": "story"
+              },
+              {
+                "text": "Miss White: Good girl! Does your mother work on Saturdays and Sundays?",
+                "kind": "original"
+              },
+              {
+                "text": "Sarah: Yes, she does.",
+                "kind": "original"
+              },
+              {
+                "text": "这下 Zhang Peng 明白了，周六和周日 Sarah 都得在家给家人做午饭，能约的只剩 Chen Jie 一个。他重新看向 Chen Jie，Chen Jie 这次把自己的安排说清楚。",
+                "kind": "story"
+              },
+              {
+                "text": "Chen Jie: I do my homework on Saturdays. And I usually have pipa lessons on Sundays.",
+                "kind": "original"
+              },
+              {
+                "text": "Zhang Peng 听完，把两天在心里过了一遍，改了主意，不再要求整个周末都空出来。",
+                "kind": "story"
+              },
+              {
+                "text": "Zhang Peng: Then how about Sunday afternoon?",
+                "kind": "added"
+              },
+              {
+                "text": "Chen Jie 点头答应，Zhang Peng 隔着过道和他击了个掌。Sarah 也转过头来，愿意做完午饭就过去。",
+                "kind": "story"
+              },
+              {
+                "text": "Sarah: I can come after lunch.",
+                "kind": "added"
+              },
+              {
+                "text": "Miss White 看着三个人把时间定下来，回到讲台前拿起英语课本。",
+                "kind": "story"
+              },
+              {
+                "text": "Miss White: Great! Have a nice weekend, everyone!",
+                "kind": "original"
+              },
+              {
+                "text": "Zhang Peng 和 Chen Jie 把椅子推回课桌下，Sarah 收好自己的东西。原本约不成的周末，变成了三个人都同意的周日下午。",
+                "kind": "story"
+              }
+            ]
+          ]
+        },
+        {
+          "dir": "../../batch-1797102537764/06",
+          "missing": [],
+          "matched": 8,
+          "added": 5,
+          "sec": 58,
+          "timed": true,
+          "scenes": 1,
+          "props": [],
+          "warnings": [],
+          "error": null,
+          "ms": 50133,
+          "start": 65001,
+          "usage": {
+            "input": 2797,
+            "output": 3807
+          },
+          "model": "qwen4-max",
+          "paragraphs": [
+            [
+              {
+                "text": "周五最后一节课快下课，Zhang Peng 想趁周末约一场比赛，隔着过道向 Chen Jie 发出邀请。",
+                "kind": "story"
+              },
+              {
+                "text": "Zhang Peng: Let's play football on Sunday, Chen Jie.",
+                "kind": "added"
+              },
+              {
+                "text": "Chen Jie 没有马上答应，他得先算清自己两天都有什么事。Miss White 走到 Zhang Peng、Sarah 和 Chen Jie 的课桌前，把这个话题接了过去。",
+                "kind": "story"
+              },
+              {
+                "text": "Miss White: What do you usually do at the weekend,children?",
+                "kind": "original"
+              },
+              {
+                "text": "Zhang Peng: I often play football. Sometimes I play Chinese chess with my father.",
+                "kind": "original"
+              },
+              {
+                "text": "Miss White: That's nice.",
+                "kind": "original"
+              },
+              {
+                "text": "Sarah 本来不打算讲自己的周末，Zhang Peng 提到爸爸，让她改了主意，她举手抢在 Chen Jie 前面开口。",
+                "kind": "story"
+              },
+              {
+                "text": "Sarah: My mother works at the weekend, so I often cook lunch for my family.",
+                "kind": "original"
+              },
+              {
+                "text": "Miss White 听完愣了一下，随即笑着追问 Sarah。",
+                "kind": "story"
+              },
+              {
+                "text": "Miss White: Good girl! Does your mother work on Saturdays and Sundays?",
+                "kind": "original"
+              },
+              {
+                "text": "Sarah: Yes, she does.",
+                "kind": "original"
+              },
+              {
+                "text": "Chen Jie 这才把自己两天的安排说出来，也算回答了 Zhang Peng 课前的邀请。",
+                "kind": "story"
+              },
+              {
+                "text": "Chen Jie: I do my homework on Saturdays. And I usually have pipa lessons on Sundays.",
+                "kind": "original"
+              },
+              {
+                "text": "Zhang Peng 当场改了主意，把比赛挪了日子。",
+                "kind": "story"
+              },
+              {
+                "text": "Zhang Peng: Then how about Saturday afternoon?",
+                "kind": "added"
+              },
+              {
+                "text": "Chen Jie: OK! After my homework.",
+                "kind": "added"
+              },
+              {
+                "text": "Sarah 发现自己周六下午正好空着，也想加入。",
+                "kind": "story"
+              },
+              {
+                "text": "Sarah: Can I play, too?",
+                "kind": "added"
+              },
+              {
+                "text": "Zhang Peng: Sure!",
+                "kind": "added"
+              },
+              {
+                "text": "一个人的邀约变成了三个人的约定，Miss White 等他们把时间说定，才给这节课收尾。",
+                "kind": "story"
+              },
+              {
+                "text": "Miss White: Great! Have a nice weekend, everyone!",
+                "kind": "original"
+              },
+              {
+                "text": "Zhang Peng 彻底放下了周日踢球的打算，Chen Jie 和 Sarah 都记住了周六下午这个新约定。",
+                "kind": "story"
+              }
+            ]
+          ],
+          "dialogueMinimum": 45.5,
+          "narrationCharacters": 214
+        }
+      ]
+    }
+  ]
+}

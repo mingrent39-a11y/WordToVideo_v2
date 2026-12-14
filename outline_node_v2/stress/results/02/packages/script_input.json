@@ -1,0 +1,77 @@
+{
+  "logline": "科技艺术节还有两周，彬彬说自己会做机器人，奥利弗也喜欢做机器人，两人决定合作；莎拉不会做机器人，但会跳舞，得到奥利弗的称赞。",
+  "characters": [
+    {
+      "id": "binbin",
+      "name": "Binbin",
+      "role": "学生"
+    },
+    {
+      "id": "sarah",
+      "name": "Sarah",
+      "role": "学生"
+    },
+    {
+      "id": "oliver",
+      "name": "Oliver",
+      "role": "学生"
+    }
+  ],
+  "locations": [
+    {
+      "id": "classroom",
+      "name": "教室"
+    }
+  ],
+  "locked_dialogue": [
+    {
+      "id": "L01",
+      "speaker": "binbin",
+      "text": "The Science and Art Festival is in two weeks."
+    },
+    {
+      "id": "L02",
+      "speaker": "sarah",
+      "text": "Yes. What can you do for the festival?"
+    },
+    {
+      "id": "L03",
+      "speaker": "binbin",
+      "text": "I can make a robot."
+    },
+    {
+      "id": "L04",
+      "speaker": "oliver",
+      "text": "Oh! I like making robots too.We can work together."
+    },
+    {
+      "id": "L05",
+      "speaker": "binbin",
+      "text": "Great! Can you make robots,Sarah?"
+    },
+    {
+      "id": "L06",
+      "speaker": "sarah",
+      "text": "No, I can't."
+    },
+    {
+      "id": "L07",
+      "speaker": "oliver",
+      "text": "What can you do?"
+    },
+    {
+      "id": "L08",
+      "speaker": "sarah",
+      "text": "I can dance."
+    },
+    {
+      "id": "L09",
+      "speaker": "oliver",
+      "text": "That's great!"
+    }
+  ],
+  "target_duration_range": {
+    "min_sec": 50,
+    "max_sec": 70
+  }
+}

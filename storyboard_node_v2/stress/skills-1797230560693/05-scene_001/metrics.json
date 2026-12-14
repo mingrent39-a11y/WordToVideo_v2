@@ -1,0 +1,35 @@
+{
+  "label": "05-scene_001",
+  "official": true,
+  "model": "claude-fable-5-2",
+  "attempts": [
+    {
+      "stage": 0,
+      "start": 1797230770560,
+      "http": 200,
+      "tokens": 20716,
+      "valid": true,
+      "ms": 74226
+    },
+    {
+      "stage": 1,
+      "start": 1797230844799,
+      "http": 200,
+      "tokens": 13539,
+      "invalid": "scene_001_shot_001 应为对象",
+      "ms": 30187
+    },
+    {
+      "stage": 1,
+      "start": 1797230874986,
+      "feedback": "scene_001_shot_001 应为对象",
+      "http": 200,
+      "tokens": 17408,
+      "invalid": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'john'\n+ ]\n- []\n",
+      "ms": 38510
+    }
+  ],
+  "start": 1797230770546,
+  "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'john'\n+ ]\n- []\n ",
+  "ms": 142950
+}

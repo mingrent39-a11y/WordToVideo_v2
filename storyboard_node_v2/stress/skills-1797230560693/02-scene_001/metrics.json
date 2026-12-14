@@ -1,0 +1,43 @@
+{
+  "label": "02-scene_001",
+  "official": false,
+  "model": "claude-fable-5-2",
+  "attempts": [
+    {
+      "stage": 0,
+      "start": 1797230560710,
+      "http": 200,
+      "tokens": 19423,
+      "valid": true,
+      "ms": 95916
+    },
+    {
+      "stage": 1,
+      "start": 1797230656634,
+      "http": 200,
+      "tokens": 14874,
+      "valid": true,
+      "ms": 38329
+    },
+    {
+      "stage": 2,
+      "start": 1797230694966,
+      "http": 200,
+      "tokens": 17421,
+      "invalid": "model_output.shots[0].shot_spec.characters[0] 禁止字段 action_id",
+      "ms": 37626
+    },
+    {
+      "stage": 2,
+      "start": 1797230732592,
+      "feedback": "model_output.shots[0].shot_spec.characters[0] 禁止字段 action_id",
+      "http": 200,
+      "tokens": 22374,
+      "invalid": "model_output.shots[0].shot_spec.characters[0] 禁止字段 performance_direction",
+      "ms": 37952
+    }
+  ],
+  "start": 1797230560696,
+  "error": "model_output.shots[0].shot_spec.characters[0] 禁止字段 performance_direction ",
+  "ms": 209848
+}

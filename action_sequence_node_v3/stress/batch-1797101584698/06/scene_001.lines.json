@@ -1,0 +1,47 @@
+[
+  {
+    "id": "D01",
+    "speaker": "Miss White",
+    "line": "What do you usually do at the weekend,children?"
+  },
+  {
+    "id": "D02",
+    "speaker": "Zhang Peng",
+    "line": "I often play football. Sometimes I play Chinese chess with my father."
+  },
+  {
+    "id": "D03",
+    "speaker": "Miss White",
+    "line": "That's nice."
+  },
+  {
+    "id": "D04",
+    "speaker": "Sarah",
+    "line": "My mother works at the weekend, so I often cook lunch for my family."
+  },
+  {
+    "id": "D05",
+    "speaker": "Miss White",
+    "line": "Good girl! Does your mother work on Saturdays and Sundays?"
+  },
+  {
+    "id": "D06",
+    "speaker": "Sarah",
+    "line": "Yes, she does."
+  },
+  {
+    "id": "D07",
+    "speaker": "Miss White",
+    "line": "What about you, Chen Jie?"
+  },
+  {
+    "id": "D08",
+    "speaker": "Chen Jie",
+    "line": "I do my homework on Saturdays. And I usually have pipa lessons on Sundays."
+  },
+  {
+    "id": "D09",
+    "speaker": "Miss White",
+    "line": "Great! Have a nice weekend, everyone!"
+  }
+]

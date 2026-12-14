@@ -1,0 +1,186 @@
+{
+  "scene_id": "scene_001",
+  "location_id": "classroom",
+  "action_output": {
+    "scene_001": {
+      "action_sequence": [
+        {
+          "action_id": "action_001",
+          "duration_sec": 7,
+          "action": "教室的课桌上摊着一张项目计划表，Mike 坐在桌前，两项安排后面一直空着，他没有动笔。Chen Jie 走过来在他旁边坐下，发现他对着计划表发愁，开口问道[D01]。",
+          "dialogues": [
+            {
+              "id": "D01",
+              "speaker": "Chen Jie",
+              "line": "Hi, Mike. You look sad. What's the matter?"
+            }
+          ]
+        },
+        {
+          "action_id": "action_002",
+          "duration_sec": 11,
+          "action": "Mike 把项目计划表推到两人中间，让 Chen Jie 看上面并列写着的两个安排，边指给她看边说明[D02]。",
+          "dialogues": [
+            {
+              "id": "D02",
+              "speaker": "Mike",
+              "line": "It's about our school project. John wants to go to the children's centre, but I want to clean up the park."
+            }
+          ]
+        },
+        {
+          "action_id": "action_003",
+          "duration_sec": 13,
+          "action": "Chen Jie 看着计划表上的两个安排，向 Mike 确认道[D03]。Mike 点头回应，说出期限时神情更发愁[D04]。",
+          "dialogues": [
+            {
+              "id": "D03",
+              "speaker": "Chen Jie",
+              "line": "I see. So you don't agree with each other?"
+            },
+            {
+              "id": "D04",
+              "speaker": "Mike",
+              "line": "That's right. And we have to finish our project by Monday. I'm so worried!"
+            }
+          ]
+        },
+        {
+          "action_id": "action_004",
+          "duration_sec": 9,
+          "action": "Mike 拿起笔想把其中一项划掉，只留自己主张的那件事。Chen Jie 伸手拦住他，提出了另一个办法[D05]。",
+          "dialogues": [
+            {
+              "id": "D05",
+              "speaker": "Chen Jie",
+              "line": "Why not do both? I can help. We can work together."
+            }
+          ]
+        },
+        {
+          "action_id": "action_005",
+          "duration_sec": 10,
+          "action": "Mike 放下笔，重新把项目计划表摊平在两人面前，赞同道[D06]。他把计划表改成上下两栏，一栏写去儿童中心要做的事，一栏写清理公园要做的事。",
+          "dialogues": [
+            {
+              "id": "D06",
+              "speaker": "Mike",
+              "line": "That's a good idea"
+            }
+          ]
+        },
+        {
+          "action_id": "action_006",
+          "duration_sec": 10,
+          "action": "Chen Jie 看完两栏，把自己的名字写在两件事后面，表示两件都参加。Mike 接着在每一项后面补上周一前要完成的准备，把空着的部分填满，然后将写好的计划表收进书包，准备明天就开始做第一件事。",
+          "dialogues": []
+        }
+      ]
+    }
+  },
+  "art_input": {
+    "visual_style": {
+      "style_id": "3d_animation",
+      "label": "3d动漫风",
+      "details": "温暖明亮的3D动画质感"
+    },
+    "characters": [
+      {
+        "id": "chen_jie",
+        "name": "Chen Jie",
+        "role": "同学",
+        "age": null,
+        "gender": null,
+        "appearance": null
+      },
+      {
+        "id": "mike",
+        "name": "Mike",
+        "role": "同学",
+        "age": null,
+        "gender": null,
+        "appearance": null
+      }
+    ],
+    "props": [
+      {
+        "id": "project_plan",
+        "name": "项目计划表",
+        "story_function": "Mike 和 Chen Jie 用来记录学校项目安排的纸表，先因两项安排冲突而空着，最后被改成两件事都做的分工计划",
+        "appearance": null
+      }
+    ]
+  },
+  "atlas_id": "classroom@3d_animation/教室+3d动漫风",
+  "direction_spec": {
+    "camera_feel": {
+      "label": "自然平稳",
+      "details": null
+    },
+    "pacing": null,
+    "directorial_constraints": [
+      "John、儿童中心、公园仅在对话中提及，不出镜"
+    ]
+  },
+  "atlas": {
+    "status": "ready",
+    "style_requested": "auto",
+    "styles_used": [
+      "3d_animation"
+    ],
+    "matched_location_ids": [
+      "classroom"
+    ],
+    "matched": [
+      {
+        "location_id": "classroom",
+        "name": null,
+        "scene_type": "classroom",
+        "atlas_id": "classroom@3d_animation/教室+3d动漫风",
+        "style": "3d_animation",
+        "variant": "教室+3d动漫风"
+      }
+    ],
+    "unmatched": [],
+    "bindings": {
+      "classroom": [
+        {
+          "id": "classroom-front",
+          "angle": "正视图。黑板上方有挂钟，讲桌偏左，右边是书架和蓝门，左侧窗光斜照黑板。",
+          "image": "/Users/edy/Desktop/agent node/scene_atlas_v1/images/教室+3d动漫风/01-正面.png",
+          "adjacent_view_ids": [
+            "classroom-left",
+            "classroom-right"
+          ]
+        },
+        {
+          "id": "classroom-left",
+          "angle": "左视图。整排窗户正对画面，课桌侧向排列，讲桌和黑板在右侧，左边可见矮柜与蓝门。",
+          "image": "/Users/edy/Desktop/agent node/scene_atlas_v1/images/教室+3d动漫风/03-左侧面.png",
+          "adjacent_view_ids": [
+            "classroom-front",
+            "classroom-back"
+          ]
+        },
+        {
+          "id": "classroom-right",
+          "angle": "右视图。四幅几何装饰画挂在长柜上方，左侧是黑板、书架和蓝门，右侧是窗，课桌间留有过道。",
+          "image": "/Users/edy/Desktop/agent node/scene_atlas_v1/images/教室+3d动漫风/04-右侧面.png",
+          "adjacent_view_ids": [
+            "classroom-front",
+            "classroom-back"
+          ]
+        },
+        {
+          "id": "classroom-back",
+          "angle": "反视图。浅绿色墙板下是一排开放收纳格，左边是几何装饰画，右边可见蓝门和窗户。",
+          "image": "/Users/edy/Desktop/agent node/scene_atlas_v1/images/教室+3d动漫风/02-反面.png",
+          "adjacent_view_ids": [
+            "classroom-left",
+            "classroom-right"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "label": "06-scene_001",
+  "official": true,
+  "model": "claude-fable-5-2",
+  "attempts": [
+    {
+      "stage": 0,
+      "start": 1797230850129,
+      "http": 200,
+      "tokens": 18827,
+      "valid": true,
+      "ms": 145838
+    },
+    {
+      "stage": 1,
+      "start": 1797230995971,
+      "http": 200,
+      "tokens": 10372,
+      "valid": true,
+      "ms": 29955
+    },
+    {
+      "stage": 2,
+      "start": 1797231025927,
+      "http": 200,
+      "tokens": 14379,
+      "valid": true,
+      "ms": 25440
+    }
+  ],
+  "start": 1797230850116,
+  "mock": "ready",
+  "status": "needs_input",
+  "issues": [
+    "缺少角色外观 miss_white、zhang_peng、sarah、chen_jie"
+  ],
+  "draft": "ready",
+  "shots": 6,
+  "ms": 201261
+}

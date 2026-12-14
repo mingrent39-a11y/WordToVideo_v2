@@ -1,0 +1,12 @@
+{
+  "camera_feel": {
+    "label": "课堂纪实",
+    "details": null
+  },
+  "pacing": "轻快",
+  "directorial_constraints": [
+    "全程留在教室，不切到周末场景",
+    "仅四位说话人出镜",
+    "不展示台词中提及的足球、中国象棋、琵琶等实物"
+  ]
+}

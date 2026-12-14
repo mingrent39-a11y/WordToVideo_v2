@@ -1,0 +1,91 @@
+{
+  "script_outline": "上午的小学教室里，阳光照在窗边墙角的黑白足球上。Miss White 抱着蓝色英语课本走上讲台，笑着告诉全班同学今天来了一位新体育老师。坐在中排的 Mike 立刻举手好奇地问：“Really? Who is he?” Miss White 拿起讲台上的照片卡片展示给大家，介绍道：“He's Mr Zhao, a great football player.” 同桌 Chen Jie 兴奋地探身追问：“What's he like?” Miss White 放下卡片，微笑着伸手高高比划身高又屈臂展示力量回答：“He's tall and strong. And he's very kind.” Mike 脑海里短暂闪过几秒 Mr Zhao 在绿茵场上帅气凌空射门的画面，随即回过神来托着下巴俏皮地举手问：“Is he strict?” Miss White 拿起白色粉笔在绿黑板上工整写下 tall、strong、kind、strict 四个单词，转身俏皮眨眼回答：“Sometimes! When you don't warm up, he is strict.” 周围同学们发出善意的笑声并低头记笔记。Mike 瞥了一眼墙角的黑白足球，期待地问：“Can he play football with us after class?” Miss White 晃了晃银色口哨笑着点头：“Yes, of course!” 下课前 Mike 开心抱起墙角的黑白足球准备放学后去操场。放学后，阳光柔和的校园操场上，Mike 抱着那只黑白足球和 Chen Jie 以及同学们已经在草地边列队热身。高大健壮的 Mr Zhao 穿着运动服面带笑容小跑过来和大家击掌打招呼：“Hello, everyone! Ready to play?” Mike 把黑白足球传到 Mr Zhao 脚边，和 Chen Jie 一起欢呼道：“Yes! Let's play football!” Mr Zhao 稳稳停住球笑着点头，带领大家开心地开始踢球。",
+  "scene": {
+    "id": "scene_001",
+    "location": {
+      "id": "classroom",
+      "name": "小学教室"
+    },
+    "script": "上午的小学教室，阳光从窗户斜照进来，落在窗边墙角那只黑白相间的足球上。全班同学已经就座，Mike 坐在中排，同桌 Chen Jie 把课本摊在桌上。\n\nMiss White 抱着蓝色英语课本从教室门口走到讲台前，把课本放在讲台一角，笑着环视全班，告诉大家今天班里来了一位新体育老师。\n\nMike 立刻坐直身子举起右手，眼睛亮亮的，好奇地问：“Really? Who is he?”\n\nMiss White 伸手拿起讲台上那张照片卡片，把卡片正面朝向全班举起，卡片上是一位穿运动服、身材高大的男老师。她介绍道：“He's Mr Zhao, a great football player.”\n\nChen Jie 兴奋地探身向前，双手撑在桌沿，追问：“What's he like?”\n\nMiss White 把照片卡片放回讲台，微笑着抬起手臂高高比划了一下身高，又屈起手臂展示力量，回答：“He's tall and strong. And he's very kind.”\n\nMike 的目光停在黑板前，脑海里短暂闪过几秒画面：绿茵场上，Mr Zhao 腾空跃起凌空射门，足球直飞球门。随即他回过神，托着下巴，俏皮地再次举手问：“Is he strict?”\n\nMiss White 从讲台上拿起一截白色粉笔，转身在绿黑板上工整地写下四个单词：tall、strong、kind、strict。写完她转过身，俏皮地眨了一下眼，回答：“Sometimes! When you don't warm up, he is strict.”\n\n周围的同学们发出善意的笑声，低头在本子上记下这四个单词，教室里响起笔尖划过纸面的细碎声响。\n\nMike 侧头瞥了一眼窗边墙角的黑白足球，又转回来，带着期待问：“Can he play football with us after class?”\n\nMiss White 从讲台抽屉边拿起挂在手上的银色口哨，轻轻晃了晃，笑着点头：“Yes, of course!”\n\n下课前，Mike 起身走到窗边墙角，弯下腰把那只黑白足球抱进怀里，拍了拍球面，笑着回到座位边，准备放学后去操场。",
+    "spatial_context": "教室前方是讲台，讲台后方墙面上是绿黑板；讲台台面上放着蓝色英语课本、照片卡片和一截白色粉笔。窗边墙角的地面上放着黑白相间的足球。Mike 与 Chen Jie 坐在教室中排同桌，其余同学在座位上朝向讲台。",
+    "characters": [
+      {
+        "id": "miss_white",
+        "appearance": "棕色齐肩卷发、戴细框眼镜、穿米色针织开衫的女老师"
+      },
+      {
+        "id": "mike",
+        "appearance": "黑色短发、穿藏蓝白条纹运动校服外套的男孩"
+      },
+      {
+        "id": "chen_jie",
+        "appearance": "扎双马尾、穿浅粉色长袖卫衣和深蓝校服裤的女孩"
+      }
+    ],
+    "props": [
+      {
+        "id": "football",
+        "name": "黑白足球",
+        "appearance": "黑白相间的标准足球，球面有轻微使用痕迹"
+      },
+      {
+        "id": "photo_card",
+        "name": "照片卡片",
+        "appearance": "一张巴掌大的照片卡片，上面是一位穿运动服、身材高大的男老师"
+      },
+      {
+        "id": "english_textbook",
+        "name": "蓝色英语课本",
+        "appearance": "蓝色封面的英语课本，边角略有翻卷"
+      },
+      {
+        "id": "chalk",
+        "name": "白色粉笔",
+        "appearance": "一截短白色粉笔"
+      },
+      {
+        "id": "whistle",
+        "name": "银色口哨",
+        "appearance": "银色金属口哨，系着细挂绳"
+      }
+    ],
+    "locked_dialogue": [
+      {
+        "speaker": "mike",
+        "line": "Really? Who is he?"
+      },
+      {
+        "speaker": "miss_white",
+        "line": "He's Mr Zhao, a great football player."
+      },
+      {
+        "speaker": "chen_jie",
+        "line": "What's he like?"
+      },
+      {
+        "speaker": "miss_white",
+        "line": "He's tall and strong. And he's very kind."
+      },
+      {
+        "speaker": "mike",
+        "line": "Is he strict?"
+      },
+      {
+        "speaker": "miss_white",
+        "line": "Sometimes! When you don't warm up, he is strict."
+      },
+      {
+        "speaker": "mike",
+        "line": "Can he play football with us after class?"
+      },
+      {
+        "speaker": "miss_white",
+        "line": "Yes, of course!"
+      }
+    ],
+    "target_duration_range": {
+      "min_sec": 65,
+      "max_sec": 80
+    }
+  }
+}
