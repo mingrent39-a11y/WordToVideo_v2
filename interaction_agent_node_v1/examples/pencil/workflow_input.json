@@ -1,0 +1,267 @@
+{
+  "outline": {
+    "title": "铅笔上的星星",
+    "logline": "Mia误以为Ben手里的铅笔是自己的，Ben指给她看笔杆上的星星标记，Mia恍然大悟，笑着化解了误会。",
+    "visual_style": "3D动漫风，人物表情生动自然。",
+    "camera_feel": "镜头平稳自然，动作衔接流畅。",
+    "story_beats": [
+      {
+        "id": "b1",
+        "summary": "Mia的铅笔半藏在课本下。她疑惑地指向Ben手里相似的铅笔，红星被手心遮住。",
+        "duration_sec": 6,
+        "entity_ids": [
+          "c1",
+          "c2",
+          "loc1",
+          "p1",
+          "p2",
+          "p3"
+        ],
+        "line_ids": [
+          "s1_l1"
+        ]
+      },
+      {
+        "id": "b2",
+        "summary": "Ben的手滑到笔尾，再转笔露出红星。",
+        "duration_sec": 6,
+        "entity_ids": [
+          "c1",
+          "c2",
+          "loc1",
+          "p1"
+        ],
+        "line_ids": [
+          "s1_l2"
+        ]
+      },
+      {
+        "id": "b3",
+        "summary": "Mia看清红星，收回手拿起课本下的铅笔，与Ben相视一笑。",
+        "duration_sec": 6,
+        "entity_ids": [
+          "c1",
+          "c2",
+          "loc1",
+          "p1",
+          "p2",
+          "p3"
+        ],
+        "line_ids": [
+          "s1_l3"
+        ]
+      }
+    ],
+    "characters": [
+      {
+        "id": "c1",
+        "name": "Mia",
+        "description": "学生，误认铅笔后恍然大悟。",
+        "visibility": "on_screen"
+      },
+      {
+        "id": "c2",
+        "name": "Ben",
+        "description": "学生，微笑着展示自己的铅笔标记。",
+        "visibility": "on_screen"
+      }
+    ],
+    "locations": [
+      {
+        "id": "loc1",
+        "name": "教室",
+        "description": "两位学生所在的教室，全部动作发生在课桌旁。",
+        "visibility": "on_screen"
+      }
+    ],
+    "props": [
+      {
+        "id": "p1",
+        "name": "Ben的红星铅笔",
+        "description": "Ben的铅笔，笔杆上有清晰可辨的红星标记。",
+        "visibility": "on_screen"
+      },
+      {
+        "id": "p2",
+        "name": "Mia的无红星铅笔",
+        "description": "与Ben的铅笔同款，但笔杆上没有红星标记。",
+        "visibility": "on_screen"
+      },
+      {
+        "id": "p3",
+        "name": "课本",
+        "description": "压住Mia的铅笔，使铅笔半藏在课本下。",
+        "visibility": "on_screen"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "k1",
+        "text": "全片仅使用教室一个地点，Mia和Ben均须出镜。"
+      },
+      {
+        "id": "k2",
+        "text": "仅使用三句锁定台词，保持原文、说话人及顺序，不增加对白、旁白或字幕。"
+      },
+      {
+        "id": "k3",
+        "text": "星星标记在Ben转动铅笔后清晰露出，使误会的化解直观可见。"
+      }
+    ],
+    "open_questions": [],
+    "suggestions": [],
+    "brief": {
+      "theme": "教室里的铅笔小误会",
+      "goal": null,
+      "audience": null,
+      "format": "3D动漫短片",
+      "tone": "轻松自然",
+      "language": "英语",
+      "target_duration_sec": 18,
+      "dialogue_mode": "locked_only",
+      "max_subtitle_hanzi": 0,
+      "max_narration_hanzi": 0
+    },
+    "locked_dialogue": [
+      {
+        "id": "s1_l1",
+        "speaker": "Mia",
+        "text": "Is that my pencil?",
+        "source_id": "s1",
+        "line": 1
+      },
+      {
+        "id": "s1_l2",
+        "speaker": "Ben",
+        "text": "Look at the red star.",
+        "source_id": "s1",
+        "line": 2
+      },
+      {
+        "id": "s1_l3",
+        "speaker": "Mia",
+        "text": "Oh, it is yours!",
+        "source_id": "s1",
+        "line": 3
+      }
+    ],
+    "revision": 5
+  },
+  "script_input": {
+    "logline": "每段6秒，依次每段一句原文。\nMia的铅笔半藏在课本下。她疑惑地指向Ben手里相似的铅笔，红星被手心遮住。\nBen的手滑到笔尾，再转笔露出红星。\nMia看清红星，收回手拿起课本下的铅笔，与Ben相视一笑。",
+    "characters": [
+      {
+        "role": "学生，误认铅笔后恍然大悟。",
+        "age": null,
+        "gender": null,
+        "appearance": null,
+        "costume": null,
+        "accessories": [],
+        "visibility": "on_screen",
+        "id": "c1",
+        "name": "Mia"
+      },
+      {
+        "role": "学生，微笑着展示自己的铅笔标记。",
+        "age": null,
+        "gender": null,
+        "appearance": null,
+        "costume": null,
+        "accessories": [],
+        "visibility": "on_screen",
+        "id": "c2",
+        "name": "Ben"
+      }
+    ],
+    "relationships": [],
+    "locations": [
+      {
+        "time_of_day": null,
+        "type": "classroom",
+        "requirements": [
+          "两位学生所在的教室，全部动作发生在课桌旁。"
+        ],
+        "visibility": "on_screen",
+        "id": "loc1",
+        "name": "教室"
+      }
+    ],
+    "props": [
+      {
+        "story_function": "Ben的铅笔，笔杆上有清晰可辨的红星标记。",
+        "appearance": null,
+        "needs_reference_image": null,
+        "visibility": "on_screen",
+        "id": "p1",
+        "name": "Ben的红星铅笔"
+      },
+      {
+        "story_function": "与Ben的铅笔同款，但笔杆上没有红星标记。",
+        "appearance": null,
+        "needs_reference_image": null,
+        "visibility": "on_screen",
+        "id": "p2",
+        "name": "Mia的无红星铅笔"
+      },
+      {
+        "story_function": "压住Mia的铅笔，使铅笔半藏在课本下。",
+        "appearance": null,
+        "needs_reference_image": null,
+        "visibility": "on_screen",
+        "id": "p3",
+        "name": "课本"
+      }
+    ],
+    "visual_style": {
+      "style_id": "3d_animation",
+      "label": "3d动漫风",
+      "details": "3D动漫风，人物表情生动自然。"
+    },
+    "locked_dialogue": [
+      {
+        "id": "L01",
+        "speaker": "c1",
+        "text": "Is that my pencil?"
+      },
+      {
+        "id": "L02",
+        "speaker": "c2",
+        "text": "Look at the red star."
+      },
+      {
+        "id": "L03",
+        "speaker": "c1",
+        "text": "Oh, it is yours!"
+      }
+    ],
+    "target_duration_range": {
+      "min_sec": 17,
+      "max_sec": 19
+    },
+    "directorial_constraints": [
+      "全片仅使用教室一个地点，Mia和Ben均须出镜。",
+      "仅使用三句锁定台词，保持原文、说话人及顺序，不增加对白、旁白或字幕。",
+      "星星标记在Ben转动铅笔后清晰露出，使误会的化解直观可见。",
+      "目标全片 18 秒。",
+      "只用给定原句，不得增加新的台词。",
+      "不添加旁白。",
+      "不添加字幕。"
+    ]
+  },
+  "direction_spec": {
+    "camera_feel": {
+      "label": "镜头平稳自然，动作衔接流畅。",
+      "details": null
+    },
+    "pacing": null,
+    "directorial_constraints": [
+      "全片仅使用教室一个地点，Mia和Ben均须出镜。",
+      "仅使用三句锁定台词，保持原文、说话人及顺序，不增加对白、旁白或字幕。",
+      "星星标记在Ben转动铅笔后清晰露出，使误会的化解直观可见。",
+      "目标全片 18 秒。",
+      "只用给定原句，不得增加新的台词。",
+      "不添加旁白。",
+      "不添加字幕。"
+    ]
+  }
+}

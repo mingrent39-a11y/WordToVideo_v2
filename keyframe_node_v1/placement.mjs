@@ -1,4 +1,5 @@
-import { systemPrompt } from './prompt.mjs';
+import {dualRules,dualSummary,dualPerson} from './dual-reference.mjs';
+import { systemPrompt, cropPlacementPrompt, dualPlacementPrompt } from './prompt.mjs';
 
 const isObject = value => value && typeof value === 'object' && !Array.isArray(value);
 const isText = value => typeof value === 'string' && value.trim().length > 0;
@@ -55,19 +56,23 @@ export function preparePlacement(input, plan) {
   }
   return {
     characters, anchors, missing, trackedProps,
+    routeC: plan.context.edit_reference?.route_c,
+    dual: plan.context.edit_reference?.dual,
     frame_layout: plan.context.frame_layout,
     props: plan.context.props,
     edit_instructions: plan.context.edit_reference?.instructions || plan.context.edit_instructions,
   };
 }
 
-export function placementMessages(context, image) {
+export function placementMessages(context, image, previous) {
   const { characters, anchors, frame_layout, props, trackedProps, edit_instructions } = context;
   return [
-    { role: 'system', content: systemPrompt },
+    { role: 'system', content: context.dual ? dualPlacementPrompt + '\n' + dualRules(context.dual.variant) : context.routeC ? cropPlacementPrompt : systemPrompt },
     { role: 'user', content: [
       { type: 'image_url', image_url: { url: image } },
+      ...(context.dual ? [{type:'image_url',image_url:{url:previous}}] : []),
       { type: 'text', text: JSON.stringify({
+        ...(context.dual && {previous_shot:context.dual}),
         characters: [...characters.values()], anchors: [...anchors.values()], frame_layout, props,
         ...(trackedProps.size && { tracked_props: [...trackedProps.values()] }),
         ...(edit_instructions && { edit_instructions }),
@@ -99,6 +104,7 @@ export function validatePlacement(context, result) {
     accountedFor.add(expected.id);
     return {
       character_id: expected.id, anchor_id: person.anchor_id,
+      ...(context.dual && dualPerson(context.dual.variant,person)),
       ...(anchor && { anchor_label: anchor.label }),
       ...(Array.isArray(anchor?.center) && anchor.center.length === 2
         && anchor.center.every(value => Number.isFinite(value) && value >= 0 && value <= 1)
@@ -131,6 +137,7 @@ export function validatePlacement(context, result) {
   const checked = { status: needsReframe ? 'needs_reframe' : 'ready', placements, missing,
     ...(context.edit_instructions && isText(result.scene_edit) && { scene_edit: result.scene_edit.trim() }),
     ...(missingProps.length && { missing_props: missingProps }) };
+  if (context.dual && !needsReframe) Object.assign(checked, dualSummary(result));
   if (needsReframe || !context.trackedProps.size) return checked;
   if (!Array.isArray(result.prop_visibility)) throw new Error('缺少 prop_visibility 道具可见性');
   const visibility = new Map();

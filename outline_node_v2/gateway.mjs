@@ -1,4 +1,4 @@
-// 单轮一次 HTTP 请求。地址必须显式配置，无默认外部服务。
+// 每次 complete 发起一次 HTTP 请求。地址必须显式配置，无默认外部服务。
 export function createModel(env=process.env,request=fetch){
   const key=env.OUTLINE_API_KEY;
   const model=env.OUTLINE_MODEL;
@@ -18,7 +18,7 @@ export function createModel(env=process.env,request=fetch){
       const choice=data.choices?.[0];
       if(choice?.finish_reason==='length') throw new Error('输出被截断，请检查本轮 token 限制');
       if(typeof choice?.message?.content!=='string') throw new Error('缺少模型文本');
-      if(data.usage) this.usage={input:data.usage.prompt_tokens,output:data.usage.completion_tokens};
+      if(data.usage) this.usage={input:(this.usage?.input??0)+(data.usage.prompt_tokens??0),output:(this.usage?.output??0)+(data.usage.completion_tokens??0)};
       return choice.message.content;
     }
   };

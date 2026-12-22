@@ -1,6 +1,6 @@
 import { placementFrame } from './handoff.mjs';
 import { readFile } from 'node:fs/promises';
-import { checkFirstFrame } from '../storyboard_node_v1/first-frame.mjs';
+import { checkFirstFrame } from '../shared/storyboard/first-frame.mjs';
 
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const isText = value => typeof value === 'string' && value.trim().length > 0;
@@ -11,6 +11,12 @@ if (!isText(rules.role) || !isText(rules.image_rules) || !Array.isArray(rules.wr
   throw new Error('system_prompt.json 需要有效的 role、image_rules 和 writing_rules');
 }
 export const systemPrompt = [rules.role, rules.image_rules, ...rules.writing_rules].join('\n');
+export const dualPlacementPrompt = [rules.role, rules.image_rules,
+  ...rules.writing_rules.filter(rule=>!rule.startsWith('仅返回合法 JSON 对象'))].join('\n');
+export const cropPlacementPrompt = [
+  '你是首帧人物摆位助手。图1是前镜实际首帧的局部，已有人物。沿用裁切后的画面，按上镜动作结束时的状态安排本镜起点。将图中人物与名单对应，未移动的人沿用图中位置，明确走动者按落点更新。保留原有环境、透视和遮挡，人物只出现一次。',
+  ...rules.writing_rules,
+].join('\n');
 const purpose = '视频静帧画面';
 
 function resolveVisualStyle(source) {
@@ -152,6 +158,7 @@ export function prepareKeyframe(input, placements, visibleProps = []) {
     }
   }
 
+  const artFields = [];
   const roles = [{
     image_number: 1,
     role: 'scene',
@@ -176,6 +183,7 @@ export function prepareKeyframe(input, placements, visibleProps = []) {
 
   for (const { id } of characters) {
     const reference = characterImages.get(id);
+    if (reference.appearance) artFields.push({role:'character',id,selector:'fixed_appearance',value:reference.appearance});
     const appearance = reference.appearance
       || castAppearances?.get(id)
       || '';
@@ -197,6 +205,7 @@ export function prepareKeyframe(input, placements, visibleProps = []) {
     const matches = artProps.filter(asset => asset?.name === prop.item);
     if (matches.length > 1) throw new Error(`道具“${prop.item}”对应多个同名美术资产`);
     const appearance = matches[0]?.fixed_appearance;
+    if (isText(appearance)) artFields.push({role:'prop',id:matches[0].id,selector:'fixed_appearance',value:appearance});
     return isText(appearance) ? { ...prop, appearance: appearance.trim() } : { ...prop };
   });
   // 按道具名称尝试挂载独立参考图（可选）
@@ -206,6 +215,7 @@ export function prepareKeyframe(input, placements, visibleProps = []) {
     if (matches.length > 1) throw new Error(`道具“${prop.item}”对应多张同名资产，请明确道具 ID`);
     const [matched] = matches;
     if (!matched) continue;
+    if (!direct || !prop.appearance) artFields.push({role:'prop',id:matched.id,selector:'name',value:matched.name});
     const description = input.prop_images?.[matched.id]?.appearance;
     if (frame.authored && !isText(prop.appearance) && isText(description)) {
       prop.appearance = description.trim();
@@ -222,7 +232,7 @@ export function prepareKeyframe(input, placements, visibleProps = []) {
 
   if (continuity) roles.push({ image_number: roles.length + 1, role: 'continuity_frame', image: continuity.image.trim() });
   const sceneNumber = roles.find(role => role.role === 'scene').image_number;
-  const continuityRule = '以该帧为连续场景的状态基准。共同可见区域的固定物件、装饰和小字贴必须沿用其有无、数量、样式及相对地标的位置，即使道具表没有逐一列出。只按本镜第0秒状态调整明确变化的角色和道具，并遵守本镜取景、透视和遮挡。';
+  const continuityRule = '以该帧为连续场景的状态基准。本图也将作为前镜尾帧。以门框、桌角等地标核对脚下落点、人物间距及前后遮挡。仅因取景变化时，人物与背景一起按同一裁切缩放，禁止为居中单独平移人物。前镜有走位者按其结束位置站定，不能退回起点。共同可见区域的固定物件、装饰和小字贴必须沿用其有无、数量、样式及相对地标的位置，即使道具表没有逐一列出。只按本镜第0秒状态调整明确变化的角色和道具，并遵守本镜取景、透视和遮挡。';
   const referenceRoles = roles.map(({ image_number, role, id, item, appearance }) => ({
     image_number,
     role,
@@ -256,6 +266,7 @@ export function prepareKeyframe(input, placements, visibleProps = []) {
   return {
     shot_id: shotId,
     roles,
+    artFields,
     ...(frame.authored && { authored: frame }),
     context: structuredClone(context),
     opening_state_source: 'first_frame',
@@ -351,6 +362,13 @@ export function fieldsFromPlacement(plan, placement) {
     content += `每个位置的角色身份固定：${identityMap}。脸型、发型、体型和服装以对应参考图为准，角色与固定锚点不可互换。若编辑底图已有其他外观的人占用这个位置，用该角色替换，保持每人只出现一次。`;
   }
   if (props.length) content += `以下道具必须在指定位置表现出来，每件一次，保留合理遮挡：${props.map(prop => prop.item).join('、')}。`;
+  if (ref?.route_c) content += ref.instructions;
+  if (ref?.dual) {
+    content += '图2只表示上镜起点，以推演后的落位绘制本镜。' + placement.placements.map(p =>
+      p.character_id + '原位为' + p.previous_position + '，变化为' + p.movement + '，最终关系为' + p.relative_position
+      + (p.bbox ? '，千分制可见框' + JSON.stringify(p.bbox) + '，头部中心' + JSON.stringify(p.head_center) : '')
+    ).join('。') + '。保持' + placement.continuity_locks.join('，') + '。';
+  }
   if (ref?.mode === 'edit') {
     const exited = (ref.characters || []).map(person => person.name).filter(name => !characters.some(person => person.name === name));
     const removed = (ref.continuous ? ref.offscreen_props || [] : (ref.props || []).map(prop => prop.item))

@@ -226,7 +226,7 @@
         {
           "id": "living_room-front",
           "angle": "正视图。沙发背墙挂有风景画和照片，左侧是木门，右侧是落地灯和书架，茶几在前景。",
-          "image": "/Users/edy/Desktop/agent node/scene_atlas_v1/images/客厅+3d动漫风/01-正面.png",
+          "image": "scene_atlas_node_v2/library/images/客厅+3d动漫风/01-正面.png",
           "adjacent_view_ids": [
             "living_room-left",
             "living_room-right"
@@ -235,7 +235,7 @@
         {
           "id": "living_room-left",
           "angle": "左视图。木门在对面偏左，左侧为矮柜和唱机，右侧为沙发与落地灯，茶几纵向伸向门边。",
-          "image": "/Users/edy/Desktop/agent node/scene_atlas_v1/images/客厅+3d动漫风/03-左侧面.png",
+          "image": "scene_atlas_node_v2/library/images/客厅+3d动漫风/03-左侧面.png",
           "adjacent_view_ids": [
             "living_room-front",
             "living_room-back"
@@ -244,7 +244,7 @@
         {
           "id": "living_room-right",
           "angle": "右视图。窗户居中，两侧垂着浅色窗帘，左边是沙发和书架，右边是矮柜，茶几位于两者之间。",
-          "image": "/Users/edy/Desktop/agent node/scene_atlas_v1/images/客厅+3d动漫风/04-右侧面.png",
+          "image": "scene_atlas_node_v2/library/images/客厅+3d动漫风/04-右侧面.png",
           "adjacent_view_ids": [
             "living_room-front",
             "living_room-back"
@@ -253,7 +253,7 @@
         {
           "id": "living_room-back",
           "angle": "反视图。茶几对面是带收纳格的矮柜，柜上有绿植、球形灯和唱机，左侧是窗，右侧是门。",
-          "image": "/Users/edy/Desktop/agent node/scene_atlas_v1/images/客厅+3d动漫风/02-反面.png",
+          "image": "scene_atlas_node_v2/library/images/客厅+3d动漫风/02-反面.png",
           "adjacent_view_ids": [
             "living_room-left",
             "living_room-right"

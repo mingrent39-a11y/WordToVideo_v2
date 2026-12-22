@@ -1,0 +1,29 @@
+{
+  "schema_version": 3,
+  "logline": "水滴在两种布面上的不同去向，展示防泼水面料的表面效果。",
+  "characters": [],
+  "relationships": [],
+  "locations": [],
+  "props": [
+    {"id": "fabric_a", "name": "普通布样", "visibility": "on_screen", "story_function": "展示水迹向外扩散", "appearance": "左侧浅灰布样，方形", "needs_reference_image": true},
+    {"id": "fabric_b", "name": "防泼水布样", "visibility": "on_screen", "story_function": "展示水珠滚离表面", "appearance": "右侧蓝灰布样，方形", "needs_reference_image": true}
+  ],
+  "visual_style": {"style_id": "minimal_soft", "label": "极简自然光", "details": "柔和侧光表现织物纹路"},
+  "locked_dialogue": [],
+  "directorial_constraints": ["全片只展示两块布样和水滴，没有人物、手、对白、解说或字幕。"],
+  "creative_brief": {
+    "theme": "水滴的两条路",
+    "goal": "通过一次直观对照演示防泼水效果，不作防水承诺",
+    "audience": "户外爱好者",
+    "format": "无声产品演示",
+    "tone": "简洁克制",
+    "language": "中文"
+  },
+  "story_beats": [
+    {"id": "b1", "summary": "微斜的白色展台上，左侧普通布样与右侧防泼水布样保持平整，两滴大小相近的水同时落在布面中间。", "entity_ids": ["fabric_a", "fabric_b"], "duration_sec": 3},
+    {"id": "b2", "summary": "普通布样上的水迹向外渗开，防泼水布样上的水收拢成一颗透亮的圆珠。两块布没有移动。", "entity_ids": ["fabric_a", "fabric_b"], "duration_sec": 5},
+    {"id": "b3", "summary": "普通布样留下深色湿痕，防泼水布样上的水珠沿着斜面滚到下缘，离开布面。保持左右反差，结束。", "entity_ids": ["fabric_a", "fabric_b"], "duration_sec": 4}
+  ],
+  "dialogue_policy": {"mode": "none", "language": null, "allow_narration": false, "allow_subtitles": false},
+  "timing": {"mode": "exact", "target_duration_sec": 12}
+}

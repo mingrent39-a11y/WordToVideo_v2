@@ -1,3 +1,6 @@
+import {consult,advance,saveNotes,allDelegated} from './agent.mjs';
+import {buildContext,remember,styleOffer} from './context.mjs';
+import { annotateError } from '../shared/node-issue.mjs';
 import {readFile, writeFile, mkdir, rename, rm} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {randomUUID} from 'node:crypto';
@@ -124,25 +127,45 @@ export async function runTurn(previous, input={}, model) {
     s.stage='confirmed';
     s.turn_number++;
     s.assistant_reply='大纲已定稿，已生成剧本和导演两份交付包。';
+    delete s.proposal;
+    remember(s,{confirm},[]);
     return response(s);
   }
-  const selected = {};
+  const selected = {}, labels = {};
   for (const [field,index] of Object.entries(selected_options)) {
     const group = s.option_groups.find(g=>g.field===field);
     requireThat(group && Number.isInteger(index) && index>=0 && index<group.options.length,'无效选项 '+field);
     requireThat(!own(manual_outline_patch,field),'同一字段不能同时手填和选择');
     selected[field]=group.options[index].value;
+    labels[field]=group.options[index].label;
   }
   const before=structuredClone(s.draft);
-  const locked=inspect(s).locked_dialogue;
+  const original=inspect(s);
+  const locked=original.locked_dialogue;
+  if(s.turn_number && !s.proposal && (!s.memory || s.memory.legacy)){
+    const legacy=styleOffer(s,registry,original.missing);
+    if(legacy)s.proposal=legacy;
+  }
   requireThat(!locked.some(x=>remove_ids.includes(x.speaker)),'禁止删除原文说话人');
+  if(s.memory)delete s.memory.legacy;
   removeEntities(s,remove_ids);
   apply(s,selected,'user');
   apply(s,manual_outline_patch,'user');
   const answered = new Set([...Object.keys(selected),...Object.keys(manual_outline_patch)]);
-  const pending = s.option_groups.filter(g=>!answered.has(g.field));
+  if(answered.size || remove_ids.length)delete s.proposal;
+  const accepted=s.proposal && !s.option_groups.length
+    && /^(确认采用|采用|确认|同意|可以|好的?|就这个|就用这个|就按这个来|没问题)[。！!]*$/.test(user_text.trim());
+  if(accepted){
+    const {field,label,value}=s.proposal;
+    apply(s,{[field]:value},'user');
+    answered.add(field);
+    labels[field]=label;
+    delete s.proposal;
+  }
   const view = inspect(s);
-  const needsModel = !!user_text.trim() || (!s.turn_number && !answered.size)
+  const delegated=allDelegated.test(user_text.trim());
+  const pending = s.option_groups.filter(g=>!answered.has(g.field) && (!delegated||view.missing.includes(g.field)));
+  const needsModel = (!accepted && !!user_text.trim()) || (!s.turn_number && !answered.size)
     || (view.missing.length && !pending.length && !view.resource_issues.length && !!model?.complete);
   let result={updates:{},option_groups:[],assistant_reply:pending.length?'请继续选择待确认项。':'请审阅当前大纲并确认。'};
   if(needsModel){
@@ -150,24 +173,43 @@ export async function runTurn(previous, input={}, model) {
     const payload = {turn_number:s.turn_number+1,current_outline:s.draft,registry,
       user_text, confirmed_fields:[...answered], missing:view.missing,pending_decisions:pending,
       ...(s.turn_number===0 ? {source_lines:sourceLines(s.source_text)} : {unresolved_lines:view.unresolved})};
-    const raw = await model.complete({system,input:structuredClone(payload)});
-    result = typeof raw==='string'?JSON.parse(raw):structuredClone(raw);
-    result.updates=normalizeUpdates(s.draft,result.updates);
-    check(turn,result);
-    for(const [k,v] of Object.entries(result.updates)){
-      if(equal(s.draft[k],v))continue;
-      requireThat(!answered.has(k),'模型不能覆盖本轮用户选择 '+k);
-      requireThat(s.turn_number===0 || user_text.trim(),'无用户要求，禁止改写 '+k);
-      apply(s,{[k]:v},'proposed');
-    }
+    const request=buildContext(system,s,{...payload,accepted_selection:accepted?labels:null});
+    result=await consult(model,request,s);
+    try {
+      result.updates=normalizeUpdates(s.draft,result.updates);
+      check(turn,result);
+      if(result.intent==='discuss' && s.turn_number){
+        result.updates={};
+        result.option_groups=[];
+        delete result.proposal;
+      }
+      if(s.turn_number && delegated){
+        for(const k of Object.keys(result.updates)){
+          if(!view.missing.includes(k) || k==='bindings' || k==='characters' || k==='props'
+            || (k==='locations' && s.draft.locations.length)
+            || (k==='visual_style' && s.draft.visual_style.style_id))delete result.updates[k];
+        }
+      }
+      for(const [k,v] of Object.entries(result.updates)){
+        if(equal(s.draft[k],v))continue;
+        requireThat(!answered.has(k),'模型不能覆盖本轮用户选择 '+k);
+        requireThat(s.turn_number===0 || (!accepted && user_text.trim()),'无用户要求，禁止改写 '+k);
+        apply(s,{[k]:v},'proposed');
+      }
+    } catch (error) { throw annotateError(error,{nodeCode:'MODEL_OUTPUT_INVALID'}); }
   }
-  const after=inspect(s);
+  const updated=inspect(s);
+  const made=advance(s,result,user_text,updated.missing,answered);
+  const chosen=new Set(made.map(item=>item.field));
+  if(chosen.has(result.proposal?.field))delete result.proposal;
+  const after=made.length?inspect(s):updated;
   requireThat(locked.every(line=>after.locked_dialogue.some(x=>equal(x,line))),'禁止改变已绑定的原文台词');
-  const groups=new Map(pending.filter(g=>!own(result.updates,g.field)).map(g=>[g.field,g]));
+  const groups=new Map(pending.filter(g=>!chosen.has(g.field)&&!own(result.updates,g.field)).map(g=>[g.field,g]));
   const seen=new Set();
   for(const g of result.option_groups){
+    if(chosen.has(g.field)||(delegated&&!after.missing.includes(g.field)))continue;
     requireThat(!seen.has(g.field)&&!answered.has(g.field)&&!own(result.updates,g.field),'重复提问 '+g.field);
-    requireThat(after.missing.includes(g.field)||s.turn_number===0||user_text.trim(),'禁止重复询问已确定字段');
+    requireThat(after.missing.includes(g.field)||s.turn_number===0||(!accepted && user_text.trim()),'禁止重复询问已确定字段');
     requireThat(new Set(g.options.map(o=>o.label)).size===g.options.length,'选项名称重复');
     seen.add(g.field);
     for(const o of g.options){
@@ -184,7 +226,45 @@ export async function runTurn(previous, input={}, model) {
   s.stage=after.missing.length||groups.size?'collecting':'ready_to_confirm';
   s.assistant_reply=after.resource_issues[0] || (after.missing.length && !groups.size && !needsModel
     ? '当前修改已保存，请补齐待确认项。' : result.assistant_reply);
-  return {...response(s),changes:changesBetween(before,s.draft)};
+  if(result.intent==='discuss')s.assistant_reply=result.assistant_reply;
+  const fallback=made.some(({field})=>!Object.hasOwn(result.defaults??{},field));
+  const repeated=made.length && /是否采用|请选择|请再选|请确认采用/.test(result.assistant_reply);
+  if((fallback||repeated) && !after.resource_issues.length && !result.proposal){
+    const summary='暂定'+made.map(d=>d.label).join('、')+'。';
+    if(s.stage==='ready_to_confirm')s.assistant_reply=summary+'请审阅大纲，随时可以调整。';
+    else if(after.unresolved.length)s.assistant_reply=summary+'请说明第'+after.unresolved[0].line+'行的说话人，或标明是旁白。';
+    else if(groups.size)s.assistant_reply=summary+'请确认'+s.option_groups.map(g=>g.title).join('、');
+    else if(after.missing.includes('locations'))s.assistant_reply=summary+'这段对话发生在哪里？';
+    else s.assistant_reply=summary+result.assistant_reply;
+  }
+  if(!after.resource_issues.length && !result.proposal && result.intent!=='discuss'){
+    const blocked=Object.keys(result.defaults??{}).find(k=>after.missing.includes(k));
+    if(blocked==='visual_style')s.assistant_reply=after.missing.includes('locations')
+      ?'先确定出镜地点，才能匹配可用画风。':'当前地点和偏好下，建议的画风未采用。你想保留地点还是换画风？';
+    if(blocked==='camera_feel')s.assistant_reply='我保留了之前的镜头要求。你希望镜头呈现什么感觉？';
+    if(blocked==='target_duration_range')s.assistant_reply='已保留之前的时长要求，整片希望控制在多少秒之间？';
+  }
+  delete s.proposal;
+  if(result.proposal){
+    const {field,label,value}=result.proposal;
+    requireThat(!groups.size && !answered.has(field) && !own(result.updates,field)
+      && result.assistant_reply.includes(label),'提议必须明确且与本轮决定一致');
+    const trial=structuredClone(s);
+    apply(trial,{[field]:value},'model');
+    const checkView=inspect(trial);
+    requireThat(!checkView.missing.includes(field) && !checkView.resource_issues.length
+      && locked.every(line=>checkView.locked_dialogue.some(x=>equal(x,line))),'提议不可用');
+    s.assistant_reply=result.assistant_reply;
+    s.proposal={field,label,value:trial.draft[field]};
+  }else{
+    const offer=result.intent!=='discuss' && !user_text.trim() && styleOffer(s,registry,after.missing);
+    if(offer)s.proposal=offer;
+  }
+  const changes=changesBetween(before,s.draft);
+  remember(s,{user_text,selected:labels,manual_outline_patch,remove_ids},changes);
+  saveNotes(s,result.notes,user_text);
+  if(made.length)s.memory.recent.at(-1).decisions=made;
+  return {...response(s),changes};
 }
 
 // 目录必须是新版本目录，写完两份再整体发布。

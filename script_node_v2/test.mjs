@@ -28,7 +28,7 @@ test('大纲定稿到剧本母版、三个交付包，单次调用',async()=>{
   for (const [key,value] of Object.entries(result.packages)) {
     assert.deepEqual(value,await json('./examples/result/delivery_packages/'+key+'.json'));
   }
-  assert.deepEqual(result.packages.action_input,{logline:sample.logline,scene_001:scene});
+  assert.deepEqual(result.packages.action_input,{logline:sample.logline,scene_001:{script:scene.script,estimated_duration_sec:scene.estimated_duration_sec}});
   assert.deepEqual(result.packages.scene_input,{visual_style:sample.visual_style,locations:output.locations});
   assert.deepEqual(result.warnings,[]);
 });
@@ -49,7 +49,7 @@ test('输入错误不调模型，响应错误不重试',async()=>{
   assert.equal(calls,1);
 });
 test('拒绝旧协议、额外字段、缺场、非整数时长、无正文',()=>{
-  for (const patch of [{content:[]},{scenes:[]},{warnings:[]},{scene_003:scene},{scene_001:{...scene,location_id:'classroom'}},
+  for (const patch of [{content:[]},{scenes:[]},{warnings:[]},{scene_003:scene},{scene_001:{...scene,location_id:'unknown'}},
     {scene_001:{...scene,estimated_duration_sec:0.5}},{locations:[{...output.locations[0],time_of_day:null}]},
     {scene_001:{...scene,script:' '}}]) assert.throws(()=>assemble(sample,{...output,...patch}));
   assert.throws(()=>buildPackages({...assemble(sample,output).script,relationships:[]}));
@@ -58,7 +58,7 @@ test('跨场台词顺序、重复句、时长提示独立于交付包',()=>{
   const input=structuredClone(sample);
   input.locked_dialogue.push({...input.locked_dialogue[0],id:'L03'});
   assert.throws(()=>assemble(input,output),/L03/);
-  const second={script:lines[1],estimated_duration_sec:10};
+  const second={location_id:'classroom',script:lines[1],estimated_duration_sec:10};
   const result=assemble(input,{scene_002:second,...output});
   assert.equal(result.seconds,32);
   assert.equal(result.warnings.length,1);
@@ -116,7 +116,7 @@ test('模拟 HTTPS 网关，检测截断',async()=>{
 test('新增地点、出镜角色、无台词的剧情段落',()=>{
   const input={...sample,locked_dialogue:[]};
   const locations=[{id:'park',name:'公园'}];
-  const result=assemble(input,{characters:[output.characters[0]],locations,props:[],scene_001:{script:'Mike 在公园完成了练习。',estimated_duration_sec:16}});
+  const result=assemble(input,{characters:[output.characters[0]],locations,props:[],scene_001:{location_id:'park',script:'Mike 在公园完成了练习。',estimated_duration_sec:16}});
   assert.deepEqual(result.packages.scene_input.locations,locations);
   assert.deepEqual(result.packages.art_input.characters.map(c=>c.id),['mike']);
   assert.deepEqual(result.packages.art_input.props,[]);
@@ -129,7 +129,7 @@ test('六份历史大纲接口回放，按原文模拟正文',async()=>{
     const locations=input.locations.filter(l=>l.visibility==='on_screen').map(({id,name})=>({id,name}));
     const text=input.locked_dialogue.map(l=>input.characters.find(c=>c.id===l.speaker).name+': '+l.text).join('\n\n');
     const characters=[...new Set(input.locked_dialogue.map(l=>l.speaker))].map(id=>({...output.characters[0],id}));
-    const {packages}=assemble(input,{characters,locations,props:[],scene_001:{script:text,estimated_duration_sec:input.target_duration_range.min_sec}});
+    const {packages}=assemble(input,{characters,locations,props:[],scene_001:{location_id:locations[0].id,script:text,estimated_duration_sec:input.target_duration_range.min_sec}});
     assert.equal(packages.action_input.scene_001.script,text);
     assert.ok(packages.art_input.characters.every(c=>input.characters.some(p=>p.id===c.id && p.visibility==='on_screen')));
     total+=input.locked_dialogue.length;
@@ -247,4 +247,58 @@ test('仅提及人物保留在原文对白中，留座动作由现场人物完�
   assert.deepEqual(warnings,[]);
   assert.deepEqual(script.characters.map(c=>c.id),['mike','john']);
   assert.throws(()=>assemble(input,edited(raw.scene_001.script+'\n\nOliver 坐在 John 身旁。')),/仅提及人物/);
+});
+
+test('剧本按原 ID 调整想象段落出镜，保留大纲和三个下游协议',async()=>{
+  const {scriptStage}=await import('../storyboard_workflow_v1/updated-nodes.mjs');
+  const input=withRestrictions();
+  input.locations.push({...input.locations[0],id:'yard',name:'操场',type:null,visibility:'mentioned_only'});
+  const original=structuredClone(input);
+  const changes=['oliver','yard','robot'].map(id=>({id,visibility:'on_screen'}));
+  const raw={...output,visibility_changes:changes,
+    characters:[...output.characters,{...output.characters[0],id:'oliver'}],
+    locations:[...output.locations,{id:'yard',name:'操场'}],
+    props:[...output.props,{id:'robot',name:'机器人',appearance:null,story_function:'接力'}],
+    scene_002:{location_id:'yard',script:'在 Mike 想象的操场上，Oliver 抱着机器人跑过终点。',estimated_duration_sec:5},
+    scene_003:{location_id:'classroom',script:'回到教室，Mike 和 John 约好试一试。',estimated_duration_sec:3}};
+  const result=await scriptStage({script_input:input},{complete:async()=>raw},{});
+  assert.deepEqual(input,original);
+  assert.deepEqual(result.visibility_changes,changes);
+  assert.deepEqual(result.scene_plan.map(s=>s.location.id),['classroom','yard','classroom']);
+  assert.equal(result.packages.art_input.characters.at(-1).id,'oliver');
+  assert.equal(result.packages.art_input.props.at(-1).id,'robot');
+  assert.deepEqual(result.packages.action_input.scene_002,{script:raw.scene_002.script,estimated_duration_sec:5});
+  assert.equal(result.action_inputs[1].lines.length,0);
+  assert.throws(()=>assemble(input,{...raw,visibility_changes:[]}),/出镜权限/);
+});
+
+test('允许撤下非说话人物，拒绝未知、重复、非法及与成稿不符的调整',()=>{
+  const input=withRestrictions();
+  input.characters.at(-1).visibility='on_screen';
+  const down={id:'oliver',visibility:'mentioned_only'};
+  const apply=(...visibility_changes)=>assemble(input,{...output,visibility_changes});
+  assert.deepEqual(apply(down).visibility_changes,[down]);
+  assert.throws(()=>apply({...down,id:'mike'}),/说话人/);
+  assert.throws(()=>apply({...down,id:'missing'}),/未知/);
+  assert.throws(()=>apply(down,down),/重复/);
+  assert.throws(()=>apply({...down,visibility:'hidden'}),/visibility/);
+  assert.throws(()=>apply({id:'robot',visibility:'on_screen'}),/不一致/);
+  assert.throws(()=>assemble(input,{...plusLine('Oliver 跑过终点。'),visibility_changes:[down]}),/仅提及人物/);
+});
+
+test('教室与音乐教室按 ID 绑定，不从旁白或对白推断地点', async () => {
+  const {scriptStage}=await import('../storyboard_workflow_v1/updated-nodes.mjs');
+  const raw={...output,locations:[...output.locations,{id:'music_room',name:'音乐教室'}],
+    scene_002:{location_id:'music_room',script:'Mike 在音乐教室里想起教室的黑板。',estimated_duration_sec:3}};
+  const result=await scriptStage({script_input:sample},{complete:async()=>raw},{});
+  assert.deepEqual(result.scene_plan.map(s=>s.location.id),['classroom','music_room']);
+  assert.equal(result.script.scene_002.location_id,'music_room');
+  assert.ok(!Object.hasOwn(result.packages.action_input.scene_002,'location_id'));
+  const legacy=structuredClone(raw);
+  delete legacy.scene_002.location_id;
+  assert.throws(()=>assemble(sample,legacy),/location_id/);
+  assert.throws(()=>assemble(sample,legacy,{legacyReplay:true}),/无法唯一确定/);
+  const old=structuredClone(output);
+  delete old.scene_001.location_id;
+  assert.equal(assemble(sample,old,{legacyReplay:true}).script.scene_001.location_id,'classroom');
 });

@@ -94,7 +94,7 @@ test('两批六篇正式包回放，逐场比对已有 Action 压测请求和台
       const published=old?root+'recheck-visibility/'+id+'/':src+'result/';
       // 历史模型响应尚无人物设定，补入测试数据后回放原始场次。
       const characters=json(published+'script.json').characters.map(({id})=>({id,age:10,gender:'male',appearance:'短发'}));
-      const {packages:{action_input}}=assemble(outline,{characters,...json(src+'raw.txt')});
+      const {packages:{action_input}}=assemble(outline,{characters,...json(src+'raw.txt')},{legacyReplay:true});
       assert.deepEqual(action_input,json(published+'delivery_packages/action_input.json'));
       const jobs=prepareActionInput(action_input);
       assert.ok(jobs.length);

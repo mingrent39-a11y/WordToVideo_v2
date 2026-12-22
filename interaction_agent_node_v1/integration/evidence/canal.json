@@ -1,0 +1,887 @@
+{
+  "trace": {
+    "id": "canal",
+    "spec": {
+      "label": "架空古装 · 长篇多地点",
+      "style": "watercolor_picture_book",
+      "turns": [
+        "想创作一部架空古城的水利故事《两道水痕》，给中学生看。只出场学徒阿青和师傅石伯。不是历史事件，不引入官员或神迹。解决问题靠观察和试验。",
+        "故事的关键是先误判少雨，阿青用红绳记下两处水位；两人到上游发现闸前水位高、下游水位低，才去查堵塞；先清错一处，水位没变；再发现堵住的是侧渠的竹篓。最后取走竹篓并用红绳复测，别用下雨解决。要看得出错误是怎样被推翻的。",
+        "水彩绘本，镜头沉静。总时长240秒，六段各40秒。第二段必须从下游石阶到上游闸口，最后一段也要依次回到这两处复测。允许创作简短中文对白，无旁白、无字幕。请直接生成一版完整大纲。"
+      ],
+      "watch": "两次跨地，先误判后排除，清错无效，侧渠竹篓才是堵点，取走后双点复测，四分钟可表演性。"
+    },
+    "started": "2026-12-22T08:42:54.935Z",
+    "calls": [
+      {
+        "role": "interaction",
+        "turn": 1,
+        "model": "gpt-6-3-astra",
+        "kind": "chat",
+        "status": 200,
+        "returned_model": "gpt-6.3-astra",
+        "finish": "stop",
+        "tokens": {
+          "in": 3248,
+          "out": 573
+        },
+        "ms": 37840
+      },
+      {
+        "role": "interaction",
+        "turn": 2,
+        "model": "gpt-6-3-astra",
+        "kind": "chat",
+        "status": 200,
+        "returned_model": "gpt-6.3-astra",
+        "finish": "stop",
+        "tokens": {
+          "in": 3780,
+          "out": 750
+        },
+        "ms": 24210
+      },
+      {
+        "role": "interaction",
+        "turn": 3,
+        "model": "gpt-6-3-astra",
+        "kind": "chat",
+        "status": 200,
+        "returned_model": "gpt-6.3-astra",
+        "finish": "stop",
+        "tokens": {
+          "in": 4224,
+          "out": 3462
+        },
+        "ms": 54601
+      },
+      {
+        "role": "script",
+        "turn": null,
+        "model": "gpt-6-3-astra",
+        "status": 200,
+        "returned_model": "gpt-6.3-astra",
+        "finish": "stop",
+        "tokens": {
+          "in": 4491,
+          "out": 4764
+        },
+        "ms": 97332
+      }
+    ],
+    "turns": [
+      {
+        "turn": 1,
+        "user": "想创作一部架空古城的水利故事《两道水痕》，给中学生看。只出场学徒阿青和师傅石伯。不是历史事件，不引入官员或神迹。解决问题靠观察和试验。",
+        "reply": "《两道水痕》可以从两条痕迹的差异切入，让中学生跟着阿青和石伯寻找证据，体会一次试验如何改变判断。",
+        "action": "discuss",
+        "changed": [],
+        "revision": 0,
+        "offered": [],
+        "guide_input": {
+          "suggestion": {
+            "field": "direction",
+            "question": "你想让师徒面对哪一种水利难题？",
+            "why": "核心难题会决定水痕意味着什么，以及师徒需要做怎样的观察和试验。",
+            "options": [
+              "雨后积水迟迟不退",
+              "城中渠道供水不均",
+              "水位反常，原因待查"
+            ]
+          },
+          "mode": "clarify"
+        },
+        "follow_up": {
+          "field": "direction",
+          "question": "你想让师徒面对哪一种水利难题？",
+          "options": [
+            "雨后积水迟迟不退",
+            "城中渠道供水不均",
+            "水位反常，原因待查"
+          ]
+        },
+        "phase": "exploring",
+        "issues": [
+          "补充核心梗概",
+          "补充内容段落"
+        ],
+        "warnings": []
+      },
+      {
+        "turn": 2,
+        "user": "故事的关键是先误判少雨，阿青用红绳记下两处水位；两人到上游发现闸前水位高、下游水位低，才去查堵塞；先清错一处，水位没变；再发现堵住的是侧渠的竹篓。最后取走竹篓并用红绳复测，别用下雨解决。要看得出错误是怎样被推翻的。",
+        "reply": "关键是让每次改判都有看得见的依据。建议始终保留同一组红绳作参照，让清错后的水位不变与取走竹篓后的水位变化形成对照，观众就能跟着师徒理解错误怎样被推翻。",
+        "action": "discuss",
+        "changed": [],
+        "revision": 0,
+        "offered": [],
+        "guide_input": {
+          "mode": "clarify"
+        },
+        "follow_up": {
+          "field": "goal",
+          "question": "你最希望孩子看完后想明白什么？",
+          "options": [
+            "理解人物为什么这样做",
+            "看到人物前后的变化",
+            "留下一个可以讨论的问题"
+          ]
+        },
+        "phase": "exploring",
+        "issues": [
+          "补充核心梗概",
+          "补充内容段落"
+        ],
+        "warnings": []
+      },
+      {
+        "turn": 3,
+        "user": "水彩绘本，镜头沉静。总时长240秒，六段各40秒。第二段必须从下游石阶到上游闸口，最后一段也要依次回到这两处复测。允许创作简短中文对白，无旁白、无字幕。请直接生成一版完整大纲。",
+        "reply": "这版用固定红绳贯穿两次判断修正，让错误被水位证据推翻。为使水流关系清楚，我补设了侧渠连接闸前水域与下游石阶的地形，闸门全程不动。六段各40秒，第二段和末段均按下游石阶、上游闸口的顺序行进。",
+        "action": "edit",
+        "changed": [
+          "brief.theme",
+          "brief.goal",
+          "brief.audience",
+          "brief.format",
+          "brief.tone",
+          "brief.language",
+          "brief.target_duration_sec",
+          "brief.dialogue_mode",
+          "brief.max_subtitle_hanzi",
+          "brief.max_narration_hanzi",
+          "title",
+          "logline",
+          "visual_style",
+          "camera_feel",
+          "story_beats[b1]",
+          "story_beats[b2]",
+          "story_beats[b3]",
+          "story_beats[b4]",
+          "story_beats[b5]",
+          "story_beats[b6]",
+          "characters[c_aqing]",
+          "characters[c_shibo]",
+          "locations[l_steps]",
+          "locations[l_gate]",
+          "locations[l_channel]",
+          "props[p_rope]",
+          "props[p_bucket]",
+          "props[p_hook]",
+          "props[p_debris]",
+          "props[p_basket]",
+          "constraints[k_structure]",
+          "constraints[k_cast]",
+          "constraints[k_evidence]",
+          "constraints[k_reference]",
+          "constraints[k_water]",
+          "constraints[k_expression]"
+        ],
+        "revision": 1,
+        "offered": [],
+        "phase": "drafted",
+        "issues": [],
+        "warnings": []
+      },
+      {
+        "turn": 4,
+        "user": "确认定稿",
+        "reply": "已确认创作大纲 v1。剧本输入待补充。请选择制作画风。大纲中的原始画风描述会完整保留。",
+        "action": "approve",
+        "changed": [],
+        "revision": 1,
+        "offered": [],
+        "phase": "drafted",
+        "issues": [],
+        "warnings": [],
+        "needs_style": true
+      },
+      {
+        "turn": 5,
+        "user": "准备剧本输入 v1",
+        "reply": "已核对大纲 v1。剧本输入包 V3 已就绪。",
+        "action": "script_handoff",
+        "changed": [],
+        "revision": 1,
+        "offered": [],
+        "phase": "drafted",
+        "issues": [],
+        "warnings": [],
+        "needs_style": false
+      }
+    ],
+    "result": {
+      "warnings": [
+        "待审阅 b5 未找到关联对象全名 长柄木钩（p_hook）"
+      ],
+      "seconds": 240,
+      "beats": 6,
+      "scenes": 12
+    },
+    "finished": "2026-12-22T08:46:28.941Z"
+  },
+  "doc": {
+    "schema_version": 1,
+    "revision": 1,
+    "stage": "approved",
+    "issues": [],
+    "warnings": [],
+    "metrics": {
+      "segments": [
+        {
+          "id": "b1",
+          "duration_sec": 40,
+          "start_sec": 0,
+          "end_sec": 40,
+          "subtitle_hanzi": 0,
+          "narration_hanzi": 0
+        },
+        {
+          "id": "b2",
+          "duration_sec": 40,
+          "start_sec": 40,
+          "end_sec": 80,
+          "subtitle_hanzi": 0,
+          "narration_hanzi": 0
+        },
+        {
+          "id": "b3",
+          "duration_sec": 40,
+          "start_sec": 80,
+          "end_sec": 120,
+          "subtitle_hanzi": 0,
+          "narration_hanzi": 0
+        },
+        {
+          "id": "b4",
+          "duration_sec": 40,
+          "start_sec": 120,
+          "end_sec": 160,
+          "subtitle_hanzi": 0,
+          "narration_hanzi": 0
+        },
+        {
+          "id": "b5",
+          "duration_sec": 40,
+          "start_sec": 160,
+          "end_sec": 200,
+          "subtitle_hanzi": 0,
+          "narration_hanzi": 0
+        },
+        {
+          "id": "b6",
+          "duration_sec": 40,
+          "start_sec": 200,
+          "end_sec": 240,
+          "subtitle_hanzi": 0,
+          "narration_hanzi": 0
+        }
+      ],
+      "total_sec": 240,
+      "subtitle_hanzi": 0,
+      "narration_hanzi": 0
+    },
+    "brief": {
+      "theme": "架空古城的水利故事，以观察、试验和复测呈现证据如何推翻错误判断。",
+      "goal": "让观众看懂师徒如何先后修正少雨和堵塞位置的判断，并用同一组水位参照验证修复结果。",
+      "audience": "中学生",
+      "format": "六段式水彩绘本叙事短片",
+      "tone": "沉静、质朴，保留探究中的迟疑与发现",
+      "language": "中文",
+      "target_duration_sec": 240,
+      "dialogue_mode": "allowed",
+      "max_subtitle_hanzi": 0,
+      "max_narration_hanzi": 0
+    },
+    "outline": {
+      "title": "两道水痕",
+      "logline": "古城下游水浅，学徒阿青误以为少雨。他与石伯用红绳记录两处水位，发现上游积水，清错堵点后再次改判，最终取走侧渠竹篓，并循原路复测验证水流恢复。",
+      "visual_style": "水彩绘本风格，纸纹、晕染与留白可见。灰青石岸、浅赭城墙和水色保持柔和，红绳作为持续可辨的参照。水面高低、石阶湿痕与漂叶移动清楚可读，画面不出现文字。",
+      "camera_feel": "沉静、克制，以稳定构图和缓慢跟随呈现人物观察、步行与试验。给水面变化留出停顿，同一测点复用相近视角，便于辨认水位差异。",
+      "story_beats": [
+        {
+          "id": "b1",
+          "summary": "下游石阶露出大片潮湿石面，浅水贴着最低一级缓缓流动。阿青提起小木桶，桶底刚沾到水，便望向晴空，说“许是少雨，水才这么浅。”石伯看过石上的旧湿痕，没有立即附和，将一束红绳放进阿青手中，说“先记下来，再往上看。”阿青放下桶，蹲到石阶边寻找能够固定绳子的石桩。",
+          "duration_sec": 40,
+          "subtitle": null,
+          "narration": null,
+          "entity_ids": [
+            "c_aqing",
+            "c_shibo",
+            "l_steps",
+            "p_rope",
+            "p_bucket"
+          ],
+          "line_ids": []
+        },
+        {
+          "id": "b2",
+          "summary": "从下游石阶开始，阿青将第一段红绳绷平固定在石桩之间，使其贴着此刻的水面，绳结留在水外。两人沿侧渠向上游步行，经过转弯石壁，抵达闸口。闸门位置固定，闸前水却积得很高，接近岸沿。阿青将第二段红绳固定在上游石柱之间，记录当地水位。他看看满水的闸前，又回头望向来路，说“这里有水，下面却浅。”石伯指向从闸前通往下游的侧渠，说“水积在这里，去看看哪里不通。”阿青收回望天的目光，沿水流方向察看。",
+          "duration_sec": 40,
+          "subtitle": null,
+          "narration": null,
+          "entity_ids": [
+            "c_aqing",
+            "c_shibo",
+            "l_steps",
+            "l_gate",
+            "l_channel",
+            "p_rope"
+          ],
+          "line_ids": []
+        },
+        {
+          "id": "b3",
+          "summary": "师徒沿侧渠查找，在容易看见的入口处发现一团枯枝败叶，水从枝叶间细细穿过。阿青指着它说“堵在这儿了。”他伸出木钩，石伯托住被勾起的长枝，两人把枝叶完整拖上岸，摊在石地上。入口露出来，水面起了一阵涟漪。阿青准备收起木钩，石伯却指指下游方向，说“还要看水位。”两人把工具留在岸边，走向石阶。",
+          "duration_sec": 40,
+          "subtitle": null,
+          "narration": null,
+          "entity_ids": [
+            "c_aqing",
+            "c_shibo",
+            "l_channel",
+            "p_hook",
+            "p_debris"
+          ],
+          "line_ids": []
+        },
+        {
+          "id": "b4",
+          "summary": "回到下游石阶，阿青蹲在第一段红绳旁，等水波平下来，水面仍贴着原来的绳线。他们再到上游闸口，第二段红绳旁的水位同样未变。阿青松开原本准备解绳的手，说“清了，还是一样。”石伯望向侧渠深处，说“还有地方没看见。”阿青重新拿起木钩，沿渠岸慢慢走，在转弯处停下。一片漂叶经过已清空的入口，漂到石壁阴影前却打起转来，他俯身追看。",
+          "duration_sec": 40,
+          "subtitle": null,
+          "narration": null,
+          "entity_ids": [
+            "c_aqing",
+            "c_shibo",
+            "l_steps",
+            "l_gate",
+            "l_channel",
+            "p_rope",
+            "p_hook"
+          ],
+          "line_ids": []
+        },
+        {
+          "id": "b5",
+          "summary": "阿青绕到转弯另一侧，发现狭窄渠口里横卡着一只破竹篓，篓身挂满水草和淤泥，只剩边缘漏出细流。他用木钩轻探，露出被水草遮住的篓口，随即招呼石伯。两人留在岸上，由阿青勾住篓沿，石伯协力将竹篓拖出窄口，放稳在岸边。被拦住的水涌过缺口，原地打转的漂叶顺渠向下游离开。阿青跟出两步，石伯望向石阶方向。阿青会意，说“再看那两根绳。”",
+          "duration_sec": 40,
+          "subtitle": null,
+          "narration": null,
+          "entity_ids": [
+            "c_aqing",
+            "c_shibo",
+            "l_channel",
+            "p_hook",
+            "p_basket"
+          ],
+          "line_ids": []
+        },
+        {
+          "id": "b6",
+          "summary": "两人先回到下游石阶。待水流趋稳，阿青俯身沿原先绷平的红绳察看，水面已高过绳线，先前裸露的一级石阶重新浸入水中。他说“下面涨了。”两人再沿原路走到上游闸口，水面已退到第二段红绳下方，绳与水之间露出一条湿润石面。阿青说“上面退了。”石伯轻轻点头。阿青看向侧渠中持续向下游漂去的叶子，说“这回，通了。”两人保留原绳，收起木钩。最后停留在上游红绳下方渐渐平稳的水面，侧渠仍有水流出。",
+          "duration_sec": 40,
+          "subtitle": null,
+          "narration": null,
+          "entity_ids": [
+            "c_aqing",
+            "c_shibo",
+            "l_steps",
+            "l_gate",
+            "l_channel",
+            "p_rope",
+            "p_hook"
+          ],
+          "line_ids": []
+        }
+      ],
+      "characters": [
+        {
+          "id": "c_aqing",
+          "name": "阿青",
+          "description": "水利学徒，行动积极，起初急于给出答案，逐渐学会保留参照、等待结果并修正判断。"
+        },
+        {
+          "id": "c_shibo",
+          "name": "石伯",
+          "description": "阿青的师傅，以简短提醒引导观察，参与清障与复测，不预先宣布答案。"
+        }
+      ],
+      "locations": [
+        {
+          "id": "l_steps",
+          "name": "下游石阶",
+          "description": "侧渠出水进入下游渠道的位置，有可固定红绳的石桩和容易辨认水位变化的阶面。"
+        },
+        {
+          "id": "l_gate",
+          "name": "上游闸口",
+          "description": "闸前汇水处，连接侧渠入口，设有可固定红绳的石柱。闸门全程保持同一位置。"
+        },
+        {
+          "id": "l_channel",
+          "name": "连接上下游的侧渠",
+          "description": "从闸前水域通向下游石阶的供水通道。入口可见，转弯石壁遮住后方狭窄渠口，真正的堵点位于窄口。"
+        }
+      ],
+      "props": [
+        {
+          "id": "p_rope",
+          "name": "红绳",
+          "description": "分为两段，分别固定在上下游初始水面高度。设好后全程不挪动，两处参照各自用于前后复测。"
+        },
+        {
+          "id": "p_bucket",
+          "name": "小木桶",
+          "description": "开场取水使用，帮助呈现下游水浅。"
+        },
+        {
+          "id": "p_hook",
+          "name": "长柄木钩",
+          "description": "师徒在岸上清理枝叶、探查并拖出竹篓的工具。"
+        },
+        {
+          "id": "p_debris",
+          "name": "枯枝败叶",
+          "description": "堆在侧渠入口，外观显眼。清除后两处水位没有可辨变化，推翻首个堵点判断。"
+        },
+        {
+          "id": "p_basket",
+          "name": "破竹篓",
+          "description": "横卡在转弯后的狭窄渠口，篓身挂满水草和淤泥，构成主要堵塞。取走后留在岸边。"
+        }
+      ],
+      "constraints": [
+        {
+          "id": "k_structure",
+          "text": "总时长240秒，共六段，每段40秒。第二段与第六段均依次呈现下游石阶、上游闸口，不调换顺序。"
+        },
+        {
+          "id": "k_cast",
+          "text": "只出场阿青和石伯，不出现其他人物，包括背景人群。不引入官员或神迹，不对应真实历史事件。"
+        },
+        {
+          "id": "k_evidence",
+          "text": "保留完整证据链。先误判少雨，再通过下游低水位与闸前高水位转向查堵；清除入口枝叶后，两处水位均未变，明确推翻堵点判断；随后发现并移除侧渠竹篓，最后复测确认下游水位上升、闸前水位下降。"
+        },
+        {
+          "id": "k_reference",
+          "text": "两段红绳分别记录各自测点的初始水位，固定后不得移动或重设。画面清楚呈现同一测点水面与原绳线的关系，不用两处绳子的绝对高度互作比较。"
+        },
+        {
+          "id": "k_water",
+          "text": "侧渠连接闸前水域与下游石阶，是故事中的供水通道。闸门全程不动，无降雨、无其他新增水源或同步清障，使最后的水位变化能够归因于竹篓被移除。"
+        },
+        {
+          "id": "k_expression",
+          "text": "水彩绘本画风，镜头沉静。仅允许简短中文对白，无旁白、无字幕、无解释性文字卡。关键因果必须通过可见行动、水位参照及水流变化呈现。"
+        }
+      ],
+      "open_questions": [],
+      "suggestions": []
+    },
+    "locked_dialogue": []
+  },
+  "export_sha256": "4e55dce515cd001492c614d8da56630f37d87a83140b7a9a936d0cb5cd9d6ecf",
+  "received": {
+    "schema_version": 3,
+    "logline": "古城下游水浅，学徒阿青误以为少雨。他与石伯用红绳记录两处水位，发现上游积水，清错堵点后再次改判，最终取走侧渠竹篓，并循原路复测验证水流恢复。",
+    "characters": [
+      {
+        "role": "水利学徒，行动积极，起初急于给出答案，逐渐学会保留参照、等待结果并修正判断。",
+        "age": null,
+        "gender": null,
+        "appearance": null,
+        "costume": null,
+        "accessories": [],
+        "visibility": "on_screen",
+        "id": "c_aqing",
+        "name": "阿青",
+        "description": "水利学徒，行动积极，起初急于给出答案，逐渐学会保留参照、等待结果并修正判断。"
+      },
+      {
+        "role": "阿青的师傅，以简短提醒引导观察，参与清障与复测，不预先宣布答案。",
+        "age": null,
+        "gender": null,
+        "appearance": null,
+        "costume": null,
+        "accessories": [],
+        "visibility": "on_screen",
+        "id": "c_shibo",
+        "name": "石伯",
+        "description": "阿青的师傅，以简短提醒引导观察，参与清障与复测，不预先宣布答案。"
+      }
+    ],
+    "relationships": [],
+    "locations": [
+      {
+        "time_of_day": null,
+        "type": null,
+        "requirements": [],
+        "visibility": "on_screen",
+        "id": "l_steps",
+        "name": "下游石阶",
+        "description": "侧渠出水进入下游渠道的位置，有可固定红绳的石桩和容易辨认水位变化的阶面。"
+      },
+      {
+        "time_of_day": null,
+        "type": null,
+        "requirements": [],
+        "visibility": "on_screen",
+        "id": "l_gate",
+        "name": "上游闸口",
+        "description": "闸前汇水处，连接侧渠入口，设有可固定红绳的石柱。闸门全程保持同一位置。"
+      },
+      {
+        "time_of_day": null,
+        "type": null,
+        "requirements": [],
+        "visibility": "on_screen",
+        "id": "l_channel",
+        "name": "连接上下游的侧渠",
+        "description": "从闸前水域通向下游石阶的供水通道。入口可见，转弯石壁遮住后方狭窄渠口，真正的堵点位于窄口。"
+      }
+    ],
+    "props": [
+      {
+        "story_function": "分为两段，分别固定在上下游初始水面高度。设好后全程不挪动，两处参照各自用于前后复测。",
+        "appearance": null,
+        "needs_reference_image": null,
+        "visibility": "on_screen",
+        "id": "p_rope",
+        "name": "红绳",
+        "description": "分为两段，分别固定在上下游初始水面高度。设好后全程不挪动，两处参照各自用于前后复测。"
+      },
+      {
+        "story_function": "开场取水使用，帮助呈现下游水浅。",
+        "appearance": null,
+        "needs_reference_image": null,
+        "visibility": "on_screen",
+        "id": "p_bucket",
+        "name": "小木桶",
+        "description": "开场取水使用，帮助呈现下游水浅。"
+      },
+      {
+        "story_function": "师徒在岸上清理枝叶、探查并拖出竹篓的工具。",
+        "appearance": null,
+        "needs_reference_image": null,
+        "visibility": "on_screen",
+        "id": "p_hook",
+        "name": "长柄木钩",
+        "description": "师徒在岸上清理枝叶、探查并拖出竹篓的工具。"
+      },
+      {
+        "story_function": "堆在侧渠入口，外观显眼。清除后两处水位没有可辨变化，推翻首个堵点判断。",
+        "appearance": null,
+        "needs_reference_image": null,
+        "visibility": "on_screen",
+        "id": "p_debris",
+        "name": "枯枝败叶",
+        "description": "堆在侧渠入口，外观显眼。清除后两处水位没有可辨变化，推翻首个堵点判断。"
+      },
+      {
+        "story_function": "横卡在转弯后的狭窄渠口，篓身挂满水草和淤泥，构成主要堵塞。取走后留在岸边。",
+        "appearance": null,
+        "needs_reference_image": null,
+        "visibility": "on_screen",
+        "id": "p_basket",
+        "name": "破竹篓",
+        "description": "横卡在转弯后的狭窄渠口，篓身挂满水草和淤泥，构成主要堵塞。取走后留在岸边。"
+      }
+    ],
+    "visual_style": {
+      "style_id": "watercolor_picture_book",
+      "label": "水彩绘本",
+      "details": "水彩绘本风格，纸纹、晕染与留白可见。灰青石岸、浅赭城墙和水色保持柔和，红绳作为持续可辨的参照。水面高低、石阶湿痕与漂叶移动清楚可读，画面不出现文字。"
+    },
+    "locked_dialogue": [],
+    "directorial_constraints": [],
+    "creative_brief": {
+      "theme": "架空古城的水利故事，以观察、试验和复测呈现证据如何推翻错误判断。",
+      "goal": "让观众看懂师徒如何先后修正少雨和堵塞位置的判断，并用同一组水位参照验证修复结果。",
+      "audience": "中学生",
+      "format": "六段式水彩绘本叙事短片",
+      "tone": "沉静、质朴，保留探究中的迟疑与发现",
+      "language": "中文",
+      "title": "两道水痕",
+      "visual_style": "水彩绘本风格，纸纹、晕染与留白可见。灰青石岸、浅赭城墙和水色保持柔和，红绳作为持续可辨的参照。水面高低、石阶湿痕与漂叶移动清楚可读，画面不出现文字。",
+      "camera_feel": "沉静、克制，以稳定构图和缓慢跟随呈现人物观察、步行与试验。给水面变化留出停顿，同一测点复用相近视角，便于辨认水位差异。"
+    },
+    "story_beats": [
+      {
+        "id": "b1",
+        "summary": "下游石阶露出大片潮湿石面，浅水贴着最低一级缓缓流动。阿青提起小木桶，桶底刚沾到水，便望向晴空，说“许是少雨，水才这么浅。”石伯看过石上的旧湿痕，没有立即附和，将一束红绳放进阿青手中，说“先记下来，再往上看。”阿青放下桶，蹲到石阶边寻找能够固定绳子的石桩。",
+        "duration_sec": 40,
+        "subtitle": null,
+        "narration": null,
+        "entity_ids": [
+          "c_aqing",
+          "c_shibo",
+          "l_steps",
+          "p_rope",
+          "p_bucket"
+        ],
+        "line_ids": []
+      },
+      {
+        "id": "b2",
+        "summary": "从下游石阶开始，阿青将第一段红绳绷平固定在石桩之间，使其贴着此刻的水面，绳结留在水外。两人沿侧渠向上游步行，经过转弯石壁，抵达闸口。闸门位置固定，闸前水却积得很高，接近岸沿。阿青将第二段红绳固定在上游石柱之间，记录当地水位。他看看满水的闸前，又回头望向来路，说“这里有水，下面却浅。”石伯指向从闸前通往下游的侧渠，说“水积在这里，去看看哪里不通。”阿青收回望天的目光，沿水流方向察看。",
+        "duration_sec": 40,
+        "subtitle": null,
+        "narration": null,
+        "entity_ids": [
+          "c_aqing",
+          "c_shibo",
+          "l_steps",
+          "l_gate",
+          "l_channel",
+          "p_rope"
+        ],
+        "line_ids": []
+      },
+      {
+        "id": "b3",
+        "summary": "师徒沿侧渠查找，在容易看见的入口处发现一团枯枝败叶，水从枝叶间细细穿过。阿青指着它说“堵在这儿了。”他伸出木钩，石伯托住被勾起的长枝，两人把枝叶完整拖上岸，摊在石地上。入口露出来，水面起了一阵涟漪。阿青准备收起木钩，石伯却指指下游方向，说“还要看水位。”两人把工具留在岸边，走向石阶。",
+        "duration_sec": 40,
+        "subtitle": null,
+        "narration": null,
+        "entity_ids": [
+          "c_aqing",
+          "c_shibo",
+          "l_channel",
+          "p_hook",
+          "p_debris"
+        ],
+        "line_ids": []
+      },
+      {
+        "id": "b4",
+        "summary": "回到下游石阶，阿青蹲在第一段红绳旁，等水波平下来，水面仍贴着原来的绳线。他们再到上游闸口，第二段红绳旁的水位同样未变。阿青松开原本准备解绳的手，说“清了，还是一样。”石伯望向侧渠深处，说“还有地方没看见。”阿青重新拿起木钩，沿渠岸慢慢走，在转弯处停下。一片漂叶经过已清空的入口，漂到石壁阴影前却打起转来，他俯身追看。",
+        "duration_sec": 40,
+        "subtitle": null,
+        "narration": null,
+        "entity_ids": [
+          "c_aqing",
+          "c_shibo",
+          "l_steps",
+          "l_gate",
+          "l_channel",
+          "p_rope",
+          "p_hook"
+        ],
+        "line_ids": []
+      },
+      {
+        "id": "b5",
+        "summary": "阿青绕到转弯另一侧，发现狭窄渠口里横卡着一只破竹篓，篓身挂满水草和淤泥，只剩边缘漏出细流。他用木钩轻探，露出被水草遮住的篓口，随即招呼石伯。两人留在岸上，由阿青勾住篓沿，石伯协力将竹篓拖出窄口，放稳在岸边。被拦住的水涌过缺口，原地打转的漂叶顺渠向下游离开。阿青跟出两步，石伯望向石阶方向。阿青会意，说“再看那两根绳。”",
+        "duration_sec": 40,
+        "subtitle": null,
+        "narration": null,
+        "entity_ids": [
+          "c_aqing",
+          "c_shibo",
+          "l_channel",
+          "p_hook",
+          "p_basket"
+        ],
+        "line_ids": []
+      },
+      {
+        "id": "b6",
+        "summary": "两人先回到下游石阶。待水流趋稳，阿青俯身沿原先绷平的红绳察看，水面已高过绳线，先前裸露的一级石阶重新浸入水中。他说“下面涨了。”两人再沿原路走到上游闸口，水面已退到第二段红绳下方，绳与水之间露出一条湿润石面。阿青说“上面退了。”石伯轻轻点头。阿青看向侧渠中持续向下游漂去的叶子，说“这回，通了。”两人保留原绳，收起木钩。最后停留在上游红绳下方渐渐平稳的水面，侧渠仍有水流出。",
+        "duration_sec": 40,
+        "subtitle": null,
+        "narration": null,
+        "entity_ids": [
+          "c_aqing",
+          "c_shibo",
+          "l_steps",
+          "l_gate",
+          "l_channel",
+          "p_rope",
+          "p_hook"
+        ],
+        "line_ids": []
+      }
+    ],
+    "constraints": [
+      {
+        "id": "k_structure",
+        "text": "总时长240秒，共六段，每段40秒。第二段与第六段均依次呈现下游石阶、上游闸口，不调换顺序。"
+      },
+      {
+        "id": "k_cast",
+        "text": "只出场阿青和石伯，不出现其他人物，包括背景人群。不引入官员或神迹，不对应真实历史事件。"
+      },
+      {
+        "id": "k_evidence",
+        "text": "保留完整证据链。先误判少雨，再通过下游低水位与闸前高水位转向查堵；清除入口枝叶后，两处水位均未变，明确推翻堵点判断；随后发现并移除侧渠竹篓，最后复测确认下游水位上升、闸前水位下降。"
+      },
+      {
+        "id": "k_reference",
+        "text": "两段红绳分别记录各自测点的初始水位，固定后不得移动或重设。画面清楚呈现同一测点水面与原绳线的关系，不用两处绳子的绝对高度互作比较。"
+      },
+      {
+        "id": "k_water",
+        "text": "侧渠连接闸前水域与下游石阶，是故事中的供水通道。闸门全程不动，无降雨、无其他新增水源或同步清障，使最后的水位变化能够归因于竹篓被移除。"
+      },
+      {
+        "id": "k_expression",
+        "text": "水彩绘本画风，镜头沉静。仅允许简短中文对白，无旁白、无字幕、无解释性文字卡。关键因果必须通过可见行动、水位参照及水流变化呈现。"
+      }
+    ],
+    "dialogue_policy": {
+      "mode": "allowed",
+      "language": "zh-CN",
+      "allow_narration": false,
+      "allow_subtitles": false,
+      "max_narration_hanzi": 0,
+      "max_subtitle_hanzi": 0
+    },
+    "timing": {
+      "mode": "exact",
+      "target_duration_sec": 240
+    }
+  },
+  "raw": {
+    "characters": [
+      {
+        "id": "c_aqing",
+        "age": 16,
+        "gender": "male",
+        "appearance": "偏瘦的少年，黑发束起，眉眼明亮，脸颊带着日晒后的浅褐色，穿灰蓝短衣与深色布鞋。"
+      },
+      {
+        "id": "c_shibo",
+        "age": 58,
+        "gender": "male",
+        "appearance": "身形结实的年长男子，额角微白，面容沉静，穿褪色青灰长衣，袖口常卷至腕上。"
+      }
+    ],
+    "locations": [
+      {
+        "id": "l_steps",
+        "name": "下游石阶"
+      },
+      {
+        "id": "l_gate",
+        "name": "上游闸口"
+      },
+      {
+        "id": "l_channel",
+        "name": "连接上下游的侧渠"
+      }
+    ],
+    "props": [
+      {
+        "id": "p_rope",
+        "name": "红绳",
+        "story_function": "分为两段，分别固定在上下游初始水面高度。设好后全程不挪动，两处参照各自用于前后复测。",
+        "appearance": null
+      },
+      {
+        "id": "p_bucket",
+        "name": "小木桶",
+        "story_function": "开场取水使用，帮助呈现下游水浅。",
+        "appearance": null
+      },
+      {
+        "id": "p_hook",
+        "name": "长柄木钩",
+        "story_function": "师徒在岸上清理枝叶、探查并拖出竹篓的工具。",
+        "appearance": null
+      },
+      {
+        "id": "p_debris",
+        "name": "枯枝败叶",
+        "story_function": "堆在侧渠入口，外观显眼。清除后两处水位没有可辨变化，推翻首个堵点判断。",
+        "appearance": null
+      },
+      {
+        "id": "p_basket",
+        "name": "破竹篓",
+        "story_function": "横卡在转弯后的狭窄渠口，篓身挂满水草和淤泥，构成主要堵塞。取走后留在岸边。",
+        "appearance": null
+      }
+    ],
+    "scene_001": {
+      "beat_id": "b1",
+      "location_id": "l_steps",
+      "script": "灰青石阶露出大片潮湿的石面，浅水贴着最低一级慢慢淌过。阿青提起小木桶，桶底刚沾到水便停住。他抬眼望了望晴空，又低头看桶底那层薄水。\n阿青: 许是少雨，水才这么浅。\n石伯沿着石阶看过一道较深的旧湿痕，没有点头，也没有反驳。他把两段红绳递到阿青手里。\n石伯: 先记下来，再往上看。\n阿青放下小木桶，沿着石阶边缘寻找稳当的石桩。他把绳子理顺，蹲下试着将一端绕上石桩，停下来确认水面仍贴着最低一级石面。",
+      "estimated_duration_sec": 40
+    },
+    "scene_002": {
+      "beat_id": "b2",
+      "location_id": "l_steps",
+      "script": "阿青把第一段红绳绷平，固定在石桩之间，让绳线贴着此刻的水面。他把绳结留在水外，轻轻拨开垂进水里的绳尾。水面晃动片刻，随后重新贴近那条固定的红线。石伯在旁看着，等水波平下去才与阿青沿渠向上游走。",
+      "estimated_duration_sec": 9
+    },
+    "scene_003": {
+      "beat_id": "b2",
+      "location_id": "l_channel",
+      "script": "两人沿侧渠岸边向上游步行。灰青石壁在转弯处挡住窄渠后方，水声在石壁间变得低沉。阿青一边走一边回望来路，脚步渐渐慢下来。石伯没有催他，只沿着渠水继续走向闸口。",
+      "estimated_duration_sec": 8
+    },
+    "scene_004": {
+      "beat_id": "b2",
+      "location_id": "l_gate",
+      "script": "闸门停在原来的位置，闸前的水积得很高，水面几乎贴近岸沿。阿青站在石柱旁，低头看满水的闸前，又回头望向远处的下游石阶。他取出第二段红绳，绷平固定在石柱之间，使绳线贴着此刻的水面，结头留在水外。\n阿青: 这里有水，下面却浅。\n石伯指向从闸前通向下游的侧渠。\n石伯: 水积在这里，去看看哪里不通。\n阿青收回望天的目光，沿着水流方向望向侧渠入口。",
+      "estimated_duration_sec": 23
+    },
+    "scene_005": {
+      "beat_id": "b3",
+      "location_id": "l_channel",
+      "script": "师徒沿侧渠岸边查找。入口处挤着一团枯枝败叶，细水从枝叶缝隙里穿过去。阿青指着那团枝叶，伸手取来长柄木钩。\n阿青: 堵在这儿了。\n阿青将木钩探进枝叶间，石伯托住被勾起的长枝。两人合力把枝叶完整拖上岸，摊在石地上。入口露出来，水面荡开一圈涟漪，细流仍沿着渠底往下走。阿青收回木钩，刚要转身，石伯指向下游。\n石伯: 还要看水位。\n两人把木钩留在岸边，沿渠往下游石阶走去。",
+      "estimated_duration_sec": 40
+    },
+    "scene_006": {
+      "beat_id": "b4",
+      "location_id": "l_steps",
+      "script": "阿青回到第一段红绳旁，蹲下看水面。他伸出手，原本准备解绳的手指停在绳结边，没有碰它。水波渐渐平下来，水面仍贴着原来的绳线，最低一级石阶依旧露在水外。\n阿青: 清了，还是一样。\n他沿着固定的绳线仔细看了一遍，石伯站在一旁等他确认。两人起身，沿原路走向上游闸口。",
+      "estimated_duration_sec": 12
+    },
+    "scene_007": {
+      "beat_id": "b4",
+      "location_id": "l_gate",
+      "script": "闸前水面仍贴着第二段红绳，水位没有可辨的升降。阿青停在石柱边，目光从绳线移到闸门，再沿侧渠方向追过去。石伯也望向渠口深处。两人转身沿渠岸继续查找。",
+      "estimated_duration_sec": 8
+    },
+    "scene_008": {
+      "beat_id": "b4",
+      "location_id": "l_channel",
+      "script": "阿青重新拿起留在岸边的长柄木钩，沿渠岸慢慢走到转弯处。石壁遮住后方的狭窄渠口，一片漂叶从已清空的入口顺水漂来，到了石壁阴影前却打起转来。阿青停住脚步，俯身追看漂叶的轨迹。\n石伯: 还有地方没看见。\n阿青没有回答。他沿着岸边绕向转弯另一侧，木钩握在手里，目光跟着仍在打转的漂叶移向石壁后方。",
+      "estimated_duration_sec": 20
+    },
+    "scene_009": {
+      "beat_id": "b5",
+      "location_id": "l_channel",
+      "script": "绕过转弯石壁，阿青看见一只破竹篓横卡在狭窄渠口。篓身挂满水草和淤泥，只剩边缘漏出细流。他用木钩轻轻探向篓口，拨开遮住竹篓的水草，确认篓身卡在窄口里，便抬手招呼石伯过来。两人站在岸上，阿青将木钩勾住篓沿，石伯扶稳木钩。两人一同用力，把破竹篓从窄口拖出，放稳在岸边。被拦住的水涌过缺口，原地打转的漂叶顺着水流向下游离开。阿青跟出两步，看着叶子继续漂走。石伯望向下游石阶，阿青转头会意。\n阿青: 再看那两根绳。",
+      "estimated_duration_sec": 40
+    },
+    "scene_010": {
+      "beat_id": "b6",
+      "location_id": "l_steps",
+      "script": "两人先回到下游石阶。阿青蹲到第一段红绳旁，等水流趋稳，再沿着固定绳线看向水面。水面已经高过绳线，先前裸露在水外的一级石阶重新浸入水中。他伸手指向绳线与水面的交界处。\n阿青: 下面涨了。\n石伯俯身确认水位，随后与阿青起身沿原路走向上游。",
+      "estimated_duration_sec": 12
+    },
+    "scene_011": {
+      "beat_id": "b6",
+      "location_id": "l_channel",
+      "script": "两人沿侧渠向上游走。水流持续从窄口经过，几片漂叶沿着渠面向下游移动，没有再在转弯处打转。阿青边走边看水流，脚步渐稳。石伯跟在他身侧，长柄木钩仍握在手中。两人走到闸口附近，水声从石壁间传来。",
+      "estimated_duration_sec": 10
+    },
+    "scene_012": {
+      "beat_id": "b6",
+      "location_id": "l_gate",
+      "script": "阿青走到第二段红绳旁。闸门仍停在原来的位置，水面已经退到红绳下方，绳线与水之间露出一条湿润的石面。他看了看水面，又顺着侧渠望向下游。\n阿青: 上面退了。\n石伯轻轻点头。阿青看着侧渠里持续向下游漂去的叶子。\n阿青: 这回，通了。\n两人没有动那两段红绳。石伯收起长柄木钩，阿青仍看着绳线下渐渐平稳的水面。侧渠水流不断，顺着石岸流向下游。",
+      "estimated_duration_sec": 18
+    }
+  },
+  "output_sha256": {
+    "script": "b11dca1aa8bb32113ce1635a21d0664c3d5f94a5562b92938fbe4f2a3aa797a2",
+    "outline_review": "1d3c7402ebd9e868a77bb8c3d44711227a226457b678a14436242e736f6023ea",
+    "action_input": "3eeabd19f29c6171b854e3d797b1a5dbfdb6be305134b4fe5926a5e25656d9e5",
+    "art_input": "516936bd00f79bd551370c5ada0e3cbd780788b2c80a258c59b7bfbf6ccabef4",
+    "scene_input": "6424486abaa5ff1a7641c6893b21fd46a8f23d153c3b2c9f404d1f7d34d3c283"
+  }
+}

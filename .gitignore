@@ -1,4 +1,8 @@
 .env
+.env.*
+!.env.example
+/dist/
+__pycache__/
 node_modules/
 .DS_Store
 *.log
@@ -12,4 +16,4 @@ storyboard_workflow_v1/runs/
 
 # 各节点测试 / 调试产物
 keyframe_node_v1/runs/
-scene_atlas_v1/gallery-tmp/
+scene_atlas_node_v2/library/gallery-tmp/

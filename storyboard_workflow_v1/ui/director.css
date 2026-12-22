@@ -1,0 +1,96 @@
+#openDirector {display:inline-flex;align-items:center;gap:6px;color:var(--primary);background:var(--primary-soft);border-color:#bcdccc;font-weight:600;white-space:nowrap}
+#openDirector:hover {background:#d6ebde;border-color:#85b59e}
+#directorBadge {border-left:1px solid #adcfbb;padding-left:7px;font-size:12px}
+#directorTrail {margin-bottom:16px;padding:14px 20px 16px;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+#directorTrailTitle {color:var(--primary);font-size:15px}
+#directorTrailGoal {max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:4px 0 0;color:var(--muted)}
+#directorTrailSteps {display:flex;align-items:center;flex-wrap:wrap;list-style:none;gap:7px;margin:12px 0 0;padding:0}
+#directorTrailSteps:empty {display:none}
+#directorTrailSteps li {font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+#directorTrailSteps li:not(:last-child)::after {content:'→';padding-left:7px;color:#699382}
+#directorDialog {width:min(622px,94vw);max-height:90dvh;padding:0;color:var(--text);border:1px solid var(--border);border-radius:16px;box-shadow:0 24px 85px #09281f28}
+#directorDialog[open] {display:flex;flex-direction:column}
+#directorDialog::backdrop {background:#102f295c}
+#directorDialog :is(h2,h3,p,ol) {margin:0}
+.director-head,.director-status,.director-actions {display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.director-head {padding:18px 24px;border-bottom:1px solid var(--border)}
+.director-head>div {min-width:0;flex:1}
+.director-head h2 {font-size:19px;line-height:1.5}
+#directorProject {text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#directorDialog :is(#directorProject,#directorModeHint,#directorPreview,#directorCount,#directorScopeHint,.director-note) {line-height:1.65;font-size:13px;color:var(--muted)}
+.director-body {min-height:0;overflow:auto;overflow-wrap:anywhere;padding:22px 24px 20px;line-height:1.65}
+#directorForm {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.director-body:has(#directorReport:not([hidden])) {display:flex;flex-direction:column;padding:0}
+.director-body:has(#directorReport:not([hidden])) :is(#directorError,#directorReload) {align-self:start;margin:8px 24px 0}
+#directorReport {min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
+#directorContext,#directorControls {padding:16px 24px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#directorContext {overflow:auto;grid-auto-rows:max-content}
+#directorControls {border-top:1px solid var(--border);padding-top:12px;gap:8px}
+#directorDialog :is(legend,label,summary,h3) {font-size:14px;color:var(--text);font-weight:600}
+#directorDialog :is(textarea,select,input[type=number]) {font:inherit;line-height:1.6;font-weight:400;display:block;width:100%;max-width:100%;background:#fff;border:1px solid #cddcd3;border-radius:8px;color:inherit;padding:8px 10px}
+#directorDialog :is(input,select,textarea,button,summary):focus-visible {outline:2px solid var(--primary);outline-offset:2px}
+#directorDialog :is(input[type=radio],input[type=checkbox]) {margin:0;accent-color:var(--primary);width:15px;height:15px;flex:none}
+#directorDialog textarea {resize:vertical;min-height:80px}
+#directorDialog #directorGoal {margin-top:-4px}
+#directorModes {margin:2px 0 0;display:flex;flex-wrap:wrap;gap:6px;min-width:0;border:0;padding:0}
+#directorModes legend {margin-bottom:8px}
+#directorDialog :is(#directorModes label,.director-check) {cursor:pointer;font-weight:500;display:flex;align-items:center;gap:6px}
+#directorModes label {justify-content:center;flex:1 1 130px;padding:8px 6px;border:1px solid var(--border);border-radius:8px}
+#directorModes label:has(:checked) {border-color:#89bda3;color:var(--primary);background:var(--primary-soft)}
+#directorDialog details {border-block:1px solid var(--border);padding:11px 0}
+#directorDialog summary {cursor:pointer;color:var(--primary)}
+.director-options {display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(100px,1fr));gap:12px;margin:12px 0 8px}
+#directorDialog .director-options label {min-width:0;font-size:13px}
+.director-options :is(input,select) {margin-top:5px;height:38px}
+.director-check {margin-top:10px}
+.director-actions {justify-content:flex-end;gap:8px;margin-top:4px}
+#directorStop {margin-right:auto;color:var(--red)}
+#directorState {color:var(--primary)}
+#directorState:is([data-status=failed],[data-status=blocked],[data-status=limit]),#directorError {color:var(--red)}
+#directorReload {margin:6px 0 14px}
+#directorConversation {display:flex;flex-direction:column;gap:10px;max-height:min(32dvh,310px);overflow:auto;padding:0 5px 2px 1px;overscroll-behavior:contain}
+#directorConversation:focus-visible {outline:2px solid var(--primary);outline-offset:2px}
+#directorConversation>div {align-self:flex-start;max-width:92%;display:grid;gap:4px;min-width:0}
+#directorConversation [data-role=user] {align-self:flex-end;justify-items:end}
+#directorConversation :is(span,small) {font-size:12px;color:var(--muted);font-weight:500}
+#directorConversation small {line-height:1.6}
+#directorConversation p {white-space:pre-wrap;border-radius:3px 12px 12px;background:var(--surface-soft);padding:9px 13px}
+#directorConversation [data-role=user] p {background:var(--primary-soft);color:#164e3b;border-radius:12px 3px 12px 12px}
+#directorConversation :is([data-kind=pending],[data-kind=unapplied]) p {background:var(--amber-soft);color:var(--amber)}
+#directorReply {white-space:pre-wrap;font-size:14px;color:var(--muted)}
+#directorPlan {border:1px solid #c7dfd0;border-radius:10px;padding:12px 15px}
+#directorDialog #directorPlanTitle {color:var(--primary)}
+#directorDialog #directorStepsList li {margin:5px 0}
+#directorDialog #directorStepsList strong+p {display:inline;margin-left:10px}
+#directorDialog #directorLog {border-bottom:0;padding:7px 0 0}
+#directorAnswerBox {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px 10px}
+#directorDialog #directorAnswer {min-height:60px;max-height:180px}
+#directorSend {align-self:stretch}
+#directorDialog #directorReplyMode {padding:4px 7px;font-size:13px}
+#directorDialog ol {padding:0 0 0 22px}
+#directorDialog li {margin:9px 0}
+#directorDialog li::marker {color:var(--primary);font-weight:600}
+#directorDialog li p {color:var(--muted);font-size:13px;white-space:pre-wrap}
+#directorDialog p:empty {display:none}
+@media(max-height:780px) {
+  #directorDialog {max-height:94dvh}
+  .director-head {padding-block:13px}
+  .director-body {padding-block:16px}
+  #directorForm {gap:9px}
+  #directorContext,#directorControls {padding-block:11px;gap:7px}
+  #directorConversation {max-height:28dvh}
+  #directorContext:has(#directorPlan:not([hidden])) #directorConversation {max-height:22dvh}
+}
+@media(max-width:640px) {
+  .director-head,.director-body,#directorContext,#directorControls {padding:12px 16px}
+  .director-options {grid-template-columns:1fr 1fr}
+  .director-options label:first-child {grid-column:1/-1}
+  #directorModes label {flex-basis:100%;justify-content:flex-start;padding-inline:12px}
+  #directorStop {margin-right:0}
+  #directorDialog #directorAnswer {grid-column:1/-1}
+  #directorSend {grid-column:2}
+  #directorReplyMode {grid-row:1;grid-column:2}
+}
+@media(max-height:560px) {
+  #directorReport {display:block}
+}

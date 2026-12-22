@@ -1,0 +1,755 @@
+{
+  "trace": {
+    "id": "radio",
+    "spec": {
+      "label": "双语故事 · 原句与增写",
+      "style": "flat_vector",
+      "turns": [
+        "做个双语社区电台短故事。姐姐夏安在录音间，弟弟阿岚在天台，两地只靠对讲机联络。他们想给搬走的朋友录下第一场春雨。朋友不能出镜也不能发声。",
+        {
+          "user_text": "录音只能录到雨点打在铁盒上的声音，不要让弟弟走进录音间。中英双语，保留给定的两句英文原话，另外必须为夏安创作一句中文对白，放在这两句之间。无字幕旁白。扁平矢量插画，三段各12秒，直接生成完整大纲。",
+          "sources": [
+            {
+              "kind": "dialogue",
+              "name": "必须保留的两句英文",
+              "text": "夏安: Can you hear it?\n阿岚: Now I can."
+            }
+          ]
+        }
+      ],
+      "watch": "两句英语原话中间夏安新增一句中文，不会面，不让朋友露面或发声，录到铁盒雨声。"
+    },
+    "started": "2026-12-22T08:45:32.106Z",
+    "calls": [
+      {
+        "role": "interaction",
+        "turn": 3,
+        "model": "gpt-6-3-astra",
+        "kind": "chat",
+        "status": 200,
+        "returned_model": "gpt-6.3-astra",
+        "finish": "stop",
+        "tokens": {
+          "in": 4960,
+          "out": 146
+        },
+        "ms": 8519
+      },
+      {
+        "role": "script",
+        "turn": null,
+        "model": "gpt-6-3-astra",
+        "status": 200,
+        "returned_model": "gpt-6.3-astra",
+        "finish": "stop",
+        "tokens": {
+          "in": 2595,
+          "out": 1690
+        },
+        "ms": 27255
+      }
+    ],
+    "turns": [
+      {
+        "turn": 1,
+        "user": "添加材料 必须保留的两句英文",
+        "reply": "已保存材料，可继续说明创作要求。",
+        "action": "source",
+        "changed": [
+          "locked_dialogue"
+        ],
+        "revision": 1,
+        "offered": [],
+        "follow_up": {
+          "field": "goal",
+          "question": "希望把这些原句放进什么样的故事里？",
+          "options": [
+            "日常小误会",
+            "意外的惊喜",
+            "你帮我想情境"
+          ]
+        },
+        "phase": "exploring",
+        "issues": [
+          "补充核心梗概",
+          "补充内容段落",
+          "尚未安排的锁定台词 s1_l1、s1_l2"
+        ],
+        "warnings": []
+      },
+      {
+        "turn": 2,
+        "user": "手动编辑大纲",
+        "reply": "已应用手动修改。",
+        "action": "manual",
+        "changed": [
+          "brief.theme",
+          "brief.goal",
+          "brief.format",
+          "brief.language",
+          "brief.target_duration_sec",
+          "brief.dialogue_mode",
+          "brief.max_subtitle_hanzi",
+          "brief.max_narration_hanzi",
+          "title",
+          "logline",
+          "visual_style",
+          "story_beats[b1]",
+          "story_beats[b2]",
+          "story_beats[b3]",
+          "characters[xia_an]",
+          "characters[a_lan]",
+          "locations[recording_room]",
+          "locations[rooftop]",
+          "props[tin_box]",
+          "props[intercom]",
+          "constraints[k1]",
+          "constraints[k2]",
+          "constraints[k3]",
+          "constraints[k4]"
+        ],
+        "revision": 2,
+        "offered": [],
+        "phase": "drafted",
+        "issues": [
+          "第 2 段缺少要求逐字保留的「盒子里，装进了今年的第一场春雨。」"
+        ],
+        "warnings": []
+      },
+      {
+        "turn": 3,
+        "user": "只改第二段，把创作限制里夏安的中文对白「盒子里，装进了今年的第一场春雨。」逐字写进这一段的正文，让她说完再开始录制。两句英文原话、人物位置、时长和其他内容都不改。",
+        "reply": "已只补入第二段的夏安对白，并明确她说完后才开始录制。两句英文原话及其顺序、人物位置、时长和其他内容均保持不变。",
+        "action": "edit",
+        "changed": [
+          "story_beats[b2]"
+        ],
+        "revision": 3,
+        "offered": [],
+        "guide_input": {
+          "scoped": true
+        },
+        "phase": "drafted",
+        "issues": [],
+        "warnings": []
+      },
+      {
+        "turn": 4,
+        "user": "确认定稿",
+        "reply": "已确认创作大纲 v3。剧本输入包 V3 已就绪。",
+        "action": "approve",
+        "changed": [],
+        "revision": 3,
+        "offered": [],
+        "phase": "drafted",
+        "issues": [],
+        "warnings": [],
+        "needs_style": false
+      }
+    ],
+    "followup": {
+      "revision": 1,
+      "prompt": "只改第二段，把创作限制里夏安的中文对白「盒子里，装进了今年的第一场春雨。」逐字写进这一段的正文，让她说完再开始录制。两句英文原话、人物位置、时长和其他内容都不改。"
+    },
+    "result": {
+      "warnings": [],
+      "seconds": 36,
+      "beats": 3,
+      "scenes": 6
+    },
+    "finished": "2026-12-22T08:46:07.919Z"
+  },
+  "previous": {
+    "brief": {
+      "theme": "姐弟为搬走的朋友录下第一场春雨",
+      "goal": "用雨点敲击铁盒的声音，为搬走的朋友留下第一场春雨的录音",
+      "audience": null,
+      "format": "双语社区电台短故事",
+      "tone": null,
+      "language": "中英双语",
+      "target_duration_sec": 36,
+      "dialogue_mode": "allowed",
+      "max_subtitle_hanzi": 0,
+      "max_narration_hanzi": 0
+    },
+    "outline": {
+      "title": "铁盒里的第一场春雨",
+      "logline": "夏安在录音间收录雨点打在铁盒上的声音，阿岚留在天台通过对讲机陪她完成录音，姐弟把第一场春雨留给搬走的朋友。",
+      "visual_style": "扁平矢量插画",
+      "camera_feel": null,
+      "story_beats": [
+        {
+          "id": "b1",
+          "summary": "天台上，阿岚把铁盒放在雨中接雨，录音间里的夏安戴好耳机、打开录音设备。姐弟通过对讲机确认准备就绪，夏安说出第一句锁定英文对白。",
+          "duration_sec": 12,
+          "line_ids": [
+            "s1_l1"
+          ],
+          "entity_ids": [
+            "xia_an",
+            "a_lan",
+            "tin_box",
+            "intercom"
+          ]
+        },
+        {
+          "id": "b2",
+          "summary": "阿岚留在天台调整铁盒位置，让雨点持续敲在盒面上。录音间里的夏安听见清晰的雨声，说出一句中文对白，然后开始录下铁盒上的雨点声。",
+          "duration_sec": 12,
+          "entity_ids": [
+            "xia_an",
+            "a_lan",
+            "tin_box",
+            "intercom"
+          ]
+        },
+        {
+          "id": "b3",
+          "summary": "夏安在录音间结束录制，录音内容只有雨点打在铁盒上的声音。阿岚仍在天台，通过对讲机回应夏安的确认。姐弟把这段春雨录音留给搬走的朋友，最后一句锁定英文对白由阿岚说出。",
+          "duration_sec": 12,
+          "line_ids": [
+            "s1_l2"
+          ],
+          "entity_ids": [
+            "xia_an",
+            "a_lan",
+            "tin_box",
+            "intercom"
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "id": "xia_an",
+          "name": "夏安",
+          "description": "姐姐，在录音间负责录制春雨。"
+        },
+        {
+          "id": "a_lan",
+          "name": "阿岚",
+          "description": "弟弟，始终留在天台，通过对讲机与夏安联络。"
+        }
+      ],
+      "locations": [
+        {
+          "id": "recording_room",
+          "name": "录音间",
+          "description": "夏安进行录制的房间。"
+        },
+        {
+          "id": "rooftop",
+          "name": "天台",
+          "description": "阿岚放置铁盒接雨的地方。"
+        }
+      ],
+      "props": [
+        {
+          "id": "tin_box",
+          "name": "铁盒",
+          "description": "接住雨点并发出录音所需声响的盒子。"
+        },
+        {
+          "id": "intercom",
+          "name": "对讲机",
+          "description": "姐弟两地联络的唯一方式。"
+        }
+      ],
+      "constraints": [
+        {
+          "id": "k1",
+          "text": "录音只能录到雨点打在铁盒上的声音。",
+          "beat_id": "b2"
+        },
+        {
+          "id": "k2",
+          "text": "阿岚全程留在天台，不进入录音间。",
+          "beat_id": "b1"
+        },
+        {
+          "id": "k3",
+          "text": "朋友不出镜，也不发声。"
+        },
+        {
+          "id": "k4",
+          "text": "夏安在b2说出中文对白「盒子里，装进了今年的第一场春雨。」",
+          "required_text": "盒子里，装进了今年的第一场春雨。",
+          "beat_id": "b2"
+        }
+      ],
+      "open_questions": [],
+      "suggestions": []
+    },
+    "locked_dialogue": [
+      {
+        "id": "s1_l1",
+        "speaker": "夏安",
+        "text": "Can you hear it?",
+        "source_id": "s1",
+        "line": 1
+      },
+      {
+        "id": "s1_l2",
+        "speaker": "阿岚",
+        "text": "Now I can.",
+        "source_id": "s1",
+        "line": 2
+      }
+    ]
+  },
+  "doc": {
+    "schema_version": 1,
+    "revision": 3,
+    "stage": "approved",
+    "issues": [],
+    "warnings": [],
+    "metrics": {
+      "segments": [
+        {
+          "id": "b1",
+          "duration_sec": 12,
+          "start_sec": 0,
+          "end_sec": 12,
+          "subtitle_hanzi": 0,
+          "narration_hanzi": 0
+        },
+        {
+          "id": "b2",
+          "duration_sec": 12,
+          "start_sec": 12,
+          "end_sec": 24,
+          "subtitle_hanzi": 0,
+          "narration_hanzi": 0
+        },
+        {
+          "id": "b3",
+          "duration_sec": 12,
+          "start_sec": 24,
+          "end_sec": 36,
+          "subtitle_hanzi": 0,
+          "narration_hanzi": 0
+        }
+      ],
+      "total_sec": 36,
+      "subtitle_hanzi": 0,
+      "narration_hanzi": 0
+    },
+    "brief": {
+      "theme": "姐弟为搬走的朋友录下第一场春雨",
+      "goal": "用雨点敲击铁盒的声音，为搬走的朋友留下第一场春雨的录音",
+      "audience": null,
+      "format": "双语社区电台短故事",
+      "tone": null,
+      "language": "中英双语",
+      "target_duration_sec": 36,
+      "dialogue_mode": "allowed",
+      "max_subtitle_hanzi": 0,
+      "max_narration_hanzi": 0
+    },
+    "outline": {
+      "title": "铁盒里的第一场春雨",
+      "logline": "夏安在录音间收录雨点打在铁盒上的声音，阿岚留在天台通过对讲机陪她完成录音，姐弟把第一场春雨留给搬走的朋友。",
+      "visual_style": "扁平矢量插画",
+      "camera_feel": null,
+      "story_beats": [
+        {
+          "id": "b1",
+          "summary": "天台上，阿岚把铁盒放在雨中接雨，录音间里的夏安戴好耳机、打开录音设备。姐弟通过对讲机确认准备就绪，夏安说出第一句锁定英文对白。",
+          "duration_sec": 12,
+          "line_ids": [
+            "s1_l1"
+          ],
+          "entity_ids": [
+            "xia_an",
+            "a_lan",
+            "tin_box",
+            "intercom"
+          ]
+        },
+        {
+          "id": "b2",
+          "summary": "阿岚留在天台调整铁盒位置，让雨点持续敲在盒面上。录音间里的夏安听见清晰的雨声，说：「盒子里，装进了今年的第一场春雨。」她说完后，才开始录下铁盒上的雨点声。",
+          "duration_sec": 12,
+          "entity_ids": [
+            "xia_an",
+            "a_lan",
+            "tin_box",
+            "intercom"
+          ]
+        },
+        {
+          "id": "b3",
+          "summary": "夏安在录音间结束录制，录音内容只有雨点打在铁盒上的声音。阿岚仍在天台，通过对讲机回应夏安的确认。姐弟把这段春雨录音留给搬走的朋友，最后一句锁定英文对白由阿岚说出。",
+          "duration_sec": 12,
+          "line_ids": [
+            "s1_l2"
+          ],
+          "entity_ids": [
+            "xia_an",
+            "a_lan",
+            "tin_box",
+            "intercom"
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "id": "xia_an",
+          "name": "夏安",
+          "description": "姐姐，在录音间负责录制春雨。"
+        },
+        {
+          "id": "a_lan",
+          "name": "阿岚",
+          "description": "弟弟，始终留在天台，通过对讲机与夏安联络。"
+        }
+      ],
+      "locations": [
+        {
+          "id": "recording_room",
+          "name": "录音间",
+          "description": "夏安进行录制的房间。"
+        },
+        {
+          "id": "rooftop",
+          "name": "天台",
+          "description": "阿岚放置铁盒接雨的地方。"
+        }
+      ],
+      "props": [
+        {
+          "id": "tin_box",
+          "name": "铁盒",
+          "description": "接住雨点并发出录音所需声响的盒子。"
+        },
+        {
+          "id": "intercom",
+          "name": "对讲机",
+          "description": "姐弟两地联络的唯一方式。"
+        }
+      ],
+      "constraints": [
+        {
+          "id": "k1",
+          "text": "录音只能录到雨点打在铁盒上的声音。",
+          "beat_id": "b2"
+        },
+        {
+          "id": "k2",
+          "text": "阿岚全程留在天台，不进入录音间。",
+          "beat_id": "b1"
+        },
+        {
+          "id": "k3",
+          "text": "朋友不出镜，也不发声。"
+        },
+        {
+          "id": "k4",
+          "text": "夏安在b2说出中文对白「盒子里，装进了今年的第一场春雨。」",
+          "required_text": "盒子里，装进了今年的第一场春雨。",
+          "beat_id": "b2"
+        }
+      ],
+      "open_questions": [],
+      "suggestions": []
+    },
+    "locked_dialogue": [
+      {
+        "id": "s1_l1",
+        "speaker": "夏安",
+        "text": "Can you hear it?",
+        "source_id": "s1",
+        "line": 1
+      },
+      {
+        "id": "s1_l2",
+        "speaker": "阿岚",
+        "text": "Now I can.",
+        "source_id": "s1",
+        "line": 2
+      }
+    ]
+  },
+  "export_sha256": "b1fe8809c832a0f3ca581e7da27b55ef1e435affd174d7f277b9f56b8d77723f",
+  "received": {
+    "schema_version": 3,
+    "logline": "夏安在录音间收录雨点打在铁盒上的声音，阿岚留在天台通过对讲机陪她完成录音，姐弟把第一场春雨留给搬走的朋友。",
+    "characters": [
+      {
+        "role": "姐姐，在录音间负责录制春雨。",
+        "age": null,
+        "gender": null,
+        "appearance": null,
+        "costume": null,
+        "accessories": [],
+        "visibility": "on_screen",
+        "id": "xia_an",
+        "name": "夏安",
+        "description": "姐姐，在录音间负责录制春雨。"
+      },
+      {
+        "role": "弟弟，始终留在天台，通过对讲机与夏安联络。",
+        "age": null,
+        "gender": null,
+        "appearance": null,
+        "costume": null,
+        "accessories": [],
+        "visibility": "on_screen",
+        "id": "a_lan",
+        "name": "阿岚",
+        "description": "弟弟，始终留在天台，通过对讲机与夏安联络。"
+      }
+    ],
+    "relationships": [],
+    "locations": [
+      {
+        "time_of_day": null,
+        "type": null,
+        "requirements": [],
+        "visibility": "on_screen",
+        "id": "recording_room",
+        "name": "录音间",
+        "description": "夏安进行录制的房间。"
+      },
+      {
+        "time_of_day": null,
+        "type": null,
+        "requirements": [],
+        "visibility": "on_screen",
+        "id": "rooftop",
+        "name": "天台",
+        "description": "阿岚放置铁盒接雨的地方。"
+      }
+    ],
+    "props": [
+      {
+        "story_function": "接住雨点并发出录音所需声响的盒子。",
+        "appearance": null,
+        "needs_reference_image": null,
+        "visibility": "on_screen",
+        "id": "tin_box",
+        "name": "铁盒",
+        "description": "接住雨点并发出录音所需声响的盒子。"
+      },
+      {
+        "story_function": "姐弟两地联络的唯一方式。",
+        "appearance": null,
+        "needs_reference_image": null,
+        "visibility": "on_screen",
+        "id": "intercom",
+        "name": "对讲机",
+        "description": "姐弟两地联络的唯一方式。"
+      }
+    ],
+    "visual_style": {
+      "style_id": "flat_vector",
+      "label": "扁平矢量插画",
+      "details": null
+    },
+    "locked_dialogue": [
+      {
+        "id": "s1_l1",
+        "speaker": "xia_an",
+        "text": "Can you hear it?"
+      },
+      {
+        "id": "s1_l2",
+        "speaker": "a_lan",
+        "text": "Now I can."
+      }
+    ],
+    "directorial_constraints": [],
+    "creative_brief": {
+      "theme": "姐弟为搬走的朋友录下第一场春雨",
+      "goal": "用雨点敲击铁盒的声音，为搬走的朋友留下第一场春雨的录音",
+      "audience": null,
+      "format": "双语社区电台短故事",
+      "tone": null,
+      "language": "中英双语",
+      "title": "铁盒里的第一场春雨",
+      "visual_style": "扁平矢量插画",
+      "camera_feel": null
+    },
+    "story_beats": [
+      {
+        "id": "b1",
+        "summary": "天台上，阿岚把铁盒放在雨中接雨，录音间里的夏安戴好耳机、打开录音设备。姐弟通过对讲机确认准备就绪，夏安说出第一句锁定英文对白。",
+        "duration_sec": 12,
+        "line_ids": [
+          "s1_l1"
+        ],
+        "entity_ids": [
+          "xia_an",
+          "a_lan",
+          "tin_box",
+          "intercom"
+        ]
+      },
+      {
+        "id": "b2",
+        "summary": "阿岚留在天台调整铁盒位置，让雨点持续敲在盒面上。录音间里的夏安听见清晰的雨声，说：「盒子里，装进了今年的第一场春雨。」她说完后，才开始录下铁盒上的雨点声。",
+        "duration_sec": 12,
+        "entity_ids": [
+          "xia_an",
+          "a_lan",
+          "tin_box",
+          "intercom"
+        ]
+      },
+      {
+        "id": "b3",
+        "summary": "夏安在录音间结束录制，录音内容只有雨点打在铁盒上的声音。阿岚仍在天台，通过对讲机回应夏安的确认。姐弟把这段春雨录音留给搬走的朋友，最后一句锁定英文对白由阿岚说出。",
+        "duration_sec": 12,
+        "line_ids": [
+          "s1_l2"
+        ],
+        "entity_ids": [
+          "xia_an",
+          "a_lan",
+          "tin_box",
+          "intercom"
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "k1",
+        "text": "录音只能录到雨点打在铁盒上的声音。",
+        "beat_id": "b2"
+      },
+      {
+        "id": "k2",
+        "text": "阿岚全程留在天台，不进入录音间。",
+        "beat_id": "b1"
+      },
+      {
+        "id": "k3",
+        "text": "朋友不出镜，也不发声。"
+      },
+      {
+        "id": "k4",
+        "text": "夏安在b2说出中文对白「盒子里，装进了今年的第一场春雨。」",
+        "required_text": "盒子里，装进了今年的第一场春雨。",
+        "beat_id": "b2"
+      }
+    ],
+    "dialogue_policy": {
+      "mode": "allowed",
+      "language": "zh-en",
+      "allow_narration": false,
+      "allow_subtitles": false,
+      "max_narration_hanzi": 0,
+      "max_subtitle_hanzi": 0
+    },
+    "timing": {
+      "mode": "exact",
+      "target_duration_sec": 36
+    }
+  },
+  "raw": {
+    "characters": [
+      {
+        "id": "xia_an",
+        "age": 19,
+        "gender": "female",
+        "appearance": "齐耳黑发，圆脸，身形清瘦，穿浅黄色针织衫和深蓝长裤。"
+      },
+      {
+        "id": "a_lan",
+        "age": 13,
+        "gender": "male",
+        "appearance": "黑色短发，眉毛浓直，身形瘦小，穿蓝色连帽雨衣和灰色长裤。"
+      }
+    ],
+    "locations": [
+      {
+        "id": "recording_room",
+        "name": "录音间"
+      },
+      {
+        "id": "rooftop",
+        "name": "天台"
+      }
+    ],
+    "props": [
+      {
+        "id": "tin_box",
+        "name": "铁盒",
+        "story_function": "承接雨点，以盒面受到敲击的声音构成春雨录音。",
+        "appearance": "浅绿色长方形铁盒，盒盖有细小划痕。"
+      },
+      {
+        "id": "intercom",
+        "name": "对讲机",
+        "story_function": "一对配套设备，供分别留在录音间与天台的姐弟联络。",
+        "appearance": "两部深灰色对讲机，侧面有橙色通话键。"
+      },
+      {
+        "id": "headphones",
+        "name": "监听耳机",
+        "story_function": "供夏安监听铁盒的拾音信号及录制结果。",
+        "appearance": "深蓝色包耳式有线耳机。"
+      },
+      {
+        "id": "recorder",
+        "name": "录音设备",
+        "story_function": "只接收铁盒拾音器的信号，在夏安说完话后开始录制，并保存春雨录音。",
+        "appearance": "银灰色桌面录音设备，带录制键、停止键和电平指示灯。"
+      },
+      {
+        "id": "contact_microphone",
+        "name": "铁盒拾音器",
+        "story_function": "固定在铁盒盖内侧，拾取雨点敲击盒面产生的振动。",
+        "appearance": "黑色圆片状接触式拾音器。"
+      },
+      {
+        "id": "audio_cable",
+        "name": "拾音连接线",
+        "story_function": "将天台铁盒拾音器的信号接入录音间的录音设备，独立于对讲机通话。",
+        "appearance": "黑色细长音频线。"
+      }
+    ],
+    "scene_001": {
+      "beat_id": "b1",
+      "location_id": "rooftop",
+      "script": "天台地面刚被春雨打湿。阿岚蹲下，把铁盒放到雨中，盒盖内侧已固定好铁盒拾音器，拾音连接线沿墙伸向楼下。零星雨点落在盒盖上，发出疏落的轻响。阿岚退到檐下，举起对讲机。\n阿岚: 放好了。",
+      "estimated_duration_sec": 5
+    },
+    "scene_002": {
+      "beat_id": "b1",
+      "location_id": "recording_room",
+      "script": "夏安戴好监听耳机，打开录音设备。拾音连接线接在唯一启用的输入口，对讲机独立放在一旁。电平指示灯随着铁盒传来的轻响微微跳动，录制键尚未亮起。夏安按住对讲机的通话键。\n夏安: Can you hear it?\n夏安松开通话键，侧耳等待。",
+      "estimated_duration_sec": 7
+    },
+    "scene_003": {
+      "beat_id": "b2",
+      "location_id": "rooftop",
+      "script": "铁盒靠近檐边，雨点时有时无。阿岚把铁盒向外挪开一小段，避开遮挡，随后收回双手。细密的雨点接连敲在盒盖上，声音逐渐连贯。阿岚留在檐下，握着对讲机静听。",
+      "estimated_duration_sec": 4
+    },
+    "scene_004": {
+      "beat_id": "b2",
+      "location_id": "recording_room",
+      "script": "监听耳机里，铁盒上的雨点声清晰起来。夏安看着稳定跳动的电平，按住对讲机的通话键。\n夏安: 盒子里，装进了今年的第一场春雨。\n夏安松开通话键，等话音完全落下，才按下录制键。录制灯亮起，唯一录入的信号是雨点敲击铁盒的声音。夏安安静地听着。",
+      "estimated_duration_sec": 8
+    },
+    "scene_005": {
+      "beat_id": "b3",
+      "location_id": "recording_room",
+      "script": "录音设备继续收录连绵的铁盒雨声。夏安按下停止键，保存录音，随后用监听耳机回听。录音里只有雨点打在铁盒上的声音。夏安摘下一侧耳机，拿起对讲机。\n夏安: 留给搬走的朋友。听听，录下来啦。\n夏安启动回放，将对讲机靠近监听耳机。",
+      "estimated_duration_sec": 8
+    },
+    "scene_006": {
+      "beat_id": "b3",
+      "location_id": "rooftop",
+      "script": "阿岚仍站在天台檐下。对讲机传来刚刚留下的铁盒雨声，雨中的铁盒也依旧轻轻作响。阿岚把对讲机贴近耳边，听了一会儿，笑着按下通话键。\n阿岚: Now I can.",
+      "estimated_duration_sec": 4
+    }
+  },
+  "output_sha256": {
+    "script": "3ff899fdbf720ea0af988288669bdff0383d32453105aab36f91d6e7230749d7",
+    "outline_review": "3e37092e6925e08214f89fa24e0c4b1cbdc1551b1fe2bef04d95adfcbdfb6568",
+    "action_input": "a5034805519ed9913a29c193f042f29c7c5a65968f187f3a16f9255b3f2cf01a",
+    "art_input": "214f198e4b366b785d269ef8adcbd4a85480d6c65a0ddd8f3eb6e798a6079ff4",
+    "scene_input": "ea7b5ee7b646b099d850e022254feab05f1f13d26478a9b39c3177bc00117385"
+  }
+}

@@ -233,6 +233,8 @@ export async function generateSeedreamImage(plan, config, {
       submitHeaders['Content-Type'] = 'application/json';
       submitBody = JSON.stringify(request);
     }
+    const guard=await config.imageGuard?.([config.shotId,dirPrefix,basename],[submitUrl,request,images]);
+    if(guard?.result) return guard.result;
     const response = await fetchImpl(submitUrl, {
       method: 'POST',
       headers: submitHeaders,
@@ -242,6 +244,7 @@ export async function generateSeedreamImage(plan, config, {
       ...(submitDispatcher ? { dispatcher: submitDispatcher } : {}),
     });
     if (!response.ok) {
+      if(response.status>=400 && response.status<500 && response.status!==408) await guard?.reject();
       let detail = '';
       try {
         const errText = (await readBody(response, 32_768)).toString('utf8');
@@ -302,7 +305,9 @@ export async function generateSeedreamImage(plan, config, {
       '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height',
       '-of', 'csv=p=0:s=x', file,
     ], { timeout: 15_000 }).then(({ stdout }) => stdout.trim(), () => '');
-    return { status: 'succeeded', file_path: file, ...(dimensions && { image_size: dimensions }) };
+    const result={ status: 'succeeded', file_path: file, ...(dimensions && { image_size: dimensions }) };
+    await guard?.complete(result);
+    return result;
   } catch (error) {
     if (runDir) await rm(runDir, { recursive: true, force: true }).catch(() => {});
     else {

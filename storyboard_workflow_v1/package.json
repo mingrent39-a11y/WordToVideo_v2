@@ -5,11 +5,28 @@
   "type": "module",
   "exports": "./pipeline.mjs",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.16.0"
   },
   "scripts": {
-    "test": "node --test test.mjs updated-nodes.test.mjs atlas-gallery.test.mjs seedance-mode.test.mjs seedance-duration.test.mjs seedance-fields.test.mjs",
+    "test": "node --test test.mjs *.test.mjs",
+    "test:all": "cd .. && node --test *_node_v*/test.mjs shared/test.mjs storyboard_workflow_v1/test.mjs */*.test.mjs storyboard_workflow_v1/compat/*/test.mjs scene_atlas_node_v2/library/test.mjs art_asset_node_v1/experiments/test.mjs interaction_agent_node_v1/integration/test.mjs interaction_agent_node_v1/integration/regression/test.mjs seedance生成节点/seedance-node-v1/tests/run.mjs seedance生成节点/seedance-node-v1/tests/duration.test.mjs seedance生成节点/seedance-node-v2/node.test.mjs",
     "test:seedance-ui": "node --test seedance-fields.test.mjs",
-    "web": "node server.mjs"
+    "web": "node server.mjs",
+    "test:state": "node --test state.test.mjs",
+    "audit:state": "node --test --test-name-pattern='联合验收|架构验收|批量 API|断点续跑|状态管理' state.test.mjs graph-api.test.mjs graph.test.mjs frame-review.test.mjs project-runtime.test.mjs",
+    "audit:graph": "node --test graph.test.mjs graph-api.test.mjs workbench-graph.test.mjs director-*.test.mjs frame-review.test.mjs project-runtime.test.mjs unit-graph.test.mjs keyframe-graph.test.mjs art-graph.test.mjs repair-policy.test.mjs && npm run audit:video-review",
+    "audit:director": "node --test --test-name-pattern='导演工具|导演决策图' director-*.test.mjs workbench-graph.test.mjs state.test.mjs",
+    "audit:director-agent": "node --test --test-name-pattern='导演决策图' director-*.test.mjs workbench-graph.test.mjs",
+    "audit:video-review": "node --test --test-name-pattern='视频人工审核|成片' state.test.mjs seedance-fields.test.mjs",
+    "copy:project": "node state/copy-project.mjs",
+    "demo:graph": "node demo-graph.mjs",
+    "audit:deliveries": "node audit-deliveries.mjs",
+    "test:stress": "WTV_OFFLINE_STRESS=1 node --test updated-nodes.test.mjs"
+  },
+  "dependencies": {
+    "@langchain/core": "1.5.5",
+    "@langchain/langgraph": "1.8.1",
+    "@langchain/langgraph-checkpoint": "1.2.3",
+    "zod": "4.6.7"
   }
 }

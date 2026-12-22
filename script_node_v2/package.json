@@ -6,7 +6,8 @@
   "exports": "./node.mjs",
   "engines": { "node": ">=22" },
   "scripts": {
-    "test": "node --test test.mjs",
+    "test": "node --test test.mjs creative.test.mjs fidelity.test.mjs",
+    "demo:creative": "node cli.mjs examples/creative/outline.json --replay examples/creative/model_output.json",
     "demo": "node cli.mjs ../outline_node_v2/examples/packages/script_input.json --replay examples/model_output.json"
   }
 }

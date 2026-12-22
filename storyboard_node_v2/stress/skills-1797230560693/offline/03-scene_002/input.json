@@ -196,7 +196,7 @@
         {
           "id": "school_corridor-front",
           "angle": "正视图。通道尽头是拱窗和蓝色坐垫，左边窗下排列盆栽，右侧是教室门，圆形吊灯沿走廊延伸。",
-          "image": "/Users/edy/Desktop/agent node/scene_atlas_v1/images/教学楼走廊+3d动漫风/01-正面.png",
+          "image": "scene_atlas_node_v2/library/images/教学楼走廊+3d动漫风/01-正面.png",
           "adjacent_view_ids": [
             "school_corridor-left",
             "school_corridor-right"
@@ -205,7 +205,7 @@
         {
           "id": "school_corridor-left",
           "angle": "左视图。三扇方窗正对画面，两盆绿植分列两端，左缘是玻璃门，右缘露出教室门。",
-          "image": "/Users/edy/Desktop/agent node/scene_atlas_v1/images/教学楼走廊+3d动漫风/03-左侧面.png",
+          "image": "scene_atlas_node_v2/library/images/教学楼走廊+3d动漫风/03-左侧面.png",
           "adjacent_view_ids": [
             "school_corridor-front",
             "school_corridor-back"
@@ -214,7 +214,7 @@
         {
           "id": "school_corridor-right",
           "angle": "右视图。三扇带竖窗的木门与绿色公告板交替排列，左缘可见窗和盆栽，前方通道空旷。",
-          "image": "/Users/edy/Desktop/agent node/scene_atlas_v1/images/教学楼走廊+3d动漫风/04-右侧面.png",
+          "image": "scene_atlas_node_v2/library/images/教学楼走廊+3d动漫风/04-右侧面.png",
           "adjacent_view_ids": [
             "school_corridor-front",
             "school_corridor-back"
@@ -223,7 +223,7 @@
         {
           "id": "school_corridor-back",
           "angle": "反视图。玻璃双门位于远端中央，左侧木门与公告板相间，右侧大窗在地面投下格状光影。",
-          "image": "/Users/edy/Desktop/agent node/scene_atlas_v1/images/教学楼走廊+3d动漫风/02-反面.png",
+          "image": "scene_atlas_node_v2/library/images/教学楼走廊+3d动漫风/02-反面.png",
           "adjacent_view_ids": [
             "school_corridor-left",
             "school_corridor-right"

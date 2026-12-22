@@ -1,3 +1,4 @@
+import { nodeIssue, NodeFailure } from '../shared/node-issue.mjs';
 import { recordNodeIssues, withNodeErrorLog } from '../shared/agent-error-log.mjs';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, realpath, rename, stat, writeFile } from 'node:fs/promises';
@@ -90,7 +91,7 @@ async function saveJson(filePath, value) {
 function createTextGateway(config) {
   const { textModel, fetchImpl = fetch } = config;
   if (typeof textModel !== 'string' || !textModel.trim()) {
-    throw new Error('请设置 ART_ASSET_TEXT_MODEL（或 SCRIPT_MODEL）用于美术设定与空间蓝图规划');
+    throw new NodeFailure('CONFIG_INVALID','请设置 ART_ASSET_TEXT_MODEL（或 SCRIPT_MODEL）用于美术设定与空间蓝图规划');
   }
   const textUrl = config.textApiUrl || 'https://newapi.yuaiweiwu.com/v1/chat/completions';
   const endpoint = new URL(textUrl);
@@ -99,7 +100,7 @@ function createTextGateway(config) {
   }
   const apiKey = config.textApiKey;
   if (typeof apiKey !== 'string' || !apiKey.trim()) {
-    throw new Error('请设置 ART_ASSET_TEXT_API_KEY（或 SCRIPT_API_KEY）');
+    throw new NodeFailure('CONFIG_INVALID','请设置 ART_ASSET_TEXT_API_KEY（或 SCRIPT_API_KEY）');
   }
   return {
     async complete({ system, input, previous, feedback }) {
@@ -126,7 +127,7 @@ function createTextGateway(config) {
       });
       if (!response.ok) {
         await response.body?.cancel().catch(() => {});
-        throw new Error(`规划模型 HTTP ${response.status}`);
+        throw Object.assign(new Error(`规划模型 HTTP ${response.status}`),{http_status:response.status});
       }
       const data = await response.json();
       const choice = data?.choices?.[0];
@@ -140,6 +141,12 @@ function createTextGateway(config) {
       return text;
     },
   };
+}
+
+function plannerVersion(config) {
+  const model=config.plannerModel?.model??config.textModel;
+  const limit=Number.isInteger(config.textMaxTokens) && config.textMaxTokens>0 ? config.textMaxTokens : 16384;
+  return createHash('sha256').update(JSON.stringify([model,limit,config.textApiUrl,plannerSystemPrompt])).digest('hex');
 }
 
 function resolvePlannerModel(modelOrConfig) {
@@ -165,7 +172,8 @@ function splitPlanInput(collected) {
   });
 }
 
-async function planBatch(entries, collected, model, onProgress, compact = false) {
+// 一次请求及其业务校验。调度器只能根据返回的校验意见纠错或缩小下一批的范围。
+async function planAttempt({entries,compact=false,previous=null,feedback=null}, collected, model, onProgress) {
   const targets = Object.fromEntries(PLAN_FIELDS.map(field => [
     field, entries.filter(entry => entry.field === field).map(entry => entry.asset),
   ]));
@@ -176,56 +184,70 @@ async function planBatch(entries, collected, model, onProgress, compact = false)
     plannerSystemPrompt,
     '本次请用最精简的单行 JSON。每个描述字段只写一句具体且不重复的短句，优先保留已给定的人物和道具特征。',
   ].join('\n\n') : plannerSystemPrompt;
-  await onProgress({ type: 'art_plan_batch', ids, compact });
-  let previous = null;
-  let feedback = null;
-  for (let attempt = 1; attempt <= 2; attempt++) {
-    let raw;
-    try {
-      raw = await model.complete({ system, input: structuredClone(payload), previous, feedback });
-    } catch (error) {
-      if (error.code !== 'ART_PLAN_TRUNCATED') {
-        throw new Error(`美术资产规划调用失败（${ids.join('、')}）：${error.message}`, { cause: error });
-      }
-      if (entries.length > 1 || !compact) {
-        return retryPlanBatch(entries, collected, model, onProgress, ids, error.message);
-      }
-      throw new Error(`美术资产规划仍被截断（${ids.join('、')}）：${error.message}`, { cause: error });
+  if (feedback===null) await onProgress({ type: 'art_plan_batch', ids, compact });
+  const canSplit = entries.length > 1 || !compact;
+  let raw;
+  try {
+    raw = await model.complete({ system, input: structuredClone(payload), previous, feedback });
+  } catch (error) {
+    if (error.code !== 'ART_PLAN_TRUNCATED') {
+      throw new Error(`美术资产规划调用失败（${ids.join('、')}）：${error.message}`, { cause: error });
     }
-    try {
-      const parsed = typeof raw === 'string' ? JSON.parse(unwrapJsonFence(raw)) : raw;
-      validateAssetPlan(parsed, batch);
-      return parsed;
-    } catch (error) {
-      const isSyntaxError = error instanceof SyntaxError;
-      feedback = isSyntaxError ? '请仅返回完整合法的 JSON，检查字符串、数组和对象是否全部闭合' : error.message;
-      if (attempt === 2 && isSyntaxError && (entries.length > 1 || !compact)) {
-        return retryPlanBatch(entries, collected, model, onProgress, ids, feedback);
-      }
-      if (attempt === 2) {
-        const position = isSyntaxError && error.message.match(/position (\d+)/)?.[1];
-        throw new Error(`美术资产规划未通过校验（${ids.join('、')}）：${feedback}${position ? `（解析位置 ${position}）` : ''}`);
-      }
-      recordNodeIssues(import.meta.url, 'planArtAssets', {
-        status: 'invalid_output', stage: 'plan',
-        issue: `批次 ${ids.join('、')} 第 ${attempt} 轮未通过校验 · ${feedback}`,
-      });
-      previous = isSyntaxError ? null : (typeof raw === 'string' ? raw : JSON.stringify(raw));
+    if (canSplit) return {route:'split',issue:error.message};
+    throw new Error(`美术资产规划仍被截断（${ids.join('、')}）：${error.message}`, { cause: error });
+  }
+  try {
+    const parsed = typeof raw === 'string' ? JSON.parse(unwrapJsonFence(raw)) : raw;
+    validateAssetPlan(parsed, batch);
+    return {route:'accept',plan:parsed};
+  } catch (error) {
+    const syntax = error instanceof SyntaxError;
+    const issue = syntax ? '请仅返回完整合法的 JSON，检查字符串、数组和对象是否全部闭合' : error.message;
+    if (feedback!==null) {
+      if (syntax && canSplit) return {route:'split',issue};
+      const position = syntax && error.message.match(/position (\d+)/)?.[1];
+      throw new NodeFailure('MODEL_OUTPUT_INVALID',`美术资产规划未通过校验（${ids.join('、')}）：${issue}${position ? `（解析位置 ${position}）` : ''}`);
     }
+    recordNodeIssues(import.meta.url, 'planArtAssets', {
+      status: 'invalid_output', stage: 'plan',
+      issue: `批次 ${ids.join('、')} 第 1 轮未通过校验 · ${issue}`,
+    });
+    return {route:'correct',request:{entries,compact,feedback:issue,
+      previous:syntax ? null : (typeof raw === 'string' ? raw : JSON.stringify(raw))}};
   }
 }
 
-async function retryPlanBatch(entries, collected, model, onProgress, ids, issue) {
+async function splitBatch({entries}, issue, onProgress) {
+  const ids = entries.map(({asset})=>asset.id);
   recordNodeIssues(import.meta.url, 'planArtAssets', {
     status: 'partial', stage: 'plan', issue: `批次 ${ids.join('、')} 需要重试 · ${issue}`,
   });
   await onProgress({ type: 'art_plan_retry', ids, issue });
-  if (entries.length === 1) return planBatch(entries, collected, model, onProgress, true);
-
   const midpoint = Math.ceil(entries.length / 2);
-  const first = await planBatch(entries.slice(0, midpoint), collected, model, onProgress, true);
-  const second = await planBatch(entries.slice(midpoint), collected, model, onProgress, true);
-  return Object.fromEntries(PLAN_FIELDS.map(field => [field, [...first[field], ...second[field]]]));
+  const groups = entries.length===1 ? [entries] : [entries.slice(0,midpoint),entries.slice(midpoint)];
+  return groups.map(entries=>({entries,compact:true}));
+}
+
+// 独立包没有 LangGraph 依赖，工作流通过 artScheduler 注入图调度。
+async function standalonePlans({batches,attempt,split}) {
+  async function run(request) {
+    const step=await attempt(request);
+    if(step.route==='accept')return [step.plan];
+    if(step.route==='correct')return run(step.request);
+    const plans=[];
+    for(const child of await split(request,step.issue))plans.push(...await run(child));
+    return plans;
+  }
+  const plans=[];
+  for(let index=0;index<batches.length;index+=3){
+    const group=batches.slice(index,index+3);
+    const settled=await Promise.allSettled(group.map(entries=>run({entries})));
+    for(const item of settled){
+      if(item.status==='rejected')throw item.reason;
+      plans.push(...item.value);
+    }
+  }
+  return plans;
 }
 
 export const planArtAssets = withNodeErrorLog(import.meta.url, async function planArtAssets(input, modelOrConfig = {}) {
@@ -236,18 +258,17 @@ export const planArtAssets = withNodeErrorLog(import.meta.url, async function pl
     return validateAssetPlan(result, collected);
   }
 
-  const model = resolvePlannerModel(modelOrConfig);
+  const planner = resolvePlannerModel(modelOrConfig);
+  const model = config.guardPlanner?.(planner,plannerVersion(config)) ?? planner;
   const onProgress = config.onProgress ?? (() => {});
-  const batches = splitPlanInput(collected);
-  // Limit simultaneous requests. A batch only returns a plan after all of its entities pass validation.
-  for (let index = 0; index < batches.length; index += 3) {
-    const settled = await Promise.allSettled(
-      batches.slice(index, index + 3).map(batch => planBatch(batch, collected, model, onProgress)),
-    );
-    for (const batch of settled) {
-      if (batch.status === 'rejected') throw batch.reason;
-      for (const field of PLAN_FIELDS) result[field].push(...batch.value[field]);
-    }
+  const schedule = config.artScheduler?.plans ?? standalonePlans;
+  const plans = await schedule({
+    batches: splitPlanInput(collected),
+    attempt: request => planAttempt(request,collected,model,onProgress),
+    split: (request,issue) => splitBatch(request,issue,onProgress),
+  });
+  for (const plan of plans) {
+    for (const field of PLAN_FIELDS) result[field].push(...plan[field]);
   }
   return validateAssetPlan(result, collected);
 });
@@ -355,9 +376,10 @@ function validateSavedPlan(plan, collected) {
   }, collected);
 }
 
-async function readArtResume(rootDir, resumeKey, collected) {
+async function readArtResume(rootDir, resumeKey, collected, version) {
   try {
     const manifest = JSON.parse(await readFile(join(rootDir, 'art_assets.json'), 'utf8'));
+    if (manifest.planner_version && manifest.planner_version!==version) return null;
     if (manifest.resume_key !== resumeKey || !['partial', 'failed'].includes(manifest.status)) return null;
     return { manifest, plan: validateSavedPlan(manifest.asset_plan, collected) };
   } catch (error) {
@@ -384,7 +406,8 @@ async function runImageJobs(jobs, concurrency) {
   const workers = Array.from({ length: Math.min(concurrency, jobs.length) }, async () => {
     while (next < jobs.length) {
       const index = next++;
-      await jobs[index]();
+      const job=jobs[index];
+      await job.record(await job.select() ?? await job.generate());
     }
   });
   const settled = await Promise.allSettled(workers);
@@ -420,12 +443,21 @@ export const createArtAssets = withNodeErrorLog(import.meta.url, async function 
 
   const rootDir = resolve(outputDir);
   const resumeKey = config.resumePartial && !input?.asset_plan ? artAssetResumeKey(input, config) : null;
-  const cached = resumeKey && await readArtResume(rootDir, resumeKey, collected);
+  const version=plannerVersion(config);
+  const cached = resumeKey && await readArtResume(rootDir, resumeKey, collected, version);
   const checkpoint = config.checkpoint;
   const savedPlan = await checkpoint?.read('art-plan');
+  const matches=savedPlan?.resume_key===resumeKey && (!savedPlan.planner_version || savedPlan.planner_version===version);
   let assetPlan;
   try {
-    if (savedPlan?.resume_key === resumeKey && savedPlan?.plan) {
+    if (config.targetAsset) {
+      const {kind,id}=config.targetAsset;
+      const plan=validateSavedPlan(config.previousPlan,collected);
+      const characters=plan.characters.filter(a=>kind==='character' && a.id===id);
+      const props=plan.props.filter(a=>kind==='prop' && a.id===id && a.needs_reference_image!==false);
+      if (characters.length+props.length!==1) throw Error('美术设计中没有该项参考图');
+      assetPlan={...plan,characters,props};
+    } else if (matches && savedPlan.plan) {
       assetPlan = validateSavedPlan(savedPlan.plan, collected);
     } else if (cached) {
       assetPlan = cached.plan;
@@ -439,7 +471,7 @@ export const createArtAssets = withNodeErrorLog(import.meta.url, async function 
     return {
       status: 'failed',
       stage: 'plan',
-      issue: error.message,
+      issue: error.message, error: nodeIssue(error),
       visual_style: collected.visual_style,
       asset_plan: null,
       characters: [],
@@ -448,7 +480,7 @@ export const createArtAssets = withNodeErrorLog(import.meta.url, async function 
       downstream_bindings: { character_images: {}, prop_images: {}, scene_views_by_location: {} },
     };
   }
-  await checkpoint?.write('art-plan', { resume_key: resumeKey, plan: assetPlan });
+  await checkpoint?.write('art-plan', { resume_key: resumeKey, planner_version:version, plan: assetPlan });
 
   const charsDir = join(rootDir, 'characters');
   const propsDir = join(rootDir, 'props');
@@ -465,8 +497,9 @@ export const createArtAssets = withNodeErrorLog(import.meta.url, async function 
   let reusedImages = 0;
   const assetCheckpointKey = (kind, id) => kind + '-' + createHash('sha256').update(id).digest('hex');
   const reuse = async (kind, id) => {
-    const saved = savedPlan?.resume_key === resumeKey ? await checkpoint?.read(assetCheckpointKey(kind, id)) : null;
-    const asset = saved?.asset ?? cachedByKind[kind].get(id);
+    const saved = matches ? await checkpoint?.read(assetCheckpointKey(kind, id)) : null;
+    const valid=saved && (saved.planner_version ? saved.planner_version===version && saved.resume_key===resumeKey : !savedPlan.planner_version);
+    const asset = (valid && saved.asset) || cachedByKind[kind].get(id);
     if (asset?.status !== 'succeeded') return null;
     if (!await usableAssetFile(canonicalRoot, asset.image)) return null;
     reusedImages++;
@@ -484,7 +517,7 @@ export const createArtAssets = withNodeErrorLog(import.meta.url, async function 
     try {
       return await seedreamFn(plan, settings, meta);
     } catch (error) {
-      return { status: 'failed', stage: 'generate', issue: error.message };
+      return { status: error.code==='SUBMISSION_UNKNOWN'?'unknown':'failed', stage: 'generate', issue: error.message };
     }
   };
 
@@ -493,9 +526,7 @@ export const createArtAssets = withNodeErrorLog(import.meta.url, async function 
   const characterJobs = assetPlan.characters.map(ch => {
     const plan = buildCharacterTurnaroundPlan(ch, assetPlan.visual_style);
     const slug = safeSlug(ch.id, usedCharSlugs);
-    return async () => {
-      const previous = await reuse('character', ch.id);
-      if (previous) return previous;
+    return {select:()=>reuse('character',ch.id), generate:async () => {
       await onProgress({ type: 'asset_start', kind: 'character', id: ch.id });
       const res = await generate(
         plan,
@@ -523,14 +554,14 @@ export const createArtAssets = withNodeErrorLog(import.meta.url, async function 
       };
       await onProgress({ type: 'asset_done', kind: 'character', id: ch.id, status: entry.status, image: entry.image });
       return entry;
-    };
+    }};
   });
 
   // 2. 生成道具纯白底三视图（仅 needs_reference_image !== false）
   const usedPropSlugs = new Set();
   const propJobs = assetPlan.props.map(pr => {
     if (pr.needs_reference_image === false) {
-      return async () => ({
+      return {select:async () => ({
         id: pr.id,
         name: pr.name,
         scene_ids: pr.scene_ids,
@@ -542,13 +573,11 @@ export const createArtAssets = withNodeErrorLog(import.meta.url, async function 
         status: 'skipped',
         image: null,
         issue: 'needs_reference_image=false，跳过独立道具参考图',
-      });
+      })};
     }
     const plan = buildPropTurnaroundPlan(pr, assetPlan.visual_style);
     const slug = safeSlug(pr.id, usedPropSlugs);
-    return async () => {
-      const previous = await reuse('prop', pr.id);
-      if (previous) return previous;
+    return {select:()=>reuse('prop',pr.id), generate:async () => {
       await onProgress({ type: 'asset_start', kind: 'prop', id: pr.id, name: pr.name });
       const res = await generate(
         plan,
@@ -580,7 +609,7 @@ export const createArtAssets = withNodeErrorLog(import.meta.url, async function 
       };
       await onProgress({ type: 'asset_done', kind: 'prop', id: pr.id, status: entry.status, image: entry.image });
       return entry;
-    };
+    }};
   });
 
   const groups = [characterJobs, propJobs];
@@ -590,17 +619,16 @@ export const createArtAssets = withNodeErrorLog(import.meta.url, async function 
   for (let index = 0; index < Math.max(...groups.map(group => group.length)); index++) {
     for (const [groupIndex, group] of groups.entries()) {
       if (group[index]) {
-        jobs.push(async () => {
-          const result = await group[index]();
+        jobs.push({...group[index], async record(result) {
           if (result.status === 'succeeded') {
-            await checkpoint?.write(assetCheckpointKey(kinds[groupIndex], result.id), { asset: result });
+            await checkpoint?.write(assetCheckpointKey(kinds[groupIndex], result.id), { asset: result, planner_version:version, resume_key:resumeKey });
           }
           resultsByGroup[groupIndex][index] = result;
-        });
+        }});
       }
     }
   }
-  await runImageJobs(jobs, concurrency);
+  await (config.artScheduler?.images ?? runImageJobs)(jobs, concurrency);
   const [characterResults, propResults] = resultsByGroup;
   const generatedProps = propResults.filter(prop => prop.needs_reference_image);
   const totalPlannedOutputs = characterResults.length + generatedProps.length;
@@ -636,7 +664,7 @@ export const createArtAssets = withNodeErrorLog(import.meta.url, async function 
 
   const manifest = {
     status: overallStatus,
-    ...(resumeKey ? { resume_key: resumeKey } : {}),
+    ...(resumeKey ? { resume_key: resumeKey,planner_version:version } : {}),
     output_dir: rootDir,
     visual_style: assetPlan.visual_style,
     summary: {

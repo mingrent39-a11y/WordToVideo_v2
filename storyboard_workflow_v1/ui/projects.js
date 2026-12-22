@@ -1,4 +1,18 @@
-'use strict';
+document.body.insertAdjacentHTML('beforeend', `  <dialog class="name-dialog" id="projectDialog" aria-labelledby="projectDialogTitle">
+    <form id="projectForm">
+      <h2 id="projectDialogTitle">新建项目</h2>
+      <label for="projectName">项目名称</label>
+      <input id="projectName" name="name" type="text" maxlength="80" placeholder="例如「修伞铺的秘密」" required autofocus>
+      <p class="form-error" id="formError" role="alert" hidden></p>
+      <div class="form-actions">
+        <button class="secondary" id="cancelProject" type="button">取消</button>
+        <button class="primary" id="submitProject" type="submit">创建并打开</button>
+      </div>
+    </form>
+  </dialog>
+`);
+const sidebar = Boolean(document.getElementById('projectToggle'));
+const currentId = sidebar ? new URLSearchParams(location.search).get('session') : null;
 
 const $ = id => document.getElementById(id);
 const panel = $('projectPanel');
@@ -11,7 +25,7 @@ const formatter = new Intl.DateTimeFormat('zh-CN', {
   year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23',
 });
 const labels = {
-  init:'未开始', collecting_direction:'草稿已保存', refining_outline:'大纲打磨中',
+  init:'未开始', collecting:'需求讨论中', drafting:'大纲修改中', collecting_direction:'草稿已保存', refining_outline:'大纲打磨中',
   ready_to_confirm:'大纲待确认', confirmed:'大纲已定稿',
 };
 let projects = [];
@@ -120,14 +134,14 @@ function openTasks(project,row) {
   tasks.hidden = false;
 }
 
-$('retryTasks').addEventListener('click',() => {
+$('retryTasks')?.addEventListener('click',() => {
   const {project,row} = currentTasks;
   closeTasks();
   openTasks(project,row);
 });
-$('closeProjectTasks').addEventListener('click',closeTasks);
+$('closeProjectTasks')?.addEventListener('click',closeTasks);
 document.addEventListener('click',event => {
-  if (!tasks.contains(event.target) && !event.target.closest('.show-tasks')) closeTasks();
+  if (tasks && !tasks.contains(event.target) && !event.target.closest('.show-tasks')) closeTasks();
 },true);
 document.addEventListener('keydown',event => {
   if (event.key === 'Escape') closeTasks();
@@ -142,11 +156,25 @@ function updateBadge(row,stage) {
 
 function makeRow(project) {
   const row = $('projectRow').content.firstElementChild.cloneNode(true);
-  row.querySelector('.project-open').href = workflowUrl(project.session_id);
+  const link = row.querySelector('.project-open');
+  link.href = workflowUrl(project.session_id);
+  const current = project.session_id === currentId;
+  if (current) {
+    link.setAttribute('aria-current','page');
+    row.querySelector('.show-tasks').setAttribute('aria-controls','taskPanel');
+    row.querySelector('.show-tasks').removeAttribute('aria-expanded');
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      switchView('overview');
+      window.scrollTo(0,0);
+      setPanel(false);
+    });
+  }
   const title = row.querySelector('.project-title');
-  title.textContent = project.name;
+  title.textContent = title.title = project.name;
   title.addEventListener('pointerenter',event => {
-    if (event.pointerType === 'touch') return;
+    if (current || event.pointerType === 'touch') return;
     cancelHover();
     hoverTimer = setTimeout(() => openTasks(project,row),250);
   });
@@ -154,7 +182,11 @@ function makeRow(project) {
   const trigger = row.querySelector('.show-tasks');
   trigger.setAttribute('aria-label',project.name + ' 的任务栏');
   trigger.addEventListener('click',() => {
-    if (currentTasks?.row === row) closeTasks();
+    if (current) {
+      closeTasks();
+      setPanel(false);
+      workbench.toggleTasks(true);
+    } else if (currentTasks?.row === row) closeTasks();
     else openTasks(project,row);
   });
   updateBadge(row,project.stage);
@@ -182,7 +214,7 @@ function renderProjects() {
   const visible = projects.filter(project => project.name.toLocaleLowerCase().includes(query));
   $('projectCount').textContent = query ? `${visible.length} 个匹配项目` : `${projects.length} 个项目`;
   $('projectCount').hidden = false;
-  $('projectToolbar').hidden = !projects.length;
+  search.hidden = !projects.length;
   $('projectList').hidden = !visible.length;
   $('projectMessage').hidden = Boolean(visible.length);
   $('projectMessage').textContent = projects.length ? '没有匹配的项目。' : '还没有项目。点击「新建项目」开始。';
@@ -196,7 +228,17 @@ async function loadProjects() {
   $('retryProjects').hidden = true;
   try {
     projects = await request('/api/projects');
+    if (!sidebar) {
+      const last = sessionStorage.getItem('workflow-current-project');
+      const target = projects.find(item => item.session_id === last) || projects[0];
+      if (target) return location.replace(workflowUrl(target.session_id));
+      $('newProject').hidden = false;
+      $('projectMessage').textContent = '还没有项目。点击「新建项目」开始。';
+      return;
+    }
+    sessionStorage.setItem('workflow-current-project',currentId);
     renderProjects();
+    revealCurrent();
   } catch (error) {
     $('projectMessage').textContent = '加载项目失败。' + error.message;
     $('retryProjects').hidden = false;
@@ -222,7 +264,37 @@ function showNameError(message) {
 
 $('newProject').addEventListener('click', () => openDialog());
 $('retryProjects').addEventListener('click', loadProjects);
-search.addEventListener('input', renderProjects);
+search?.addEventListener('input', renderProjects);
+function revealCurrent() {
+  const row = panel.querySelector('[aria-current]')?.parentElement;
+  if (!row || !row.offsetHeight) return;
+  const list = $('projectList');
+  const top = row.getBoundingClientRect().top - list.getBoundingClientRect().top;
+  if (top < 0 || top + row.offsetHeight > list.clientHeight) {
+    list.scrollTop += top - (list.clientHeight - row.offsetHeight) / 2;
+  }
+}
+function setPanel(open) {
+  panel.classList.toggle('expanded',open);
+  $('projectToggle').setAttribute('aria-expanded',String(open));
+  if (open) revealCurrent();
+}
+if (sidebar) {
+  const toggle = $('projectToggle');
+  toggle.addEventListener('click', () => setPanel(!panel.classList.contains('expanded')));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !dialog.open && panel.classList.contains('expanded')) {
+      setPanel(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener('project-stage', ({detail}) => {
+    const project = projects.find(item => item.session_id === currentId);
+    if (project && detail) project.stage = detail;
+    const row = panel.querySelector('[aria-current]')?.parentElement;
+    if (row && detail) updateBadge(row,detail);
+  });
+}
 cancel.addEventListener('click', () => dialog.close());
 dialog.addEventListener('cancel', event => { if (submit.disabled) event.preventDefault(); });
 $('projectForm').addEventListener('submit', async event => {
@@ -247,6 +319,7 @@ $('projectForm').addEventListener('submit', async event => {
       location.assign(workflowUrl(project.session_id));
       return;
     }
+    if (project.session_id === currentId) setProjectName(project.name);
     // 重命名不改变项目在固定顺序中的位置。
     projects = projects.map(item => item.session_id === project.session_id ? { ...item, ...project } : item);
     renderProjects();

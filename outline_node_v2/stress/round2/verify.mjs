@@ -47,7 +47,7 @@ for(let i=0;i<6;i++){
  assert.deepEqual(a.props,[]);
  assert.deepEqual(g.locations.map(l=>l.type),[expected[i]]);
  assert.equal(g.style_id,'3d_animation');
- assert.ok(read('../../../scene_atlas_v1/index.json').entries.some(e=>e.style===g.style_id && e.scene_type===expected[i] && e.status==='ready'));
+ assert.ok(read('../../../scene_atlas_node_v2/library/index.json').entries.some(e=>e.style===g.style_id && e.scene_type===expected[i] && e.status==='ready'));
  assert.ok(!/"(story_beats|visual_action|personality|script_outline)":/.test(JSON.stringify(p)));
  calls.push(...live);
  rows.push({id,title:session.draft.title,lines:s.locked_dialogue.length,visible:a.characters.length,mentioned:[...s.characters,...s.props,...s.locations].filter(x=>x.visibility==='mentioned_only').map(x=>x.name),location:g.locations[0].name,style:g.style_id,turns:logs.length,calls:live.length,input:live.reduce((n,l)=>n+l.usage.input,0),output:live.reduce((n,l)=>n+l.usage.output,0),first:live[0].usage.output,ms:live.reduce((n,l)=>n+l.ms,0)});

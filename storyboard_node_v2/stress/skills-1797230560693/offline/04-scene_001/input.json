@@ -147,7 +147,7 @@
         {
           "id": "classroom-front",
           "angle": "正视图。黑板上方有挂钟，讲桌偏左，右边是书架和蓝门，左侧窗光斜照黑板。",
-          "image": "/Users/edy/Desktop/agent node/scene_atlas_v1/images/教室+3d动漫风/01-正面.png",
+          "image": "scene_atlas_node_v2/library/images/教室+3d动漫风/01-正面.png",
           "adjacent_view_ids": [
             "classroom-left",
             "classroom-right"
@@ -156,7 +156,7 @@
         {
           "id": "classroom-left",
           "angle": "左视图。整排窗户正对画面，课桌侧向排列，讲桌和黑板在右侧，左边可见矮柜与蓝门。",
-          "image": "/Users/edy/Desktop/agent node/scene_atlas_v1/images/教室+3d动漫风/03-左侧面.png",
+          "image": "scene_atlas_node_v2/library/images/教室+3d动漫风/03-左侧面.png",
           "adjacent_view_ids": [
             "classroom-front",
             "classroom-back"
@@ -165,7 +165,7 @@
         {
           "id": "classroom-right",
           "angle": "右视图。四幅几何装饰画挂在长柜上方，左侧是黑板、书架和蓝门，右侧是窗，课桌间留有过道。",
-          "image": "/Users/edy/Desktop/agent node/scene_atlas_v1/images/教室+3d动漫风/04-右侧面.png",
+          "image": "scene_atlas_node_v2/library/images/教室+3d动漫风/04-右侧面.png",
           "adjacent_view_ids": [
             "classroom-front",
             "classroom-back"
@@ -174,7 +174,7 @@
         {
           "id": "classroom-back",
           "angle": "反视图。浅绿色墙板下是一排开放收纳格，左边是几何装饰画，右边可见蓝门和窗户。",
-          "image": "/Users/edy/Desktop/agent node/scene_atlas_v1/images/教室+3d动漫风/02-反面.png",
+          "image": "scene_atlas_node_v2/library/images/教室+3d动漫风/02-反面.png",
           "adjacent_view_ids": [
             "classroom-left",
             "classroom-right"

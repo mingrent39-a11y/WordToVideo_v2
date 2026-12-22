@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {validateScriptInput} from '../script_node_v2/input.mjs';
-import {normalizeDirectionSpec,validateSource} from '../storyboard_node_v1/input.mjs';
-import {createStoryboard} from '../storyboard_node_v1/node.mjs';
+import {normalizeDirectionSpec,validateSource} from '../storyboard_workflow_v1/compat/storyboard/input.mjs';
+import {createStoryboard} from '../storyboard_workflow_v1/compat/storyboard/node.mjs';
 import {packages,check,fields} from './contracts.mjs';
 import {system,runTurn} from './node.mjs';
 import {registry} from './registry.mjs';
@@ -11,8 +11,8 @@ import {demo,source_text,turns,mock} from './demo.mjs';
 
 const read=path=>readFile(new URL(path,import.meta.url),'utf8');
 const json=async path=>JSON.parse(await read(path));
-const context=await json('../storyboard_node_v1/input.example.json');
-const sample=await json('../storyboard_node_v1/output.example.json');
+const context=await json('../storyboard_workflow_v1/compat/storyboard/input.example.json');
+const sample=await json('../storyboard_workflow_v1/compat/storyboard/output.example.json');
 const capture=async direction_spec=>{
   let captured;
   await createStoryboard({...context,direction_spec},{complete:async args=>{

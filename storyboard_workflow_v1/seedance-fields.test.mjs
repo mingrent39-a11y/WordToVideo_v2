@@ -20,7 +20,7 @@ const shotSpec = {
     continuity_locks: ['人物不变'] },
 };
 
-async function harness(prompts = {}, stages = []) {
+async function harness(prompts = {}, stages = [], history) {
   const nodes = new Map(), handlers = {}, calls = [], rawEditors = [];
   const node = id => {
     if (!nodes.has(id)) nodes.set(id, {
@@ -41,7 +41,7 @@ async function harness(prompts = {}, stages = []) {
     addEventListener(type, callback) { (handlers[type] ||= []).push(callback); }, activeElement: null,
   };
   const storage = { getItem() { return null; }, setItem() {} };
-  const context = { document, localStorage: storage, sessionStorage: storage, window: {}, console };
+  const context = { document, URLSearchParams, crypto, localStorage: storage, sessionStorage: storage, window: {confirm:message=>{ calls.push({message}); return true; }}, console };
   const createWorkbench = runInNewContext(source + '\ncreateWorkbench;', context);
   const state = {
     activeView: 'seedance', session: { session_id: 'outline-fields01' },
@@ -54,14 +54,100 @@ async function harness(prompts = {}, stages = []) {
     })) },
   };
   const saved = { ...prompts }, durations = {};
+  const clipApprovals = new Map();
+  let reviewStep = 0;
   let failSave = false;
   const batches = [];
-  const wb = createWorkbench({ state, stages, selectView() {}, stageInput() {}, runKeyframeShot() {}, runKeyframeShots() {},
-    runSeedanceShot() {}, runSeedanceShots(ids, options) { batches.push({ ids:[...ids], stay:options?.stay }); }, mediaUrl: path => path, escapeHtml,
+  const wb = createWorkbench({ state, stages, selectView() {}, stageInput(key) { if(key==='camera_fallback') return {}; },
+    runArtAsset(kind,id) { calls.push({kind,id}); },
+    runScene(key,sceneId) { calls.push({key,sceneId}); },
+    runCameraShots(ids) { calls.push({cameras:[...ids]}); },
+    runCameraShot(id) { calls.push({camera:id}); }, runKeyframeShot() {}, runKeyframeShots() {},
+    runSeedanceShot(id) {calls.push({review:id});}, runSeedanceShots(ids, options) { batches.push({ ids:[...ids], stay:options?.stay }); }, mediaUrl: path => path, escapeHtml,
     async requestJson(path, options = {}) {
       const body = options.body ? JSON.parse(options.body) : null;
       calls.push({ path, body });
-      if (path === '/api/node/cut') return { file_path: 'final.mp4' };
+      if(path==='/api/scripts/open') return {base_id:'p14',selected:'s2',revisions:history};
+      if(path==='/api/scripts/impact') return {dialogues:['scene_001'],art:['character/mike'],atlas:['room'],videos:['B']};
+      if(path==='/api/scripts/publish') return {script_stage:{...state.scriptResult,version:3},action_stage:{version:4},
+        atlas_stage:{all_ready:false},art_stage:{pending_assets:['mike']},seedance_stage:{publication_id:'p15'}};
+      if(path==='/api/actions/open') return {base_id:'p11',selected:'a2',revisions:history};
+      if(path==='/api/actions/impact') return {shots:['S01-02'],videos:['S01-02']};
+      if(path==='/api/actions/publish') return {action_stage:{...state.actionResult,version:3},
+        storyboard_stage:{...state.storyboardResult,version:4},camera_fallback_stage:{results:[]},
+        keyframe_stage:{results:[]},seedance_stage:{publication_id:'p12',results:[]}};
+      if(path==='/api/storyboards/open') return {base_id:'p9',storyboard_stage:clone(state.storyboardResult),
+        selected:'b2',revisions:[{id:'b2',order:['S01-01','S01-02'],label:'编辑本镜',version:2,publication_id:'p9'},
+          {id:'b1',order:['S01-01','S01-02'],label:'生成分镜',version:1,publication_id:'p8'}]};
+      if(path==='/api/storyboards/impact') return {order:['S01-02','S01-01'],cameras:['S01-01'],videos:['S01-02']};
+      if(path==='/api/storyboards/publish') return {storyboard_stage:{...state.storyboardResult,version:3},
+        camera_fallback_stage:{publication_id:'p10',results:[]},keyframe_stage:{publication_id:'p10',results:[]},
+        seedance_stage:{publication_id:'p10',results:[]}};
+      if (path==='/api/scene-atlases') return {entries:[
+        {atlas_id:'room-default',name:'教室',scene_type:'classroom',style:'3d_animation',views:[]},
+        {atlas_id:'room-warm',name:'暖阳教室',scene_type:'classroom',style:'3d_animation',views:[]}]};
+      if (path.startsWith('/api/atlas-views/history?')) return history;
+      if (path==='/api/atlas-views/candidates') {
+        history.revisions.unshift({id:'v2',version:2,path:'warm.png',atlas_id:body.atlas_id});
+        return {revision_id:'v2'};
+      }
+      if (path==='/api/atlas-views/impact') return {cameras:['B'],frames:[{shot_id:'B'}],videos:['A','B']};
+      if (path==='/api/atlas-views/publish') return {atlas_stage:{publication_id:'p2'},
+        camera_fallback_stage:{publication_id:'p2',results:[]},keyframe_stage:{publication_id:'p2',results:[]},
+        seedance_stage:{publication_id:'p2',results:[]}};
+      if (path.startsWith('/api/art-assets/history?')) return history;
+      if (path==='/api/art-assets/impact') return {frames:[{shot_id:'S01-02'}],videos:['S01-01']};
+      if (path==='/api/art-assets/publish') return {art_stage:{characters:[{id:body.asset_id,revision_id:body.revision_id}]},
+        keyframe_stage:{publication_id:'p5',results:[]},seedance_stage:{publication_id:'p5',results:[]}};
+      if (path.startsWith('/api/cameras/history?')) return history;
+      if (path==='/api/cameras/impact') return {frames:[],videos:[],restored_frames:['S01-01'],restored_videos:['S01-02']};
+      if (path==='/api/cameras/publish') return {camera_fallback_stage:{results:[{shot_id:'S01-01',revision_id:body.revision_id}]},
+        keyframe_stage:{publication_id:'p4',results:[]},seedance_stage:{publication_id:'p4',results:[]}};
+      if (path.startsWith('/api/videos/history?')) return history;
+      if (path==='/api/videos/publish') return {publication_id:'p3',
+        seedance_stage:{results:history.revisions.filter(r=>r.revision_id===body.revision_id)}};
+      if (path === '/api/node/keyframe/route') {
+        if (failSave) throw new Error('模拟磁盘写入失败');
+        const routes = {...state.storyboardResult.keyframe_routes};
+        if (body.route === 'auto') delete routes[body.shot_id];
+        else routes[body.shot_id] = body.route;
+        return {keyframe_routes:routes};
+      }
+      if (path === '/api/node/cut' || path === '/api/node/cut/review') {
+        if (path.endsWith('/review')) {
+          assert.equal(body.review_id,'review-'+reviewStep);
+          for(const {shot_id,revision_id} of body.clips) {
+            assert.equal(state.seedanceResult.results.find(r=>r.shot_id===shot_id).revision_id,revision_id);
+            clipApprovals.set(shot_id+'/'+revision_id,body.decision==='approve'?{status:'approved'}:
+              {status:'rejected',target:body.target,reason:body.reason});
+          }
+          reviewStep++;
+        }
+        const expected_shot_ids=state.storyboardResult.storyboard_sheet.shots.map(s=>s.shot_id);
+        const issues=expected_shot_ids.flatMap((id,i)=>{
+          const row=state.seedanceResult.results.find(r=>r.shot_id===id);
+          return row?.status==='succeeded'?[]:[{index:i+1,shot_id:id,kind:row?'stale':'missing',reason:row?'版本过期':'尚未生成'}];
+        });
+        const shot_ids=expected_shot_ids.filter(id=>!issues.some(i=>i.shot_id===id));
+        const complete=!issues.length;
+        const delivery_id=JSON.stringify(shot_ids);
+        const items=shot_ids.map(shot_id=>{
+          const {revision_id}=state.seedanceResult.results.find(r=>r.shot_id===shot_id);
+          return {shot_id,revision_id,status:'pending_review',...clipApprovals.get(shot_id+'/'+revision_id)};
+        });
+        const ids=status=>items.filter(i=>i.status===status).map(i=>i.shot_id);
+        const exportable=complete && items.every(i=>i.status==='approved');
+        const review={items,review_id:'review-'+reviewStep,approved_shot_ids:ids('approved'),
+          pending_shot_ids:ids('pending_review'),rejected_shot_ids:ids('rejected'),
+          ...(!exportable && {interrupt_id:'wait-'+reviewStep}),status:exportable?'approved':'waiting'};
+        if(body.mode==='export') {
+          assert.equal(body.delivery_id,delivery_id);
+          assert.ok(exportable);
+        }
+        return {expected_shot_ids,shot_ids,complete,issues,delivery_id,exportable,review,
+          mode:body.mode??'review',status:body.mode==='export'?'delivered':'partial',
+          ...(body.mode && {file_path:body.mode==='export'?'final.mp4':'preview.mp4'})};
+      }
       if (path === '/api/node/seedance/prompt') {
         if (failSave) throw new Error('模拟磁盘写入失败');
         if (body.prompt === null) delete saved[body.shot_id];
@@ -99,6 +185,10 @@ async function harness(prompts = {}, stages = []) {
   };
   return { state, wb, calls, batches, saved, durations, document, rawEditors, node, click, input,
     changeDuration,
+    selectCamera(id,checked) {
+      for(const callback of handlers.change) callback({target:{closest:selector=>selector==='[data-camera-shot]'
+        ? {dataset:{cameraShot:id},checked} : null}});
+    },
     html: () => node('seedancePromptFields').innerHTML,
     failSave(value) { failSave = value; } };
 }
@@ -290,18 +380,18 @@ test('成片页按镜号排列视频：标注 continuous/cut、附首帧图、�
   });
   ui.state.seedanceResult = {
     results: [
-      { shot_id: 'S01-02', mode: 'continuous', status: 'succeeded', video: { file_path: 'video-02.mp4' } },
-      { shot_id: 'S01-01', mode: 'cut', status: 'succeeded', video: { file_path: 'video-01.mp4' } },
+      { shot_id: 'S01-02', revision_id:'b', mode: 'continuous', status: 'succeeded', video: { file_path: 'video-02.mp4' } },
+      { shot_id: 'S01-01', revision_id:'a', mode: 'cut', status: 'succeeded', video: { file_path: 'video-01.mp4' } },
     ],
   };
   ui.state.activeView = 'cut';
   ui.wb.open('cut');
   await new Promise(resolve => setTimeout(resolve, 0));
   const html = ui.node('cutContainer').innerHTML;
-  assert.match(html, /成片视频 · 2\/3 镜/);
-  assert.match(html, /download="成片视频.mp4"/);
-  assert.match(html, /src="final.mp4"/);
-  assert.match(html, /已跳过未就绪的镜头：S01-03/);
+  assert.match(html, /部分预览 · 2\/3 镜/);
+  assert.doesNotMatch(html, /download=|data-export-cut|完整拼接/);
+  assert.match(html, /src="preview.mp4"/);
+  assert.match(html, /第 3 镜（S01-03）/);
   const order = [...html.matchAll(/class="cut-shot">(S01-\d\d)</g)].map(match => match[1]);
   assert.deepEqual(order, ['S01-01', 'S01-02', 'S01-03'], '按镜号排列，未生成的镜头也占位');
   assert.match(html, /cut · 首帧/);
@@ -324,4 +414,369 @@ test('成片按分镜表顺序跳过失败、缺失和已移除的镜头', () =>
     shot_id, status: shot_id === 'C' ? 'failed' : 'succeeded', video: { file_path: shot_id + '.mp4' },
   }));
   assert.deepEqual(orderedClips(shots, results).map(r => r.shot_id), ['B', 'A']);
+});
+
+test('首帧面板按镜选路由，切镜保留，保存失败保持原值',async()=>{
+  const {state,wb,node,click,failSave}=await harness({},[{key:'keyframe'}]);
+  state.activeView='keyframe';
+  for(const shot of state.storyboardResult.storyboard_sheet.shots) shot.scene_id='room';
+  wb.open('keyframe');
+  const html=()=>node('keyframeWorkspace').innerHTML;
+  assert.match(html(),/data-frame-route="C"[^>]*disabled/);
+  await click('shotPicker','keyframe',{shotId:'S01-02'});
+  assert.doesNotMatch(html(),/data-frame-route="C"[^>]*disabled/);
+  await click('frameRoute','D1',{routeShot:'S01-02'});
+  assert.match(html(),/data-frame-route="D1"[^>]*aria-pressed="true"/);
+  await click('frameRoute','D2',{routeShot:'S01-02'});
+  assert.match(html(),/data-frame-route="D2"[^>]*aria-pressed="true"/);
+  await click('frameRoute','C',{routeShot:'S01-02'});
+  assert.match(html(),/data-frame-route="C"[^>]*aria-pressed="true"/);
+  await click('shotPicker','keyframe',{shotId:'S01-01'});
+  assert.match(html(),/data-frame-route="auto"[^>]*aria-pressed="true"/);
+  assert.match(html(),/batch-route">C 裁切编辑/);
+  await click('frameRoute','A',{routeShot:'S01-01'});
+  assert.deepEqual(clone(state.storyboardResult.keyframe_routes),{'S01-01':'A','S01-02':'C'});
+  await click('frameRoute','auto',{routeShot:'S01-01'});
+  assert.deepEqual(clone(state.storyboardResult.keyframe_routes),{'S01-02':'C'});
+  failSave(true);
+  await click('frameRoute','A',{routeShot:'S01-01'});
+  assert.match(html(),/路由保存失败/);
+  assert.match(html(),/data-frame-route="auto"[^>]*aria-pressed="true"/);
+});
+
+test('视频历史弹窗允许回看过期片段，只能切换到输入匹配的版本',async()=>{
+  const revisions=[3,2,1].map(version=>({
+    version,revision_id:'r'+version,shot_id:'S01-01',status:version===2?'stale':'succeeded',
+    mode:'continuous',video:{file_path:version+'.mp4'},duration_seconds:8,model:'test',
+    frame_inputs:[{role:'first_frame',shot_id:'S01-01'},{role:'last_frame',shot_id:'S01-02'}]
+  }));
+  const ui=await harness({},[],{base_id:'p2',selected:'r3',revisions});
+  ui.state.seedanceResult={results:[revisions[0]]};
+  const dialog=ui.node('history');
+  dialog.showModal=()=>{dialog.open=true;};
+  dialog.close=()=>{dialog.open=false;};
+  const create=ui.document.createElement;
+  ui.document.createElement=tag=>tag==='dialog'?dialog:create(tag);
+  ui.document.body=ui.node('body');
+  ui.wb.render();
+  assert.match(ui.node('seedanceWorkspace').innerHTML,/data-video-history="S01-01"/);
+  await ui.click('videoHistory','S01-01');
+  const grid=dialog.querySelector('.frame-version-grid').innerHTML;
+  assert.match(grid,/尾帧 S01-02/);
+  assert.match(grid,/2.mp4/);
+  assert.doesNotMatch(grid,/data-select-video="r[23]"/);
+  assert.match(grid,/data-select-video="r1"/);
+  await dialog.onclick({target:{closest:()=>({dataset:{selectVideo:'r1'}})}});
+  assert.equal(ui.calls.at(-1).body.base_id,'p2');
+  assert.equal(ui.state.seedanceResult.results[0].revision_id,'r1');
+  assert.equal(ui.state.keyframeResult.publication_id,'p3');
+  assert.equal(dialog.open,false);
+});
+
+test('机位面板按镜取景，预览将恢复的首帧与视频，采用后同步三个节点',async()=>{
+  const id='S01-01';
+  const ui=await harness({},[],{base_id:'p3',selected:'c2',revisions:[
+    {id:'c2',version:2,path:'second.png'},{id:'c1',version:1,path:'first.png'}]});
+  ui.state.activeView='camera_fallback';
+  ui.state.camera_fallbackResult={results:[{shot_id:id,status:'succeeded',revision_id:'c2',version:2}]};
+  const dialog=ui.node('camera-history');
+  dialog.showModal=()=>{dialog.open=true;};
+  dialog.close=()=>{dialog.open=false;};
+  const create=ui.document.createElement;
+  ui.document.createElement=tag=>tag==='dialog'?dialog:create(tag);
+  ui.document.body=ui.node('body');
+  ui.wb.render();
+  const html=ui.node('camera_fallbackWorkspace').innerHTML;
+  assert.match(html,/data-camera-history="S01-01"/);
+  assert.match(html,/data-run-camera-shot="S01-01"/);
+  await ui.click('runCameraShot',id);
+  assert.equal(ui.calls.at(-1).camera,id);
+  await ui.click('cameraHistory',id);
+  assert.match(dialog.querySelector('.frame-version-grid').innerHTML,/data-adopt="c1"/);
+  await dialog.onclick({target:{closest:()=>({dataset:{adopt:'c1'}})}});
+  assert.equal(ui.calls.at(-3).path,'/api/cameras/impact');
+  assert.match(ui.calls.at(-2).message,/恢复历史首帧：S01-01/);
+  assert.match(ui.calls.at(-2).message,/恢复历史视频：S01-02/);
+  assert.equal(ui.calls.at(-1).path,'/api/cameras/publish');
+  assert.equal(ui.state.camera_fallbackResult.results[0].revision_id,'c1');
+  assert.equal(ui.state.keyframeResult.publication_id,'p4');
+  assert.equal(ui.state.seedanceResult.publication_id,'p4');
+});
+
+test('美术面板按类型和 ID 重画及采用，预览对首帧与视频的影响',async()=>{
+  const ui=await harness({},[],{base_id:'p4',selected:'a1',revisions:[
+    {id:'a2',version:2,path:'second.png'},{id:'a1',version:1,path:'first.png'}]});
+  ui.state.activeView='art';
+  ui.state.artResult={asset_plan:{},characters:[{id:'Amy',image:'first.png',revision_id:'a1',version:1}]};
+  const dialog=ui.node('art-history');
+  dialog.showModal=()=>{dialog.open=true;};
+  dialog.close=()=>{dialog.open=false;};
+  const create=ui.document.createElement;
+  ui.document.createElement=tag=>tag==='dialog'?dialog:create(tag);
+  ui.document.body=ui.node('body');
+  ui.wb.render();
+  const html=ui.node('artWorkspace').innerHTML;
+  assert.match(html,/data-art-history="Amy"/);
+  assert.match(html,/data-run-art="Amy"/);
+  await ui.click('runArt','Amy',{kind:'character'});
+  assert.deepEqual(ui.calls.at(-1),{kind:'character',id:'Amy'});
+  await ui.click('artHistory','Amy',{kind:'character'});
+  assert.match(ui.calls.at(-1).path,/asset_kind=character&asset_id=Amy/);
+  assert.match(dialog.querySelector('.frame-version-grid').innerHTML,/data-adopt="a2"/);
+  await dialog.onclick({target:{closest:()=>({dataset:{adopt:'a2'}})}});
+  assert.equal(ui.calls.at(-3).path,'/api/art-assets/impact');
+  assert.match(ui.calls.at(-2).message,/检查的首帧：S01-02/);
+  assert.match(ui.calls.at(-2).message,/更新的视频：S01-01/);
+  assert.equal(ui.calls.at(-1).path,'/api/art-assets/publish');
+  assert.equal(ui.state.artResult.characters[0].revision_id,'a2');
+  assert.equal(ui.state.keyframeResult.publication_id,'p5');
+  assert.equal(ui.state.seedanceResult.publication_id,'p5');
+});
+
+test('Scene Atlas 面板按地点和方向保存底图候选、预览和采用',async()=>{
+  const ui=await harness({},[],{base_id:'p1',selected:'v1',revisions:[
+    {id:'v1',version:1,path:'original.png',atlas_id:'room-default'}]});
+  ui.state.scriptResult={script:{scenes:[{id:'scene',location:{id:'room',name:'教室'}}]}};
+  ui.state.atlasResult={all_ready:true,matched:[{location_id:'room',atlas_id:'room-default'}],
+    view_versions:[{view_id:'room-front',location_id:'room',direction:'front',version:1,
+      revision_id:'v1',image:'original.png',atlas_id:'room-default'}]};
+  const dialog=ui.node('atlas-history');
+  dialog.showModal=()=>{dialog.open=true;};
+  dialog.close=()=>{dialog.open=false;};
+  const create=ui.document.createElement;
+  ui.document.createElement=tag=>tag==='dialog'?dialog:create(tag);
+  ui.document.body=ui.node('body');
+  ui.state.activeView='atlas';
+  ui.wb.open('atlas');
+  await new Promise(resolve=>setTimeout(resolve,0));
+  ui.wb.render();
+  assert.match(ui.node('atlasWorkspace').innerHTML,/data-atlas-history="room-front"/);
+  await ui.click('atlasHistory','room-front');
+  assert.match(ui.calls.at(-1).path,/location_id=room&direction=front/);
+  const button=dialog.querySelector('[data-add-view]');
+  dialog.querySelector('[data-view-choice]').value='room-warm';
+  await button.onclick({currentTarget:button});
+  assert.equal(ui.calls.at(-2).body.atlas_id,'room-warm');
+  assert.match(dialog.querySelector('.frame-version-grid').innerHTML,/data-adopt="v2"/);
+  assert.equal(ui.state.atlasResult.view_versions[0].revision_id,'v1');
+  await dialog.onclick({target:{closest:()=>({dataset:{adopt:'v2'}})}});
+  assert.equal(ui.calls.at(-3).path,'/api/atlas-views/impact');
+  assert.match(ui.calls.at(-2).message,/重新架设的机位：B/);
+  assert.match(ui.calls.at(-2).message,/更新的视频：A、B/);
+  assert.equal(ui.calls.at(-1).path,'/api/atlas-views/publish');
+  for(const key of ['atlas','camera_fallback','keyframe','seedance']) assert.equal(ui.state[key+'Result'].publication_id,'p2');
+});
+
+test('Storyboard 面板编辑分镜、查看影响、发布并同步各节点',async()=>{
+  const ui=await harness();
+  const {state,document}=ui;
+  const id='S01-01';
+  state.activeView='storyboard';
+  state.scriptResult={script:{scenes:[{id:'classroom',location:{id:'room',name:'教室'}}]}};
+  for(const shot of state.storyboardResult.storyboard_sheet.shots)
+    Object.assign(shot,{scene_id:'classroom',opening_camera:{shot_size:'中景'},first_frame:{content:'教室前排'}});
+  const dialog=ui.node('board-editor');
+  dialog.showModal=()=>{dialog.open=true;};
+  dialog.close=()=>{dialog.open=false;};
+  const create=document.createElement;
+  document.createElement=tag=>tag==='dialog'?dialog:create(tag);
+  document.body=ui.node('body');
+  ui.wb.render();
+  const html=ui.node('storyboardWorkspace').innerHTML;
+  for(const op of ['edit','insert','up','down','delete','history']) assert.ok(html.includes('data-board-op="'+op+'"'));
+  await ui.click('boardOp','edit',{boardShot:id});
+  const panel=dialog.querySelector('[data-board-body]');
+  assert.match(panel.innerHTML,/教室前排/);
+  const fields={camera:'{}',actors:'{}',frame:'讲台中央',movement:'推近',layout:'教室',spec:'{}',transition:'cut'};
+  for(const [key,value] of Object.entries(fields)) dialog.querySelector('[data-board-field="'+key+'"]').value=value;
+  await dialog.onclick({target:{closest:()=>({dataset:{boardSubmit:'edit'}})}});
+  assert.equal(ui.calls.at(-3).path,'/api/storyboards/impact');
+  assert.match(ui.calls.at(-2).message,/重做机位：S01-01/);
+  assert.match(ui.calls.at(-2).message,/更新视频：S01-02/);
+  assert.equal(ui.calls.at(-1).path,'/api/storyboards/publish');
+  assert.equal(ui.calls.at(-1).body.patch.first_frame.content,'讲台中央');
+  assert.equal(ui.calls.at(-1).body.base_id,'p9');
+  assert.equal(state.storyboardResult.version,3);
+  assert.equal(state.seedanceResult.publication_id,'p10');
+  await ui.click('boardOp','history',{boardShot:id});
+  assert.match(panel.innerHTML,/仅恢复 S01-01/);
+  await dialog.onclick({target:{closest:()=>({dataset:{boardSubmit:'restore',publication:'p8'}})}});
+  assert.equal(ui.calls.at(-1).body.restore_id,'p8');
+});
+
+test('动作面板按场查看关联镜号，编辑对白和时长前预览，支持单动作历史',async()=>{
+  const action={action_id:'action_001',action:'招手[D01]',duration_sec:4,dialogues:[{id:'D01',speaker:'Mike',line:'Hi'}]};
+  const ui=await harness({},[],[{id:'a2',action,version:2},{id:'a1',action,version:1,publication_id:'p8'}]);
+  const {state,document}=ui;
+  state.activeView='action';
+  state.scriptResult={script:{scenes:[{id:'scene_001'},{id:'scene_002'}]}};
+  state.actionResult={node_id:'action_sequence_node_v3',all_ready:true,action_results:[
+    {scene_id:'scene_001',action_sequence:[action]}]};
+  state.storyboardResult.storyboard_sheet.shots.forEach((s,i)=>{
+    s.scene_id=i?'scene_001':'scene_002';
+    s.video_spec={action_sequence:[action]};
+  });
+  const dialog=ui.node('action-editor');
+  dialog.showModal=()=>{dialog.open=true;};
+  dialog.close=()=>{dialog.open=false;};
+  const create=document.createElement;
+  document.createElement=tag=>tag==='dialog'?dialog:create(tag);
+  document.body=ui.node('body');
+  ui.wb.render();
+  const html=ui.node('actionWorkspace').innerHTML;
+  assert.match(html,/data-action-shot="S01-02"/);
+  assert.doesNotMatch(html,/S01-01/);
+  await ui.click('actionShot','S01-02');
+  state.activeView='storyboard';
+  ui.wb.render();
+  assert.match(ui.node('storyboardWorkspace').innerHTML,/data-board-shot="S01-02"/);
+  assert.match(ui.node('storyboardWorkspace').innerHTML,/招手/);
+  state.activeView='action';
+  const data={unit:'action_001',scene:'scene_001'};
+  await ui.click('actionOp','edit',data);
+  const panel=dialog.querySelector('section');
+  assert.match(panel.innerHTML,/Mike/);
+  panel.querySelector('[name="duration"]').valueAsNumber=5;
+  panel.querySelector('[name="action"]').value=action.action;
+  panel.querySelectorAll=selector=>selector==='[name="line"]'?[{value:'Hello!'}]:[];
+  await panel.onclick({target:{closest:()=>({dataset:{actionSubmit:'edit'}})}});
+  const [preview,message,publish]=ui.calls.slice(-3);
+  assert.equal(preview.path,'/api/actions/impact');
+  assert.match(message.message,/更新视频：S01-02/);
+  assert.deepEqual(publish.body,preview.body);
+  assert.equal(publish.path,'/api/actions/publish');
+  assert.equal(publish.body.patch.dialogues[0].line,'Hello!');
+  assert.equal(publish.body.patch.duration_sec,5);
+  assert.equal(state.actionResult.version,3);
+  assert.equal(state.storyboardResult.version,4);
+  assert.equal(state.seedanceResult.publication_id,'p12');
+  await ui.click('actionOp','history',data);
+  assert.match(panel.innerHTML,/仅恢复本动作/);
+  await panel.onclick({target:{closest:()=>({dataset:{actionSubmit:'revert_action',publication:'p8'}})}});
+  assert.equal(ui.calls.at(-1).body.restore_id,'p8');
+});
+
+test('剧本面板修改全剧角色、本场对白和地点，预览三支影响并恢复本场',async()=>{
+  const master={characters:[{id:'mike',name:'Mike',appearance:'白衣'}],props:[],locations:[{id:'room',name:'教室'}],
+    scene_001:{location_id:'room',script:'Mike: Yes!',estimated_duration_sec:5}};
+  const ui=await harness({},[],[{id:'s2',version:2,master},{id:'s1',version:1,master,publication_id:'p8'}]);
+  const {state,document}=ui;
+  state.activeView='script';
+  state.scriptResult={script:{packages:{action_input:{}},scenes:[{id:'scene_001',...master,...master.scene_001,location:master.locations[0]}]}};
+  const dialog=ui.node('script-editor');
+  dialog.showModal=()=>{dialog.open=true;};
+  dialog.close=()=>{dialog.open=false;};
+  const create=document.createElement;
+  document.createElement=tag=>tag==='dialog'?dialog:create(tag);
+  document.body=ui.node('body');
+  ui.wb.render();
+  assert.match(ui.node('scriptWorkspace').innerHTML,/编辑剧本/);
+  await ui.click('scriptOp','edit',{scene:'scene_001'});
+  const panel=dialog.querySelector('section');
+  assert.match(panel.innerHTML,/Mike: Yes!/);
+  const fields={script:'Mike: Ready?',duration:'5',location:'room','characters-0-name':'Mike',
+    'characters-0-appearance':'红衣','locations-0-name':'操场'};
+  for(const [key,value] of Object.entries(fields)) panel.querySelector('[name="'+key+'"]').value=value;
+  await panel.onclick({target:{closest:()=>({dataset:{boardSubmit:'edit'}})}});
+  const [preview,confirm,publish]=ui.calls.slice(-3);
+  assert.equal(preview.path,'/api/scripts/impact');
+  assert.match(confirm.message,/同步对白：scene_001.*重新匹配地点：room.*更新美术：character\/mike/s);
+  assert.deepEqual(publish.body,preview.body);
+  assert.equal(publish.body.patch.scene_001.script,'Mike: Ready?');
+  assert.equal(publish.body.patch.characters[0].appearance,'红衣');
+  assert.equal(state.scriptResult.version,3);
+  assert.equal(state.actionResult.version,4);
+  assert.equal(state.artResult.pending_assets[0],'mike');
+  assert.equal(state.atlasResult.all_ready,false);
+  await ui.click('scriptOp','history',{scene:'scene_001'});
+  assert.match(panel.innerHTML,/仅恢复本场/);
+  await panel.onclick({target:{closest:()=>({dataset:{boardSubmit:'revert_scene',id:'p8'}})}});
+  assert.equal(ui.calls.at(-1).body.restore_id,'p8');
+  assert.equal(ui.calls.at(-1).body.scene_id,'scene_001');
+});
+
+test('工作台本场入口保留场次，批量机位只派发勾选项',async()=>{
+  const ui=await harness();
+  ui.state.scriptResult={script:{packages:{action_input:{}},scenes:[{id:'scene_002'},{id:'scene_003'}]}};
+  for(const key of ['action','storyboard']){
+    ui.state.activeView=key;
+    ui.wb.render();
+    assert.match(ui.node(key+'Workspace').innerHTML,new RegExp('data-run-scene="'+key+'" data-scene="scene_002"'));
+    await ui.click('runScene',key,{scene:'scene_002'});
+    assert.deepEqual(ui.calls.at(-1),{key,sceneId:'scene_002'});
+  }
+  ui.state.activeView='camera_fallback';
+  ui.wb.render();
+  assert.match(ui.node('camera_fallbackWorkspace').innerHTML,/data-camera-shot="S01-02"/);
+  ui.selectCamera('S01-01',true);
+  ui.selectCamera('S01-02',true);
+  ui.selectCamera('S01-01',false);
+  await ui.click('runCameraShots','');
+  assert.deepEqual(ui.calls.at(-1),{cameras:['S01-02']});
+});
+
+
+test('成片页须经逐镜审核，退回后可进入修改、单独复审，旧版本和缺镜不能导出',async()=>{
+  const ui=await harness();
+  const rows=ui.state.seedanceResult={results:['S01-01','S01-02'].map(shot_id=>({
+    shot_id,revision_id:'v1',status:'succeeded',video:{file_path:shot_id+'.mp4'}}))};
+  const html=()=>ui.node('cutContainer').innerHTML;
+  ui.state.activeView='cut';
+  ui.wb.open('cut');
+  await new Promise(resolve=>setTimeout(resolve,0));
+  assert.match(html(),/完整预览 · 2\/2 镜/);
+  assert.doesNotMatch(html(),/data-export-cut|download=/);
+  assert.match(html(),/待审核 2 · 已退回 0/);
+  await ui.click('approveClip','S01-01');
+  assert.equal(ui.calls.at(-1).path,'/api/node/cut/review');
+  assert.equal(ui.calls.at(-1).body.interrupt_id,'wait-0');
+  assert.deepEqual(ui.calls.at(-1).body.clips,[{shot_id:'S01-01',revision_id:'v1'}]);
+  assert.match(html(),/已通过 1\/2/);
+  ui.node('clipTarget1').value='video';
+  ui.node('clipReason1').value='动作太快 <重做>';
+  await ui.click('returnClip','S01-02',{index:'1'});
+  assert.equal(ui.calls.at(-1).body.decision,'reject');
+  assert.match(html(),/动作太快 &lt;重做&gt;/);
+  assert.doesNotMatch(html(),/data-clip-select|data-export-cut|<重做>/);
+  assert.ok(!ui.calls.some(c=>c.review));
+  await ui.click('reviseClip','S01-02');
+  assert.deepEqual(ui.calls.at(-1),{review:'S01-02'});
+  await ui.click('approveClip','S01-02');
+  assert.match(ui.calls.at(-2).message,/确认已审看/);
+  assert.match(html(),/data-export-cut/);
+  assert.doesNotMatch(html(),/download=/);
+  await ui.click('exportCut','');
+  assert.match(html(),/download="成片视频.mp4">下载完整视频/);
+  rows.results[1].status='stale';
+  ui.wb.render();
+  await new Promise(resolve=>setTimeout(resolve,0));
+  assert.doesNotMatch(html(),/download=|data-export-cut|src="S01-02.mp4"/);
+  assert.match(html(),/版本过期/);
+  assert.match(html(),/data-run-seedance-shot="S01-02"/);
+  await ui.click('runSeedanceShot','S01-02');
+  assert.deepEqual(ui.calls.at(-1),{review:'S01-02'});
+});
+
+test('成片审核全选后明确提交所选版本，重新生成后只开放新版本审核',async()=>{
+  const ui=await harness();
+  const rows=ui.state.seedanceResult={results:['S01-01','S01-02'].map(shot_id=>({
+    shot_id,revision_id:shot_id+'-v1',status:'succeeded',video:{file_path:shot_id+'.mp4'}}))};
+  const panel=ui.node('cutContainer');
+  const boxes=rows.results.map(r=>({dataset:{clipSelect:r.shot_id},checked:false}));
+  panel.querySelectorAll=selector=>selector==='[data-clip-select]'?boxes:[];
+  ui.state.activeView='cut';
+  ui.wb.open('cut');
+  await new Promise(resolve=>setTimeout(resolve,0));
+  await ui.click('selectPendingClips','');
+  assert.equal(ui.node('approveSelectedClips').textContent,'通过选中（2）');
+  assert.equal(ui.calls.filter(c=>c.path==='/api/node/cut/review').length,0);
+  await ui.click('approveSelected','');
+  assert.match(ui.calls.at(-2).message,/确认已审看.*2 镜/);
+  assert.deepEqual(ui.calls.at(-1).body.clips,rows.results.map(({shot_id,revision_id})=>({shot_id,revision_id})));
+  assert.match(panel.innerHTML,/data-export-cut/);
+  rows.results[0].revision_id='S01-01-v2';
+  ui.wb.render();
+  await new Promise(resolve=>setTimeout(resolve,0));
+  assert.doesNotMatch(panel.innerHTML,/data-export-cut|data-approve-clip="S01-02"/);
+  assert.match(panel.innerHTML,/data-approve-clip="S01-01"/);
 });

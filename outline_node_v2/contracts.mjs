@@ -50,14 +50,26 @@ export const defaults={
   locations:{time_of_day:null,type:null,requirements:[],visibility:'undetermined'},
   props:{story_function:null,appearance:null,needs_reference_image:null,visibility:'undetermined'}
 };
+export const toolRequest=obj({tool_call:obj({
+  name:choice(['resources','recall','source']),query:str(100),
+  scenes:list(choice(Object.keys(registry.scenes)),0,20),style_id:choice(Object.keys(registry.styles)),
+  line:seconds
+},['query','scenes','style_id','line'])});
+const creative=['visual_style','camera_feel','target_duration_range'];
 export const turn = obj({
+  intent:choice(['discuss','ask','advance']),
+  defaults:obj({visual_style:choice(Object.keys(registry.styles)),
+    camera_feel:obj(style,['details']),target_duration_range:range},creative),
+  notes:list(obj({field:choice([...Object.keys(fields),'general']),topic:str(32),
+    kind:choice(['preference','reason','rejection','forget']),summary:str(120),quote:str(160)}),0,6),
   updates:patch,
   assistant_reply:str(100),
   option_groups:list(obj({
     field:{type:'string',enum:Object.keys(fields)}, title:str(60),
     options:list(obj({label:str(40),value:{}}),2,3)
-  }),0,2)
-});
+  }),0,2),
+  proposal:obj({field:{type:'string',enum:Object.keys(fields)},label:str(40),value:{}})
+},['proposal','intent','notes','defaults']);
 export function check(schema, value, path = '$') {
   const fail = reason => { throw new Error(path+' '+reason); };
   if (Array.isArray(schema.type) && value===null) return;

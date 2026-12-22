@@ -6,10 +6,10 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { promisify } from 'node:util';
 import { setTimeout } from 'node:timers/promises';
-import { resolveSceneAtlas } from '../scene_atlas_v1/node.mjs';
+import { resolveSceneAtlas } from '../scene_atlas_node_v2/library/node.mjs';
 import { previewKeyframe } from '../keyframe_node_v1/node.mjs';
-import { buildArtAssetInput } from '../script_node_v1/node.mjs';
-import { checkSceneViews } from '../storyboard_node_v1/opening-camera.mjs';
+import { buildArtAssetInput } from '../storyboard_workflow_v1/compat/script/node.mjs';
+import { checkSceneViews } from '../shared/storyboard/opening-camera.mjs';
 import {
   collectArtInput,
   collectAssets,
@@ -232,11 +232,15 @@ test('端到端运行只提交人物和道具三视图，透传图集供首帧�
     const requests = [];
     let active = 0;
     let peak = 0;
+    const firstBatch = Promise.withResolvers();
     const fetchImpl = async (url, init) => {
       const body = JSON.parse(init.body);
       requests.push({ url, body });
       active++;
       peak = Math.max(peak, active);
+      // 先等首批请求到齐，避免把并行测试时的文件系统延迟算进网络耗时。
+      if (active === 3) firstBatch.resolve();
+      await Promise.race([firstBatch.promise, setTimeout(3000, null, { ref: false })]);
       await setTimeout(30);
       active--;
       return new Response(

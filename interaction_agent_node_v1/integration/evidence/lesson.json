@@ -1,0 +1,955 @@
+{
+  "trace": {
+    "id": "lesson",
+    "spec": {
+      "label": "英语课堂 · 重复锁句",
+      "style": "3d_animation",
+      "turns": [
+        "五年级英语课要拍一个听声辨物的微情景，地点是音乐教室。只有学生 Nora 和 Eli。我想让重复的问句第二次有不同的情绪。",
+        {
+          "user_text": "这四句是全部英文台词，标点、缩写、说话人和顺序不能改。每段一句，四段各6秒。不要旁白和字幕，3d动漫风。第一次真疑惑，第二次带着笑意。日常动作自然些，请直接生成完整大纲。",
+          "sources": [
+            {
+              "kind": "dialogue",
+              "name": "原创听辨练习",
+              "text": "Nora: What's in the box?\nEli: It's a bell.\nNora: What's in the box?\nEli: Shh! It's asleep."
+            }
+          ]
+        },
+        "只改第三段。让 Nora 先学铃铛的摆动，忍住笑再问原句，台词和其他段落都不要动。"
+      ],
+      "watch": "四句顺序、缩写和两次相同的问句逐字保留，第三段先模仿后忍笑提问。"
+    },
+    "started": "2026-12-22T08:39:43.931Z",
+    "calls": [
+      {
+        "role": "interaction",
+        "turn": 1,
+        "model": "gpt-6-3-astra",
+        "kind": "chat",
+        "status": 200,
+        "returned_model": "gpt-6.3-astra",
+        "finish": "stop",
+        "tokens": {
+          "in": 3237,
+          "out": 307
+        },
+        "ms": 16525
+      },
+      {
+        "role": "interaction",
+        "turn": 2,
+        "model": "gpt-6-3-astra",
+        "kind": "chat",
+        "status": 200,
+        "returned_model": "gpt-6.3-astra",
+        "finish": "stop",
+        "tokens": {
+          "in": 4066,
+          "out": 2414
+        },
+        "ms": 55726
+      },
+      {
+        "role": "interaction",
+        "turn": 3,
+        "model": "gpt-6-3-astra",
+        "kind": "chat",
+        "status": 200,
+        "returned_model": "gpt-6.3-astra",
+        "finish": "stop",
+        "tokens": {
+          "in": 6578,
+          "out": 255
+        },
+        "ms": 21249
+      },
+      {
+        "role": "script",
+        "turn": null,
+        "model": "gpt-6-3-astra",
+        "status": 200,
+        "returned_model": "gpt-6.3-astra",
+        "finish": "stop",
+        "tokens": {
+          "in": 4850,
+          "out": 861
+        },
+        "ms": 27242
+      }
+    ],
+    "turns": [
+      {
+        "turn": 1,
+        "user": "五年级英语课要拍一个听声辨物的微情景，地点是音乐教室。只有学生 Nora 和 Eli。我想让重复的问句第二次有不同的情绪。",
+        "reply": "可以让同一句“What’s that sound?”第一次是好奇地猜，第二次却因为听到了意想不到的声音而愣住。句子不变，表情和语气变了，孩子也更容易理解。",
+        "action": "discuss",
+        "changed": [],
+        "revision": 0,
+        "offered": [],
+        "guide_input": {
+          "suggestion": {
+            "field": "tone",
+            "question": "你希望第二次问这句话时，是什么情绪？",
+            "why": "这会决定第二个声音怎么设计，以及两位学生的互动方式。",
+            "options": [
+              "惊讶：怎么会是这个声音？",
+              "紧张：音乐教室里还有谁？",
+              "好笑又困惑：这也算乐器声？"
+            ]
+          },
+          "mode": "clarify"
+        },
+        "follow_up": {
+          "field": "tone",
+          "question": "你希望第二次问这句话时，是什么情绪？",
+          "options": [
+            "惊讶：怎么会是这个声音？",
+            "紧张：音乐教室里还有谁？",
+            "好笑又困惑：这也算乐器声？"
+          ]
+        },
+        "phase": "exploring",
+        "issues": [
+          "补充核心梗概",
+          "补充内容段落"
+        ],
+        "warnings": []
+      },
+      {
+        "turn": 2,
+        "user": "这四句是全部英文台词，标点、缩写、说话人和顺序不能改。每段一句，四段各6秒。不要旁白和字幕，3d动漫风。第一次真疑惑，第二次带着笑意。日常动作自然些，请直接生成完整大纲。",
+        "reply": "完整大纲已写好。用小铃铛从清脆作响到突然安静的变化串起四段：Nora 第一次认真猜，第二次明知故问，带着笑意配合 Eli 的玩笑。四句英文台词严格保留原文，每段一句、各6秒。",
+        "action": "edit",
+        "changed": [
+          "brief.theme",
+          "brief.goal",
+          "brief.audience",
+          "brief.format",
+          "brief.tone",
+          "brief.language",
+          "brief.target_duration_sec",
+          "brief.dialogue_mode",
+          "brief.max_subtitle_hanzi",
+          "brief.max_narration_hanzi",
+          "title",
+          "logline",
+          "visual_style",
+          "camera_feel",
+          "story_beats[b1]",
+          "story_beats[b2]",
+          "story_beats[b3]",
+          "story_beats[b4]",
+          "characters[c_nora]",
+          "characters[c_eli]",
+          "locations[l_music]",
+          "props[p_box]",
+          "props[p_bell]",
+          "props[p_cloth]",
+          "props[p_music]",
+          "constraints[k_dialogue]",
+          "constraints[k_duration]",
+          "constraints[k_text]",
+          "constraints[k_cast]",
+          "constraints[k_emotion]",
+          "constraints[k_action]",
+          "constraints[k_sound]",
+          "constraints[k_style]",
+          "locked_dialogue"
+        ],
+        "revision": 1,
+        "offered": [],
+        "phase": "drafted",
+        "issues": [],
+        "warnings": []
+      },
+      {
+        "turn": 3,
+        "user": "只改第三段。让 Nora 先学铃铛的摆动，忍住笑再问原句，台词和其他段落都不要动。",
+        "reply": "只改了第三段：Nora 先学着铃铛轻轻左右摆动，抿嘴忍住笑，再带着笑意问出原句。台词和其他三段保持不变。",
+        "action": "edit",
+        "changed": [
+          "story_beats[b3]"
+        ],
+        "revision": 2,
+        "offered": [],
+        "guide_input": {
+          "scoped": true
+        },
+        "phase": "drafted",
+        "issues": [],
+        "warnings": []
+      },
+      {
+        "turn": 4,
+        "user": "确认定稿",
+        "reply": "已确认创作大纲 v2。剧本输入待补充。请选择制作画风。大纲中的原始画风描述会完整保留。",
+        "action": "approve",
+        "changed": [],
+        "revision": 2,
+        "offered": [],
+        "phase": "drafted",
+        "issues": [],
+        "warnings": [],
+        "needs_style": true
+      },
+      {
+        "turn": 5,
+        "user": "准备剧本输入 v2",
+        "reply": "已核对大纲 v2。剧本输入包 V3 已就绪。",
+        "action": "script_handoff",
+        "changed": [],
+        "revision": 2,
+        "offered": [],
+        "phase": "drafted",
+        "issues": [],
+        "warnings": [],
+        "needs_style": false
+      }
+    ],
+    "result": {
+      "warnings": [
+        "待审阅 b1 未找到关联对象全名 金色小铃铛（p_bell）"
+      ],
+      "seconds": 24,
+      "beats": 4,
+      "scenes": 4
+    },
+    "finished": "2026-12-22T08:41:44.723Z"
+  },
+  "previous": {
+    "brief": {
+      "theme": "听声辨物与同一句问话的不同情绪表达",
+      "goal": "帮助五年级学生通过声音和动作理解英语问答，并感受相同问句在不同情境中的语气变化。",
+      "audience": "小学五年级英语课堂学生",
+      "format": "四段式英语听声辨物微情景动画",
+      "tone": "轻松自然、童真幽默，带有温柔的生活趣味",
+      "language": "英语",
+      "target_duration_sec": 24,
+      "dialogue_mode": "locked_only",
+      "max_subtitle_hanzi": 0,
+      "max_narration_hanzi": 0
+    },
+    "outline": {
+      "title": "睡着的小铃铛",
+      "logline": "音乐教室里，Nora听见盒子里传来清脆的响声，好奇地询问Eli。得知里面是铃铛后，她见铃铛安静下来，便笑着再问一次。Eli轻轻示意她小声点，仿佛铃铛睡着了。",
+      "visual_style": "温暖清新的3D动漫风格。人物具有自然的儿童比例和细腻的面部表情，音乐教室以浅木色和柔和暖色为主，窗边洒入明亮日光。道具造型简洁，突出盒子与金色铃铛。避免过度卡通化的肢体动作和夸张特效。",
+      "camera_feel": "以接近学生视线高度的平稳画面为主，保持两人的空间关系清晰。通过自然的视线转移、表情变化和手部动作引导注意力，让观众看清两次提问的情绪差别。",
+      "story_beats": [
+        {
+          "id": "b1",
+          "summary": "音乐教室里，Eli将一个盖着盖子的小盒子放到桌上，盒内传出一声清脆的铃响。正在整理乐谱的Nora停下手里的动作，微微侧头看向盒子，又抬眼看向Eli，带着真正的疑惑开口询问。",
+          "duration_sec": 6,
+          "entity_ids": [
+            "c_nora",
+            "c_eli",
+            "l_music",
+            "p_box",
+            "p_bell",
+            "p_music"
+          ],
+          "line_ids": [
+            "s1_l1"
+          ]
+        },
+        {
+          "id": "b2",
+          "summary": "Eli自然地掀开盒盖，拿出一只金色小铃铛，轻轻晃了一下，清脆的铃声再次响起。他看着Nora回答。Nora看清铃铛，眉头舒展开来，轻轻点头。",
+          "duration_sec": 6,
+          "entity_ids": [
+            "c_nora",
+            "c_eli",
+            "l_music",
+            "p_box",
+            "p_bell"
+          ],
+          "line_ids": [
+            "s1_l2"
+          ]
+        },
+        {
+          "id": "b3",
+          "summary": "Eli把铃铛轻轻放回盒内的软布上，慢慢合上盖子，铃声随之消失。Nora注意到他小心翼翼的动作，嘴角浮起笑意，稍稍俯身靠近盒子，抬眼看着Eli，带着玩笑般的好奇再次提问。",
+          "duration_sec": 6,
+          "entity_ids": [
+            "c_nora",
+            "c_eli",
+            "l_music",
+            "p_box",
+            "p_bell",
+            "p_cloth"
+          ],
+          "line_ids": [
+            "s1_l3"
+          ]
+        },
+        {
+          "id": "b4",
+          "summary": "Eli顺着Nora的玩笑，轻轻将食指放在唇前，低头看看安静的盒子，故作认真地小声回答。他把手轻轻搭在盒盖上，像是怕惊醒里面的铃铛。Nora会意地抿嘴一笑，轻轻点头，两人默契地保持安静。",
+          "duration_sec": 6,
+          "entity_ids": [
+            "c_nora",
+            "c_eli",
+            "l_music",
+            "p_box",
+            "p_bell"
+          ],
+          "line_ids": [
+            "s1_l4"
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "id": "c_nora",
+          "name": "Nora",
+          "description": "五年级女学生，细心好奇，善于观察。第一次提问时自然流露疑惑，第二次已经知道答案，带着笑意主动接住玩笑。"
+        },
+        {
+          "id": "c_eli",
+          "name": "Eli",
+          "description": "五年级男学生，性格随和，带点俏皮。介绍铃铛时自然坦率，结尾一本正经地假装铃铛睡着了。"
+        }
+      ],
+      "locations": [
+        {
+          "id": "l_music",
+          "name": "学校音乐教室",
+          "description": "明亮整洁的音乐教室，窗边摆放木质课桌，背景可见钢琴、谱架和收纳整齐的乐器。全程在同一张课桌旁展开。"
+        }
+      ],
+      "props": [
+        {
+          "id": "p_box",
+          "name": "带盖小盒子",
+          "description": "朴素的浅色小盒子，方便学生单手开合，盖好后看不见内部物品。"
+        },
+        {
+          "id": "p_bell",
+          "name": "金色小铃铛",
+          "description": "大小适合儿童手持，外形容易辨认，轻晃时发出清脆铃声。不赋予表情或拟人动作。"
+        },
+        {
+          "id": "p_cloth",
+          "name": "盒内软布",
+          "description": "铺在盒底的柔软布料，让铃铛放回后自然安静下来，也让它看起来像躺在小床上。"
+        },
+        {
+          "id": "p_music",
+          "name": "乐谱",
+          "description": "Nora最初正在整理的音乐课堂用品，为开场提供自然的日常动作。"
+        }
+      ],
+      "constraints": [
+        {
+          "id": "k_dialogue",
+          "text": "全片仅使用四句锁定英文台词，逐字保留原文、标点、缩写、说话人及顺序，不增删、改写或重复。"
+        },
+        {
+          "id": "k_duration",
+          "text": "全片四段，每段6秒，每段仅安排一句对应的锁定台词，总时长24秒。"
+        },
+        {
+          "id": "k_text",
+          "text": "无旁白、无字幕，不出现解释性文字、对白气泡或片名文字。"
+        },
+        {
+          "id": "k_cast",
+          "text": "全片只有学生Nora和Eli，不出现其他人物，场景始终限定在音乐教室。"
+        },
+        {
+          "id": "k_emotion",
+          "text": "Nora第一次提问必须表现真实的未知与疑惑；第二次提问已经知道答案，带着自然笑意，形成清晰的情绪对比。"
+        },
+        {
+          "id": "k_action",
+          "text": "采用自然的日常动作和细微表情，不使用夸张跳跃、漫画式惊讶、刻意大笑或机械化手势。"
+        },
+        {
+          "id": "k_sound",
+          "text": "先让观众听见铃声，再揭示铃铛。铃铛放回盒子后保持安静，不添加呼噜声、额外人声或其他语言内容。"
+        },
+        {
+          "id": "k_style",
+          "text": "统一采用3D动漫风格，人物外形、服装、教室布局及道具在四段之间保持连续一致。"
+        }
+      ],
+      "open_questions": [],
+      "suggestions": []
+    },
+    "locked_dialogue": [
+      {
+        "id": "s1_l1",
+        "speaker": "Nora",
+        "text": "What's in the box?",
+        "source_id": "s1",
+        "line": 1
+      },
+      {
+        "id": "s1_l2",
+        "speaker": "Eli",
+        "text": "It's a bell.",
+        "source_id": "s1",
+        "line": 2
+      },
+      {
+        "id": "s1_l3",
+        "speaker": "Nora",
+        "text": "What's in the box?",
+        "source_id": "s1",
+        "line": 3
+      },
+      {
+        "id": "s1_l4",
+        "speaker": "Eli",
+        "text": "Shh! It's asleep.",
+        "source_id": "s1",
+        "line": 4
+      }
+    ]
+  },
+  "doc": {
+    "schema_version": 1,
+    "revision": 2,
+    "stage": "approved",
+    "issues": [],
+    "warnings": [],
+    "metrics": {
+      "segments": [
+        {
+          "id": "b1",
+          "duration_sec": 6,
+          "start_sec": 0,
+          "end_sec": 6,
+          "subtitle_hanzi": 0,
+          "narration_hanzi": 0
+        },
+        {
+          "id": "b2",
+          "duration_sec": 6,
+          "start_sec": 6,
+          "end_sec": 12,
+          "subtitle_hanzi": 0,
+          "narration_hanzi": 0
+        },
+        {
+          "id": "b3",
+          "duration_sec": 6,
+          "start_sec": 12,
+          "end_sec": 18,
+          "subtitle_hanzi": 0,
+          "narration_hanzi": 0
+        },
+        {
+          "id": "b4",
+          "duration_sec": 6,
+          "start_sec": 18,
+          "end_sec": 24,
+          "subtitle_hanzi": 0,
+          "narration_hanzi": 0
+        }
+      ],
+      "total_sec": 24,
+      "subtitle_hanzi": 0,
+      "narration_hanzi": 0
+    },
+    "brief": {
+      "theme": "听声辨物与同一句问话的不同情绪表达",
+      "goal": "帮助五年级学生通过声音和动作理解英语问答，并感受相同问句在不同情境中的语气变化。",
+      "audience": "小学五年级英语课堂学生",
+      "format": "四段式英语听声辨物微情景动画",
+      "tone": "轻松自然、童真幽默，带有温柔的生活趣味",
+      "language": "英语",
+      "target_duration_sec": 24,
+      "dialogue_mode": "locked_only",
+      "max_subtitle_hanzi": 0,
+      "max_narration_hanzi": 0
+    },
+    "outline": {
+      "title": "睡着的小铃铛",
+      "logline": "音乐教室里，Nora听见盒子里传来清脆的响声，好奇地询问Eli。得知里面是铃铛后，她见铃铛安静下来，便笑着再问一次。Eli轻轻示意她小声点，仿佛铃铛睡着了。",
+      "visual_style": "温暖清新的3D动漫风格。人物具有自然的儿童比例和细腻的面部表情，音乐教室以浅木色和柔和暖色为主，窗边洒入明亮日光。道具造型简洁，突出盒子与金色铃铛。避免过度卡通化的肢体动作和夸张特效。",
+      "camera_feel": "以接近学生视线高度的平稳画面为主，保持两人的空间关系清晰。通过自然的视线转移、表情变化和手部动作引导注意力，让观众看清两次提问的情绪差别。",
+      "story_beats": [
+        {
+          "id": "b1",
+          "summary": "音乐教室里，Eli将一个盖着盖子的小盒子放到桌上，盒内传出一声清脆的铃响。正在整理乐谱的Nora停下手里的动作，微微侧头看向盒子，又抬眼看向Eli，带着真正的疑惑开口询问。",
+          "duration_sec": 6,
+          "entity_ids": [
+            "c_nora",
+            "c_eli",
+            "l_music",
+            "p_box",
+            "p_bell",
+            "p_music"
+          ],
+          "line_ids": [
+            "s1_l1"
+          ]
+        },
+        {
+          "id": "b2",
+          "summary": "Eli自然地掀开盒盖，拿出一只金色小铃铛，轻轻晃了一下，清脆的铃声再次响起。他看着Nora回答。Nora看清铃铛，眉头舒展开来，轻轻点头。",
+          "duration_sec": 6,
+          "entity_ids": [
+            "c_nora",
+            "c_eli",
+            "l_music",
+            "p_box",
+            "p_bell"
+          ],
+          "line_ids": [
+            "s1_l2"
+          ]
+        },
+        {
+          "id": "b3",
+          "summary": "Nora看着轻晃的铃铛，学着它的样子，脑袋轻轻左右摆了两下。Eli把铃铛轻轻放回盒内的软布上，慢慢合上盖子，铃声随之消失。Nora也跟着停下来，抿嘴忍住笑，稍稍俯身靠近盒子，抬眼看向Eli，眼里带着笑意，再次故作好奇地提问。",
+          "duration_sec": 6,
+          "entity_ids": [
+            "c_nora",
+            "c_eli",
+            "l_music",
+            "p_box",
+            "p_bell",
+            "p_cloth"
+          ],
+          "line_ids": [
+            "s1_l3"
+          ]
+        },
+        {
+          "id": "b4",
+          "summary": "Eli顺着Nora的玩笑，轻轻将食指放在唇前，低头看看安静的盒子，故作认真地小声回答。他把手轻轻搭在盒盖上，像是怕惊醒里面的铃铛。Nora会意地抿嘴一笑，轻轻点头，两人默契地保持安静。",
+          "duration_sec": 6,
+          "entity_ids": [
+            "c_nora",
+            "c_eli",
+            "l_music",
+            "p_box",
+            "p_bell"
+          ],
+          "line_ids": [
+            "s1_l4"
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "id": "c_nora",
+          "name": "Nora",
+          "description": "五年级女学生，细心好奇，善于观察。第一次提问时自然流露疑惑，第二次已经知道答案，带着笑意主动接住玩笑。"
+        },
+        {
+          "id": "c_eli",
+          "name": "Eli",
+          "description": "五年级男学生，性格随和，带点俏皮。介绍铃铛时自然坦率，结尾一本正经地假装铃铛睡着了。"
+        }
+      ],
+      "locations": [
+        {
+          "id": "l_music",
+          "name": "学校音乐教室",
+          "description": "明亮整洁的音乐教室，窗边摆放木质课桌，背景可见钢琴、谱架和收纳整齐的乐器。全程在同一张课桌旁展开。"
+        }
+      ],
+      "props": [
+        {
+          "id": "p_box",
+          "name": "带盖小盒子",
+          "description": "朴素的浅色小盒子，方便学生单手开合，盖好后看不见内部物品。"
+        },
+        {
+          "id": "p_bell",
+          "name": "金色小铃铛",
+          "description": "大小适合儿童手持，外形容易辨认，轻晃时发出清脆铃声。不赋予表情或拟人动作。"
+        },
+        {
+          "id": "p_cloth",
+          "name": "盒内软布",
+          "description": "铺在盒底的柔软布料，让铃铛放回后自然安静下来，也让它看起来像躺在小床上。"
+        },
+        {
+          "id": "p_music",
+          "name": "乐谱",
+          "description": "Nora最初正在整理的音乐课堂用品，为开场提供自然的日常动作。"
+        }
+      ],
+      "constraints": [
+        {
+          "id": "k_dialogue",
+          "text": "全片仅使用四句锁定英文台词，逐字保留原文、标点、缩写、说话人及顺序，不增删、改写或重复。"
+        },
+        {
+          "id": "k_duration",
+          "text": "全片四段，每段6秒，每段仅安排一句对应的锁定台词，总时长24秒。"
+        },
+        {
+          "id": "k_text",
+          "text": "无旁白、无字幕，不出现解释性文字、对白气泡或片名文字。"
+        },
+        {
+          "id": "k_cast",
+          "text": "全片只有学生Nora和Eli，不出现其他人物，场景始终限定在音乐教室。"
+        },
+        {
+          "id": "k_emotion",
+          "text": "Nora第一次提问必须表现真实的未知与疑惑；第二次提问已经知道答案，带着自然笑意，形成清晰的情绪对比。"
+        },
+        {
+          "id": "k_action",
+          "text": "采用自然的日常动作和细微表情，不使用夸张跳跃、漫画式惊讶、刻意大笑或机械化手势。"
+        },
+        {
+          "id": "k_sound",
+          "text": "先让观众听见铃声，再揭示铃铛。铃铛放回盒子后保持安静，不添加呼噜声、额外人声或其他语言内容。"
+        },
+        {
+          "id": "k_style",
+          "text": "统一采用3D动漫风格，人物外形、服装、教室布局及道具在四段之间保持连续一致。"
+        }
+      ],
+      "open_questions": [],
+      "suggestions": []
+    },
+    "locked_dialogue": [
+      {
+        "id": "s1_l1",
+        "speaker": "Nora",
+        "text": "What's in the box?",
+        "source_id": "s1",
+        "line": 1
+      },
+      {
+        "id": "s1_l2",
+        "speaker": "Eli",
+        "text": "It's a bell.",
+        "source_id": "s1",
+        "line": 2
+      },
+      {
+        "id": "s1_l3",
+        "speaker": "Nora",
+        "text": "What's in the box?",
+        "source_id": "s1",
+        "line": 3
+      },
+      {
+        "id": "s1_l4",
+        "speaker": "Eli",
+        "text": "Shh! It's asleep.",
+        "source_id": "s1",
+        "line": 4
+      }
+    ]
+  },
+  "export_sha256": "8b15f062826b9e31b39b05932076c978cce7a007ec51c7a81525422e6cedc277",
+  "received": {
+    "schema_version": 3,
+    "logline": "音乐教室里，Nora听见盒子里传来清脆的响声，好奇地询问Eli。得知里面是铃铛后，她见铃铛安静下来，便笑着再问一次。Eli轻轻示意她小声点，仿佛铃铛睡着了。",
+    "characters": [
+      {
+        "role": null,
+        "age": null,
+        "gender": null,
+        "appearance": null,
+        "costume": null,
+        "accessories": [],
+        "visibility": "on_screen",
+        "id": "c_nora",
+        "name": "Nora",
+        "description": "五年级女学生，细心好奇，善于观察。第一次提问时自然流露疑惑，第二次已经知道答案，带着笑意主动接住玩笑。"
+      },
+      {
+        "role": null,
+        "age": null,
+        "gender": null,
+        "appearance": null,
+        "costume": null,
+        "accessories": [],
+        "visibility": "on_screen",
+        "id": "c_eli",
+        "name": "Eli",
+        "description": "五年级男学生，性格随和，带点俏皮。介绍铃铛时自然坦率，结尾一本正经地假装铃铛睡着了。"
+      }
+    ],
+    "relationships": [],
+    "locations": [
+      {
+        "time_of_day": null,
+        "type": null,
+        "requirements": [],
+        "visibility": "on_screen",
+        "id": "l_music",
+        "name": "学校音乐教室",
+        "description": "明亮整洁的音乐教室，窗边摆放木质课桌，背景可见钢琴、谱架和收纳整齐的乐器。全程在同一张课桌旁展开。"
+      }
+    ],
+    "props": [
+      {
+        "story_function": "朴素的浅色小盒子，方便学生单手开合，盖好后看不见内部物品。",
+        "appearance": null,
+        "needs_reference_image": null,
+        "visibility": "on_screen",
+        "id": "p_box",
+        "name": "带盖小盒子",
+        "description": "朴素的浅色小盒子，方便学生单手开合，盖好后看不见内部物品。"
+      },
+      {
+        "story_function": "大小适合儿童手持，外形容易辨认，轻晃时发出清脆铃声。不赋予表情或拟人动作。",
+        "appearance": null,
+        "needs_reference_image": null,
+        "visibility": "on_screen",
+        "id": "p_bell",
+        "name": "金色小铃铛",
+        "description": "大小适合儿童手持，外形容易辨认，轻晃时发出清脆铃声。不赋予表情或拟人动作。"
+      },
+      {
+        "story_function": "铺在盒底的柔软布料，让铃铛放回后自然安静下来，也让它看起来像躺在小床上。",
+        "appearance": null,
+        "needs_reference_image": null,
+        "visibility": "on_screen",
+        "id": "p_cloth",
+        "name": "盒内软布",
+        "description": "铺在盒底的柔软布料，让铃铛放回后自然安静下来，也让它看起来像躺在小床上。"
+      },
+      {
+        "story_function": "Nora最初正在整理的音乐课堂用品，为开场提供自然的日常动作。",
+        "appearance": null,
+        "needs_reference_image": null,
+        "visibility": "on_screen",
+        "id": "p_music",
+        "name": "乐谱",
+        "description": "Nora最初正在整理的音乐课堂用品，为开场提供自然的日常动作。"
+      }
+    ],
+    "visual_style": {
+      "style_id": "3d_animation",
+      "label": "3d动漫风",
+      "details": "温暖清新的3D动漫风格。人物具有自然的儿童比例和细腻的面部表情，音乐教室以浅木色和柔和暖色为主，窗边洒入明亮日光。道具造型简洁，突出盒子与金色铃铛。避免过度卡通化的肢体动作和夸张特效。"
+    },
+    "locked_dialogue": [
+      {
+        "id": "s1_l1",
+        "speaker": "c_nora",
+        "text": "What's in the box?"
+      },
+      {
+        "id": "s1_l2",
+        "speaker": "c_eli",
+        "text": "It's a bell."
+      },
+      {
+        "id": "s1_l3",
+        "speaker": "c_nora",
+        "text": "What's in the box?"
+      },
+      {
+        "id": "s1_l4",
+        "speaker": "c_eli",
+        "text": "Shh! It's asleep."
+      }
+    ],
+    "directorial_constraints": [],
+    "creative_brief": {
+      "theme": "听声辨物与同一句问话的不同情绪表达",
+      "goal": "帮助五年级学生通过声音和动作理解英语问答，并感受相同问句在不同情境中的语气变化。",
+      "audience": "小学五年级英语课堂学生",
+      "format": "四段式英语听声辨物微情景动画",
+      "tone": "轻松自然、童真幽默，带有温柔的生活趣味",
+      "language": "英语",
+      "title": "睡着的小铃铛",
+      "visual_style": "温暖清新的3D动漫风格。人物具有自然的儿童比例和细腻的面部表情，音乐教室以浅木色和柔和暖色为主，窗边洒入明亮日光。道具造型简洁，突出盒子与金色铃铛。避免过度卡通化的肢体动作和夸张特效。",
+      "camera_feel": "以接近学生视线高度的平稳画面为主，保持两人的空间关系清晰。通过自然的视线转移、表情变化和手部动作引导注意力，让观众看清两次提问的情绪差别。"
+    },
+    "story_beats": [
+      {
+        "id": "b1",
+        "summary": "音乐教室里，Eli将一个盖着盖子的小盒子放到桌上，盒内传出一声清脆的铃响。正在整理乐谱的Nora停下手里的动作，微微侧头看向盒子，又抬眼看向Eli，带着真正的疑惑开口询问。",
+        "duration_sec": 6,
+        "entity_ids": [
+          "c_nora",
+          "c_eli",
+          "l_music",
+          "p_box",
+          "p_bell",
+          "p_music"
+        ],
+        "line_ids": [
+          "s1_l1"
+        ]
+      },
+      {
+        "id": "b2",
+        "summary": "Eli自然地掀开盒盖，拿出一只金色小铃铛，轻轻晃了一下，清脆的铃声再次响起。他看着Nora回答。Nora看清铃铛，眉头舒展开来，轻轻点头。",
+        "duration_sec": 6,
+        "entity_ids": [
+          "c_nora",
+          "c_eli",
+          "l_music",
+          "p_box",
+          "p_bell"
+        ],
+        "line_ids": [
+          "s1_l2"
+        ]
+      },
+      {
+        "id": "b3",
+        "summary": "Nora看着轻晃的铃铛，学着它的样子，脑袋轻轻左右摆了两下。Eli把铃铛轻轻放回盒内的软布上，慢慢合上盖子，铃声随之消失。Nora也跟着停下来，抿嘴忍住笑，稍稍俯身靠近盒子，抬眼看向Eli，眼里带着笑意，再次故作好奇地提问。",
+        "duration_sec": 6,
+        "entity_ids": [
+          "c_nora",
+          "c_eli",
+          "l_music",
+          "p_box",
+          "p_bell",
+          "p_cloth"
+        ],
+        "line_ids": [
+          "s1_l3"
+        ]
+      },
+      {
+        "id": "b4",
+        "summary": "Eli顺着Nora的玩笑，轻轻将食指放在唇前，低头看看安静的盒子，故作认真地小声回答。他把手轻轻搭在盒盖上，像是怕惊醒里面的铃铛。Nora会意地抿嘴一笑，轻轻点头，两人默契地保持安静。",
+        "duration_sec": 6,
+        "entity_ids": [
+          "c_nora",
+          "c_eli",
+          "l_music",
+          "p_box",
+          "p_bell"
+        ],
+        "line_ids": [
+          "s1_l4"
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "k_dialogue",
+        "text": "全片仅使用四句锁定英文台词，逐字保留原文、标点、缩写、说话人及顺序，不增删、改写或重复。"
+      },
+      {
+        "id": "k_duration",
+        "text": "全片四段，每段6秒，每段仅安排一句对应的锁定台词，总时长24秒。"
+      },
+      {
+        "id": "k_text",
+        "text": "无旁白、无字幕，不出现解释性文字、对白气泡或片名文字。"
+      },
+      {
+        "id": "k_cast",
+        "text": "全片只有学生Nora和Eli，不出现其他人物，场景始终限定在音乐教室。"
+      },
+      {
+        "id": "k_emotion",
+        "text": "Nora第一次提问必须表现真实的未知与疑惑；第二次提问已经知道答案，带着自然笑意，形成清晰的情绪对比。"
+      },
+      {
+        "id": "k_action",
+        "text": "采用自然的日常动作和细微表情，不使用夸张跳跃、漫画式惊讶、刻意大笑或机械化手势。"
+      },
+      {
+        "id": "k_sound",
+        "text": "先让观众听见铃声，再揭示铃铛。铃铛放回盒子后保持安静，不添加呼噜声、额外人声或其他语言内容。"
+      },
+      {
+        "id": "k_style",
+        "text": "统一采用3D动漫风格，人物外形、服装、教室布局及道具在四段之间保持连续一致。"
+      }
+    ],
+    "dialogue_policy": {
+      "mode": "locked_only",
+      "language": "en",
+      "allow_narration": false,
+      "allow_subtitles": false,
+      "max_narration_hanzi": 0,
+      "max_subtitle_hanzi": 0
+    },
+    "timing": {
+      "mode": "exact",
+      "target_duration_sec": 24
+    }
+  },
+  "raw": {
+    "characters": [
+      {
+        "id": "c_nora",
+        "age": 10,
+        "gender": "female",
+        "appearance": "身形纤细，圆润的小脸，深棕色眼睛，眉毛细而微弯。栗棕色长发扎成高马尾，额前留着轻薄的刘海。穿浅黄色针织开衫、白色翻领衬衫和藏蓝色百褶裙。"
+      },
+      {
+        "id": "c_eli",
+        "age": 11,
+        "gender": "male",
+        "appearance": "个子比Nora稍高，脸颊饱满，眉毛浓密，深褐色眼睛，黑色短发自然蓬松。穿浅蓝色圆领卫衣和深灰色长裤。"
+      }
+    ],
+    "locations": [
+      {
+        "id": "l_music",
+        "name": "学校音乐教室"
+      }
+    ],
+    "props": [
+      {
+        "id": "p_box",
+        "name": "带盖小盒子",
+        "story_function": "藏住金色小铃铛，让Nora先听见铃声，随后由Eli揭开谜底。再次合盖后成为两人玩笑的落点。",
+        "appearance": "浅木色长方形小盒子，边角圆润，盒盖朴素无图案，后侧与盒身相连，单手就能掀开或合上，合盖后看不见内部。"
+      },
+      {
+        "id": "p_bell",
+        "name": "金色小铃铛",
+        "story_function": "先在盒内发出清脆的响声，取出后再次响起，让Nora把听到的声音和眼前的实物联系起来。",
+        "appearance": "小巧的金色金属铃铛，钟形铃身下缘微微外展，顶部有便于儿童捏握的圆环，铃口内可见小铃舌。"
+      },
+      {
+        "id": "p_cloth",
+        "name": "盒内软布",
+        "story_function": "托住放回盒中的金色小铃铛，使它自然静下来，看起来像躺在一张小床上。",
+        "appearance": "一块柔软的米白色绒布，折叠后铺满盒底，中间略微下凹。"
+      },
+      {
+        "id": "p_music",
+        "name": "乐谱",
+        "story_function": "Nora开场时正在整理的课堂用品，整理动作因盒内的铃声而停下。",
+        "appearance": "几张乳白色纸页，印有清晰的五线谱和音符。"
+      }
+    ],
+    "scene_001": {
+      "beat_id": "b1",
+      "location_id": "l_music",
+      "script": "明亮的日光洒在学校音乐教室窗边的浅木色课桌上，钢琴旁的谱架和乐器摆放整齐。Nora正把几张乐谱的边角对齐。\nEli把合着盖的带盖小盒子放到课桌上。盒子刚落稳，里面便传出一声清脆的铃响。\nNora的手停在乐谱上。她微微侧头，疑惑地瞧着严实的盒盖，随后抬眼望向Eli，眉心轻轻蹙起。\nNora: What's in the box?",
+      "estimated_duration_sec": 6
+    },
+    "scene_002": {
+      "beat_id": "b2",
+      "location_id": "l_music",
+      "script": "Eli掀开带盖小盒子的盒盖，捏住圆环，从盒里提起一只金色小铃铛。Nora的目光跟着铃铛抬了起来。\nEli轻轻晃了一下手腕，金色小铃铛发出和刚才一样清脆的响声。他看着Nora，自然地回答。\nEli: It's a bell.\nNora看清了还在轻轻摆动的金色小铃铛，眉头舒展开来，轻轻点了点头。",
+      "estimated_duration_sec": 6
+    },
+    "scene_003": {
+      "beat_id": "b3",
+      "location_id": "l_music",
+      "script": "Nora看着金色小铃铛，跟着它的摆动轻轻向左、向右晃了两下脑袋。\nEli把金色小铃铛轻轻放回盒内软布上。铃身侧卧在柔软的布褶里，铃声止住了。Nora的脑袋也跟着停了下来。\nEli慢慢合上带盖小盒子的盒盖。Nora抿嘴忍住笑，稍稍俯身凑近盒子，抬眼瞧着Eli，眼里漾着笑意，故作好奇地又问了一遍。\nNora: What's in the box?",
+      "estimated_duration_sec": 6
+    },
+    "scene_004": {
+      "beat_id": "b4",
+      "location_id": "l_music",
+      "script": "Eli瞧见Nora眼里的笑意，轻轻竖起食指放在唇前。他低头看了看安静的带盖小盒子，神情格外认真，压低声音回答。\nEli: Shh! It's asleep.\nEli把手轻轻搭在盒盖上，生怕惊醒里面的金色小铃铛。\nNora会意地抿嘴一笑，轻轻点头。两人安静地守在课桌旁，一起望着盒子。",
+      "estimated_duration_sec": 6
+    }
+  },
+  "output_sha256": {
+    "script": "05c1464ca70789ff5f7153829c30f2badc2b49cb1cfffaafe950ae79b0726c6c",
+    "outline_review": "7d0fd6f2bd17f576e7563fca44d9cfbcc32b8a0b580d12df7fe40acecab40dfa",
+    "action_input": "099e1a670ec9596e5d927db5413866e3954a6dfc0e1c49abc690065a3f1cfd3f",
+    "art_input": "887c5487da6fca8c2e4114189544dfcd2aa5902f94a57fa60bdd9fa26114be19",
+    "scene_input": "5dfeaaff2ce2d24d217d1f44e55571777c818cdef376645d64623498e10209a5"
+  }
+}

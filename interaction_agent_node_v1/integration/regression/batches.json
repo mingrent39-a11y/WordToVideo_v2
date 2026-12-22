@@ -1,0 +1,31 @@
+{
+  "rounds": [
+    "live-9O9tR4",
+    "live-d4v3iD",
+    "live-Qm3m1D",
+    "live-FwXD6N",
+    "live-cPvmwm"
+  ],
+  "followups": [
+    "recheck-I3SNrs",
+    "resume-zVkWuu",
+    "resume-6VtiuR",
+    "live-tHWT4X",
+    "replay-IXhbkl",
+    "resume-s9GSeR",
+    "replay-1bPz9J",
+    "resume-URrzzq",
+    "resume-vgXEiK",
+    "resume-goxXLq",
+    "resume-IMtEZG",
+    "resume-5Xbq7k",
+    "resume-qkBjW3"
+  ],
+  "faults": [
+    "faults-dZd9Hp",
+    "faults-gXbdR0"
+  ],
+  "selected": {
+    "ad": "resume-IMtEZG"
+  }
+}

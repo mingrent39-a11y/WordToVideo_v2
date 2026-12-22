@@ -108,6 +108,12 @@
     "scene_001": {
       "type": "object",
       "properties": {
+        "location_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
         "script": {
           "type": "string",
           "pattern": "\\S"
@@ -118,10 +124,38 @@
         }
       },
       "required": [
+        "location_id",
         "script",
         "estimated_duration_sec"
       ],
       "additionalProperties": false
+    },
+    "visibility_changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "on_screen",
+              "mentioned_only"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "visibility"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
     }
   },
   "required": [
@@ -135,6 +169,12 @@
     "^scene_(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$": {
       "type": "object",
       "properties": {
+        "location_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
         "script": {
           "type": "string",
           "pattern": "\\S"
@@ -145,6 +185,7 @@
         }
       },
       "required": [
+        "location_id",
         "script",
         "estimated_duration_sec"
       ],

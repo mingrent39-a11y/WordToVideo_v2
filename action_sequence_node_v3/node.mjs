@@ -1,3 +1,4 @@
+import { nodeIssue, NodeFailure } from '../shared/node-issue.mjs';
 import {readFile} from 'node:fs/promises';
 import {unwrapJsonFence} from '../shared/unwrap-json-fence.mjs';
 
@@ -28,6 +29,7 @@ export function assemble({lines}, raw) {
 }
 
 export async function runAction(job, model, {maxAttempts=2}={}) {
+  if (!Number.isInteger(maxAttempts) || maxAttempts < 1) throw new NodeFailure('INVALID_INPUT', 'maxAttempts 必须是正整数');
   let feedback;
   for (let i=0; i<maxAttempts; i++) {
     const raw = await model.complete({system:feedback ? system+'\n上次校验错误：'+feedback+'。请重新输出完整数组。' : system,input:job.input});
@@ -35,5 +37,6 @@ export async function runAction(job, model, {maxAttempts=2}={}) {
       return {status:'ready',scene_id:job.sceneKey,...assemble(job,raw),issues:[]};
     } catch (error) { feedback=error.message; }
   }
-  return {status:'needs_input',scene_id:job.sceneKey,issues:[feedback]};
+  return {status:'failed',scene_id:job.sceneKey,issues:[feedback],
+    error:nodeIssue(feedback,{code:'MODEL_OUTPUT_INVALID',scene_id:job.sceneKey})};
 }

@@ -1,19 +1,29 @@
+import {executeFrameBatch, executeFrameRoute} from './keyframe-graph.mjs';
+import {scheduleCameraShots} from './unit-graph.mjs';
+import {artScheduler} from './art-graph.mjs';
+import {guardedArtPlanner} from './state/model-calls.mjs';
+import {atlasImageHashes} from './state/atlas.mjs';
+import { nodeIssue } from '../shared/node-issue.mjs';
+import {dualContext} from '../keyframe_node_v1/dual-reference.mjs';
+import {routeCCrop, motionContext} from '../keyframe_node_v1/route-c.mjs';
 import {randomUUID} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import {runSceneAtlas} from '../scene_atlas_node_v2/node.mjs';
-import {ADJACENT_DIRECTIONS} from '../scene_atlas_v1/types.mjs';
+import {ADJACENT_DIRECTIONS} from '../scene_atlas_node_v2/library/types.mjs';
 import {runCameraSetup} from '../camera_setup_node_v2/node.mjs';
+import {recoverInference} from './graph-recovery.mjs';
+import {cleanIssueMessage} from '../shared/agent-error-log.mjs';
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { mkdir, stat, writeFile } from 'node:fs/promises';
+import { dirname, join, relative, resolve } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { createArtAssets } from '../art_asset_node_v1/node.mjs';
-import { createCameraFallback, loadCameraFraming } from '../camera_setup_fallback_node_v1/node.mjs';
-import { inferSeatTargets, seatCameraFraming } from '../camera_setup_fallback_node_v1/seat-framing.mjs';
+import { createCameraFallback, loadCameraFraming } from '../camera_setup_node_v2/fallback/node.mjs';
+import { inferSeatTargets, seatCameraFraming } from '../camera_setup_node_v2/fallback/seat-framing.mjs';
 import { deliveredFrame, frameFields, framedFirstFrame } from '../keyframe_node_v1/handoff.mjs';
 import { createKeyframe } from '../keyframe_node_v1/node.mjs';
-import { resolveSceneAtlas } from '../scene_atlas_v1/node.mjs';
-import { atlasSceneType } from '../scene_atlas_v1/types.mjs';
+import { resolveSceneAtlas } from '../scene_atlas_node_v2/library/node.mjs';
+import { atlasSceneType } from '../scene_atlas_node_v2/library/types.mjs';
 import { resolveSceneFrameState } from './scene-frame-state.mjs';
 import { imageRequestSize, isGptImage2Model } from '../shared/seedream.mjs';
 import { recordWorkflowNodeIssues } from '../shared/agent-error-log.mjs';
@@ -28,25 +38,6 @@ const DEFAULT_KEYFRAME_CONCURRENCY = (() => {
   const value = Number(process.env.KEYFRAME_CONCURRENCY);
   return Number.isSafeInteger(value) && value > 0 ? value : 3;
 })();
-
-/** 固定窗口并发池：同时最多跑 max 个任务，其余排队。 */
-function createLimiter(max) {
-  const size = Number.isSafeInteger(max) && max > 0 ? max : 1;
-  let active = 0;
-  const queue = [];
-  const pump = () => {
-    while (active < size && queue.length) {
-      const { task, resolve, reject } = queue.shift();
-      active += 1;
-      Promise.resolve().then(task).then(resolve, reject)
-        .finally(() => { active -= 1; pump(); });
-    }
-  };
-  return task => new Promise((resolve, reject) => {
-    queue.push({ task, resolve, reject });
-    pump();
-  });
-}
 
 /**
  * 场景图集解析并绑定已有四视图。
@@ -99,10 +90,12 @@ export async function matchSceneAtlas({ sceneInput, outline, locations: artLocat
     }
     const status = unmatched.length ? 'needs_input' : 'ready';
     await onEvent({type:'scene_atlas_done',stage:'scene_atlas',status,matched_locations:matched,unmatched_locations:unmatched});
+    const issues = unmatched.map(place => nodeIssue('请为「'+place.name+'」补选场景图集',
+      {code:'USER_INPUT_REQUIRED', location_id:place.location_id}));
     return {node_id:'scene_atlas_node_v2',input:{...input,style,atlasByLocation},bindings,matched,unmatched,
       all_ready:!unmatched.length,status,styles_used:[input.visual_style.style_id],
       sceneFile:result.scene && join(outputDir,'scene.json'),scene:result.scene,
-      errors:unmatched.map(place=>'请为「'+place.name+'」补选场景图集')};
+      issues,errors:issues.map(issue=>issue.message)};
   }
   const outlineLocations = outline?.locations?.items ?? (Array.isArray(outline?.locations) ? outline.locations : []);
   const declared = new Map(outlineLocations.map(place => [place.id, place]));
@@ -112,19 +105,22 @@ export async function matchSceneAtlas({ sceneInput, outline, locations: artLocat
   const active = scenes
     ? [...new Map(scenes.filter(scene => scene.location?.id).map(scene => [scene.location.id, scene.location])).values()]
     : [...declared.values()];
-  const errors = (scenes ?? []).filter(scene => !scene.location?.id)
-    .map(scene => `场次 ${scene.id} 缺少地点，无法绑定场景图集。`);
+  const issues = (scenes ?? []).filter(scene => !scene.location?.id)
+    .map(scene => nodeIssue(`场次 ${scene.id} 缺少地点，无法绑定场景图集。`,
+      {code:'UPSTREAM_MISSING', scene_id:scene.id}));
   const locations = active.map(place => {
     const hint = { ...place, ...declared.get(place.id) };
     return { location_id: place.id, name: place.name, type: atlasSceneType(hint) };
   });
   const atlasOptions = { style, allowAnyStyle, variant, atlasByLocation };
   const atlas = await runSceneAtlasStage(locations, { ...atlasOptions, runDir, onEvent });
-  if (!locations.length) errors.push('请先完成剧本，确定实际出镜地点。');
+  if (!locations.length) issues.push(nodeIssue('请先完成剧本，确定实际出镜地点。', {code:'UPSTREAM_MISSING'}));
   for (const place of atlas.unmatched) {
-    errors.push('地点「' + (place.name || place.location_id) + '」缺少可用的场景图集，请选择已入库的四视图。');
+    issues.push(nodeIssue('地点「' + (place.name || place.location_id) + '」缺少可用的场景图集，请选择已入库的四视图。',
+      {code:'USER_INPUT_REQUIRED', location_id:place.location_id}));
   }
-  const result = { ...atlas, input: { locations, ...atlasOptions }, errors, all_ready: !errors.length && atlas.status === 'ready' };
+  const errors = issues.map(issue => issue.message);
+  const result = { ...atlas, issues, input: { locations, ...atlasOptions }, errors, all_ready: !errors.length && atlas.status === 'ready' };
   if (errors.length) recordWorkflowNodeIssues('scene_atlas', '匹配出镜地点', { status:'needs_input', errors }, logContext);
   return result;
 }
@@ -133,16 +129,18 @@ export async function matchSceneAtlas({ sceneInput, outline, locations: artLocat
 export function atlasMedia(atlas) {
   return {
     scene_views_by_location: atlas.bindings,
+    scene_hashes_by_location: Object.fromEntries(Object.keys(atlas.bindings).map(id=>[id,atlasImageHashes(atlas,id)])),
     scene_layout_by_location: Object.fromEntries(Object.entries(atlas.bindings)
       .map(([id, views]) => [id, views.map(view => view.angle).join('；')])),
   };
 }
 
 export async function runArtStage(artInput, models, {
-  runDir, checkpoint, scenes, onEvent = () => {},
+  runDir, checkpoint, scenes, onEvent = () => {}, targetAsset, previousPlan, outputDir,
+  plannerCheckpoint=checkpoint, checkBase, restart,
 } = {}) {
   const started = Date.now();
-  const dir = runDir && join(runDir, '05_media', 'art');
+  const dir = outputDir ?? (runDir && join(runDir, '05_media', 'art'));
   const active = new Set(scenes?.map(scene => scene.location?.id).filter(Boolean));
   const payload = artInput.visual_style?.style_id && !artInput.locations ? {art_input:artInput} : { art_input: {
     ...artInput,
@@ -153,30 +151,25 @@ export async function runArtStage(artInput, models, {
   } };
   await record(dir, 'input', payload);
   const result = await (models.artAssetsFn || createArtAssets)(payload, {
-    ...models.artConfig, outputDir: dir, checkpoint, resumePartial: Boolean(dir), onProgress: onEvent,
+    ...models.artConfig, artScheduler, outputDir: dir, checkpoint, targetAsset, previousPlan, resumePartial: Boolean(dir), onProgress: onEvent,
+    guardPlanner:(planner,version)=>guardedArtPlanner(planner,version,plannerCheckpoint,{checkBase,restart}),
   });
   return { ...result, all_ready: result.status === 'succeeded', duration_ms: Date.now() - started };
 }
 
 async function runShotStage(stage, shots, runShot, {
-  runDir, onEvent = () => {}, previous, checkpoint, dependencies, rerun, repairRevisions, onlyShotId, onlyShotIds,
-  continuousRefs, concurrency, logContext,
+  runDir, onEvent = () => {}, previous, checkpoint, dependencies, rerun, repairRevisions, placementRevisions, onlyShotId, onlyShotIds,
+  continuousRefs, concurrency, logContext, routeC = false, keyframeRoutes = {}, managedFrames = false,
 } = {}) {
   const started = Date.now();
   const dir = runDir && join(runDir, '05_media', stage);
   const saved = new Map((previous?.results || []).map(result => [result.shot_id, result]));
   const targetIds = onlyShotIds ?? (onlyShotId ? new Set([onlyShotId]) : null);
   const targeted = id => Boolean(targetIds?.has(id));
-  const limit = createLimiter(Number.isSafeInteger(concurrency) && concurrency > 0
-    ? concurrency
-    : DEFAULT_KEYFRAME_CONCURRENCY);
-  // 只有多选重跑走并发池；整段首帧生成仍按原样全部同时发起（依赖链负责串行的那几处）。
-  const pool = targetIds ? limit : task => task();
   // 场次状态按场共享，失败只记一条，避免同场每镜重复写入。
   const loggedSceneStates = new Set();
-  const processShot = async (shot, index, predecessor) => {
+  const prepareShot = (shot, index, predecessor) => {
     const prior = saved.get(shot.shot_id);
-    if (targetIds && !targeted(shot.shot_id)) return prior;
     const checkpointKey = 'shot-' + index;
     const forced = targeted(shot.shot_id) || rerun?.has(shot.shot_id);
     // 用户点名重画时，旧检查点只能用于普通断点续跑。
@@ -184,24 +177,30 @@ async function runShotStage(stage, shots, runShot, {
       if (candidate?.status !== 'succeeded' || candidate.shot_id !== shot.shot_id) return false;
       const path = stage === 'keyframe' ? deliveredFrame(candidate, shot.shot_id) : candidate.camera_base_image;
       if (!path) return false;
+      if (stage === 'keyframe' && (candidate.requested_route ?? 'auto') !== (keyframeRoutes[shot.shot_id] ?? 'auto')) return false;
+      if (managedFrames && !rerun && stage === 'keyframe' && (candidate.placement_revision !== placementRevisions?.[shot.shot_id] ||
+          repairRevisions?.[shot.shot_id] && candidate.repair_revision !== repairRevisions[shot.shot_id])) return false;
       if (continuousRefs?.has(shot.shot_id)) {
         const previousImage = deliveredFrame(predecessor, continuousRefs.get(shot.shot_id));
+        if (Boolean(candidate.route_c_enabled) !== cropRequested(keyframeRoutes[shot.shot_id], routeC)) return false;
         if (!previousImage || candidate.continuity_reference_image !== previousImage) return false;
       }
       return stat(path).then(file => file.isFile() && file.size > 0, () => false);
     };
-    let result;
-    if (!forced) {
+    const lookup = async () => {
+      if (forced) return;
       const stored = await checkpoint?.read(checkpointKey);
-      if (await canReuse(stored)) result = stored;
-      else if (await canReuse(prior)) result = prior;
-    }
-    if (result?.status !== 'succeeded') {
+      if (await canReuse(stored)) return stored;
+      if (await canReuse(prior)) return prior;
+    };
+    const generate = async () => {
+      let result;
       await onEvent({ type: 'visual_shot_start', stage, shot_id: shot.shot_id });
       try {
-        result = await pool(() => runShot(shot, dir, predecessor, prior));
+        result = await runShot(shot, dir, predecessor, prior);
       } catch (error) {
-        result = { status: 'failed', issue: error.message, code: error.code, stage: error.stage };
+        result = { status: 'failed', issue: error.message, code: error.code, stage: error.stage,
+          error: nodeIssue(error, {shot_id:shot.shot_id,scene_id:shot.scene_id}) };
       }
       if (result.status !== 'succeeded' && !result.agent_logged) {
         if (result.stage === 'scene_state') {
@@ -218,64 +217,44 @@ async function runShotStage(stage, shots, runShot, {
           }, logContext);
         }
       }
-    }
-    if (result?.agent_logged) {
-      const { agent_logged: _agentLogged, ...rest } = result;
-      result = rest;
-    }
-    result = { ...result, shot_id: shot.shot_id };
-    if (forced) {
-      if (result.status === 'succeeded') {
+      return result;
+    };
+    const recordShot = async (result,generated,keepPrior) => {
+      if (result?.agent_logged) {
+        const { agent_logged: _agentLogged, ...rest } = result;
+        result = rest;
+      }
+      result = { ...result, shot_id: shot.shot_id };
+      if (generated && result.status === 'succeeded') {
         if (repairRevisions?.[shot.shot_id]) result.repair_revision = repairRevisions[shot.shot_id];
-      } else {
+        if (placementRevisions?.[shot.shot_id]) result.placement_revision = placementRevisions[shot.shot_id];
+      } else if (forced) {
         const priorImage = deliveredFrame(prior, shot.shot_id) || prior?.previous_frame_image;
         if (priorImage) result.previous_frame_image = priorImage;
       }
-    }
-    if (result.status === 'succeeded') await checkpoint?.write(checkpointKey, result);
-    const keepPrior = targeted(shot.shot_id) && result.status !== 'succeeded' && prior?.status === 'succeeded';
-    if (keepPrior) await record(dir, shot.shot_id + '_failed_attempt', result);
-    await record(dir, shot.shot_id + '_result', keepPrior ? prior : result);
-    await onEvent({ type: 'visual_shot_done', stage, shot_id: shot.shot_id, status: result.status });
-    return result;
+      if (result.status === 'succeeded') await checkpoint?.write(checkpointKey, result);
+      if (keepPrior) await record(dir, shot.shot_id + '_failed_attempt', result);
+      // 工作台由 State Manager 在发布后写 _result。候选和失败尝试不能覆盖已采用的图。
+      if (managedFrames) await record(dir, shot.shot_id + '_attempt_result', result);
+      else await record(dir, shot.shot_id + '_result', keepPrior ? prior : result);
+      await onEvent({ type: 'visual_shot_done', stage, shot_id: shot.shot_id, status: result.status });
+      return result;
+    };
+    return {lookup,generate,record:recordShot};
   };
-  let results;
-  if (stage === 'keyframe') {
-    // 等所有已发起的请求完成落盘后再结束节点，避免重跑时与剩余任务重叠。
-    // 先等参考镜头产出，再让本镜进入并发池，避免连续镜头拿到本轮已替换的旧图。
-    const pending = new Map();
-    for (const [index, shot] of shots.entries()) {
-      const dependencyId = dependencies?.get(shot.shot_id);
-      const useSaved = dependencyId && targeted(dependencyId) && !continuousRefs?.has(shot.shot_id);
-      const dependency = dependencyId && !useSaved && pending.get(dependencyId);
-      const task = dependency
-        ? dependency.then(result => processShot(shot, index, result), () => processShot(shot, index))
-        : processShot(shot, index, useSaved ? saved.get(dependencyId) : undefined);
-      pending.set(shot.shot_id, task);
-    }
-    const settled = await Promise.allSettled(pending.values());
-    results = settled.map(result => {
-      if (result.status === 'rejected') throw result.reason;
-      return result.value;
-    });
-  } else {
-    results = [];
-    for (const [index, shot] of shots.entries()) {
-      results.push(await processShot(shot, index));
-    }
-  }
+  const {results,attempts} = await executeFrameBatch({
+    shots, dependencies, continuousRefs, targetIds, saved, prepareShot, legacyCamera:stage !== 'keyframe',
+    concurrency: Number.isSafeInteger(concurrency) && concurrency > 0 ? concurrency : DEFAULT_KEYFRAME_CONCURRENCY,
+  });
   if (targetIds?.size) {
-    const attempts = new Map();
+    const shot_attempts = [];
     for (const id of targetIds) {
       const index = shots.findIndex(shot => shot.shot_id === id);
-      const attempt = results[index];
-      const prior = saved.get(id);
-      if (attempt && attempt.status !== 'succeeded' && prior?.status === 'succeeded') results[index] = prior;
+      const attempt = attempts[index];
       const outcome = attempt ?? { shot_id: id, status: 'failed', issue: '本镜不在当前分镜表内' };
       if (!attempt) recordWorkflowNodeIssues(stage, '工作流逐镜执行', outcome, logContext);
-      attempts.set(id, outcome);
+      shot_attempts.push(outcome);
     }
-    const shot_attempts = [...attempts.values()];
     const summary = summarizeShots(results.filter(Boolean), shots.length);
     return {
       ...summary,
@@ -341,26 +320,49 @@ async function frameFallbackShot(shot, sceneViews, profiles, dir, framing, targe
   return applied && camera.status === 'succeeded' ? { ...camera, framing: applied } : camera;
 }
 
+// 取景只依赖动作空间、表演和说话人。对白原句和时间码只交给视频节点。
+export function framingActions(sequence) {
+  return sequence?.map(({start_sec,end_sec,dialogues,...part})=>({
+    ...part,dialogues:dialogues?.map(({id,speaker})=>({id,speaker}))
+  }));
+}
+
 export async function runCameraFallbackStage(shots, atlas, { framingPlan, ...options } = {}) {
-  if (atlas.sceneFile) {
+  if (atlas.sceneFile || atlas.scene) {
+    if (options.onlyShotIds) shots=shots.filter(shot=>options.onlyShotIds.has(shot.shot_id));
     const start = Date.now();
     const dir = join(options.runDir || tmpdir(),'05_media','camera_setup',randomUUID());
     const byShot = field => Object.fromEntries(shots.map(s=>[s.shot_id,s[field]]));
-    await record(dir,'opening_camera',byShot('opening_camera'));
-    await record(dir,'first_frame',byShot('first_frame'));
-    await record(dir,'shot_spec',byShot('video_spec'));
-    const results = await runCameraSetup({sceneFile:atlas.sceneFile,cameraFile:join(dir,'opening_camera.json'),
-      outputDir:join(dir,'result'),vision:options.vision,live:true,order:shots.map(s=>s.shot_id),
-      forceCuts:shots.filter(s=>s.transition_to_next!=='continuous').map(s=>s.shot_id)});
-    const log = JSON.parse(await readFile(join(dir,'result','crop-log.json'),'utf8'));
-    for (const [i,result] of results.entries()) {
-      const job = log[i];
-      result.meta = {source_image:job.source,reference_view_id:job.reference_view_id,crop_box:job.box,
-        method:'crop',target_shot_size:shots[i].opening_camera.shot_size,note:job.attempts?.at(-1)?.decision?.reason};
+    const cameras=byShot('opening_camera'), frames=byShot('first_frame'), specs=byShot('video_spec');
+    for(const [id,spec] of Object.entries(specs)) {
+      if(spec) specs[id]={...spec,action_sequence:framingActions(spec.action_sequence)};
     }
-    return {...summarizeShots(results),node_id:'camera_setup_node_v2',duration_ms:Date.now()-start};
+    if (options.cameraDiagnostics) {
+      await record(dir,'opening_camera',cameras);
+      await record(dir,'first_frame',frames);
+      await record(dir,'shot_spec',specs);
+    }
+    // 场景包按原契约导出，执行时直接读取该次选中的不可变图片。
+    const scene=structuredClone(atlas.scene);
+    const sceneRoot=atlas.view_versions ? (options.projectRoot??options.runDir) : atlas.sceneRoot ?? (atlas.sceneFile && dirname(atlas.sceneFile));
+    for(const view of atlas.view_versions??[]) {
+      const location=scene.locations.find(loc=>loc.id===view.location_id);
+      location.views[view.direction].image=relative(sceneRoot,view.image);
+    }
+    const results = await runCameraSetup({
+      scene,sceneRoot,scheduleShots:scheduleCameraShots,
+      retryCall:(execute,shot_id)=>recoverInference({node:'camera',shot_id,execute,onEvent:options.onEvent}),
+      onCorrection:(shot_id,reason)=>options.onEvent?.({type:'graph_correction',node:'camera',stage:'camera_fallback',
+        timestamp:new Date().toISOString(),shot_id,reason:cleanIssueMessage(reason)}),
+      sceneFile:atlas.sceneFile,cameras,frames,specs,diagnostics:options.cameraDiagnostics ?? true,
+      outputDir:join(dir,'result'),vision:options.vision,checkpoint:options.checkpoint,live:true,order:shots.map(s=>s.shot_id),
+      forceCuts:shots.filter(s=>s.transition_to_next!=='continuous').map(s=>s.shot_id)});
+    return {...summarizeShots(results),
+      ...(options.onlyShotIds && {shot_attempts:results,...(results.length===1 && {shot_attempt:results[0]})}),
+      node_id:'camera_setup_node_v2',duration_ms:Date.now()-start};
   }
   const profiles = await loadCameraFraming();
+  for(const view of atlas.view_versions??[]) if(view.profile) profiles.set(resolve(view.image),view.profile);
   const sceneViews = atlas.bindings ?? atlas.downstream_bindings?.scene_views_by_location;
   const targets = inferSeatTargets(shots, sceneViews, profiles);
   const planMatches = framingPlan?.storyboard_revision === cameraFramingRevision(shots);
@@ -460,6 +462,21 @@ function visualTransition(transition, camera, next) {
   return transition === 'continuous' && changedView ? 'cut' : transition;
 }
 
+// 普通摆位同样会改变首帧，即使没有单独的修补指令。只取本镜及所在场实际读取的字段。
+export function keyframePlacementRevisions(placement, shots) {
+  if (!placement || (placement.storyboard_revision && placement.storyboard_revision !== cameraFramingRevision(shots))) return {};
+  const revisions = {};
+  for (const {shot_id, scene_id} of shots) {
+    const shot = placement.shots?.[shot_id], scene = placement.scenes?.[scene_id];
+    const fields = [shot?.characters, shot?.props, scene?.seat_assignments, scene?.seated_states,
+      placement.image_size, placement.existing_frame_size];
+    if (fields.some(value => value != null)) {
+      revisions[shot_id] = createHash('sha256').update(JSON.stringify(fields)).digest('hex');
+    }
+  }
+  return revisions;
+}
+
 export function keyframeRepairRevisions(placement, shots) {
   if (!placement || (placement.storyboard_revision && placement.storyboard_revision !== cameraFramingRevision(shots))) return {};
   const byId = new Map(shots.map(shot => [shot.shot_id, shot]));
@@ -469,6 +486,20 @@ export function keyframeRepairRevisions(placement, shots) {
         placement.image_size, placement.existing_frame_size];
       return [id, createHash('sha256').update(JSON.stringify(state)).digest('hex')];
     }));
+}
+
+function cropRequested(route = 'auto', legacyEnabled = false) {
+  return route === 'C' || (route === 'auto' && legacyEnabled);
+}
+
+export function validateKeyframeRoute(shots, id, route) {
+  const index = shots.findIndex(shot => shot.shot_id === id);
+  if (index < 0) return '找不到所选镜头';
+  if (!['auto', 'A', 'B', 'C', 'D', 'D1', 'D2'].includes(route)) return '首帧路由只支持自动、A、B、C、D、D1、D2';
+  if (route === 'auto' || route === 'A') return;
+  const previous = shots[index - 1];
+  if (!previous || !previous.scene_id || previous.scene_id !== shots[index].scene_id)
+    return '本场第一镜只能自动或独立生成';
 }
 
 export async function runKeyframeStage(shots, art, camera, models, options = {}) {
@@ -484,6 +515,7 @@ export async function runKeyframeStage(shots, art, camera, models, options = {})
   const profiles = !shots[0]?.video_spec && camera.results.some(result => result.meta?.source_image && result.meta?.crop_box)
     || frames
     ? await loadCameraFraming() : new Map();
+  for(const view of options.atlasViews??[]) if(view.profile) profiles.set(resolve(view.image),view.profile);
   const placement = options.placement;
   const stalePlacement = placement?.storyboard_revision && placement.storyboard_revision !== revision;
   const currentPlacement = stalePlacement ? undefined : placement;
@@ -518,6 +550,11 @@ export async function runKeyframeStage(shots, art, camera, models, options = {})
     }
     return states.get(shot.scene_id);
   };
+  const routes = options.keyframeRoutes ?? {};
+  for (const [id, route] of Object.entries(routes)) {
+    const issue = validateKeyframeRoute(shots, id, route);
+    if (issue) throw Error(id + ' · ' + issue);
+  }
   const dependencies = new Map();
   const continuousRefs = new Map();
   const seen = new Set();
@@ -526,7 +563,11 @@ export async function runKeyframeStage(shots, art, camera, models, options = {})
     const explicit = repairs?.[shot.shot_id]?.reference_shot_id;
     const transition = previous && (options.videoModes?.[previous.shot_id] ?? visualTransition(
       previous.transition_to_next, cameras.get(previous.shot_id), cameras.get(shot.shot_id)));
-    const continuous = transition === 'continuous' && previous.scene_id && previous.scene_id === shot.scene_id;
+    // Manual routes govern the incoming frame only. Never change the outgoing video transition.
+    const route = routes[shot.shot_id] ?? 'auto';
+    const continuous = route === 'auto'
+      ? transition === 'continuous' && previous.scene_id && previous.scene_id === shot.scene_id
+      : route !== 'A';
     const reference = explicit ? byId.get(explicit) : continuous ? previous : null;
     if (continuous && reference?.shot_id === previous.shot_id) continuousRefs.set(shot.shot_id, previous.shot_id);
     if (reference?.scene_id && reference.scene_id === shot.scene_id && seen.has(reference.shot_id)
@@ -537,38 +578,63 @@ export async function runKeyframeStage(shots, art, camera, models, options = {})
     seen.add(shot.shot_id);
   }
   const result = await runShotStage('keyframe', shots, async (shot, dir, predecessor, prior) => {
-    let cameraResult = cameras.get(shot.shot_id);
-    if (cameraResult?.status !== 'succeeded' || !cameraResult.camera_base_image) {
-      return { status: 'blocked', issue: '本镜的无人机位底图尚未生成' };
-    }
-    const framing = frames?.[shot.shot_id];
-    let cameraOverride;
-    if (framing && !isDeepStrictEqual(cameraResult.framing, framing)) {
-      cameraOverride = await frameFallbackShot(shot, art.downstream_bindings.scene_views_by_location, profiles,
-        dir && join(dir, 'reframed'), framing);
-      if (cameraOverride.status !== 'succeeded') {
-        return { status: 'needs_reframe', issue: cameraOverride.issue };
-      }
-      cameraResult = cameraOverride;
-    }
-    const continuityId = continuousRefs.get(shot.shot_id);
-    const savedImage = async path => typeof path === 'string' && await stat(path).then(file => file.isFile() && file.size > 0, () => false);
+    const id = shot.shot_id;
+    const requested = routes[id] ?? 'auto';
+    const repair = repairs?.[id];
+    const continuityId = continuousRefs.get(id);
+    const cropEnabled = cropRequested(requested, options.routeC);
+    const original = repair?.edit_existing && (deliveredFrame(prior, id) || prior?.previous_frame_image);
+    const previousShot = byId.get(predecessor?.shot_id);
+    const previousCamera = predecessor?.camera_override || cameras.get(predecessor?.shot_id);
     const previousImage = predecessor?.status === 'succeeded' && deliveredFrame(predecessor, predecessor.shot_id);
-    const hasPreviousImage = await savedImage(previousImage);
-    if (continuityId && !hasPreviousImage) {
-      return { status: 'blocked', stage: 'continuity_reference', issue: `连续镜头需要 ${continuityId} 的可用首帧，请先生成该镜头` };
-    }
-    let frameState;
-    try {
-      frameState = (await stateFor(shot))?.get(shot.shot_id);
-    } catch (error) {
+    const previousSize = predecessor?.image_size || currentPlacement?.existing_frame_size;
+    const savedImage = async path => typeof path === 'string' && await stat(path).then(file => file.isFile() && file.size > 0, () => false);
+    let cameraResult = cameras.get(id), cameraOverride, frameState, hasPreviousImage, targetSize, routeResult;
+
+    const prepare = async () => {
+      if (cameraResult?.status !== 'succeeded' || !cameraResult.camera_base_image) {
+        return { status: 'blocked', issue: '本镜的无人机位底图尚未生成' };
+      }
+      const framing = frames?.[id];
+      if (framing && !isDeepStrictEqual(cameraResult.framing, framing)) {
+        cameraOverride = await frameFallbackShot(shot, art.downstream_bindings.scene_views_by_location, profiles,
+          dir && join(dir, 'reframed'), framing);
+        if (cameraOverride.status !== 'succeeded') {
+          return { status: 'needs_reframe', issue: cameraOverride.issue };
+        }
+        cameraResult = cameraOverride;
+      }
+      hasPreviousImage = await savedImage(previousImage);
+      if (continuityId && !hasPreviousImage) {
+        return { status: 'blocked', stage: 'continuity_reference', issue: `连续镜头需要 ${continuityId} 的可用首帧，请先生成该镜头` };
+      }
+      try {
+        frameState = (await stateFor(shot))?.get(id);
+      } catch (error) {
+        return {
+          status: 'failed', stage: 'scene_state', scene_id: shot.scene_id,
+          issue: `场次状态校验失败：${error.message}`,
+          ...(error.agent_logged && { agent_logged: true }),
+        };
+      }
+    };
+    const inspect = async () => {
+      routeResult = undefined;
+      const mode = hasPreviousImage && (cameraRelationship(previousCamera, cameraResult) ?? (continuityId ? 'reference' : null));
+      const keepReferenceSize = !fixedWideFrame && mode === 'edit' && repair?.reference_shot_id && previousSize;
+      targetSize = keepReferenceSize || configuredSize;
+      const compatibleSize = !targetSize || !previousSize || targetSize === previousSize
+        || (fixedWideFrame && imageRequestSize(keyframeModel, previousSize) === previousSize);
       return {
-        status: 'failed', stage: 'scene_state', scene_id: shot.scene_id,
-        issue: `场次状态校验失败：${error.message}`,
-        ...(error.agent_logged && { agent_logged: true }),
+        original:await savedImage(original), reference:Boolean(mode), editable:mode === 'edit' && compatibleSize,
+        repair:Boolean(repair), crop:Boolean(cropEnabled && continuityId),
       };
-    }
-    const render = async () => {
+    };
+    const crop = async () => {
+      routeResult = await routeCCrop(previousCamera, cameraResult, previousImage, dir);
+      return Boolean(routeResult.path);
+    };
+    const render = async used => {
       const framedShot = applyCameraFraming(shot, cameraResult.framing);
       const { shot_id, first_frame, shot_spec } = framedShot;
       const profile = profileFor(cameraResult);
@@ -582,36 +648,35 @@ export async function runKeyframeStage(shots, art, camera, models, options = {})
         if (!declarations.has(prop.item)) declarations.set(prop.item, prop);
       }
       const props = [...declarations.values()].map(({ item, appearance, state }) => ({ item, appearance, state }));
-      const repair = repairs?.[shot_id];
       const context = keyframePlacementContext(framedShot, cameraResult, profile, currentPlacement, frameState, repair);
       if (context.props) context.props = context.props.filter(prop => !declarations.has(prop.item));
-      const original = repair?.edit_existing && (deliveredFrame(prior, shot_id) || prior?.previous_frame_image);
-      const previousShot = byId.get(predecessor?.shot_id);
-      const previousCamera = predecessor?.camera_override
-        || cameras.get(predecessor?.shot_id);
-      const mode = hasPreviousImage && (cameraRelationship(previousCamera, cameraResult) ?? (continuityId ? 'reference' : null));
-      const previousSize = predecessor?.image_size || currentPlacement?.existing_frame_size;
-      const keepReferenceSize = !fixedWideFrame && mode === 'edit' && repair?.reference_shot_id && previousSize;
-      const targetSize = keepReferenceSize || configuredSize;
-      const compatibleSize = !targetSize || !previousSize || targetSize === previousSize
-        || (fixedWideFrame && imageRequestSize(keyframeModel, previousSize) === previousSize);
-      const canEditPrevious = mode === 'edit' && compatibleSize;
       let editReference;
       let continuityReference;
-      if (await savedImage(original)) {
+      if (used === 'repair') {
         editReference = { shot_id, image: original, mode: 'repair', instructions: repair.instructions };
         if (continuityId) continuityReference = { shot_id: continuityId, image: previousImage };
-      } else if (mode) {
+      } else if (used !== 'A') {
         editReference = {
-          shot_id: previousShot.shot_id, image: previousImage, mode: canEditPrevious ? 'edit' : 'reference',
+          shot_id: previousShot.shot_id, image: previousImage, mode: used === 'B' ? 'edit' : 'reference',
           characters: predecessor.prompt_fields?.characters || [],
           props: predecessor.prompt_fields?.props || [],
           instructions: repair?.instructions,
+          ...((used === 'D1' || used === 'D2') && { dual: dualContext(used, previousShot, previousCamera, cameraResult) }),
           ...(continuityId && {
             continuous: true,
             offscreen_props: trackedProps.filter(prop => prop.scope === 'offscreen').map(prop => prop.item),
           }),
+          ...(used === 'C' && {
+            mode: 'edit', image: routeResult.path, route_c: true, instructions: motionContext(previousShot),
+          }),
         };
+      }
+      let fallback;
+      if (requested !== 'auto' && used !== requested) {
+        if (repair) fallback = '优先执行本镜修图要求';
+        else if (routeResult?.reason) fallback = routeResult.reason;
+        else if (used === 'B') fallback = '机位相同，无需裁切';
+        else fallback = '机位或画幅不同，无法沿用前镜原图';
       }
       const input = {
         ...(shot.video_spec ? {
@@ -635,46 +700,57 @@ export async function runKeyframeStage(shots, art, camera, models, options = {})
       const size = !fixedWideFrame && editReference?.mode === 'repair'
         ? prior?.image_size || currentPlacement?.existing_frame_size || targetSize
         : targetSize;
+      let references, artFields;
       const frame = await (models.keyframeFn || createKeyframe)(input, {
-        ...models.keyframeConfig,
+        ...models.keyframeConfig, shotId:shot_id,
+        onFrameReferences: (roles,fields) => { references = roles; artFields=fields; },
         ...(size && { size }),
         outputDir: dir || models.keyframeConfig?.outputDir,
       });
       if (preserveInput && frame.status === 'succeeded') await record(dir, shot_id + '_input', input);
       return {
         ...frame,
+        ...(artFields?.length && { art_fields:artFields }),
+        ...(references && { frame_references: references.filter(r=>r.role==='character' || r.role==='prop') }),
         ...(options.cameraSource && { camera_source: options.cameraSource }),
+        ...(requested !== 'auto' && { requested_route: requested, used_route: used }),
+        ...(fallback && { route_fallback: fallback }),
+        ...(cropEnabled && continuityId && { route_c_enabled: true }),
+        ...(routeResult && { route_c: routeResult }),
         ...(frameState && { scene_frame_state: frameState }),
         ...(cameraOverride && { camera_override: cameraOverride }),
         ...(editReference && { edit_reference: { mode: editReference.mode, shot_id: editReference.shot_id } }),
+        ...(editReference && !repair?.edit_existing && previousImage && { reference_source_image: previousImage }),
         ...(continuityId && { continuity_reference_shot_id: continuityId, continuity_reference_image: previousImage }),
       };
     };
-    const firstResult = await render();
-    const { method, reference_view_id, required_anchors } = cameraResult.meta || {};
-    const profile = profileFor(cameraResult);
-    const missing = [...(firstResult.placement_plan?.missing || []), ...(firstResult.placement_plan?.missing_props || [])];
-    if (firstResult.status !== 'needs_reframe' || method !== 'crop' || !profile
-        || !missing.some(person => person.reason_code === 'out_of_frame'
-          || (person.anchor_id && profile.anchors[profile.seats?.[person.anchor_id]?.upper_anchor || person.anchor_id]))) {
-      return firstResult;
-    }
-    const effective = applyCameraFraming(shot, cameraResult.framing);
-    const widened = await frameFallbackShot(shot, art.downstream_bindings.scene_views_by_location, profiles,
-      dir && join(dir, 'reframed'), {
-        opening_camera: { ...effective.opening_camera, reference_view_id, required_anchors, crop_scale: 1,
-          shot_size: '全景', fov_deg: 62, empty_composition: '沿用当前视角并保留完整场景取景，以容纳必入画主体。' },
-        frame_layout: effective.first_frame.frame_layout,
-        scene_layout: effective.scene_layout,
-      });
-    if (widened.status !== 'succeeded') return firstResult;
-    cameraResult = cameraOverride = widened;
-    return { ...await render(), reframe_reason: firstResult.issue };
-  }, { ...options, dependencies, continuousRefs });
+    const canWiden = result => {
+      const profile = profileFor(cameraResult);
+      const missing = [...(result.placement_plan?.missing || []), ...(result.placement_plan?.missing_props || [])];
+      return cameraResult.meta?.method === 'crop' && profile && missing.some(person =>
+        person.reason_code === 'out_of_frame' ||
+        (person.anchor_id && profile.anchors[profile.seats?.[person.anchor_id]?.upper_anchor || person.anchor_id]));
+    };
+    const widen = async () => {
+      const { reference_view_id, required_anchors } = cameraResult.meta;
+      const effective = applyCameraFraming(shot, cameraResult.framing);
+      const widened = await frameFallbackShot(shot, art.downstream_bindings.scene_views_by_location, profiles,
+        dir && join(dir, 'reframed'), {
+          opening_camera: { ...effective.opening_camera, reference_view_id, required_anchors, crop_scale: 1,
+            shot_size: '全景', fov_deg: 62, empty_composition: '沿用当前视角并保留完整场景取景，以容纳必入画主体。' },
+          frame_layout: effective.first_frame.frame_layout,
+          scene_layout: effective.scene_layout,
+        });
+      if (widened.status !== 'succeeded') return false;
+      cameraResult = cameraOverride = widened;
+      return true;
+    };
+    return executeFrameRoute({requested,prepare,inspect,crop,render,canWiden,widen});
+  }, { ...options, dependencies, continuousRefs, placementRevisions:keyframePlacementRevisions(currentPlacement,shots) });
   return stalePlacement ? { ...result, placement_note: '项目座位和逐镜摆位要求对应旧分镜，本次按当前分镜安排。' } : result;
 }
 
-export function attachVisualResults(sheet, camera, keyframe) {
+export function attachVisualResults(sheet, camera, keyframe, transitions = {}) {
   const bind = stage => new Map((stage?.results || []).map(result => [result.shot_id, result]));
   const cameras = bind(camera);
   const keyframes = bind(keyframe);
@@ -682,7 +758,12 @@ export function attachVisualResults(sheet, camera, keyframe) {
   const attach = (shot, index, shots) => {
     const camera = cameraFor(shot.shot_id);
     const next = cameraFor(shots[index + 1]?.shot_id);
-    const transition = visualTransition(shot.transition_to_next, camera, next);
+    const following = shots[index + 1];
+    const sameScene = following && following.scene_id === shot.scene_id;
+    let transition = visualTransition(shot.transition_to_next, camera, next);
+    if (Object.hasOwn(transitions, shot.shot_id)) {
+      transition = sameScene ? transitions[shot.shot_id] : 'scene_end';
+    }
     return {
       ...applyCameraFraming(shot, camera?.framing),
       ...(transition !== shot.transition_to_next && { transition_to_next: transition }),

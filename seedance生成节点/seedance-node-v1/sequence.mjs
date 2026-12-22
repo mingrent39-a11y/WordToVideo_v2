@@ -251,6 +251,18 @@ export async function loadStoryboardSequence(target) {
  *  首帧优先取 shots[].media.keyframe.reference_frames.first_frame，兼容旧路径字段，
  *  没有内联媒体时退回 05_media/keyframe/<shot>_result.json；modes 是逐镜的手动模式覆盖。 */
 export async function planFromSheet(sheet, prompts = {}, runDir = null, modes = {}, durations = {}) {
+  const paths = new Map();
+  if (runDir && Array.isArray(sheet?.shots)) {
+    for (const shot of sheet.shots) {
+      if (textValue(shot?.shot_id) && shot.media?.keyframe !== null)
+        paths.set(shot, (await resolveFirstFrame(shot, runDir)).path);
+    }
+  }
+  return planInline(sheet, prompts, modes, durations, paths);
+}
+
+// 已发布项目只读取当前快照。预览、提交与回滚复核走同一套编排规则。
+export function planInline(sheet, prompts = {}, modes = {}, durations = {}, paths = new Map()) {
   const rawShots = Array.isArray(sheet?.shots) ? sheet.shots : [];
   if (rawShots.length === 0) throw new NodeError("INVALID_SEQUENCE", "分镜表里没有镜头", "source");
   const shots = [];
@@ -259,7 +271,7 @@ export async function planFromSheet(sheet, prompts = {}, runDir = null, modes = 
     const shotId = shot.shot_id.trim();
     // 工作台明确将本镜标为空时，即使旧项目目录有同名文件也不能用于本轮。
     const framePath = shot.media?.keyframe === null ? null
-      : runDir ? (await resolveFirstFrame(shot, runDir)).path
+      : paths.has(shot) ? paths.get(shot)
       : deliveredFrame(shot.media?.keyframe, shotId);
     shots.push({
       shot_id: shotId,
@@ -275,7 +287,7 @@ export async function planFromSheet(sheet, prompts = {}, runDir = null, modes = 
   return planSequence(shots);
 }
 
-function failureResult(e) {
+export function failureResult(e) {
   return {
     status: e instanceof NodeError ? e.status : "failed",
     video: null, task_id: null,
@@ -288,7 +300,7 @@ function failureResult(e) {
   };
 }
 
-function blockedMessage(entry) {
+export function blockedMessage(entry) {
   if (entry.mode_source === "override" && entry.transition_to_next === "continuous") {
     if (entry.reason === "no_next_shot") return "已选择 continuous，但没有下一镜，未提交生成";
     if (entry.reason === "next_first_frame_missing") return "已选择 continuous，但下一镜缺少首帧，未提交生成";
@@ -439,7 +451,7 @@ export async function runSequence({ plan, dryRun = false, concurrency = 1, makeN
   return { ...summarize(results, { dryRun }), shots: results };
 }
 
-function summarize(results, { dryRun }) {
+export function summarize(results, { dryRun }) {
   const count = status => results.filter(result => result.status === status).length;
   const summary = {
     total: results.length,

@@ -5,15 +5,15 @@ const problemStatuses = new Set([
   'partial', 'timeout', 'cancelled', 'blocked', 'needs_review', 'interrupted', 'skipped', 'unknown',
 ]);
 const workflowNodes = {
-  outline: 'outline_node_v1',
-  script: 'script_node_v1',
-  action: 'action_sequence_node_v2',
-  action_sequence: 'action_sequence_node_v2',
-  storyboard: 'storyboard_node_v1',
+  outline: 'outline_node_v2',
+  script: 'script_node_v2',
+  action: 'action_sequence_node_v3',
+  action_sequence: 'action_sequence_node_v3',
+  storyboard: 'storyboard_node_v2',
   art: 'art_asset_node_v1',
   scene_layout: 'scene_layout_node_v1',
-  scene_atlas: 'scene_atlas_v1',
-  camera_fallback: 'camera_setup_fallback_node_v1',
+  scene_atlas: 'scene_atlas_node_v2',
+  camera_fallback: 'camera_setup_node_v2/fallback',
   keyframe: 'keyframe_node_v1',
   seedance: 'seedance生成节点/seedance-node-v1',
 };
@@ -141,3 +141,5 @@ export function withNodeErrorLog(moduleUrl, run) {
     return typeof result?.then === 'function' ? result.then(complete, failed) : complete(result);
   };
 }
+
+export { clean as cleanIssueMessage };

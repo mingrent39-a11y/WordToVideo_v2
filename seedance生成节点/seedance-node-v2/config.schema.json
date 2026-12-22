@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Seedance V2 执行配置（合并环境变量后）",
+  "type": "object",
+  "required": ["model", "tasks_url", "api_key"],
+  "properties": {
+    "model": {"type":"string","pattern":"\\S"},
+    "api_key": {"type":"string","pattern":"\\S","writeOnly":true},
+    "tasks_url": {"type":"string","pattern":"^https?://"},
+    "status_url": {"type":"string","pattern":"^https?://"},
+    "protocol": {"enum":["ark","newapi_video"],"default":"ark"},
+    "min_duration_seconds": {"type":"integer","minimum":4,"maximum":15,"default":4},
+    "max_duration_seconds": {"type":"integer","minimum":4,"maximum":15,"default":15},
+    "poll_interval_ms": {"type":"number","exclusiveMinimum":0},
+    "max_wait_ms": {"type":"number","exclusiveMinimum":0},
+    "request_timeout_ms": {"type":"number","exclusiveMinimum":0},
+    "download_timeout_ms": {"type":"number","exclusiveMinimum":0},
+    "ratio": {"type":"string","pattern":"\\S"},
+    "resolution": {"type":"string","pattern":"\\S"},
+    "generate_audio": {"type":"boolean"},
+    "watermark": {"type":"boolean"},
+    "allow_http": {"type":"boolean","default":false},
+    "seed": {"type":"integer"},
+    "camera_fixed": {"enum":["auto",true,false]},
+    "transcode_delivery": {"type":"boolean"}
+  },
+  "if": {"required":["protocol"],"properties":{"protocol":{"const":"newapi_video"}}},
+  "then": {"required":["status_url"]}
+}

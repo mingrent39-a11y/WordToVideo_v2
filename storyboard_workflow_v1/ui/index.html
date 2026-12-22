@@ -28,12 +28,12 @@ main{flex:1;min-height:0;overflow:hidden}
 .view{height:100%;display:none}
 .view.active{display:grid;grid-template-columns:42% 58%}
 #viewReview.active{display:block;overflow-y:auto;padding:22px 26px 40px}
-#viewCut.active{display:block;overflow-y:auto;padding:22px 26px 40px}
+#viewCut.active{display:block;overflow:visible;padding-bottom:40px}
 .cut-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
 .cut-note{font-size:12px;color:var(--muted);margin:0}
-.cut-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(430px,1fr));gap:14px}
-.cut-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
-.cut-card-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cut-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px}
+.cut-card{min-width:0;scroll-margin-top:95px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.cut-card-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;height:auto;padding:0;border:0}
 .cut-shot{font-family:ui-monospace,monospace;font-weight:700;font-size:14px}
 .cut-badge{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--border);color:var(--muted);white-space:nowrap}
 .cut-badge.continuous{background:#eef3ff;border-color:#c7d7ff;color:#294a99}
@@ -44,8 +44,29 @@ main{flex:1;min-height:0;overflow:hidden}
 .cut-frame img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--border)}
 .cut-frame figcaption{font-size:10.5px;color:var(--muted);text-align:center}
 .cut-video video{display:block;width:100%;height:auto;border-radius:8px;background:#000}
+.clip-bar,.clip-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.clip-bar{position:sticky;top:0;z-index:2;background:var(--surface);padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.clip-bar strong{margin-right:auto}
+#clipNotice{font-size:13px;color:var(--primary)}
+#clipNotice:empty{display:none}
+.clip-bar button{font-size:12px}
+.clip-download{background:var(--primary);color:white;border-radius:8px;padding:8px 12px;text-decoration:none;font-size:13px}
+[data-clip-controls]{margin-top:auto;display:grid;gap:10px}
+.clip-actions{margin-top:auto;padding-top:10px;border-top:1px solid var(--border)}
+.clip-actions label{display:flex;align-items:center;gap:5px;font-size:13px}
+.clip-actions input{accent-color:var(--primary)}
+.clip-state{border-radius:5px;font-size:12px;font-weight:600;padding:3px 7px;color:var(--amber);background:#fff7ed}
+.clip-state.approved{background:var(--green-soft);color:var(--green)}
+.clip-state.rejected,.clip-reason{background:#fef2f2;color:#991b1b}
+.clip-reason{font-size:13px;line-height:1.6;margin:0;padding:8px 10px;border-radius:6px;overflow-wrap:anywhere;white-space:pre-wrap}
+.clip-return{font-size:13px;color:var(--muted)}
+.clip-return summary{cursor:pointer;width:fit-content}
+.clip-return[open]{flex-basis:100%}
+.clip-return[open] summary{margin-bottom:8px}
+.clip-return select,.clip-return textarea{display:block;font:inherit;color:var(--text);border:1px solid var(--border);padding:7px 9px;border-radius:6px;margin:6px 0;width:100%;resize:vertical}
+.clip-return button{color:#991b1b}
 .cut-empty{border:1px dashed var(--border);border-radius:8px;min-height:148px;display:grid;place-items:center;color:var(--muted);font-size:12.5px;background:var(--surface-soft)}
-@media(max-width:720px){.cut-grid{grid-template-columns:1fr}.cut-media{grid-template-columns:1fr}}
+@media(max-width:720px){.cut-grid,.cut-media{grid-template-columns:1fr}.clip-bar{padding:9px;gap:6px}.cut-card{scroll-margin-top:140px}}
 .pane{display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .pane-left{border-right:1px solid var(--border);background:var(--surface)}
 .pane-right{background:var(--bg)}
@@ -162,6 +183,9 @@ table.sb-table tr:last-child td{border-bottom:none}
 @media(max-width:1024px){.view.active{grid-template-columns:1fr;overflow-y:auto}body{height:auto;overflow:auto}.kpi-grid,.kv-grid-2{grid-template-columns:1fr}}
 </style>
   <link rel="stylesheet" href="/workbench.css">
+  <link rel="stylesheet" href="/creative.css">
+  <link rel="stylesheet" href="/execution.css">
+  <link rel="stylesheet" href="/director.css">
 </head>
 <body>
   <header>
@@ -170,12 +194,57 @@ table.sb-table tr:last-child td{border-bottom:none}
     </button>
     <span class="header-location project-name" id="headerLocation">视频生产流程</span>
     <div class="header-actions">
-      <a class="project-list-link" href="/">← 项目列表</a>
+      <button id="openDirector" type="button" aria-haspopup="dialog" aria-controls="directorDialog" hidden>
+        <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M2 8h16v9H2zM2 8l-.6-3.5L17 1.8l.6 3.5L2 8Zm4-4.3L9 6.8m2.2-4L14 6M8 10.5l4 2-4 2z"/>
+        </svg>
+        导演 Agent<span id="directorBadge" hidden></span>
+      </button>
+      <button id="openDashboard" type="button" aria-haspopup="dialog">状态管理</button>
+      <button id="projectToggle" type="button" aria-controls="projectPanel" aria-expanded="false">项目列表</button>
       <a class="project-list-link" href="/art-library">美术图集</a>
       <span id="configBadge" class="badge badge-warn">未配置</span>
       <button id="btnConfig" type="button">模型配置</button>
     </div>
   </header>
+
+  <aside id="projectPanel" aria-label="项目列表" aria-busy="true">
+    <div class="projects-heading">
+      <h2>项目列表</h2>
+      <span id="projectCount" aria-live="polite"></span>
+      <button class="btn-primary" id="newProject" type="button">＋ 新建项目</button>
+    </div>
+    <input id="projectSearch" type="search" aria-label="按项目名称搜索" placeholder="搜索项目名称">
+    <p id="projectMessage" role="status">正在加载项目…</p>
+    <button id="retryProjects" type="button" hidden>重新加载</button>
+    <ul id="projectList" hidden></ul>
+  </aside>
+
+  <aside id="projectTasks" aria-labelledby="taskProjectName" hidden>
+    <div class="tasks-heading">
+      <div>
+        <span>生产任务</span>
+        <h2 id="taskProjectName"></h2>
+      </div>
+      <button type="button" id="closeProjectTasks" aria-label="收起任务栏">×</button>
+    </div>
+    <div id="taskLoading" role="status">
+      <p id="taskMessage">正在读取节点状态…</p>
+      <button class="secondary" type="button" id="retryTasks" hidden>重新加载</button>
+    </div>
+  </aside>
+
+  <template id="projectRow">
+    <li class="project-row">
+      <a class="project-open">
+        <strong class="project-title"></strong>
+        <span class="project-status"></span>
+        <time class="project-time"></time>
+      </a>
+      <button class="secondary show-tasks" type="button" aria-controls="projectTasks" aria-expanded="false">任务</button>
+      <button class="secondary rename-project" type="button">重命名</button>
+    </li>
+  </template>
 
   <main>
     <section id="viewOverview">
@@ -183,13 +252,55 @@ table.sb-table tr:last-child td{border-bottom:none}
         <h1>视频生产流程</h1>
         <p><span id="workflowProjectName" hidden></span></p>
       </div>
-      <section class="execution">
-        <div>
-          <h2>当前执行顺序</h2>
-          <p id="currentExecution"></p>
-          <p>分镜和机位直接使用所选图集。人物与道具可并行生成，首帧需要机位底图和美术资产都就绪。</p>
+      <section id="directorTrail" aria-label="导演任务" hidden>
+        <div class="director-status">
+          <strong id="directorTrailTitle"></strong>
+          <button id="directorDetails" type="button" aria-haspopup="dialog" aria-controls="directorDialog">查看导演任务</button>
         </div>
-        <label class="mode-toggle"><input id="includeVisual" type="checkbox" checked> 生成画面</label>
+        <p id="directorTrailGoal"></p>
+        <ol id="directorTrailSteps" aria-label="导演调用顺序"></ol>
+      </section>
+      <section id="execution" aria-labelledby="executionTitle">
+        <div class="run-head">
+          <div class="run-heading">
+            <h2 id="executionTitle">LangGraph 连续执行图</h2>
+            <span id="runState" role="status"></span>
+          </div>
+          <div class="run-buttons">
+            <label class="mode-toggle"><input id="includeVisual" type="checkbox" checked> 生成画面</label>
+            <button type="button" id="previewIncrement" aria-haspopup="dialog">增量计划</button>
+            <button type="button" id="runOverview" class="btn-primary" disabled>加载中…</button>
+          </div>
+        </div>
+        <div id="waitingInteraction" hidden>
+          <span id="waitingMessage" role="status"></span>
+          <button id="continueInteraction" type="button"></button>
+        </div>
+        <p id="workflowProgress" hidden></p>
+        <p id="currentExecution"></p>
+        <div id="runGraph" aria-label="连续执行节点">
+          <svg aria-hidden="true"></svg>
+        </div>
+        <div id="runRecovery" hidden>
+          <div id="recoveryInfo" role="alert"></div>
+          <div class="run-buttons">
+            <button type="button" id="fixWorkflow"></button>
+            <button type="button" id="checkWorkflowPayments">核对付费请求</button>
+            <button type="button" id="resumeWorkflow" class="btn-primary">继续生成</button>
+          </div>
+        </div>
+        <div id="runConnection" role="alert" hidden>
+          <span></span><button type="button" onclick="location.reload()">刷新任务状态</button>
+        </div>
+        <div id="localExecution" hidden></div>
+        <div class="run-foot">
+          <span id="runSummary"></span>
+          <button type="button" id="runResult" hidden>查看分镜表 →</button>
+        </div>
+        <details id="runTrace" hidden>
+          <summary>执行记录</summary>
+          <ol></ol>
+        </details>
       </section>
       <section class="flow" aria-label="交付包依赖流程图">
         <div class="flow-heading">
@@ -206,7 +317,7 @@ table.sb-table tr:last-child td{border-bottom:none}
         <div class="flow-foot">
           <span>场景图集 → 分镜与机位　·　机位底图 + 美术资产 → 首帧</span>
           <button type="button" data-view="review" id="btnReviewFlow" disabled>查看汇总分镜表 →</button>
-          <button type="button" data-view="cut" id="btnCutFlow">看成片 →</button>
+          <button type="button" data-view="cut" id="btnCutFlow">审核视频与交付 →</button>
         </div>
       </section>
     </section>
@@ -219,30 +330,41 @@ table.sb-table tr:last-child td{border-bottom:none}
       <div class="pane pane-left">
         <div class="pane-header">
           <div class="pane-title">
-            <span>导演交互对话</span>
+            <span>创作对话</span>
             <span id="turnBadge" class="badge badge-muted">未开始</span>
           </div>
-          <span id="stageBadge" class="badge badge-stage">等待课文</span>
+          <span id="stageBadge" class="badge badge-stage">等待创意</span>
         </div>
         <div class="pane-body" id="leftBody">
           <div id="errorBanner" class="error-banner"></div>
           <button id="btnResumeOutline" type="button" hidden>继续本轮大纲</button>
           <div id="startCard" class="start-card">
-            <h2>输入英语课文，开启多轮导演共创</h2>
-            <p>确认画面风格、镜头感、时长和剧情。每轮的输入和输出会出现在右侧。</p>
-            <label class="field-label" for="sourceTextInput">原英语课文（约 60 词，3~4 个角色）</label>
-            <textarea id="sourceTextInput" rows="6" placeholder="粘贴一段英语课文..."></textarea>
-            <label class="field-label" for="initialNoteInput" style="margin-top:12px;">首轮补充偏好（可选）</label>
-            <input id="initialNoteInput" type="text" placeholder="留空也可，AI 会先生成初稿并通过快捷选项引导你" />
+            <h2>你想拍一个什么故事？</h2>
+            <p>从一个想法开始。可以先讨论方向，也可以明确要求直接起草。</p>
+            <label class="field-label" for="sourceTextInput">创作想法</label>
+            <textarea id="sourceTextInput" rows="5" maxlength="30000" placeholder="我想拍一条关于修伞匠的悬疑短片，全片没有对白。"></textarea>
+            <div id="legacyNote" hidden>
+              <label class="field-label" for="initialNoteInput">首轮补充偏好（可选）</label>
+              <input id="initialNoteInput" type="text" placeholder="说明改编要求" />
+            </div>
+            <details id="creativeSource" hidden>
+              <summary>添加参考材料或锁定台词</summary>
+              <select id="creativeKind" aria-label="材料用途">
+                <option value="reference">参考材料 · 允许改编</option>
+                <option value="dialogue">锁定台词 · 逐字保留</option>
+              </select>
+              <textarea id="creativeSourceText" rows="4" aria-label="材料正文" maxlength="200000"
+                placeholder="台词请每行写成「说话人: 台词」，参考材料可直接粘贴。"></textarea>
+            </details>
             <div class="start-actions">
-              <button id="btnLoadExample" type="button">载入示例课文</button>
-              <button id="btnStart" class="btn-primary" type="button">开始生成大纲初稿</button>
+              <button id="btnLoadExample" type="button">载入示例</button>
+              <button id="btnStart" class="btn-primary" type="button">开始对话</button>
             </div>
             <div id="startLoadingCard" class="loading-card">
               <div class="spinner"></div>
               <div>
-                <strong id="startLoadingTitle">正在解析英语课文并生成大纲初稿...</strong>
-                <div id="startLoadingSub" class="loading-sub">大纲 Node 需先执行 Step 1（state_updater）再执行 Step 2（director_guide），通常 15~35 秒</div>
+                <strong id="startLoadingTitle">正在整理创作需求…</strong>
+                <div id="startLoadingSub" class="loading-sub">本轮完成后，需求和大纲将自动保存。</div>
               </div>
             </div>
           </div>
@@ -261,8 +383,12 @@ table.sb-table tr:last-child td{border-bottom:none}
             <span id="selectionHint">点选上方快捷按钮，或直接输入想法</span>
             <span id="loadingText"></span>
           </div>
-          <div class="composer-row">
-            <textarea id="userInput" rows="2" placeholder="点选上方快捷按钮，或直接打字告诉我你的想法..."></textarea>
+            <div id="creativeTools" hidden>
+              <label><input id="creativeDiscuss" type="checkbox"> 仅讨论，不改稿</label>
+              <select id="creativeScope" aria-label="修改范围" hidden></select>
+            </div>
+            <div class="composer-row">
+            <textarea id="userInput" aria-label="对话消息" rows="2" placeholder="告诉我你的想法…"></textarea>
             <button id="btnSend" class="btn-primary" type="button">发送</button>
           </div>
           <div class="composer-actions">
@@ -280,7 +406,17 @@ table.sb-table tr:last-child td{border-bottom:none}
           <div id="outlineError" class="error-banner" role="alert"></div>
           <div id="outlineWorkspace"></div>
           <div class="action-row stage-actions">
+            <button id="btnOutlineHistory" type="button" hidden>大纲历史</button>
+            <dialog id="outlineHistory" style="width:min(600px,90vw);border:0;border-radius:14px">
+              <h3>大纲历史</h3>
+              <select id="outlineVersions" aria-label="选择大纲版本" style="max-width:100%"></select>
+              <pre id="outlinePreview" style="white-space:pre-wrap;max-height:45vh;overflow:auto"></pre>
+              <p id="outlineImpact" role="status"></p>
+              <button id="restoreOutline" class="btn-primary" type="button">恢复所选版本</button>
+              <button type="button" id="closeOutlineHistory">关闭</button>
+            </dialog>
             <button id="btnConfirmOutline" class="btn-primary" type="button" hidden>确认定稿</button>
+            <button id="creativeScript" type="button" data-view="script" hidden>前往剧本节点 →</button>
             <button id="btnRunWorkflow" class="btn-primary" type="button" hidden>生成分镜</button>
           </div>
         </div>
@@ -397,7 +533,7 @@ table.sb-table tr:last-child td{border-bottom:none}
 
     <section id="viewCut" class="view">
       <div class="review-container" id="cutContainer">
-        <div class="empty-state">生成视频后，这里会按镜号排列每一镜的视频，附上视频模式和首帧图；没有生成的镜头留空位。</div>
+        <div class="empty-state">生成视频后，在这里逐镜审核。所有镜头通过后即可生成正式成片。</div>
       </div>
     </section>
 
@@ -446,42 +582,43 @@ table.sb-table tr:last-child td{border-bottom:none}
   <div id="configModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-head">
-        <span>模型与网关配置（仅当前会话生效，不落盘）</span>
+        <span>模型与网关配置（所有项目共享，重启服务后恢复环境配置）</span>
         <button id="btnCloseConfig" type="button">关闭</button>
       </div>
       <div class="modal-body">
         <div class="setting-row">
           <div>
             <strong>网关 API Key</strong>
-            <div class="setting-sub">优先使用环境变量；留空则回退到环境变量</div>
+            <div class="setting-sub">留空沿用当前密钥。切换网关时请同时填写新密钥。</div>
           </div>
-          <input id="cfgApiKey" type="password" placeholder="留空使用环境变量" />
+          <input id="cfgApiKey" type="password" aria-label="文本网关 API Key" autocomplete="off" placeholder="文本模型 API Key" />
         </div>
         <div class="setting-row">
           <div>
             <strong>网关地址（HTTPS）</strong>
-            <div class="setting-sub">默认 https://newapi.yuaiweiwu.com/v1/chat/completions</div>
+            <div class="setting-sub">请核对服务商域名，勿把密钥放在网址里。</div>
           </div>
-          <input id="cfgApiUrl" type="text" placeholder="https://.../v1/chat/completions" />
+          <input id="cfgApiUrl" type="url" aria-label="文本网关地址" placeholder="https://.../v1/chat/completions" />
         </div>
         <div class="setting-row">
           <div>
             <strong>默认模型 ID</strong>
             <div class="setting-sub">未单独配置的节点将使用此模型</div>
           </div>
-          <input id="cfgModel" type="text" placeholder="如 gpt-4o-mini 或 glm-4.6" />
+          <input id="cfgModel" type="text" aria-label="默认模型 ID" placeholder="填写网关提供的模型 ID" />
         </div>
         <div class="setting-row">
           <strong>生图配置</strong>
-          <input id="cfgImageApiKey" type="password" aria-label="生图 API Key" placeholder="生图 API Key（也可通过环境变量设置）">
+          <input id="cfgImageApiKey" type="password" autocomplete="off" aria-label="生图 API Key" placeholder="生图 API Key，换网关请重填">
           <input id="cfgImageApiUrl" type="url" aria-label="生图地址" placeholder="https://.../images/generations">
           <input id="cfgImageModel" type="text" aria-label="生图模型 ID" placeholder="生图模型 ID">
         </div>
         <details class="advanced-config">
           <summary>按节点单独覆盖模型（可选）</summary>
           <div class="kv-grid-2">
-            <label>大纲 state_updater<input id="cfgOutlineUpdater" type="text" placeholder="留空使用默认" /></label>
-            <label>大纲 director_guide<input id="cfgOutlineGuide" type="text" placeholder="留空使用默认" /></label>
+            <label>交互大纲 Agent<input id="cfgOutlineUpdater" type="text" placeholder="留空使用默认" /></label>
+            <label>旧版大纲引导<input id="cfgOutlineGuide" type="text" placeholder="留空使用默认" /></label>
+            <label>导演 Agent<input id="cfgDirector" type="text" placeholder="默认使用工作台文本模型" /></label>
             <label>剧本 script_node<input id="cfgScript" type="text" placeholder="留空使用默认" /></label>
             <label>Action node<input id="cfgAction" type="text" placeholder="留空使用默认" /></label>
             <label>分镜 storyboard_node<input id="cfgStoryboard" type="text" placeholder="留空使用默认" /></label>
@@ -490,12 +627,130 @@ table.sb-table tr:last-child td{border-bottom:none}
         <div class="modal-actions">
           <button id="btnSaveConfig" class="btn-primary" type="button">保存配置</button>
         </div>
-        <div id="configStatusBox" class="config-status"></div>
+        <div id="configStatusBox" class="config-status" role="status"></div>
       </div>
     </div>
   </div>
 
+  <dialog id="creativeLines" aria-labelledby="creativeLinesTitle">
+    <h3 id="creativeLinesTitle">修订锁定台词</h3>
+    <p>每行填写「说话人: 原句」。改变行数、顺序或说话人后，需要重新分配台词。修改后请重新确认大纲。</p>
+    <textarea id="creativeLinesText" aria-label="台词原文" rows="7" maxlength="200000"></textarea>
+    <p id="creativeLinesError" role="alert"></p>
+    <div class="creative-buttons">
+      <button type="button" class="btn-primary" id="saveCreativeLines">保存修订</button>
+      <button type="button" id="unlockCreativeLines">解锁并转为参考材料</button>
+      <button type="button" id="cancelCreativeLines">取消</button>
+    </div>
+  </dialog>
+  <dialog id="directorDialog" aria-labelledby="directorTitle">
+    <div class="director-head">
+      <div><h2 id="directorTitle">导演 Agent</h2><p id="directorProject"></p></div>
+      <button type="button" id="closeDirector" aria-label="关闭导演面板">关闭</button>
+    </div>
+    <div class="director-body">
+      <div id="directorError" role="alert" hidden></div>
+      <button type="button" id="directorReload" hidden>重新读取状态</button>
+      <form id="directorForm" hidden>
+        <label for="directorGoal">这次想做什么？</label>
+        <textarea id="directorGoal" rows="3" maxlength="6000" required placeholder="例如，检查第二镜的首帧是否需要重做，先告诉我原因和计划。"></textarea>
+        <fieldset id="directorModes">
+          <legend>执行方式</legend>
+          <label><input type="radio" name="directorMode" value="discuss">只讨论</label>
+          <label><input type="radio" name="directorMode" value="plan" checked>先确认计划</label>
+          <label><input type="radio" name="directorMode" value="execute">自主执行</label>
+        </fieldset>
+        <p id="directorModeHint"></p>
+        <details id="directorLimits">
+          <summary>执行范围与调用上限</summary>
+          <div class="director-options">
+            <label>限定制作范围<select id="directorScope"></select></label>
+            <label>业务步骤上限<input type="number" min="1" max="18" value="9" required id="directorSteps"></label>
+            <label>导演推理上限<input type="number" min="1" max="24" value="14" required id="directorDecisions"></label>
+          </div>
+          <p id="directorScopeHint"></p>
+          <label class="director-check"><input type="checkbox" id="directorRegenerate">允许重做已有成果</label>
+        </details>
+        <p class="director-note">导演推理会把需求和必要的项目资料发给文本模型，可能计费。一个业务步骤可包含多次生成。视频提交和逐镜审核始终由你确认。</p>
+        <div class="director-actions">
+          <button id="directorBack" type="button" hidden>返回当前对话</button>
+          <button id="directorStart" class="btn-primary" type="submit">制定计划</button>
+        </div>
+      </form>
+      <section id="directorReport" hidden>
+        <div id="directorContext">
+          <div class="director-status"><strong id="directorState" role="status"></strong><span id="directorCount"></span></div>
+          <p id="directorBoundary" class="director-note"></p>
+          <div id="directorConversation" role="log" aria-label="与导演的对话" tabindex="0"></div>
+          <p id="directorReply" aria-live="polite"></p>
+          <div id="directorPlan" hidden>
+            <h3 id="directorPlanTitle">当前计划</h3><ol id="directorStepsList"></ol>
+            <p id="directorPreview"></p>
+          </div>
+          <details id="directorLog" hidden><summary>执行记录</summary><ol id="directorHistory"></ol></details>
+        </div>
+        <div id="directorControls">
+          <div id="directorAnswerBox" hidden>
+            <label for="directorAnswer" id="directorPrompt">继续对话</label>
+            <select id="directorReplyMode" aria-label="本条消息的执行方式" title="仅用于下一条消息">
+              <option value="plan">先确认计划</option>
+              <option value="discuss">只讨论</option>
+            </select>
+            <textarea id="directorAnswer" rows="2" maxlength="6000" aria-describedby="directorHelp"></textarea>
+            <button type="button" id="directorSend">发送</button>
+          </div>
+          <p id="directorHelp" class="director-note"></p>
+          <div class="director-actions">
+            <button type="button" id="directorStop" hidden>停止后续执行</button>
+            <button type="button" id="directorOpenWork" hidden>查看项目</button>
+            <button type="button" id="directorResume" class="btn-primary" hidden>继续</button>
+            <button type="button" id="directorNew" hidden>新对话</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </dialog>
+  <dialog id="frameReview" aria-labelledby="frameReviewTitle">
+    <form method="dialog">
+      <div class="frame-review-heading">
+        <h2 id="frameReviewTitle">审核视频参考图</h2>
+        <p data-summary></p>
+      </div>
+      <div data-frames></div>
+      <div class="frame-review-footer">
+        <p role="status"></p>
+        <button value="cancel" autofocus>取消</button>
+        <button value="revise">返回修改首帧</button>
+        <button value="approve" class="btn-primary" disabled>通过并提交</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="dashboard" aria-labelledby="dashboardTitle">
+    <div class="dash-head">
+      <strong id="dashboardTitle">工作台状态</strong>
+      <button type="button" id="dashboardIncrement" aria-haspopup="dialog">增量计划</button>
+      <button type="button" id="refreshDashboard">刷新</button>
+      <button type="button" id="closeDashboard" aria-label="关闭状态管理">关闭</button>
+    </div>
+    <div id="dashboardBody" aria-live="polite"></div>
+  </dialog>
+  <dialog id="incrementalPlan" aria-labelledby="incrementalTitle">
+    <header><strong id="incrementalTitle">增量计划</strong>
+      <button type="button" id="refreshIncrement">刷新计划</button>
+      <button type="button" id="closeIncrement">关闭</button>
+    </header>
+    <div id="incrementBody" aria-live="polite"></div>
+    <footer><span id="incrementHint" role="status"></span>
+      <button class="btn-primary" type="button" id="applyIncrement" hidden></button>
+    </footer>
+  </dialog>
+  <script src="/incremental.js" defer></script>
+  <script src="/dashboard.js" defer></script>
+  <script src="/frame-review.js"></script>
+  <script src="/creative.js"></script>
   <script src="/workbench.js"></script>
+  <script src="/execution.js"></script>
+  <script src="/director.js"></script>
   <script>
 const state = {
   activeView: 'overview',
@@ -506,7 +761,6 @@ const state = {
   busy: false,
   busyTimer: null,
   busyStartMs: 0,
-  modelConfig: {},
   configStatus: null,
   scriptJob: null,
   actionJob: null,
@@ -521,6 +775,7 @@ const state = {
   chainRunning: false,
   nodeErrors: {},
   interruptedStage: null,
+  interruptedTarget: null,
   pendingOutline: null,
 };
 const $ = id => document.getElementById(id);
@@ -529,7 +784,7 @@ const projectSessionId = params.get('session');
 const taskFrame = params.get('view') === 'tasks' && window.frameElement;
 if (taskFrame) document.documentElement.classList.add('tasks-only');
 const visualPreferenceKey = 'workflow-include-visual:'+projectSessionId;
-const STAGE_LABELS = { init:'等待课文', collecting:'完善大纲', collecting_direction:'定调中（画风/时长）', refining_outline:'打磨中（镜头/初稿）', ready_to_confirm:'待最终确认', confirmed:'已定稿 ✓' };
+const STAGE_LABELS = { init:'等待创意', collecting:'梳理需求', drafting:'调整大纲', collecting_direction:'定调中（画风/时长）', refining_outline:'打磨中（镜头/初稿）', ready_to_confirm:'待最终确认', confirmed:'已定稿 ✓' };
 const STATUS_LABELS = { pending:['待定','badge-muted'], proposed:['AI暂拟','badge-warn'], confirmed:['已确认','badge-ok'] };
 
 function escapeHtml(s){return String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
@@ -558,6 +813,7 @@ function switchView(view,{ historyMode = 'replace', focus = false } = {}) {
     if (url.href !== location.href) history[historyMode + 'State'](null,'',url.href);
   }
   workbench.open(view);
+  if(view==='overview')execution.render(state.chainRunning || state.busy || Boolean(state.artJob) || Boolean(state.workflowDisconnected));
   if (changed) {
     window.scrollTo(0,0);
     if (focus && node) $('workspaceTitle').focus({ preventScroll:true });
@@ -576,7 +832,7 @@ function setBusy(busy,label=''){
   renderStages();
   const unavailable=!state.session && !state.pendingOutline;
   $('btnStart').disabled=busy || unavailable;$('btnSend').disabled=busy;$('btnLoadExample').disabled=busy || unavailable;
-  $('btnStart').textContent=busy?'生成中...':'开始生成大纲初稿';
+  $('btnStart').textContent=busy?'处理中…':creative.enabled()?'开始对话':'开始生成大纲初稿';
   $('btnSend').textContent=busy?'处理中...':'发送';
   if(state.busyTimer){clearInterval(state.busyTimer);state.busyTimer=null}
   const isStart=$('startCard').style.display!=='none';
@@ -584,7 +840,7 @@ function setBusy(busy,label=''){
   $('turnLoadingCard').classList.toggle('show',busy&&!isStart);
   if(busy){
     state.busyStartMs=Date.now();
-    const title=label||'大纲 Node：Step1 状态更新 → 护栏校验 → Step2 导演引导';
+    const title=label||'正在处理本轮对话';
     const update=()=>{const s=Math.floor((Date.now()-state.busyStartMs)/1000);const suf=s>0?`（已等待 ${s} 秒）`:'';$('loadingText').textContent=title+suf;$('startLoadingTitle').textContent=title+suf;$('turnLoadingTitle').textContent=title+suf};
     update();state.busyTimer=setInterval(update,1000);
   }else{$('loadingText').textContent=''}
@@ -596,6 +852,10 @@ function getSelectedOptionsArray(){
   return list;
 }
 function updateSelectionHint(){
+  if(creative.enabled()) {
+    $('selectionHint').textContent=state.latestTurn?.stage==='confirmed'?'修改大纲后需要重新确认。':'Enter 发送 · Shift + Enter 换行';
+    return;
+  }
   const c=getSelectedOptionsArray().length;
   if(state.latestTurn?.stage==='confirmed'){$('selectionHint').textContent='大纲已定稿，可继续生成剧本、动作序列和分镜。';return}
   $('selectionHint').textContent=c>0?`已选 ${c} 项快捷按钮，点「发送」或补充文字后一起提交`:'点选上方快捷按钮（支持多组一起选），或直接输入想法';
@@ -608,38 +868,54 @@ async function refreshConfigBadge(){
     state.configStatus=d;
     const b=$('configBadge');
     if(d.configured){b.textContent=d.models.image_configured?'文本与生图已配置':'文本已配置 · 生图待配置';b.className='badge badge-ok'}
-    else{b.textContent='未配置';b.className='badge badge-warn'}
+    else{b.textContent=d.director?.configured?'仅导演已配置':'未配置';b.className='badge badge-warn'}
   }catch{state.configStatus=null}
 }
 function openConfig(){
   const s=state.configStatus||{};
+  $('configStatusBox').textContent='';$('configStatusBox').className='config-status';
+  $('cfgDirector').value=s.director?.override||'';
+  $('cfgDirector').placeholder=s.director?.model||'默认使用工作台文本模型';
   $('cfgApiKey').value='';$('cfgApiUrl').value=s.api_url||'';$('cfgModel').value=s.default_model||'';
   $('cfgOutlineUpdater').value='';$('cfgOutlineGuide').value='';$('cfgScript').value='';$('cfgAction').value='';$('cfgStoryboard').value='';
+  $('cfgOutlineUpdater').placeholder=s.models?.interaction || '留空使用默认';
   $('cfgImageApiKey').value='';
-  $('cfgImageApiUrl').value=state.modelConfig.image_api_url||'';
-  $('cfgImageModel').value=state.modelConfig.image_model||'';
+  $('cfgImageApiUrl').value=s.image_api_url||'';
+  $('cfgImageModel').value=s.image_model||'';
   $('configModal').classList.add('show');
 }
 async function saveConfig(){
   const cfg={};
   const v=id=>$(id).value.trim();
   if(v('cfgApiKey'))cfg.api_key=v('cfgApiKey');
-  if(v('cfgApiUrl'))cfg.api_url=v('cfgApiUrl');
+  if(v('cfgApiUrl') && (cfg.api_key || v('cfgApiUrl')!==state.configStatus?.api_url))cfg.api_url=v('cfgApiUrl');
   if(v('cfgModel'))cfg.model=v('cfgModel');
   if(v('cfgOutlineUpdater'))cfg.outline_updater_model=v('cfgOutlineUpdater');
   if(v('cfgOutlineGuide'))cfg.outline_guide_model=v('cfgOutlineGuide');
+  if(v('cfgDirector') || state.configStatus?.director?.override)cfg.director_model=v('cfgDirector');
   if(v('cfgScript'))cfg.script_model=v('cfgScript');
   if(v('cfgAction'))cfg.action_model=v('cfgAction');
   if(v('cfgStoryboard'))cfg.storyboard_model=v('cfgStoryboard');
   if(v('cfgImageApiKey'))cfg.image_api_key=v('cfgImageApiKey');
-  if(v('cfgImageApiUrl'))cfg.image_api_url=v('cfgImageApiUrl');
+  if(v('cfgImageApiUrl') && (cfg.image_api_key || v('cfgImageApiUrl')!==state.configStatus?.image_api_url))cfg.image_api_url=v('cfgImageApiUrl');
   if(v('cfgImageModel'))cfg.image_model=v('cfgImageModel');
-  state.modelConfig=cfg;
   try{
     const r=await fetch('/api/config',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(cfg)});
-    const d=await r.json();state.configStatus=d;refreshConfigBadge();
+    const d=await r.json();
+    if(!r.ok)throw Error(d.error||'未能保存配置');
+    $('cfgApiKey').value='';$('cfgImageApiKey').value='';
+    state.configStatus=d;refreshConfigBadge();
     const box=$('configStatusBox');
-    if(d.configured){box.textContent='✓ 配置已生效：'+d.models.storyboard;box.className='config-status ok'}else{box.textContent='✗ '+d.error;box.className='config-status err'}
+    if(d.configured){
+      box.textContent='配置已保存，分镜模型为 '+d.models.storyboard;
+      box.className='config-status ok';
+    }else if(d.director?.configured){
+      box.textContent='已保存导演模型配置，生产节点仍需配置。';
+      box.className='config-status ok';
+    }else{
+      box.textContent=d.error||'请检查模型配置';
+      box.className='config-status err';
+    }
   }catch(e){const box=$('configStatusBox');box.textContent='✗ '+e.message;box.className='config-status err'}
 }
 
@@ -652,7 +928,10 @@ function renderLogCard(el, events){
 }
 
 $('btnConfig').addEventListener('click',openConfig);
-$('btnCloseConfig').addEventListener('click',()=>{$('configModal').classList.remove('show')});
+$('btnCloseConfig').addEventListener('click',()=>{
+  $('cfgApiKey').value='';$('cfgImageApiKey').value='';
+  $('configModal').classList.remove('show');
+});
 $('btnSaveConfig').addEventListener('click',saveConfig);
 
 // ---------- 大纲 Node：对话与字段渲染 ----------
@@ -662,13 +941,16 @@ function renderChat(){
       const chips=(m.selected_options||[]).map(o=>`<span class="selected-chip">${escapeHtml(o.label)}</span>`).join('');
       return `<div class="msg msg-user"><div class="msg-meta">你 · 第 ${m.turn} 轮</div><div class="bubble">${chips?`<div class="selected-chips">${chips}</div>`:''}${escapeHtml(m.text||'')}</div></div>`;
     }
-    const chg=m.change_summary?`<div class="change-box">✓ 已同步大纲：${escapeHtml(m.change_summary)}</div>`:'';
+    const summary=creative.enabled() && m.change_summary && !m.change_summary.startsWith('恢复第 ')
+      ? creative.changeLabel(m.change_summary.split('、'),state.latestTurn?.draft_outline) : m.change_summary;
+    const chg=summary?`<div class="change-box">已更新　${escapeHtml(summary)}</div>`:'';
     const gd=(m.guardrail_notes||[]).length?`<div class="notice-box">提示：${m.guardrail_notes.map(escapeHtml).join('；')}</div>`:'';
-    return `<div class="msg msg-assistant"><div class="msg-meta">导演搭档 · 第 ${m.turn} 轮</div><div class="bubble">${escapeHtml(m.reply)}</div>${chg}${gd}</div>`;
+    return `<div class="msg msg-assistant"><div class="msg-meta">${creative.enabled()?'灵稿':'导演搭档'} · 第 ${m.turn} 轮</div><div class="bubble">${escapeHtml(m.reply)}</div>${chg}${gd}</div>`;
   }).join('');
   $('leftBody').scrollTop=$('leftBody').scrollHeight;
 }
 function renderOptionGroups(){
+  if(creative.enabled())return creative.guide();
   const panel=$('optionsPanel');const groups=state.latestTurn?.option_groups||[];
   if(!groups.length){panel.style.display='none';panel.innerHTML='';return}
   panel.style.display='flex';
@@ -706,36 +988,52 @@ function renderOutlineInspector() {
 }
 async function loadExample(){
   showError('');
+  if(creative.enabled()){
+    $('sourceTextInput').value='我想拍一部关于修伞匠的无声悬疑短片。观众一开始以为她在破坏一把好伞。';
+    $('sourceTextInput').focus();
+    return;
+  }
   try{const r=await fetch('/api/example');const d=await r.json();$('sourceTextInput').value=d.source_text||'';$('initialNoteInput').value=d.initial_user_text||''}catch(e){showError(e.message)}
 }
 async function startOutlineSession(){
   if(state.busy || state.chainRunning || state.artJob || (!state.session && !state.pendingOutline))return;
+  if(creative.enabled())return creative.send();
   const src=$('sourceTextInput').value.trim(),note=$('initialNoteInput').value.trim();
   if(!src){showError('请先粘贴英语课文，或点击「载入示例课文」。');return}
   return submitOutline({session_id:projectSessionId,turn_number:1,source_text:src,initial_user_text:note});
 }
 async function sendOutlineTurn(explicitText){
   if(!state.session||state.busy||state.chainRunning||state.artJob)return;
+  if(creative.enabled())return creative.send(explicitText);
   const sel=getSelectedOptionsArray(),txt=typeof explicitText==='string'?explicitText:$('userInput').value.trim();
   if(!sel.length&&!txt){showError('请先点选快捷按钮或输入你的想法。');return}
   return submitOutline({session_id:state.session.session_id,turn_number:state.session.turn_count+1,
     turn_input:{selected_options:sel,user_text:txt}});
 }
+function setProjectName(name){
+  document.title=name+' · Agent Node';
+  $('headerLocation').textContent=$('headerLocation').title=name;
+  $('workflowProjectName').textContent=name;
+  $('workflowProjectName').hidden=false;
+}
 function showSession(session,latestTurn){
   state.session=session;
+  $('btnOutlineHistory').hidden=!session.node_state;
   state.latestTurn=latestTurn;
+  creative.setup();
+  if(!taskFrame) document.dispatchEvent(new CustomEvent('project-stage',{detail:session.stage}));
   if(!latestTurn || taskFrame)return;
-  state.messages=session.history.map(m=>m.role==='user'
+  state.messages=(session.history??[]).map(m=>m.role==='user'
     ? {turn:m.turn,role:m.role,text:[m.source_text,m.user_text].filter(Boolean).join('\n'),selected_options:m.selected_options}
     : {turn:m.turn,role:m.role,reply:m.assistant_reply,change_summary:m.change_summary,
       guardrail_notes:m.turn===latestTurn.turn_number ? latestTurn.guardrail_notes : []});
   $('startCard').style.display='none';$('chatStream').style.display='flex';$('composer').style.display='flex';
-  $('userInput').placeholder=latestTurn.ui_hints?.input_placeholder||'输入修改意见';
+  $('userInput').placeholder=latestTurn.ui_hints?.input_placeholder||'补充需求，或告诉我想改哪一段…';
   renderChat();renderOptionGroups();renderOutlineInspector();updateSelectionHint();
 }
 async function submitOutline(payload){
   const sid=payload.session_id;
-  const first=!payload.turn_input;
+  const first=payload.turn_number===1;
   state.pendingOutline=payload;
   sessionStorage.setItem('workflow-outline:'+sid,JSON.stringify(payload));
   $('btnResumeOutline').hidden=true;
@@ -743,18 +1041,79 @@ async function submitOutline(payload){
   setBusy(true);
   try{
     const d=await requestJson('/api/session/'+(first?'start':'turn'),{method:'POST',headers:{'content-type':'application/json'},
-      body:JSON.stringify({...payload,model_config:state.modelConfig})});
+      body:JSON.stringify(payload)});
     sessionStorage.removeItem('workflow-outline:'+sid);
     state.pendingOutline=null;
     state.selectedMap.clear();
     $('userInput').value='';
-    showSession(d.session,d);
-    state.seedanceResult=null;
-    delete state.nodeErrors.seedance;
-    clearDownstream();
+    if(d.session.node_state){
+      restoreResults(await requestJson('/api/session/state?session_id='+encodeURIComponent(sid)));
+      state.nodeErrors={};
+      state.interruptedStage=null;
+      renderStages();
+    }else{
+      showSession(d.session,d);
+      state.seedanceResult=null;
+      delete state.nodeErrors.seedance;
+      clearDownstream();
+    }
     return d;
-  }catch(e){$('btnResumeOutline').hidden=false;showError(e.message)}finally{setBusy(false)}
+  }catch(e){
+    const rejected=creative.enabled() && [400,404,409,413].includes(e.status);
+    if(rejected){sessionStorage.removeItem('workflow-outline:'+sid);state.pendingOutline=null}
+    $('btnResumeOutline').hidden=rejected;
+    showError(e.message);
+  }finally{setBusy(false)}
 }
+$('closeOutlineHistory').onclick=()=>$('outlineHistory').close();
+$('btnOutlineHistory').onclick=async()=>{
+  if(state.busy || state.chainRunning || state.artJob)return;
+  const session_id=state.session.session_id;
+  const post=(path,data={})=>requestJson('/api/outlines/'+path,{method:'POST',
+    headers:{'content-type':'application/json'},body:JSON.stringify({session_id,...data})});
+  const list=$('outlineVersions'),restore=$('restoreOutline'),impact=$('outlineImpact');
+  try{
+    const {base_id,selected,revisions}=await post('open');
+    list.replaceChildren(...revisions.map(r=>new Option('v'+r.version+' · 第 '+r.turn+' 轮 · '+
+      (STAGE_LABELS[r.stage]||r.stage)+(r.id===selected?' · 当前':''),r.id)));
+    list.onchange=async()=>{
+      const r=revisions.find(row=>row.id===list.value);
+      const draft=r.draft_outline;
+      const names=items=>items?.map(item=>item.name).join('、');
+      const range=draft.target_duration_range;
+      $('outlinePreview').textContent=[draft.title,draft.logline,
+        names(draft.characters) && '角色　'+names(draft.characters),
+        names(draft.locations) && '地点　'+names(draft.locations),
+        names(draft.props) && '道具　'+names(draft.props),
+        draft.visual_style?.label && '画风　'+draft.visual_style.label,
+        draft.camera_feel?.label && '镜头　'+draft.camera_feel.label,
+        range && '时长　'+range.min_sec+'–'+range.max_sec+' 秒',
+        '完整大纲',JSON.stringify(draft,null,2)].filter(Boolean).join('\n\n');
+      restore.disabled=true;
+      impact.textContent=r.id===selected?'当前版本':'正在检查影响…';
+      if(r.id===selected)return;
+      const command={operation:'restore',revision_id:r.id,base_id,request_id:crypto.randomUUID()};
+      try{
+        const result=await post('impact',command);
+        if(list.value!==r.id)return;
+        impact.textContent=(r.stage==='confirmed'?'恢复为定稿。':creative.enabled()?'恢复为草稿，重新确认前暂停下游执行。':'恢复为草稿，确认前沿用上次定稿的成果。')+
+          ({keep:'保留已有成果。',regenerate:'需重新生成剧本，旧成果保留供逐场复用。',direction:'保留剧本，更新导演约束。',restore:'找回匹配的历史剧本。'})[result.script]+
+          (result.storyboards?.length?'需更新分镜的场次为 '+result.storyboards.join('、'):'');
+        restore.disabled=false;
+        restore.onclick=async()=>{
+          restore.disabled=list.disabled=true;
+          try{
+            await post('publish',command);
+            sessionStorage.removeItem('workflow-outline:'+session_id);
+            location.reload();
+          }catch(e){impact.textContent=e.message;restore.disabled=list.disabled=false}
+        };
+      }catch(e){if(list.value===r.id)impact.textContent=e.message}
+    };
+    list.onchange();
+    $('outlineHistory').showModal();
+  }catch(e){showError(e.message)}
+};
 $('btnResumeOutline').addEventListener('click',()=>{
   if(!state.busy && !state.chainRunning && state.pendingOutline)submitOutline(state.pendingOutline);
 });
@@ -763,13 +1122,14 @@ $('btnStart').addEventListener('click',startOutlineSession);
 $('btnSend').addEventListener('click',sendOutlineTurn);
 $('btnConfirmOutline').addEventListener('click',async()=>{
   if(state.busy || state.chainRunning)return;
+  if(creative.enabled())return creative.confirm();
   if(state.latestTurn?.stage==='ready_to_confirm'){
     const turn=await sendOutlineTurn($('userInput').value.trim() || '确认最终定稿');
     if(turn?.stage!=='confirmed')return;
   }
 });
-$('userInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendOutlineTurn()}});
-$('btnRunWorkflow').addEventListener('click',()=>continueChain());
+$('userInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();sendOutlineTurn()}});
+$('btnRunWorkflow').addEventListener('click',()=>runWorkflow());
 
 // ---------- 定稿后的节点 ----------
 const stages = [
@@ -781,7 +1141,7 @@ const stages = [
   {key:'keyframe', name:'首帧', nextButton:'btnGotoKeyframeNext', description:'在机位底图上，按分镜安排第 0 秒的人物姿态和道具状态。'},
 ];
 const cap = key => key[0].toUpperCase()+key.slice(1);
-// 美术独立轮询，主线只在首帧前等待它。
+// 仅供“下一页”按钮导航。
 const enabledStages = () => stages.filter(stage => stage.key !== 'art' && ($('includeVisual').checked || !stage.description));
 for(const {key, name, nextButton} of stages.filter(stage => stage.description)){
   const section=$('visualStageTemplate').content.firstElementChild.cloneNode(true);
@@ -804,7 +1164,7 @@ function updateConfirmLabel(){
   $('btnRunWorkflow').textContent='生成至'+goal+' →';
 }
 function needsAtlas(){return Boolean(state.scriptResult?.script?.packages) || $('includeVisual').checked}
-function stageInput(key,shotId){
+function stageInput(key,shotId,sceneId){
   const turn=state.latestTurn;
   const art=state.artResult;
   if(key==='script')return turn?.stage==='confirmed' && turn.script_input
@@ -815,7 +1175,8 @@ function stageInput(key,shotId){
   if(key==='art')return turn?.stage==='confirmed' && artPacket && state.scriptResult?.script?.scenes?.length
     ? {art_input:artPacket} : null;
   if(key==='storyboard'){
-    if(!state.actionResult?.all_ready)return null;
+    if(sceneId ? !state.atlasResult?.all_ready || !state.actionResult?.action_results?.some(
+      row=>row.scene_id===sceneId && row.status==='ready') : !state.actionResult?.all_ready)return null;
     return {action_inputs:state.actionResult.action_inputs, action_results:state.actionResult.action_results,
       direction_spec:state.scriptResult?.direction_spec, shot_constraints:{max_duration_seconds:15},
       use_atlas:needsAtlas()};
@@ -833,29 +1194,49 @@ function stageInput(key,shotId){
       ({shot_id,first_frame,camera_base_image:bases.get(shot_id)}))};
 }
 function mediaUrl(path){return '/api/media?path='+encodeURIComponent(path)}
+function renderWaiting(){
+  const locked=state.chainRunning || state.busy || state.artJob || state.workflowDisconnected;
+  const review=state.pendingReview;
+  const video=state.videoReview?.status==='waiting' && state.videoReview.base_id===state.seedanceResult?.publication_id
+    ? state.videoReview : null;
+  const waiting=state.outlineGraph?.status==='waiting' && !state.pendingOutline;
+  $('waitingInteraction').hidden=!review && !waiting && !video;
+  $('continueInteraction').disabled=locked || Boolean(state.seedanceJob);
+  $('continueInteraction').textContent=review?'继续审核参考图':video?'继续审核视频':'继续大纲对话';
+  $('waitingMessage').textContent=review?'参考图等待审核 · '+review.shot_ids.join('、')+' · 尚未提交'
+    : video?'视频已生成 · '+video.pending_shot_ids.length+' 镜待审核 · '+video.rejected_shot_ids.length+' 镜退回修改'
+    : waiting?'大纲第 '+state.outlineGraph.turn+' 轮已保存 · '+(state.outlineGraph.stage==='ready_to_confirm'?'等待确认定稿':'等待补充信息'):'';
+}
 function renderStages(){
   const busy=state.chainRunning;
-  const locked=busy || state.busy || Boolean(state.artJob);
+  const locked=busy || state.busy || Boolean(state.artJob) || Boolean(state.workflowDisconnected);
+  execution.render(locked);
+  renderWaiting();
   $('btnConfirmOutline').disabled=locked;
-  $('btnRunWorkflow').disabled=busy || state.busy;
+  creative.lock(locked || Boolean(state.seedanceJob));
+  $('btnRunWorkflow').disabled=locked || execution.needsReview();
   $('btnSend').disabled=locked;
   $('includeVisual').disabled=locked;
   for(const {key,name,nextButton,description} of stages){
     const input=stageInput(key), result=state[key+'Result'], job=state[key+'Job'], error=state.nodeErrors[key];
     const complete=Boolean(result && result.all_ready!==false);
-    const partial=key==='keyframe' && result?.all_ready===false && result.failed_shots?.length===0;
+    const partial=partiallyGenerated(key,result);
     const enabled=$('includeVisual').checked || !description;
     const run=$('btnRun'+cap(key));
-    const blocked=key==='art' ? state.artJob || state.scriptJob || state.seedanceJob || state.keyframeJob
+    const blocked=key==='art' ? state.workflowRunning || state.artJob || state.scriptJob || state.seedanceJob || state.keyframeJob
       : busy || (key==='script' && state.artJob);
-    run.disabled=Boolean(blocked || state.busy || !input || !enabled);
-    run.textContent=key==='keyframe' ? '批量生成首帧' : (state.interruptedStage===key?'继续运行':complete?'重新运行':'运行')+name;
+    const resume=state.interruptedStage===key && state.interruptedTarget;
+    const ids=resume?.shot_ids;
+    const scope=resume?.scene_id || ids?.join('、') || resume?.asset_id;
+    const ready=scope ? stageInput(key,ids?.[0],resume.scene_id) : input;
+    run.disabled=Boolean(blocked || state.busy || state.workflowDisconnected || !ready || !enabled);
+    run.textContent=scope ? '继续运行 '+scope : key==='keyframe' ? '批量生成首帧' : (state.interruptedStage===key?'继续运行':complete?'重新运行':'运行')+name;
     $(nextButton).disabled=!complete;
     $(key+'ModelLabel').textContent=result?.model || state.configStatus?.models?.[key] ||
       (key==='camera_fallback' ? (state.scriptResult?.script?.packages ? '视觉取景与裁剪' : '本地选图与裁剪') : '—');
     $(key+'DurationLabel').textContent=fmtDuration(result?.duration_ms);
     const badge=$(key+'StatusBadge');
-    badge.textContent=key==='storyboard' && error && complete ? '重跑失败 · 已保留上一版' :
+    badge.textContent=['script','action','storyboard'].includes(key) && error && complete ? '重跑失败 · 已保留上一版' :
       job ? '运行中…' : error ? '请检查结果' : partial ? '部分已生成' : result?.all_ready===false ? '请检查结果' : complete ? '已完成' :
       !enabled ? '画面模式已关闭' : input ? '输入已就绪' : '等待上游';
     badge.className='badge '+(job?'badge-warn':error || (result?.all_ready===false && !partial)?'badge-err':complete?'badge-ok':'badge-muted');
@@ -865,7 +1246,9 @@ function renderStages(){
   $('storyboardShotCountLabel').textContent=state.storyboardResult?.storyboard_results?.reduce((n,r)=>n+(r.shots?.length||0),0)??'—';
   for(const key of ['action','storyboard']){
     const r=state[key+'Result'];
-    $(key+'ReadyLabel').textContent=r?(r.all_ready?'全部就绪':'存在未就绪'):'—';
+    const rows=r?.[key+'_results']??[];
+    $(key+'ReadyLabel').textContent=partiallyGenerated(key,r) ? rows.filter(row=>row.status==='ready').length+'/'+rows.length+' 场就绪'
+      : r?(r.all_ready?'全部就绪':'存在未就绪'):'—';
   }
   workbench.render();
 }
@@ -894,21 +1277,25 @@ function readStored(key){
 }
 async function runStage(key,pending){
   const log=$(key+'LogCard');
-  const shotIds=key==='keyframe' ? (pending.shotIds ?? (pending.shotId ? [pending.shotId] : [])) : [];
+  const shotIds=key==='keyframe' || key==='camera_fallback' ? (pending.shotIds ?? (pending.shotId ? [pending.shotId] : [])) : [];
   const shotId=shotIds[0];
   let jobId=pending.jobId;
   if(!jobId){
-    const input=stageInput(key,shotId);
+    if(key==='keyframe' && state.keyframeRouteSave)await state.keyframeRouteSave;
+    const input=stageInput(key,shotId,pending.sceneId);
     if(!input)throw new Error('缺少本轮上游输入');
     const payload=key==='storyboard' ?
       {shot_constraints:input.shot_constraints,use_atlas:input.use_atlas} : key==='script' ? input :
+        key==='art' && pending.asset ? {...pending.asset,adoption:'manual'} :
+        key==='camera_fallback' && shotId ? (shotIds.length>1 ? {shot_ids:shotIds} : {shot_id:shotId,adoption:'manual'}) :
         key==='keyframe' ? {camera_source:input.camera_source,
+          ...(shotIds.length===1 && {adoption:'manual'}),
           ...(shotIds.length && {shot_id:shotId}), ...(shotIds.length>1 && {shot_ids:shotIds})} : {};
-    const route=shotIds.length ? '/api/node/keyframe/shot' : '/api/node/'+key;
+    const route='/api/node/'+key+(pending.sceneId?'/scene':shotIds.length?'/shot':'');
     const job=await requestJson(route,{method:'POST',headers:{'content-type':'application/json'},
       body:JSON.stringify({session_id:state.session.session_id,request_id:pending.requestId,include_visual:$('includeVisual').checked,
-        model_config:state.modelConfig,...payload})}).catch(error=>{
-      if(shotIds.length && error.status===404)throw new Error('请重启本地工作台以启用单镜首帧生成');
+        ...payload,...(pending.sceneId && {scene_id:pending.sceneId}),...(pending.restart && {restart:true})})}).catch(error=>{
+      if(shotIds.length && error.status===404)throw new Error('请重启本地工作台以启用单镜生成');
       throw error;
     });
     jobId=job.job_id;
@@ -919,35 +1306,56 @@ async function runStage(key,pending){
   for(;;){
     const query=new URLSearchParams({job_id:jobId,session_id:state.session.session_id});
     const job=await requestJson('/api/node/status?'+query);
+    if(job.target && job.engine==='langgraph'){
+      execution.recordLocal(job);
+      if(job.status==='running')renderStages();
+    }
     renderLogCard(log,job.events);
     if(job.status!=='running'){
+      if('script_stage' in job)state.scriptResult=job.script_stage;
+      if('action_stage' in job)state.actionResult=job.action_stage;
+      if('art_stage' in job)state.artResult=job.art_stage;
+      if('storyboard_stage' in job)state.storyboardResult=job.storyboard_stage;
+      if('camera_fallback_stage' in job)state.camera_fallbackResult=job.camera_fallback_stage;
+      if('atlas_stage' in job)state.atlasResult=job.atlas_stage;
+      if('keyframe_stage' in job)state.keyframeResult=job.keyframe_stage;
+      if('seedance_stage' in job)state.seedanceResult=job.seedance_stage;
       const batch=shotIds.length>0;
       const attempts=job.result?.shot_attempts ?? (job.result?.shot_attempt ? [job.result.shot_attempt] : null);
       const incomplete=batch
         ? !attempts?.length || attempts.some(attempt=>attempt?.status!=='succeeded')
-        : !shotId && job.result?.all_ready===false;
+        : !pending.sceneId && !pending.asset && !shotId && job.result?.all_ready===false;
       if(job.status!=='completed' || !job.result || incomplete){
-        if(job.result && (key!=='storyboard' || !state.storyboardResult?.all_ready))state[key+'Result']=job.result;
-        if(job.status==='interrupted')state.interruptedStage=key;
+        if(!pending.sceneId && job.result && (!['action','storyboard'].includes(key) || !state[key+'Result']?.all_ready))state[key+'Result']=job.result;
+        if(job.status==='interrupted'){state.interruptedStage=key;state.interruptedTarget=job.target;}
         throw new Error(job.error || '节点未就绪');
       }
       state[key+'Result']=job.result;
-      if(key==='storyboard')clearDownstream(stages.findIndex(stage=>stage.key==='storyboard')+1);
+      if(key==='script')state.scriptPending=false;
+      if(key==='storyboard' && !('camera_fallback_stage' in job))clearDownstream(stages.findIndex(stage=>stage.key==='storyboard')+1);
       return;
     }
     await new Promise(resolve=>setTimeout(resolve,800));
   }
 }
-function startArt(existingJobId){
+function needsRestart(key){
+  return /停止自动重发|已付费图片校验失败/.test(state.nodeErrors[key] || '');
+}
+function approveRestart(){
+  return confirm('上次请求可能已收费。请先核对平台记录。确定放弃本节点的旧进度并重新生成吗？可能再次收费。');
+}
+function startArt(existingJobId,asset){
   if(state.artTask)return state.artTask;
   if(!existingJobId && (!stageInput('art') || state.busy || state.scriptJob || state.keyframeJob || state.seedanceJob))return;
+  const restart=!existingJobId && needsRestart('art');
+  if(restart && !approveRestart())return;
   showError('');
-  state.artResult=null;
+  if(state.interruptedStage==='art')state.interruptedStage=null;
   state.artJob=existingJobId || 'submitting';
   delete state.nodeErrors.art;
   renderLogCard($('artLogCard'),[]);
-  clearDownstream(stages.findIndex(stage=>stage.key==='keyframe'));
-  const task={key:'art',jobId:existingJobId,requestId:crypto.randomUUID()};
+  renderStages();
+  const task={key:'art',jobId:existingJobId,asset,restart,requestId:crypto.randomUUID()};
   state.artTask=runStage('art',task).catch(error=>{
     state.nodeErrors.art=error.message;
     renderLogCard($('artLogCard'),[{message:error.message}]);
@@ -959,8 +1367,100 @@ function startArt(existingJobId){
   return state.artTask;
 }
 
-async function continueChain(startKey,{single=false,shotId,stay=false}={}){
-  const navigate=key=>{if(!stay)switchView(key);};
+const workflowKey = name => name==='camera' ? 'camera_fallback' : name;
+function displayWorkflow(job){
+  state.workflow=job;
+  for(const [node,step] of Object.entries(job.stages)){
+    const key=workflowKey(node);
+    if(key==='publish')continue;
+    if(job.status==='running' || state[key+'Job']===job.job_id)
+      state[key+'Job']=job.status==='running' && step.status==='running' ? job.job_id : null;
+    const log=$(key+'LogCard');
+    if(log)renderLogCard(log,job.events.filter(event=>event.node===node));
+    if(['failed','blocked','needs_input','partial'].includes(step.status))
+      state.nodeErrors[key]=job.events.find(e=>e.node===node && e.errors?.length)?.errors[0].message || job.error;
+    else if(step.status!=='skipped')delete state.nodeErrors[key];
+  }
+}
+async function runWorkflow(existing,{resume,stay=false,plan}={}){
+  if(state.chainRunning || state.busy || state.artJob || state.workflowDisconnected || state.latestTurn?.stage!=='confirmed')return;
+  if(!existing && workbench.matchingAtlas())return showError('正在匹配场景图集，请稍后再试。');
+  const session_id=state.session.session_id;
+  state.chainRunning=true;
+  state.workflowRunning=true;
+  state.workflowNotice='';
+  showError('');
+  if(existing)$('includeVisual').checked=existing.include_visual;
+  if(plan)$('includeVisual').checked=plan.include_visual;
+  if(resume)$('includeVisual').checked=resume.include_visual;
+  updateConfirmLabel();
+  renderStages();
+  try{
+    if(state.keyframeRouteSave)await state.keyframeRouteSave;
+    const started=existing || await requestJson('/api/pipeline/start',{
+      method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify({mode:'continue',session_id,turn_number:state.session.turn_count,
+        request_id:crypto.randomUUID(),include_visual:$('includeVisual').checked,
+        ...(resume && {resume_from:resume.job_id,interrupt_id:resume.waiting?.interrupt_id,
+          ...(resume.auto_repair===false && {auto_repair:false})}),
+        ...(plan && {plan_id:plan.plan_id,base_id:plan.base_id}),
+        scene_atlas:workbench.sceneOptions()}),
+    });
+    if(!existing)switchView('overview');
+    const query=new URLSearchParams({session_id,job_id:started.job_id});
+    let seen=-1;
+    let disconnects=0;
+    for(;;){
+      let job;
+      try {
+        job=await requestJson('/api/pipeline/status?'+query);
+        if(job.events.length!==seen || job.status!=='running'){
+          const ws=await requestJson('/api/session/state?session_id='+encodeURIComponent(session_id));
+          if(ws.workflow_job && ws.workflow_job.job_id!==started.job_id)
+            throw Object.assign(Error('另一个窗口已开始新任务，请刷新项目'),{status:409});
+          restoreResults(ws);
+          seen=job.events.length;
+          renderReview();
+        }
+        disconnects=0;
+        state.workflowNotice='';
+      } catch(error) {
+        if((error.status && error.status<500) || ++disconnects>3)throw error;
+        state.workflowNotice='连接暂时中断，正在重新查询原任务（'+disconnects+'/3）…';
+        renderStages();
+        await new Promise(resolve=>setTimeout(resolve,1000*disconnects));
+        continue;
+      }
+      displayWorkflow(job);
+      renderStages();
+      if(job.status!=='running'){
+        if(job.status==='completed' && !stay)switchView('review');
+        else if(job.status!=='completed')switchView('overview');
+        return job;
+      }
+      await new Promise(resolve=>setTimeout(resolve,800));
+    }
+  }catch(error){
+    state.workflowDisconnected=!error.status || error.status>=500 || error.status===409 || error.status===404;
+    state.workflowNotice=error.message+(state.workflowDisconnected?'。请刷新确认原任务状态，避免重复提交。':'');
+    switchView('overview');
+  }finally{
+    for(const {key} of stages)state[key+'Job']=null;
+    state.atlasJob=null;
+    state.workflowRunning=false;
+    state.chainRunning=false;
+    renderStages();
+  }
+}
+
+// 手动运行和旧任务恢复只执行一个节点，不派发后继步骤。
+async function runSingleStage(startKey,{sceneId,shotId,shotIds,stay=false}={}){
+  if(startKey && state.interruptedStage===startKey && !sceneId && !shotId && !shotIds){
+    const target=state.interruptedTarget;
+    if(target?.scope==='asset')return startArt(null,{asset_id:target.asset_id,asset_kind:target.asset_kind});
+    sceneId=target?.scene_id;
+    shotIds=target?.shot_ids;
+  }
   if(startKey==='art')return startArt();
   if(workbench.matchingAtlas()){showError('正在匹配场景图集，请稍后再试。');return;}
   if(state.chainRunning || state.busy || state.latestTurn?.stage!=='confirmed')return;
@@ -969,158 +1469,101 @@ async function continueChain(startKey,{single=false,shotId,stay=false}={}){
     sessionStorage.removeItem(jobStorageKey());
     pending=null;
   }
-  if(stay && pending && (pending.key!==startKey || !pending.single)){
-    $('taskHint').textContent='有任务等待恢复，请刷新页面继续运行。';
+  if(pending && startKey && (pending.key!==startKey || pending.sceneId!==sceneId ||
+      pending.shotId!==shotId || JSON.stringify(pending.shotIds)!==JSON.stringify(shotIds))){
+    showError('有任务等待恢复，请刷新页面继续运行。');
     return;
   }
-  if(shotId && pending && pending.shotId!==shotId){
-    showError('有一个任务等待恢复，请先继续该任务');
-    return;
-  }
-  const targetShot=pending?.shotIds?.[0] ?? pending?.shotId ?? shotId;
-  if(pending)single=pending.single;
-  const chain=enabledStages();
-  let index=chain.findIndex(({key})=>key===(pending?.key || startKey));
-  if(index<0 && stay)return;
-  if(index<0)index=chain.findIndex(({key})=>{
-    const result=state[key+'Result'];
-    return !result || result.all_ready===false ||
-      (key==='storyboard' && needsAtlas() !== Boolean(result.uses_atlas));
-  });
-  if(index<0){switchView('review');renderReview();return;}
-  const first=chain[index].key;
-  if(first==='script' && state.artJob)return;
-  if(!pending?.jobId && !stageInput(first,targetShot) && !(first==='keyframe' && !single))return;
-  state.chainRunning=true;
-  state.keyframeRunningShot=pending?.shotIds?.length>1 ? 'batch' : targetShot;
-  if(first==='storyboard' || targetShot){
-    state.interruptedStage=null;
-    delete state.nodeErrors[first];
-    renderLogCard($(first+'LogCard'),[]);
-  }else{
-    clearDownstream(stages.findIndex(({key})=>key===first));
-  }
-  let artStarted=Boolean(state.artTask || (pending && state.nodeErrors.art));
-  try{
-    for(const {key} of chain.slice(index,single ? index+1 : undefined)){
-      if(!single && $('includeVisual').checked && key!=='script' && !artStarted && !state.artResult?.all_ready){
-        artStarted=true;
-        startArt();
-      }
-      const resuming=pending?.key===key && pending.jobId;
-      if(key==='storyboard' && needsAtlas() && !resuming && !(await workbench.ensureAtlas())){
-        sessionStorage.removeItem(jobStorageKey());
-        navigate('atlas');
-        return;
-      }
-      if(key==='keyframe' && !resuming){
-        if(state.artJob)navigate('overview');
-        await state.artTask;
-        if(!state.artResult?.all_ready){
-          sessionStorage.removeItem(jobStorageKey());
-          showError('分镜和机位已保留，请先完成美术资产，再生成首帧。');
-          navigate('art');
-          return;
-        }
-      }
-      const task=pending?.key===key ? pending :
-        {key,requestId:crypto.randomUUID(),turn:state.latestTurn.turn_number,single,...(targetShot && {shotId:targetShot})};
-      sessionStorage.setItem(jobStorageKey(),JSON.stringify(task));
-      navigate(key);
-      state[key+'Job']='submitting';
-      renderStages();
-      try{await runStage(key,task);}
-      catch(e){
-        // A request interrupted by a connection error can still be running on the server.
-        if(!(e instanceof TypeError))sessionStorage.removeItem(jobStorageKey());
-        state.nodeErrors[key]=e.message;
-        const log=$(key+'LogCard');
-        log.style.display='block';
-        const line=document.createElement('div');line.textContent='错误：'+e.message;log.append(line);
-        navigate(key);
-        return;
-      }finally{
-        state[key+'Job']=null;
-      }
-    }
-    sessionStorage.removeItem(jobStorageKey());
-    renderReview();if(!single)switchView('review');
-  }finally{state.keyframeRunningShot=null;state.chainRunning=false;renderStages();}
-}
-async function runKeyframeShots(shotIds){
-  if(state.chainRunning || state.busy || state.latestTurn?.stage!=='confirmed')return;
-  const known=new Set(state.storyboardResult?.storyboard_sheet?.shots?.map(shot=>shot.shot_id));
-  const ids=[...new Set(shotIds)].filter(id=>known.has(id));
-  if(!ids.length)return;
-  if(!state.artResult?.all_ready || state.artJob){
-    showError('请先完成美术资产，再生成首帧');
-    return;
-  }
-  if(!ids.every(id=>stageInput('keyframe',id))){
-    showError('所选镜头缺少机位底图，请先运行架设机位');
-    return;
-  }
-  state.interruptedStage=null;
-  delete state.nodeErrors.keyframe;
-  renderLogCard($('keyframeLogCard'),[]);
-  const task={key:'keyframe',requestId:crypto.randomUUID(),turn:state.latestTurn.turn_number,
-    single:true,shotIds:ids};
-  state.chainRunning=true;
-  state.keyframeRunningShot=ids.length===1?ids[0]:'batch';
+  const key=pending?.key || startKey;
+  if(!key || (key==='script' && state.artJob))return;
+  const targetShot=pending?.shotIds?.[0] ?? pending?.shotId ?? shotIds?.[0] ?? shotId;
+  if(!pending?.jobId && !stageInput(key,targetShot,pending?.sceneId ?? sceneId))return;
+  const restart=!pending && needsRestart(key);
+  if(restart && !approveRestart())return;
+  const task=pending || {key,requestId:crypto.randomUUID(),turn:state.latestTurn.turn_number,
+    single:true,restart,sceneId,shotId,shotIds};
   sessionStorage.setItem(jobStorageKey(),JSON.stringify(task));
-  switchView('keyframe');
-  state.keyframeJob='submitting';
+  state.chainRunning=true;
+  state.keyframeRunningShot=task.shotIds?.length>1?'batch':targetShot;
+  if(task.sceneId || (key==='script' && state.scriptResult?.script?.packages?.action_input) ||
+    (key==='action' && state.actionResult?.node_id==='action_sequence_node_v3') ||
+    ['storyboard','keyframe','camera_fallback'].includes(key)){
+    state.interruptedStage=null;
+    delete state.nodeErrors[key];
+    renderLogCard($(key+'LogCard'),[]);
+  }else clearDownstream(stages.findIndex(stage=>stage.key===key));
+  if(!stay)switchView(key);
+  state[key+'Job']='submitting';
   renderStages();
   try{
-    await runStage('keyframe',task);
+    await runStage(key,task);
     sessionStorage.removeItem(jobStorageKey());
     renderReview();
-  }catch(e){
-    // A request interrupted by a connection error can still be running on the server.
-    if(!(e instanceof TypeError))sessionStorage.removeItem(jobStorageKey());
-    state.nodeErrors.keyframe=e.message;
-    const log=$('keyframeLogCard');
-    log.style.display='block';
-    const line=document.createElement('div');line.textContent='错误：'+e.message;log.append(line);
-    switchView('keyframe');
+  }catch(error){
+    if(!(error instanceof TypeError))sessionStorage.removeItem(jobStorageKey());
+    state.nodeErrors[key]=error.message;
+    renderLogCard($(key+'LogCard'),[{message:error.message}]);
   }finally{
-    state.keyframeJob=null;
+    state[key+'Job']=null;
     state.keyframeRunningShot=null;
     state.chainRunning=false;
     renderStages();
   }
 }
+async function runSelectedShots(key,shotIds){
+  if(state.chainRunning || state.busy || state.latestTurn?.stage!=='confirmed')return;
+  const known=new Set(state.storyboardResult?.storyboard_sheet?.shots?.map(shot=>shot.shot_id));
+  const ids=[...new Set(shotIds)];
+  if(!ids.length || !ids.every(id=>known.has(id)))return showError('请重新选择当前分镜中的镜头');
+  if(!ids.every(id=>stageInput(key,id)))return showError(key==='keyframe'
+    ? '请先完成美术资产和所选镜头的机位底图' : '请先完成分镜和图集匹配');
+  return runSingleStage(key,{shotIds:ids});
+}
 // 多镜视频：一次提交多镜，服务端并行生成；每镜完成就进 stream_results，轮询时立刻刷新展示。
-async function runSeedanceShots(shotIds,{existingJobId,stay=false}={}){
+async function runSeedanceShots(shotIds,{existingJobId,stay=false,resumeReviewId}={}){
   if(state.chainRunning || state.busy || state.artJob || state.seedanceJob || state.latestTurn?.stage!=='confirmed')return;
   const ids=[...new Set((shotIds||[]).filter(id=>typeof id==='string'&&id))];
   if(!ids.length && !existingJobId)return;
-  delete state.nodeErrors.seedance;
-  state.seedanceEvents=[];
+  const sessionId=state.session.session_id;
   state.chainRunning=true;
-  state.seedanceJob=existingJobId || 'submitting';
-  if(!existingJobId && !stay)switchView('seedance');
+  state.seedanceJob=existingJobId || null;
   renderStages();
   try{
     if(!existingJobId){
+      const review=await reviewVideoFrames(ids,sessionId,{requestJson,mediaUrl,resumeReviewId});
+      state.pendingReview=null;
+      if(state.session?.session_id!==sessionId)return;
+      if(review.decision==='revise'){switchView('keyframe');return;}
+      if(review.decision!=='approve')return;
+      delete state.nodeErrors.seedance;
+      state.seedanceEvents=[];
+      state.seedanceJob='submitting';
+      if(!stay)switchView('seedance');
+      renderStages();
       const job=await requestJson('/api/node/seedance',{method:'POST',headers:{'content-type':'application/json'},
-        body:JSON.stringify({session_id:state.session.session_id,request_id:crypto.randomUUID(),shot_ids:ids})});
+        body:JSON.stringify({session_id:sessionId,request_id:crypto.randomUUID(),shot_ids:ids,
+          approved_review_id:review.review_id})});
       state.seedanceJob=job.job_id;
     }
     for(;;){
       const jobState=await requestJson('/api/node/status?'+new URLSearchParams({job_id:state.seedanceJob,session_id:state.session.session_id}));
+      if(jobState.target && jobState.engine==='langgraph')execution.recordLocal(jobState);
       state.seedanceEvents=jobState.events||[];
       if(Array.isArray(jobState.stream_results))
         state.seedanceResult={...(state.seedanceResult||{}),results:jobState.stream_results};
       renderStages();
       if(jobState.status!=='running'){
-        state.seedanceResult=jobState.result;
+        if(jobState.result)state.seedanceResult=jobState.result;
+        if(jobState.delivery)state.videoReview=jobState.delivery.review;
+        if(state.keyframeResult && jobState.result?.publication_id)
+          state.keyframeResult.publication_id=jobState.result.publication_id;
         if(jobState.status!=='completed' || !jobState.result)throw new Error(jobState.error||'视频生成未完成');
         break;
       }
       await new Promise(resolve=>setTimeout(resolve,1500));
     }
   }catch(e){
+    if(e.status===409)state.pendingReview=null;
     state.nodeErrors.seedance=e.message;
     showError('视频任务：'+e.message);
   }finally{
@@ -1131,7 +1574,7 @@ async function runSeedanceShots(shotIds,{existingJobId,stay=false}={}){
 }
 function runSeedanceShot(shotId){return runSeedanceShots([shotId]);}
 for(const {key,nextButton} of stages){
-  $('btnRun'+cap(key)).addEventListener('click',()=>continueChain(key,{single:true}));
+  $('btnRun'+cap(key)).addEventListener('click',()=>runSingleStage(key));
   $(nextButton).addEventListener('click',()=>{
     const chain=enabledStages();
     switchView(key==='art' ? 'keyframe' : chain[chain.findIndex(stage=>stage.key===key)+1]?.key || 'review');
@@ -1170,6 +1613,10 @@ function renderReview(){
   const r=state.storyboardResult;
   const c=$('reviewContainer');
   if(!r||!r.storyboard_sheet){c.innerHTML='<div class="empty-state">完成分镜 Node 后，将在此处呈现完整分镜表与字段校验报告</div>';return}
+  if(r.storyboard_sheet.pending_scenes?.length){
+    c.innerHTML='<div class="empty-state">剧本已修改，请先更新以下场次的分镜：'+escapeHtml(r.storyboard_sheet.pending_scenes.join('、'))+'</div>';
+    return;
+  }
   const sheet=state.keyframeResult?.storyboard_sheet || r.storyboard_sheet,m=sheet.meta||{};
   const cameraByShot=new Map((state.camera_fallbackResult?.results || []).map(item=>[item.shot_id,item.camera_base_image]));
   for(const frame of state.keyframeResult?.results || []){
@@ -1228,7 +1675,17 @@ function renderReview(){
 function downloadFile(content,filename,mime){const b=new Blob([content],{type:mime});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;a.click();URL.revokeObjectURL(u)}
 
 // ---------- 初始化 ----------
-const workbench=createWorkbench({state, stages, stageInput, requestJson, mediaUrl, escapeHtml,
+// A still-running older server can serve this HTML before its new routes load.
+const creative=typeof createCreativePanel==='function'
+  ? createCreativePanel({state,$,escapeHtml,submitOutline,showError,switchView,taskFrame})
+  : {enabled:()=>false,lock(){},script:()=>'',setup(){
+      $('legacyNote').hidden=false;
+      $('startCard').querySelector('h2').textContent='当前服务使用旧版大纲';
+      $('startCard').querySelector('p').textContent='如需使用灵稿，请在当前任务完成后重启工作台。';
+      $('sourceTextInput').placeholder='粘贴英语课文…';
+    }};
+const workbench=createWorkbench({state, creative, stages, stageInput, requestJson, mediaUrl, escapeHtml, onFrameChange:renderReview,
+  onVideoReview:renderWaiting,
   onTaskState:taskFrame ? ({stage,running})=>taskFrame.dispatchEvent(new CustomEvent('task-state',{
     detail:{stage,running:running && !state.observing},
   })) : null,
@@ -1236,14 +1693,32 @@ const workbench=createWorkbench({state, stages, stageInput, requestJson, mediaUr
     if(invalidated)clearDownstream(stages.findIndex(stage=>stage.key==='storyboard'));
     else renderStages();
   },
-  runKeyframeShot:shotId=>continueChain('keyframe',{single:true,shotId}),
-  runKeyframeShots:shotIds=>runKeyframeShots(shotIds),
+  onStoryboardChange(){ renderStages(); renderReview(); },
+  runArtAsset:(asset_kind,asset_id)=>startArt(null,{asset_kind,asset_id}),
+  runScene:(key,sceneId)=>runSingleStage(key,{sceneId}),
+  runCameraShots:shotIds=>runSelectedShots('camera_fallback',shotIds),
+  runCameraShot:shotId=>runSingleStage('camera_fallback',{shotId}),
+  runKeyframeShot:shotId=>runSingleStage('keyframe',{shotId}),
+  runKeyframeShots:shotIds=>runSelectedShots('keyframe',shotIds),
   runSeedanceShot:shotId=>runSeedanceShots([shotId]),
   runSeedanceShots,
   selectView:key=>switchView(key,{historyMode:'push',focus:true})});
-workbench.mountTasks(key=>continueChain(key,{single:true,stay:true}));
+workbench.mountTasks(key=>runSingleStage(key,{stay:true}));
+const execution=createExecutionPanel({state,$,switchView,runWorkflow,workflowKey,workbench});
+$('continueInteraction').onclick=()=>{
+  const review=state.pendingReview;
+  if(review) return runSeedanceShots(review.shot_ids,{resumeReviewId:review.review_id});
+  if(state.videoReview?.status==='waiting' && state.videoReview.base_id===state.seedanceResult?.publication_id)
+    return switchView('cut',{historyMode:'push',focus:true});
+  switchView('interaction');
+  $('userInput').focus();
+};
 function restoreResults(ws){
+  state.outlineGraph=ws.outline_graph;
+  state.pendingReview=ws.pending_review;
+  state.videoReview=ws.pending_video_review;
   const details=ws.outline_turns?.at(-1);
+  state.scriptPending=ws.script_pending;
   showSession(ws.session,ws.session.last_result && {...ws.session.last_result,...details});
   for(const {key} of stages)state[key+'Result']=ws[key+'_stage'];
   state.atlasResult=ws.atlas_stage;
@@ -1251,6 +1726,8 @@ function restoreResults(ws){
 }
 
 function outlinePayload(sid,outline){
+  if(creative.enabled())return {session_id:sid,turn_number:outline.turn,turn_input:outline.input,
+    ...(outline.turn===1 && {outline_engine:'interaction_agent_node_v1'})};
   return outline.turn===1
     ? {session_id:sid,turn_number:1,source_text:outline.input.source_text,initial_user_text:outline.input.user_text}
     : {session_id:sid,turn_number:outline.turn,turn_input:outline.input};
@@ -1278,8 +1755,12 @@ async function readProjectTasks(){
         if(key==='seedance' || stages.some(stage=>stage.key===key))state[key+'Job']=job.job_id || 'running';
       }else if(['failed','interrupted'].includes(job.status)){
         state.nodeErrors[key]=job.error || '执行失败';
-        if(job.status==='interrupted')state.interruptedStage=key;
+        if(job.status==='interrupted'){state.interruptedStage=key;state.interruptedTarget=job.target;}
       }
+    }
+    if(ws.workflow_job?.status==='running'){
+      state.busy=true;
+      displayWorkflow(ws.workflow_job);
     }
     state.observing=state.busy;
     renderStages();
@@ -1313,18 +1794,15 @@ window.addEventListener('hashchange',()=>switchView(viewFromHash(),{historyMode:
     catch(error){if(!stored || error.status!==404)throw error;}
     if(ws){
       const projectName=ws.project.name;
-      document.title=projectName+' · Agent Node';
-      $('headerLocation').textContent=projectName;
-      $('headerLocation').title=projectName;
-      $('workflowProjectName').textContent=projectName;
-      $('workflowProjectName').hidden=false;
+      setProjectName(projectName);
       restoreResults(ws);
     }
     const outline=ws?.pending_outline;
     const payload=outline ? outlinePayload(sid,outline) : stored;
     if(payload && payload.turn_number>(ws?.session.turn_count || 0)){
       state.pendingOutline=payload;
-      if(payload.turn_number===1){
+      if(creative.enabled())creative.resume(payload.turn_input??{user_text:payload.initial_user_text});
+      else if(payload.turn_number===1){
         $('sourceTextInput').value=payload.source_text;
         $('initialNoteInput').value=payload.initial_user_text;
       }else $('userInput').value=payload.turn_input?.user_text || '';
@@ -1333,14 +1811,55 @@ window.addEventListener('hashchange',()=>switchView(viewFromHash(),{historyMode:
       if(outline?.status!=='running')showError('本轮大纲尚未完成，可以继续生成。');
     }else sessionStorage.removeItem('workflow-outline:'+sid);
     renderReview();
-    workbench.open(state.activeView);
+    if(ws?.workflow_job?.status!=='running')workbench.open(state.activeView);
   }catch(e){showError('恢复会话失败：'+e.message);switchView('interaction');}
   finally{setBusy(false);}
+  if(ws && typeof mountDirector!=='function'){
+    $('openDirector').hidden=false;
+    $('openDirector').onclick=()=>{
+      $('directorProject').textContent=ws.project.name;
+      $('directorError').hidden=false;
+      $('directorError').textContent='导演模块未加载。如果刚更新了代码，请等当前任务结束，在原终端停止服务，重新启动工作台并刷新本页。';
+      $('closeDirector').onclick=()=>$('directorDialog').close();
+      $('directorDialog').showModal();
+    };
+  }else if(ws)mountDirector({$,state,session_id:sid,requestJson,
+    async refreshProject() {
+      if(state.busy || state.chainRunning || state.artJob || state.seedanceJob)throw Error('工作台正在处理任务，请稍后再打开结果。');
+      const project=await requestJson('/api/session/state?session_id='+encodeURIComponent(sid));
+      restoreResults(project);
+      for(const job of [project.latest_job,project.art_job]){
+        if(job?.engine==='langgraph' && job.target)execution.recordLocal(job);
+      }
+      renderStages();
+      renderReview();
+    },
+    openWork(kind){
+      if(kind==='frame_review' && state.pendingReview)return $('continueInteraction').click();
+      switchView(kind==='outline'?'interaction':kind==='video_review'?'cut':'overview',{historyMode:'push',focus:true});
+    },
+  });
   if(state.pendingOutline && ws?.pending_outline?.status==='running'){
     await submitOutline(state.pendingOutline);
     return;
   }
   if(!state.latestTurn || !ws)return;
+  const workflow=ws.workflow_job;
+  if(workflow?.status==='running'){
+    await runWorkflow(workflow,{stay:true});
+    return;
+  }
+  if(workflow?.turn_number===ws.session.turn_count)state.workflow=workflow;
+  for(const job of [ws.latest_job,ws.art_job]){
+    if(job?.engine==='langgraph' && job.target)execution.recordLocal(job);
+  }
+  renderStages();
+  const currentWorkflow=workflow && workflow.turn_number===ws.session.turn_count &&
+    (!ws.latest_job || ws.latest_job.workflow_id===workflow.job_id || workflow.started_at>ws.latest_job.started_at);
+  if(currentWorkflow){
+    displayWorkflow(workflow);
+    renderStages();
+  }
   if(ws.art_job?.status==='running')startArt(ws.art_job.job_id);
   else if(['failed','interrupted'].includes(ws.art_job?.status)){
     state.nodeErrors.art=ws.art_job.error || '美术生成未完成';
@@ -1348,8 +1867,9 @@ window.addEventListener('hashchange',()=>switchView(viewFromHash(),{historyMode:
     renderStages();
   }
   const last=ws.latest_job;
-  if(typeof last?.include_visual==='boolean' && sessionStorage.getItem(visualPreferenceKey)===null){
-    $('includeVisual').checked=last.include_visual;
+  const lastVisual=currentWorkflow ? workflow.include_visual : last?.include_visual;
+  if(typeof lastVisual==='boolean' && sessionStorage.getItem(visualPreferenceKey)===null){
+    $('includeVisual').checked=lastVisual;
     updateConfirmLabel();
     renderStages();
   }
@@ -1359,6 +1879,7 @@ window.addEventListener('hashchange',()=>switchView(viewFromHash(),{historyMode:
   const currentPending=pending?.key!=='art' && pending?.turn===state.latestTurn.turn_number && stages.some(stage=>stage.key===pending.key) ? pending : null;
   const lastShot=currentPending?.shotId ?? last?.shot_id;
   if(lastShot)workbench.pickKeyframeShot(lastShot);
+  if(ws.pending_review && !currentPending && !taskFrame)switchView('overview');
   if(key==='seedance' && last.status==='running' && last.job_id){
     await runSeedanceShots([],{existingJobId:last.job_id});
     return;
@@ -1371,22 +1892,26 @@ window.addEventListener('hashchange',()=>switchView(viewFromHash(),{historyMode:
     if(interrupted && stage){
       sessionStorage.removeItem(jobStorageKey());
       state.interruptedStage=key;
+      state.interruptedTarget=last.target;
       if(stage.description)$('includeVisual').checked=true;
-      switchView(key);
+      if(!currentWorkflow)switchView(key);
     }
     renderStages();
   }else if(currentPending || (last?.status==='running' && stage)){
     if(!currentPending){
       sessionStorage.setItem(jobStorageKey(),JSON.stringify({key,jobId:last.job_id,turn:state.latestTurn.turn_number,single:true,
-        shotId:last.shot_id,
+        sceneId:last.target?.scene_id,shotId:last.shot_id,
         ...(Array.isArray(last.shot_ids) && last.shot_ids.length>1 && {shotIds:last.shot_ids})}));
     }
     if(stages.find(stage=>stage.key===(currentPending?.key || key))?.description)$('includeVisual').checked=true;
-    await continueChain();
+    await runSingleStage();
   }
 })();
 
 </script>
 
+  <script type="module">
+    if (!taskFrame) import('/projects.js');
+  </script>
 </body>
 </html>

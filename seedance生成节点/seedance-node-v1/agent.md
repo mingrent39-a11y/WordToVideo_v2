@@ -8,7 +8,7 @@
 ### 2026-12-10 · prepare_frames · INVALID_FRAME_RESOURCE
 
 - 视频任务读取尾帧 `last_frame.png` 时收到 `ENOENT`，首尾帧准备失败。
-- [运行结果](runs/2026-12-10T07-47-41-874Z-d2cf0596-2091-4430-96fa-5596b3fc02f0/result.json)
+- 运行结果（历史文件未附）
 
 ### 2026-12-11 17:42:14 · 视频序列逐镜执行 · blocked · S01-09 · outline-8720c212 · job-seedance-fcf7392a
 
@@ -43,39 +43,259 @@
 ### 2026-12-11 19:39:14 · SeedanceNode · failed
 
 - 阶段与错误代码 · prepare_frames · INVALID_FRAME_RESOURCE
-- 调用结果 · 首尾帧读取、格式或解码校验失败：ENOENT: no such file or directory, open '/Users/edy/Desktop/agent node/storyboard_workflow_v1/workflow-run-20261208-172632-83008/outline-8720c212/05_media/keyframe/keyframe-DYnYPB/first_frame.png'
+- 调用结果 · 首尾帧读取、格式或解码校验失败：ENOENT: no such file or directory, open './storyboard_workflow_v1/workflow-run-20261208-172632-83008/outline-8720c212/05_media/keyframe/keyframe-DYnYPB/first_frame.png'
 
 ### 2026-12-11 19:39:14 · 视频序列逐镜执行 · failed · S01-13 · outline-8720c212 · job-seedance-aa7e89e2
 
 - 阶段与错误代码 · prepare_frames · INVALID_FRAME_RESOURCE
-- 调用结果 · 首尾帧读取、格式或解码校验失败：ENOENT: no such file or directory, open '/Users/edy/Desktop/agent node/storyboard_workflow_v1/workflow-run-20261208-172632-83008/outline-8720c212/05_media/keyframe/keyframe-DYnYPB/first_frame.png'
+- 调用结果 · 首尾帧读取、格式或解码校验失败：ENOENT: no such file or directory, open './storyboard_workflow_v1/workflow-run-20261208-172632-83008/outline-8720c212/05_media/keyframe/keyframe-DYnYPB/first_frame.png'
 
 ### 2026-12-11 19:39:14 · SeedanceNode · failed
 
 - 阶段与错误代码 · prepare_frames · INVALID_FRAME_RESOURCE
-- 调用结果 · 首尾帧读取、格式或解码校验失败：ENOENT: no such file or directory, open '/Users/edy/Desktop/agent node/storyboard_workflow_v1/workflow-run-20261208-172632-83008/outline-8720c212/05_media/keyframe/keyframe-JxCPtq/first_frame.png'
+- 调用结果 · 首尾帧读取、格式或解码校验失败：ENOENT: no such file or directory, open './storyboard_workflow_v1/workflow-run-20261208-172632-83008/outline-8720c212/05_media/keyframe/keyframe-JxCPtq/first_frame.png'
 
 ### 2026-12-11 19:39:14 · 视频序列逐镜执行 · failed · S01-03 · outline-8720c212 · job-seedance-aa7e89e2
 
 - 阶段与错误代码 · prepare_frames · INVALID_FRAME_RESOURCE
-- 调用结果 · 首尾帧读取、格式或解码校验失败：ENOENT: no such file or directory, open '/Users/edy/Desktop/agent node/storyboard_workflow_v1/workflow-run-20261208-172632-83008/outline-8720c212/05_media/keyframe/keyframe-JxCPtq/first_frame.png'
+- 调用结果 · 首尾帧读取、格式或解码校验失败：ENOENT: no such file or directory, open './storyboard_workflow_v1/workflow-run-20261208-172632-83008/outline-8720c212/05_media/keyframe/keyframe-JxCPtq/first_frame.png'
 
 ### 2026-12-11 19:39:14 · SeedanceNode · failed
 
 - 阶段与错误代码 · prepare_frames · INVALID_FRAME_RESOURCE
-- 调用结果 · 首尾帧读取、格式或解码校验失败：ENOENT: no such file or directory, open '/Users/edy/Desktop/agent node/storyboard_workflow_v1/workflow-run-20261208-172632-83008/outline-8720c212/05_media/keyframe/keyframe-WDurgV/first_frame.png'
+- 调用结果 · 首尾帧读取、格式或解码校验失败：ENOENT: no such file or directory, open './storyboard_workflow_v1/workflow-run-20261208-172632-83008/outline-8720c212/05_media/keyframe/keyframe-WDurgV/first_frame.png'
 
 ### 2026-12-11 19:39:14 · 视频序列逐镜执行 · failed · S01-08 · outline-8720c212 · job-seedance-aa7e89e2
 
 - 阶段与错误代码 · prepare_frames · INVALID_FRAME_RESOURCE
-- 调用结果 · 首尾帧读取、格式或解码校验失败：ENOENT: no such file or directory, open '/Users/edy/Desktop/agent node/storyboard_workflow_v1/workflow-run-20261208-172632-83008/outline-8720c212/05_media/keyframe/keyframe-WDurgV/first_frame.png'
+- 调用结果 · 首尾帧读取、格式或解码校验失败：ENOENT: no such file or directory, open './storyboard_workflow_v1/workflow-run-20261208-172632-83008/outline-8720c212/05_media/keyframe/keyframe-WDurgV/first_frame.png'
 
 ### 2026-12-11 19:39:14 · SeedanceNode · failed
 
 - 阶段与错误代码 · prepare_frames · INVALID_FRAME_RESOURCE
-- 调用结果 · 首尾帧读取、格式或解码校验失败：ENOENT: no such file or directory, open '/Users/edy/Desktop/agent node/storyboard_workflow_v1/workflow-run-20261208-172632-83008/outline-8720c212/05_media/keyframe/keyframe-a9yR4L/first_frame.png'
+- 调用结果 · 首尾帧读取、格式或解码校验失败：ENOENT: no such file or directory, open './storyboard_workflow_v1/workflow-run-20261208-172632-83008/outline-8720c212/05_media/keyframe/keyframe-a9yR4L/first_frame.png'
 
 ### 2026-12-11 19:39:14 · 视频序列逐镜执行 · failed · S01-09 · outline-8720c212 · job-seedance-aa7e89e2
 
 - 阶段与错误代码 · prepare_frames · INVALID_FRAME_RESOURCE
-- 调用结果 · 首尾帧读取、格式或解码校验失败：ENOENT: no such file or directory, open '/Users/edy/Desktop/agent node/storyboard_workflow_v1/workflow-run-20261208-172632-83008/outline-8720c212/05_media/keyframe/keyframe-a9yR4L/first_frame.png'
+- 调用结果 · 首尾帧读取、格式或解码校验失败：ENOENT: no such file or directory, open './storyboard_workflow_v1/workflow-run-20261208-172632-83008/outline-8720c212/05_media/keyframe/keyframe-a9yR4L/first_frame.png'
+
+### 2026-12-15 16:39:16 · 工作台节点请求 · invalid_input · scene_001_shot_001、scene_001_shot_002、scene_001_shot_003、scene_001_shot_004 · outline-0abb3f63
+
+- 阶段与错误代码 · request · HTTP 400
+- 调用结果 · 输入校验失败
+
+### 2026-12-15 16:39:24 · 工作台节点请求 · invalid_input · scene_001_shot_001、scene_001_shot_002、scene_001_shot_003、scene_001_shot_004 · outline-0abb3f63
+
+- 阶段与错误代码 · request · HTTP 400
+- 调用结果 · 输入校验失败
+
+### 2026-12-15 16:40:28 · 工作台节点请求 · invalid_input · scene_001_shot_001、scene_001_shot_002、scene_001_shot_003、scene_001_shot_004 · outline-0abb3f63
+
+- 阶段与错误代码 · request · HTTP 400
+- 调用结果 · 输入校验失败
+
+### 2026-12-15 16:41:32 · 工作台节点请求 · invalid_input · scene_001_shot_001、scene_001_shot_002、scene_001_shot_003、scene_001_shot_004 · outline-0abb3f63
+
+- 阶段与错误代码 · request · HTTP 400
+- 调用结果 · 输入校验失败
+
+### 2026-12-15 16:53:35 · SeedanceNode · failed · scene_001_shot_002
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 接口拒绝了生成请求；Invalid token (request id: 202612150853373029837308268d9d6fKR0Ckrp)
+
+### 2026-12-15 16:53:35 · 视频序列逐镜执行 · failed · scene_001_shot_002 · outline-45296de9 · job-seedance-bbf36a7b
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 接口拒绝了生成请求
+
+### 2026-12-15 16:53:36 · SeedanceNode · failed · scene_001_shot_003
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 接口拒绝了生成请求；Invalid token (request id: 202612150853382996654468268d9d64nUEbw1r)
+
+### 2026-12-15 16:53:36 · 视频序列逐镜执行 · failed · scene_001_shot_003 · outline-45296de9 · job-seedance-bbf36a7b
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 接口拒绝了生成请求
+
+### 2026-12-15 16:53:36 · SeedanceNode · failed · scene_001_shot_001
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 接口拒绝了生成请求；Invalid token (request id: 202612150853386562982998268d9d6nfANlIKf)
+
+### 2026-12-15 16:53:36 · 视频序列逐镜执行 · failed · scene_001_shot_001 · outline-45296de9 · job-seedance-bbf36a7b
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 接口拒绝了生成请求
+
+### 2026-12-15 16:53:36 · SeedanceNode · failed · scene_001_shot_004
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 接口拒绝了生成请求；Invalid token (request id: 202612150853387647417348268d9d6p6RlmNxp)
+
+### 2026-12-15 16:53:36 · 视频序列逐镜执行 · failed · scene_001_shot_004 · outline-45296de9 · job-seedance-bbf36a7b
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 接口拒绝了生成请求
+
+### 2026-12-15 16:54:25 · SeedanceNode · failed · scene_001_shot_001
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 接口拒绝了生成请求；Invalid token (request id: 202612150854280139824268268d9d6dZ7qeRvU)
+
+### 2026-12-15 16:54:25 · 视频序列逐镜执行 · failed · scene_001_shot_001 · outline-0abb3f63 · job-seedance-454be8a6
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 接口拒绝了生成请求
+
+### 2026-12-15 16:54:28 · SeedanceNode · failed · scene_001_shot_003
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 接口拒绝了生成请求；Invalid token (request id: 202612150854305337748218268d9d63GdD2QW2)
+
+### 2026-12-15 16:54:28 · 视频序列逐镜执行 · failed · scene_001_shot_003 · outline-0abb3f63 · job-seedance-454be8a6
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 接口拒绝了生成请求
+
+### 2026-12-15 16:54:28 · SeedanceNode · failed · scene_001_shot_002
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 接口拒绝了生成请求；Invalid token (request id: 202612150854307404106198268d9d6cKm1QKa5)
+
+### 2026-12-15 16:54:28 · 视频序列逐镜执行 · failed · scene_001_shot_002 · outline-0abb3f63 · job-seedance-454be8a6
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 接口拒绝了生成请求
+
+### 2026-12-15 16:54:29 · SeedanceNode · failed · scene_001_shot_004
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 接口拒绝了生成请求；Invalid token (request id: 202612150854315495235678268d9d6BgcXekNK)
+
+### 2026-12-15 16:54:29 · 视频序列逐镜执行 · failed · scene_001_shot_004 · outline-0abb3f63 · job-seedance-454be8a6
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 接口拒绝了生成请求
+
+### 2026-12-15 16:57:15 · SeedanceNode · failed · scene_001_shot_003
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 视频网关鉴权失败（HTTP 401），请核对 SEEDANCE_API_KEY 和 SEEDANCE_ENDPOINT；Invalid token (request id: 202612150857173525997668268d9d66M9rg0sI)
+
+### 2026-12-15 16:57:15 · 视频序列逐镜执行 · failed · scene_001_shot_003 · outline-0abb3f63 · job-seedance-17b0e523
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 视频网关鉴权失败（HTTP 401），请核对 SEEDANCE_API_KEY 和 SEEDANCE_ENDPOINT
+
+### 2026-12-15 16:57:16 · SeedanceNode · failed · scene_001_shot_001
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 视频网关鉴权失败（HTTP 401），请核对 SEEDANCE_API_KEY 和 SEEDANCE_ENDPOINT；Invalid token (request id: 202612150857184638623688268d9d60oBdMCBo)
+
+### 2026-12-15 16:57:16 · 视频序列逐镜执行 · failed · scene_001_shot_001 · outline-0abb3f63 · job-seedance-17b0e523
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 视频网关鉴权失败（HTTP 401），请核对 SEEDANCE_API_KEY 和 SEEDANCE_ENDPOINT
+
+### 2026-12-15 16:57:17 · SeedanceNode · failed · scene_001_shot_002
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 视频网关鉴权失败（HTTP 401），请核对 SEEDANCE_API_KEY 和 SEEDANCE_ENDPOINT；Invalid token (request id: 202612150857192728885788268d9d6fKgM3nrM)
+
+### 2026-12-15 16:57:17 · 视频序列逐镜执行 · failed · scene_001_shot_002 · outline-0abb3f63 · job-seedance-17b0e523
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 视频网关鉴权失败（HTTP 401），请核对 SEEDANCE_API_KEY 和 SEEDANCE_ENDPOINT
+
+### 2026-12-15 16:57:17 · SeedanceNode · failed · scene_001_shot_004
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 视频网关鉴权失败（HTTP 401），请核对 SEEDANCE_API_KEY 和 SEEDANCE_ENDPOINT；Invalid token (request id: 202612150857193614484148268d9d60dFDmoYY)
+
+### 2026-12-15 16:57:17 · 视频序列逐镜执行 · failed · scene_001_shot_004 · outline-0abb3f63 · job-seedance-17b0e523
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 视频网关鉴权失败（HTTP 401），请核对 SEEDANCE_API_KEY 和 SEEDANCE_ENDPOINT
+
+### 2026-12-15 17:12:05 · SeedanceNode · failed · scene_001_shot_001
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 视频网关鉴权失败（HTTP 401），请核对 SEEDANCE_API_KEY 和 SEEDANCE_ENDPOINT；Invalid token (request id: 202612150912073762971568268d9d6ZwW1Pbgn)
+
+### 2026-12-15 17:12:05 · 视频序列逐镜执行 · failed · scene_001_shot_001 · outline-45296de9 · job-seedance-0505d7fb
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 视频网关鉴权失败（HTTP 401），请核对 SEEDANCE_API_KEY 和 SEEDANCE_ENDPOINT
+
+### 2026-12-15 17:12:06 · SeedanceNode · failed · scene_001_shot_004
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 视频网关鉴权失败（HTTP 401），请核对 SEEDANCE_API_KEY 和 SEEDANCE_ENDPOINT；Invalid token (request id: 202612150912088128229488268d9d63alC19wz)
+
+### 2026-12-15 17:12:06 · 视频序列逐镜执行 · failed · scene_001_shot_004 · outline-45296de9 · job-seedance-0505d7fb
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 视频网关鉴权失败（HTTP 401），请核对 SEEDANCE_API_KEY 和 SEEDANCE_ENDPOINT
+
+### 2026-12-15 17:12:07 · SeedanceNode · failed · scene_001_shot_003
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 视频网关鉴权失败（HTTP 401），请核对 SEEDANCE_API_KEY 和 SEEDANCE_ENDPOINT；Invalid token (request id: 202612150912092632057558268d9d6qJEXqL0s)
+
+### 2026-12-15 17:12:07 · 视频序列逐镜执行 · failed · scene_001_shot_003 · outline-45296de9 · job-seedance-0505d7fb
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 视频网关鉴权失败（HTTP 401），请核对 SEEDANCE_API_KEY 和 SEEDANCE_ENDPOINT
+
+### 2026-12-15 17:12:07 · SeedanceNode · failed · scene_001_shot_002
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 视频网关鉴权失败（HTTP 401），请核对 SEEDANCE_API_KEY 和 SEEDANCE_ENDPOINT；Invalid token (request id: 202612150912096032171148268d9d62zhHQ1zV)
+
+### 2026-12-15 17:12:07 · 视频序列逐镜执行 · failed · scene_001_shot_002 · outline-45296de9 · job-seedance-0505d7fb
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 视频网关鉴权失败（HTTP 401），请核对 SEEDANCE_API_KEY 和 SEEDANCE_ENDPOINT
+
+### 2026-12-15 17:12:27 · SeedanceNode · failed · scene_001_shot_001
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 视频网关鉴权失败（HTTP 401），请核对 SEEDANCE_API_KEY 和 SEEDANCE_ENDPOINT；Invalid token (request id: 202612150912294589704818268d9d6Lb3JWmqn)
+
+### 2026-12-15 17:12:27 · 视频序列逐镜执行 · failed · scene_001_shot_001 · outline-0abb3f63 · job-seedance-13b79250
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 视频网关鉴权失败（HTTP 401），请核对 SEEDANCE_API_KEY 和 SEEDANCE_ENDPOINT
+
+### 2026-12-15 17:12:28 · SeedanceNode · failed · scene_001_shot_002
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 视频网关鉴权失败（HTTP 401），请核对 SEEDANCE_API_KEY 和 SEEDANCE_ENDPOINT；Invalid token (request id: 202612150912311377302228268d9d65xa3spoc)
+
+### 2026-12-15 17:12:28 · 视频序列逐镜执行 · failed · scene_001_shot_002 · outline-0abb3f63 · job-seedance-13b79250
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 视频网关鉴权失败（HTTP 401），请核对 SEEDANCE_API_KEY 和 SEEDANCE_ENDPOINT
+
+### 2026-12-15 17:12:29 · SeedanceNode · failed · scene_001_shot_003
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 视频网关鉴权失败（HTTP 401），请核对 SEEDANCE_API_KEY 和 SEEDANCE_ENDPOINT；Invalid token (request id: 202612150912318897703288268d9d67uEWsy6T)
+
+### 2026-12-15 17:12:29 · 视频序列逐镜执行 · failed · scene_001_shot_003 · outline-0abb3f63 · job-seedance-13b79250
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 视频网关鉴权失败（HTTP 401），请核对 SEEDANCE_API_KEY 和 SEEDANCE_ENDPOINT
+
+### 2026-12-15 17:12:29 · SeedanceNode · failed · scene_001_shot_004
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 视频网关鉴权失败（HTTP 401），请核对 SEEDANCE_API_KEY 和 SEEDANCE_ENDPOINT；Invalid token (request id: 202612150912319354585898268d9d6DQrIZjVp)
+
+### 2026-12-15 17:12:29 · 视频序列逐镜执行 · failed · scene_001_shot_004 · outline-0abb3f63 · job-seedance-13b79250
+
+- 阶段与错误代码 · submit · SUBMIT_REJECTED
+- 调用结果 · 视频网关鉴权失败（HTTP 401），请核对 SEEDANCE_API_KEY 和 SEEDANCE_ENDPOINT

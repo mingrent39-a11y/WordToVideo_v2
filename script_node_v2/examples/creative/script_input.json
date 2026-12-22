@@ -1,0 +1,113 @@
+{
+  "schema_version": 3,
+  "logline": "小满在退潮的沙滩为大海画了一把椅子，涨潮时浪花真的坐了上去。",
+  "characters": [
+    {
+      "role": "八岁女孩，喜欢把自然现象想象成朋友的动作。",
+      "age": null,
+      "gender": null,
+      "appearance": null,
+      "costume": null,
+      "accessories": [],
+      "visibility": "on_screen",
+      "id": "xiaoman",
+      "name": "小满",
+      "description": "八岁女孩，喜欢把自然现象想象成朋友的动作。"
+    }
+  ],
+  "relationships": [],
+  "locations": [
+    {
+      "time_of_day": null,
+      "type": null,
+      "requirements": [],
+      "visibility": "on_screen",
+      "id": "beach",
+      "name": "礁石沙滩",
+      "description": "一块有水印的深色礁石，旁边是平整的湿沙。"
+    }
+  ],
+  "props": [],
+  "visual_style": {
+    "style_id": "watercolor_picture_book",
+    "label": "水彩绘本",
+    "details": null
+  },
+  "locked_dialogue": [
+    {
+      "id": "s1_l1",
+      "speaker": "xiaoman",
+      "text": "你还回来吗？"
+    }
+  ],
+  "directorial_constraints": [],
+  "creative_brief": {
+    "theme": "海边小镇与潮汐",
+    "goal": "让观众跟随一次小实验，看懂潮水会回来",
+    "audience": "亲子家庭",
+    "format": "轻奇幻短片",
+    "tone": "好奇、安静，结尾有一点幽默",
+    "language": "中文",
+    "title": "给大海留个座",
+    "visual_style": "水彩绘本",
+    "camera_feel": "从小满的身高观察海滩"
+  },
+  "story_beats": [
+    {
+      "id": "b1",
+      "summary": "退潮后，礁石上留下一圈深色的水印。小满蹲下来，发现湿沙的尽头已经离礁石很远。她朝着越来越远的海水发问，把海浪当成刚刚离席的朋友。",
+      "duration_sec": 5,
+      "entity_ids": [
+        "xiaoman",
+        "beach"
+      ],
+      "line_ids": [
+        "s1_l1"
+      ]
+    },
+    {
+      "id": "b2",
+      "summary": "小满在礁石边的湿沙上画一把宽大的椅子，故意把椅面朝向大海。时间过去，影子悄悄换了方向，远处的水线一点点靠近椅子，停在第一条椅腿旁。",
+      "duration_sec": 8,
+      "entity_ids": [
+        "xiaoman",
+        "beach"
+      ],
+      "narration": "一把椅子，等了半天。"
+    },
+    {
+      "id": "b3",
+      "summary": "海水漫进椅面，白色泡沫恰好像一个坐下的圆肚子。小满给海浪让出位置，轻声说一句中文欢迎它回来。最后一道小浪越过画好的椅背，逗得她笑了。",
+      "duration_sec": 7,
+      "entity_ids": [
+        "xiaoman",
+        "beach"
+      ],
+      "subtitle": "给大海留个座"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "k1",
+      "text": "只有小满出镜，椅子是画在沙上的轮廓，不出现实物椅子。"
+    },
+    {
+      "id": "k2",
+      "text": "结尾字幕逐字保留片名。",
+      "beat_id": "b3",
+      "required_text": "给大海留个座"
+    }
+  ],
+  "dialogue_policy": {
+    "mode": "allowed",
+    "language": "zh-CN",
+    "allow_narration": true,
+    "allow_subtitles": true,
+    "max_narration_hanzi": 16,
+    "max_subtitle_hanzi": 8
+  },
+  "timing": {
+    "mode": "exact",
+    "target_duration_sec": 20
+  }
+}

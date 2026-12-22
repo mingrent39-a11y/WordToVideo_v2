@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Seedance V2 run / resume 执行结果",
+  "type": "object", "additionalProperties": false,
+  "required": ["status","task_id","video","error"],
+  "properties": {
+    "status": {"enum":["succeeded","failed","pending","unknown"]},
+    "task_id": {"type":["string","null"]},
+    "video": {"type":["object","null"]},
+    "error": {"type":["object","null"]}
+  },
+  "if": {"properties":{"status":{"const":"succeeded"}}},
+  "then": {"properties":{
+    "task_id":{"type":"string","minLength":1},
+    "video":{"type":"object","required":["file_path"],"properties":{"file_path":{"type":"string","minLength":1}}},
+    "error":{"type":"null"}
+  }},
+  "else": {"properties":{"video":{"type":"null"},"error":{"$ref":"error.schema.json"}}}
+}

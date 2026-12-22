@@ -1,0 +1,628 @@
+{
+  "trace": {
+    "id": "comedy",
+    "spec": {
+      "label": "中文喜剧 · 自由创作",
+      "style": "3d_animation",
+      "turns": [
+        "来个办公室轻喜剧吧，两位夜班同事小满和老周争最后一个包子。不要靠梦或第三个人来解围。想看两个人都在装大方。",
+        "结尾是两人掰开才发现里面是空的，不能提前揭底。中文口语，可创作对白，整片恰好三句，最后一句由老周说。不要字幕或旁白。3d动漫风，固定在茶水间，30秒分三段各10秒。请直接生成完整大纲。"
+      ],
+      "watch": "互让中的争夺、掰开才知空心、三句中文最后老周说，禁止梦境和第三者。"
+    },
+    "started": "2026-12-22T08:44:56.916Z",
+    "calls": [
+      {
+        "role": "interaction",
+        "turn": 2,
+        "model": "gpt-6-3-astra",
+        "kind": "chat",
+        "status": 200,
+        "returned_model": "gpt-6.3-astra",
+        "finish": "stop",
+        "tokens": {
+          "in": 6489,
+          "out": 82
+        },
+        "ms": 20973
+      },
+      {
+        "role": "script",
+        "turn": null,
+        "model": "gpt-6-3-astra",
+        "status": 200,
+        "returned_model": "gpt-6.3-astra",
+        "finish": "stop",
+        "tokens": {
+          "in": 3062,
+          "out": 1177
+        },
+        "ms": 20264
+      }
+    ],
+    "turns": [
+      {
+        "turn": 1,
+        "user": "手动编辑大纲",
+        "reply": "已应用手动修改。",
+        "action": "manual",
+        "changed": [
+          "brief.theme",
+          "brief.goal",
+          "brief.format",
+          "brief.tone",
+          "brief.language",
+          "brief.target_duration_sec",
+          "brief.dialogue_mode",
+          "brief.max_subtitle_hanzi",
+          "brief.max_narration_hanzi",
+          "title",
+          "logline",
+          "visual_style",
+          "story_beats[b1]",
+          "story_beats[b2]",
+          "story_beats[b3]",
+          "characters[c_xiaoman]",
+          "characters[c_laozhou]",
+          "locations[l_pantry]",
+          "props[p_bun]",
+          "props[p_plate]",
+          "constraints[k_timing]",
+          "constraints[k_dialogue]",
+          "constraints[k_no_text_narration]",
+          "constraints[k_reveal]",
+          "constraints[k_setting]",
+          "constraints[k_resolution]",
+          "constraints[k_comedy]"
+        ],
+        "revision": 1,
+        "offered": [],
+        "phase": "drafted",
+        "issues": [],
+        "warnings": []
+      },
+      {
+        "turn": 2,
+        "user": "请只把创作需求里的语言字段改成「中文」，仍然说日常口语。其他全部保持原样。",
+        "reply": "已将创作需求里的语言字段改为「中文」，对白仍然使用日常口语，其他内容全部保持原样。",
+        "action": "edit",
+        "changed": [
+          "brief.language"
+        ],
+        "revision": 2,
+        "offered": [],
+        "phase": "drafted",
+        "issues": [],
+        "warnings": []
+      },
+      {
+        "turn": 3,
+        "user": "确认定稿",
+        "reply": "已确认创作大纲 v2。剧本输入包 V3 已就绪。",
+        "action": "approve",
+        "changed": [],
+        "revision": 2,
+        "offered": [],
+        "phase": "drafted",
+        "issues": [],
+        "warnings": [],
+        "needs_style": false
+      }
+    ],
+    "followup": {
+      "revision": 1,
+      "prompt": "请只把创作需求里的语言字段改成「中文」，仍然说日常口语。其他全部保持原样。"
+    },
+    "result": {
+      "warnings": [
+        "待审阅 b2 未找到关联对象全名 最后一个包子（p_bun）"
+      ],
+      "seconds": 30,
+      "beats": 3,
+      "scenes": 3
+    },
+    "finished": "2026-12-22T08:45:38.191Z"
+  },
+  "previous": {
+    "brief": {
+      "theme": "两位夜班同事小满和老周争最后一个包子，都想吃又都在装大方。",
+      "goal": "用客气话与护食动作的矛盾制造轻喜剧，在结尾掰开包子时揭晓空心反转。",
+      "audience": null,
+      "format": "三段式动画短片",
+      "tone": "办公室轻喜剧，生活化、克制，带一点夜班同事间的默契",
+      "language": "中文口语",
+      "target_duration_sec": 30,
+      "dialogue_mode": "allowed",
+      "max_subtitle_hanzi": 0,
+      "max_narration_hanzi": 0
+    },
+    "outline": {
+      "title": "最后一个包子",
+      "logline": "夜班茶水间里，小满和老周争着把最后一个包子让给对方，手却谁也不肯松。两人终于决定掰开平分，才发现里面是空的，老周仍强撑着说谁也没吃亏。",
+      "visual_style": "3D动漫风，办公室茶水间具有生活质感，通过眼神、手指和短暂僵住的笑容表现两人装大方时的小心思。",
+      "camera_feel": null,
+      "story_beats": [
+        {
+          "id": "b1",
+          "summary": "夜班的茶水间里，小满和老周隔着台面，同时伸手去拿盘里唯一的包子。两只手碰到一起，又同时缩回，脸上迅速挂起客气的笑。小满说“周哥，你吃，我真不饿。”她把盘子往老周那边推，拇指却一直扣着盘沿，视线牢牢跟着包子。老周刚伸手，她扣着盘沿的手指便下意识收紧。",
+          "duration_sec": 10,
+          "entity_ids": [
+            "c_xiaoman",
+            "c_laozhou",
+            "l_pantry",
+            "p_bun",
+            "p_plate"
+          ]
+        },
+        {
+          "id": "b2",
+          "summary": "老周的手在包子上方停住，顺势变成一个礼让的手势。他说“我也不饿，你夜班比我累。”随后把盘子推回小满面前，另一只手却护在包子旁边。小满笑着往回推，老周也继续推让，盘子在两人之间来回挪动，始终没有离开各自的手。最后盘子停在正中，两人仍保持笑容，目光却同时落在对方不肯撤走的手上。",
+          "duration_sec": 10,
+          "entity_ids": [
+            "c_xiaoman",
+            "c_laozhou",
+            "l_pantry",
+            "p_bun",
+            "p_plate"
+          ]
+        },
+        {
+          "id": "b3",
+          "summary": "小满伸出两根手指，再指指包子两侧，提议平分。老周立即点头，两人各捏住一边，先用眼神确认分得是否公平，随后一起用力。直到本段后半，两人才把包子彻底掰开，完整露出里面空空的内腔。两人的笑容同时僵住，各自低头检查手里的半个包子，又抬眼看向对方。老周先挤出一个笑，说“挺好，咱俩都没吃亏。”小满看看两半空包子，抿嘴点头，两人各拿半个停在原地。",
+          "duration_sec": 10,
+          "entity_ids": [
+            "c_xiaoman",
+            "c_laozhou",
+            "l_pantry",
+            "p_bun",
+            "p_plate"
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "id": "c_xiaoman",
+          "name": "小满",
+          "description": "夜班同事，嘴上礼让，手指和眼神总会暴露想吃包子的心思。"
+        },
+        {
+          "id": "c_laozhou",
+          "name": "老周",
+          "description": "夜班同事，努力维持体面和大方，揭晓空心后仍要用一句话圆场。"
+        }
+      ],
+      "locations": [
+        {
+          "id": "l_pantry",
+          "name": "办公室茶水间",
+          "description": "夜班时段的茶水间，全部情节围绕同一处台面发生。"
+        }
+      ],
+      "props": [
+        {
+          "id": "p_bun",
+          "name": "最后一个包子",
+          "description": "外表完整普通，直到结尾被两人掰开，才显露没有馅料的空心内腔。"
+        },
+        {
+          "id": "p_plate",
+          "name": "盘子",
+          "description": "盛着唯一的包子，在两人的假意推让中来回移动。"
+        }
+      ],
+      "constraints": [
+        {
+          "id": "k_timing",
+          "text": "全片30秒，共三段，每段10秒。"
+        },
+        {
+          "id": "k_dialogue",
+          "text": "全片恰好三句对白，依次由小满、老周、老周说出，具体内容见三段正文。不得增加其他台词或可辨识的背景人声。"
+        },
+        {
+          "id": "k_no_text_narration",
+          "text": "全片不使用字幕或旁白。"
+        },
+        {
+          "id": "k_reveal",
+          "text": "空心真相只在第三段后半、两人掰开包子时揭晓。在此之前保持包子完整，不展示内部，也不通过对白、异常轻重或其他提示提前揭底。"
+        },
+        {
+          "id": "k_setting",
+          "text": "全片采用3D动漫风，固定在办公室茶水间，出场人物仅小满和老周。"
+        },
+        {
+          "id": "k_resolution",
+          "text": "不使用梦境或第三个人解围，结尾由两人亲手掰开包子的行动产生。"
+        },
+        {
+          "id": "k_comedy",
+          "text": "主要喜感持续来自两人都在装大方，客气的语言和护着包子的动作相互呼应。"
+        }
+      ],
+      "open_questions": [],
+      "suggestions": []
+    },
+    "locked_dialogue": []
+  },
+  "doc": {
+    "schema_version": 1,
+    "revision": 2,
+    "stage": "approved",
+    "issues": [],
+    "warnings": [],
+    "metrics": {
+      "segments": [
+        {
+          "id": "b1",
+          "duration_sec": 10,
+          "start_sec": 0,
+          "end_sec": 10,
+          "subtitle_hanzi": 0,
+          "narration_hanzi": 0
+        },
+        {
+          "id": "b2",
+          "duration_sec": 10,
+          "start_sec": 10,
+          "end_sec": 20,
+          "subtitle_hanzi": 0,
+          "narration_hanzi": 0
+        },
+        {
+          "id": "b3",
+          "duration_sec": 10,
+          "start_sec": 20,
+          "end_sec": 30,
+          "subtitle_hanzi": 0,
+          "narration_hanzi": 0
+        }
+      ],
+      "total_sec": 30,
+      "subtitle_hanzi": 0,
+      "narration_hanzi": 0
+    },
+    "brief": {
+      "theme": "两位夜班同事小满和老周争最后一个包子，都想吃又都在装大方。",
+      "goal": "用客气话与护食动作的矛盾制造轻喜剧，在结尾掰开包子时揭晓空心反转。",
+      "audience": null,
+      "format": "三段式动画短片",
+      "tone": "办公室轻喜剧，生活化、克制，带一点夜班同事间的默契",
+      "language": "中文",
+      "target_duration_sec": 30,
+      "dialogue_mode": "allowed",
+      "max_subtitle_hanzi": 0,
+      "max_narration_hanzi": 0
+    },
+    "outline": {
+      "title": "最后一个包子",
+      "logline": "夜班茶水间里，小满和老周争着把最后一个包子让给对方，手却谁也不肯松。两人终于决定掰开平分，才发现里面是空的，老周仍强撑着说谁也没吃亏。",
+      "visual_style": "3D动漫风，办公室茶水间具有生活质感，通过眼神、手指和短暂僵住的笑容表现两人装大方时的小心思。",
+      "camera_feel": null,
+      "story_beats": [
+        {
+          "id": "b1",
+          "summary": "夜班的茶水间里，小满和老周隔着台面，同时伸手去拿盘里唯一的包子。两只手碰到一起，又同时缩回，脸上迅速挂起客气的笑。小满说“周哥，你吃，我真不饿。”她把盘子往老周那边推，拇指却一直扣着盘沿，视线牢牢跟着包子。老周刚伸手，她扣着盘沿的手指便下意识收紧。",
+          "duration_sec": 10,
+          "entity_ids": [
+            "c_xiaoman",
+            "c_laozhou",
+            "l_pantry",
+            "p_bun",
+            "p_plate"
+          ]
+        },
+        {
+          "id": "b2",
+          "summary": "老周的手在包子上方停住，顺势变成一个礼让的手势。他说“我也不饿，你夜班比我累。”随后把盘子推回小满面前，另一只手却护在包子旁边。小满笑着往回推，老周也继续推让，盘子在两人之间来回挪动，始终没有离开各自的手。最后盘子停在正中，两人仍保持笑容，目光却同时落在对方不肯撤走的手上。",
+          "duration_sec": 10,
+          "entity_ids": [
+            "c_xiaoman",
+            "c_laozhou",
+            "l_pantry",
+            "p_bun",
+            "p_plate"
+          ]
+        },
+        {
+          "id": "b3",
+          "summary": "小满伸出两根手指，再指指包子两侧，提议平分。老周立即点头，两人各捏住一边，先用眼神确认分得是否公平，随后一起用力。直到本段后半，两人才把包子彻底掰开，完整露出里面空空的内腔。两人的笑容同时僵住，各自低头检查手里的半个包子，又抬眼看向对方。老周先挤出一个笑，说“挺好，咱俩都没吃亏。”小满看看两半空包子，抿嘴点头，两人各拿半个停在原地。",
+          "duration_sec": 10,
+          "entity_ids": [
+            "c_xiaoman",
+            "c_laozhou",
+            "l_pantry",
+            "p_bun",
+            "p_plate"
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "id": "c_xiaoman",
+          "name": "小满",
+          "description": "夜班同事，嘴上礼让，手指和眼神总会暴露想吃包子的心思。"
+        },
+        {
+          "id": "c_laozhou",
+          "name": "老周",
+          "description": "夜班同事，努力维持体面和大方，揭晓空心后仍要用一句话圆场。"
+        }
+      ],
+      "locations": [
+        {
+          "id": "l_pantry",
+          "name": "办公室茶水间",
+          "description": "夜班时段的茶水间，全部情节围绕同一处台面发生。"
+        }
+      ],
+      "props": [
+        {
+          "id": "p_bun",
+          "name": "最后一个包子",
+          "description": "外表完整普通，直到结尾被两人掰开，才显露没有馅料的空心内腔。"
+        },
+        {
+          "id": "p_plate",
+          "name": "盘子",
+          "description": "盛着唯一的包子，在两人的假意推让中来回移动。"
+        }
+      ],
+      "constraints": [
+        {
+          "id": "k_timing",
+          "text": "全片30秒，共三段，每段10秒。"
+        },
+        {
+          "id": "k_dialogue",
+          "text": "全片恰好三句对白，依次由小满、老周、老周说出，具体内容见三段正文。不得增加其他台词或可辨识的背景人声。"
+        },
+        {
+          "id": "k_no_text_narration",
+          "text": "全片不使用字幕或旁白。"
+        },
+        {
+          "id": "k_reveal",
+          "text": "空心真相只在第三段后半、两人掰开包子时揭晓。在此之前保持包子完整，不展示内部，也不通过对白、异常轻重或其他提示提前揭底。"
+        },
+        {
+          "id": "k_setting",
+          "text": "全片采用3D动漫风，固定在办公室茶水间，出场人物仅小满和老周。"
+        },
+        {
+          "id": "k_resolution",
+          "text": "不使用梦境或第三个人解围，结尾由两人亲手掰开包子的行动产生。"
+        },
+        {
+          "id": "k_comedy",
+          "text": "主要喜感持续来自两人都在装大方，客气的语言和护着包子的动作相互呼应。"
+        }
+      ],
+      "open_questions": [],
+      "suggestions": []
+    },
+    "locked_dialogue": []
+  },
+  "export_sha256": "367a8ef9ff3e224cdd4c499d548a74e818c2e8330ff4a3b7041321673e5d2cf9",
+  "received": {
+    "schema_version": 3,
+    "logline": "夜班茶水间里，小满和老周争着把最后一个包子让给对方，手却谁也不肯松。两人终于决定掰开平分，才发现里面是空的，老周仍强撑着说谁也没吃亏。",
+    "characters": [
+      {
+        "role": "夜班同事，嘴上礼让，手指和眼神总会暴露想吃包子的心思。",
+        "age": null,
+        "gender": null,
+        "appearance": null,
+        "costume": null,
+        "accessories": [],
+        "visibility": "on_screen",
+        "id": "c_xiaoman",
+        "name": "小满",
+        "description": "夜班同事，嘴上礼让，手指和眼神总会暴露想吃包子的心思。"
+      },
+      {
+        "role": "夜班同事，努力维持体面和大方，揭晓空心后仍要用一句话圆场。",
+        "age": null,
+        "gender": null,
+        "appearance": null,
+        "costume": null,
+        "accessories": [],
+        "visibility": "on_screen",
+        "id": "c_laozhou",
+        "name": "老周",
+        "description": "夜班同事，努力维持体面和大方，揭晓空心后仍要用一句话圆场。"
+      }
+    ],
+    "relationships": [],
+    "locations": [
+      {
+        "time_of_day": null,
+        "type": null,
+        "requirements": [],
+        "visibility": "on_screen",
+        "id": "l_pantry",
+        "name": "办公室茶水间",
+        "description": "夜班时段的茶水间，全部情节围绕同一处台面发生。"
+      }
+    ],
+    "props": [
+      {
+        "story_function": "外表完整普通，直到结尾被两人掰开，才显露没有馅料的空心内腔。",
+        "appearance": null,
+        "needs_reference_image": null,
+        "visibility": "on_screen",
+        "id": "p_bun",
+        "name": "最后一个包子",
+        "description": "外表完整普通，直到结尾被两人掰开，才显露没有馅料的空心内腔。"
+      },
+      {
+        "story_function": "盛着唯一的包子，在两人的假意推让中来回移动。",
+        "appearance": null,
+        "needs_reference_image": null,
+        "visibility": "on_screen",
+        "id": "p_plate",
+        "name": "盘子",
+        "description": "盛着唯一的包子，在两人的假意推让中来回移动。"
+      }
+    ],
+    "visual_style": {
+      "style_id": "3d_animation",
+      "label": "3d动漫风",
+      "details": "3D动漫风，办公室茶水间具有生活质感，通过眼神、手指和短暂僵住的笑容表现两人装大方时的小心思。"
+    },
+    "locked_dialogue": [],
+    "directorial_constraints": [],
+    "creative_brief": {
+      "theme": "两位夜班同事小满和老周争最后一个包子，都想吃又都在装大方。",
+      "goal": "用客气话与护食动作的矛盾制造轻喜剧，在结尾掰开包子时揭晓空心反转。",
+      "audience": null,
+      "format": "三段式动画短片",
+      "tone": "办公室轻喜剧，生活化、克制，带一点夜班同事间的默契",
+      "language": "中文",
+      "title": "最后一个包子",
+      "visual_style": "3D动漫风，办公室茶水间具有生活质感，通过眼神、手指和短暂僵住的笑容表现两人装大方时的小心思。",
+      "camera_feel": null
+    },
+    "story_beats": [
+      {
+        "id": "b1",
+        "summary": "夜班的茶水间里，小满和老周隔着台面，同时伸手去拿盘里唯一的包子。两只手碰到一起，又同时缩回，脸上迅速挂起客气的笑。小满说“周哥，你吃，我真不饿。”她把盘子往老周那边推，拇指却一直扣着盘沿，视线牢牢跟着包子。老周刚伸手，她扣着盘沿的手指便下意识收紧。",
+        "duration_sec": 10,
+        "entity_ids": [
+          "c_xiaoman",
+          "c_laozhou",
+          "l_pantry",
+          "p_bun",
+          "p_plate"
+        ]
+      },
+      {
+        "id": "b2",
+        "summary": "老周的手在包子上方停住，顺势变成一个礼让的手势。他说“我也不饿，你夜班比我累。”随后把盘子推回小满面前，另一只手却护在包子旁边。小满笑着往回推，老周也继续推让，盘子在两人之间来回挪动，始终没有离开各自的手。最后盘子停在正中，两人仍保持笑容，目光却同时落在对方不肯撤走的手上。",
+        "duration_sec": 10,
+        "entity_ids": [
+          "c_xiaoman",
+          "c_laozhou",
+          "l_pantry",
+          "p_bun",
+          "p_plate"
+        ]
+      },
+      {
+        "id": "b3",
+        "summary": "小满伸出两根手指，再指指包子两侧，提议平分。老周立即点头，两人各捏住一边，先用眼神确认分得是否公平，随后一起用力。直到本段后半，两人才把包子彻底掰开，完整露出里面空空的内腔。两人的笑容同时僵住，各自低头检查手里的半个包子，又抬眼看向对方。老周先挤出一个笑，说“挺好，咱俩都没吃亏。”小满看看两半空包子，抿嘴点头，两人各拿半个停在原地。",
+        "duration_sec": 10,
+        "entity_ids": [
+          "c_xiaoman",
+          "c_laozhou",
+          "l_pantry",
+          "p_bun",
+          "p_plate"
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "k_timing",
+        "text": "全片30秒，共三段，每段10秒。"
+      },
+      {
+        "id": "k_dialogue",
+        "text": "全片恰好三句对白，依次由小满、老周、老周说出，具体内容见三段正文。不得增加其他台词或可辨识的背景人声。"
+      },
+      {
+        "id": "k_no_text_narration",
+        "text": "全片不使用字幕或旁白。"
+      },
+      {
+        "id": "k_reveal",
+        "text": "空心真相只在第三段后半、两人掰开包子时揭晓。在此之前保持包子完整，不展示内部，也不通过对白、异常轻重或其他提示提前揭底。"
+      },
+      {
+        "id": "k_setting",
+        "text": "全片采用3D动漫风，固定在办公室茶水间，出场人物仅小满和老周。"
+      },
+      {
+        "id": "k_resolution",
+        "text": "不使用梦境或第三个人解围，结尾由两人亲手掰开包子的行动产生。"
+      },
+      {
+        "id": "k_comedy",
+        "text": "主要喜感持续来自两人都在装大方，客气的语言和护着包子的动作相互呼应。"
+      }
+    ],
+    "dialogue_policy": {
+      "mode": "allowed",
+      "language": "zh-CN",
+      "allow_narration": false,
+      "allow_subtitles": false,
+      "max_narration_hanzi": 0,
+      "max_subtitle_hanzi": 0
+    },
+    "timing": {
+      "mode": "exact",
+      "target_duration_sec": 30
+    }
+  },
+  "raw": {
+    "characters": [
+      {
+        "id": "c_xiaoman",
+        "age": 26,
+        "gender": "female",
+        "appearance": "圆脸，眼睛大而明亮，眉尾微微上挑，黑色齐肩短发在耳侧自然内扣，身形娇小，穿浅杏色针织开衫和白色圆领衫。"
+      },
+      {
+        "id": "c_laozhou",
+        "age": 42,
+        "gender": "male",
+        "appearance": "方圆脸，浓眉，眼角有浅浅的笑纹，黑色短发两鬓略有些灰，肩背宽厚，小腹微凸，穿袖口挽起的浅蓝色衬衫和深灰色长裤。"
+      }
+    ],
+    "locations": [
+      {
+        "id": "l_pantry",
+        "name": "办公室茶水间"
+      }
+    ],
+    "props": [
+      {
+        "id": "p_bun",
+        "name": "最后一个包子",
+        "story_function": "引起小满和老周的相互推让，最终被两人亲手掰开，露出没有馅料的空心内腔。",
+        "appearance": "掌心大小，白胖圆润，表皮松软，顶部的褶子自然收拢，外观完整普通。掰开后两半各有一处明显的空腔，内壁只有白色面絮。"
+      },
+      {
+        "id": "p_plate",
+        "name": "盘子",
+        "story_function": "盛放最后一个包子，在两人手中来回移动，显出彼此舍不得松手的心思。",
+        "appearance": "浅口白瓷圆盘，略微翘起的盘沿有一道细蓝边，大小恰好够两只手分别握住两侧。"
+      }
+    ],
+    "scene_001": {
+      "beat_id": "b1",
+      "location_id": "l_pantry",
+      "script": "夜深了，办公室茶水间的窗外一片漆黑，顶灯照着略有水渍的台面。盘子摆在台面正中，里面只剩最后一个包子。\n小满和老周隔着台面同时伸手，指尖在包子上方碰个正着。两人齐齐缩手，抬眼一碰，各自赶紧挂上笑容。\n小满: 周哥，你吃，我真不饿。\n小满把盘子往老周面前推，拇指始终扣着盘沿。她冲老周笑着，眼珠却一路跟着包子走。\n老周刚伸手去拿，小满的拇指便往下一压，盘子跟着往回蹭了一点。",
+      "estimated_duration_sec": 10
+    },
+    "scene_002": {
+      "beat_id": "b2",
+      "location_id": "l_pantry",
+      "script": "老周的手停在包子上方，瞥见小满扣紧盘沿的拇指，顺势把手掌一翻，朝小满做了个请的手势。\n老周: 我也不饿，你夜班比我累。\n老周用另一只手把盘子推回小满面前，摊开的手掌随即拢起来，护在包子旁边。\n小满笑着把盘子推回去，老周也笑着推回来。盘子来回挪了两趟，越挪越短，两人的手始终贴着盘沿。\n盘子停在台面正中。小满和老周嘴角还翘着，目光却同时落到了对方那只不肯撤走的手上。",
+      "estimated_duration_sec": 10
+    },
+    "scene_003": {
+      "beat_id": "b3",
+      "location_id": "l_pantry",
+      "script": "小满腾出一只手，朝老周竖起两根手指，又分别指了指最后一个包子的两侧。老周立刻点头。\n两人松开盘沿，各捏住包子的一边。小满瞄了瞄正中的褶子，又看看老周捏住的位置。老周把手往自己这边挪了一点。两人对上眼，一起使劲。\n包子从正中彻底掰开，两半翻向上方，露出两个空荡荡的内腔，一点馅儿也没有。\n两人的笑容同时僵住。小满和老周各自低头往手里的半个包子里瞧了瞧，又抬眼看向对方。\n老周先挤出个笑。\n老周: 挺好，咱俩都没吃亏。\n小满的目光在两半空包子之间转了一圈，抿着嘴点点头。两人各举着半个包子，停在空盘子两侧。",
+      "estimated_duration_sec": 10
+    }
+  },
+  "output_sha256": {
+    "script": "c7805a7bd0a5c2efeb3abb5940a44eb060bc04ef76abe1edebf03b11195f04cd",
+    "outline_review": "ab5972de500ea28e25a5a642b7ed674b39020f6baf46614aa4b21002376043b6",
+    "action_input": "0c4607716d16ebc613f33d3418daee0d0c996c90446917a8c6c7625e43c0a86c",
+    "art_input": "a5846fa30c6624c15210e6856f337ebdb1558ede30ef9c63d4347db27320ee7d",
+    "scene_input": "30219c8f354c41f65241e1982347a1bc8bfd09b375b361eb62edeed36c195a96"
+  }
+}

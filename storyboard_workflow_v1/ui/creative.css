@@ -1,0 +1,58 @@
+/* Keep the conversation and the evolving outline in view together. */
+#viewInteraction.creative-dialogue .pane {min-height:470px;max-height:max(590px,calc(100dvh - 235px))}
+#viewInteraction.creative-dialogue #interactionPackets {overflow:auto;scrollbar-gutter:stable;min-height:0}
+#viewInteraction.creative-dialogue .pane-header {flex-wrap:wrap;gap:6px}
+#viewInteraction.creative-dialogue #btnSend {flex:none;white-space:nowrap;min-height:42px}
+#viewInteraction.creative-dialogue #userInput {min-width:0;flex:1}
+#viewInteraction.creative-dialogue .msg {min-width:0}
+#viewInteraction.creative-dialogue .change-box {overflow-wrap:anywhere}
+#viewInteraction.creative-dialogue .error-banner {position:sticky;top:0;z-index:2}
+#viewInteraction .start-card h2 {font-size:21px;line-height:1.4;margin:2px 0 8px}
+#viewInteraction .start-card p {line-height:1.7}
+#viewInteraction .creative-guide {padding:12px 14px;border-radius:10px;background:var(--surface-soft);font-size:13px;line-height:1.65}
+.creative-guide p {margin:4px 0;color:var(--muted)}
+.creative-buttons,#creativeTools,.creative-meta {display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.creative-buttons {margin-top:12px}
+.creative-buttons button {white-space:normal;text-align:left}
+.creative-meta,#creativeTools {justify-content:space-between;font-size:12px;font-weight:600;color:var(--primary)}
+#creativeTools {color:var(--muted);font-weight:400}
+#creativeSource {font-size:13px;color:var(--primary);margin:5px 0}
+#creativeSource summary,.creative-paper summary {cursor:pointer;font-weight:500}
+#creativeSource select {margin:8px 0}
+#creativeSourceText {max-height:125px;min-height:68px;height:78px;font-size:13px}
+#creativeLines {width:min(570px,90vw);padding:22px;border:0;border-radius:14px;color:var(--text);font-size:14px;line-height:1.6}
+#creativeLines::backdrop {background:#17203455}
+#creativeLines h3 {margin:0}
+#creativeLinesText {width:100%;min-height:140px;height:25vh;resize:vertical}
+#creativeLinesError {color:#96261c}
+#creativeLinesError:empty {display:none}
+#creativeTools select,#creativeSource select,.creative-label select {font:inherit;border:1px solid var(--border);border-radius:7px;background:white;padding:6px 8px;color:var(--text);max-width:100%}
+.creative-label {display:grid;gap:6px;color:var(--primary);font-weight:600;margin-top:8px}
+.creative-label select {width:100%;font-weight:400}
+.creative-paper,.creative-audit {font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.creative-paper h2 {font-size:22px;line-height:1.4;margin:12px 0 8px}
+.creative-paper h3 {font-size:14px;margin:20px 0 6px;color:var(--primary)}
+.creative-paper p,.creative-audit p {margin:5px 0;white-space:pre-wrap}
+.creative-paper ul,.creative-audit ul {margin:4px 0;padding-left:19px}
+.creative-paper li + li {margin-top:6px}
+.creative-paper details {padding:10px 0;margin-top:14px;color:var(--muted);font-size:13px}
+.creative-paper dl,.creative-audit dl {margin:0;font-size:13px}
+.creative-paper .creative-facts {margin:14px 0;background:var(--surface-soft);border-radius:10px;padding:10px 14px}
+.creative-row {display:grid;grid-template-columns:minmax(60px,18%) minmax(0,1fr);gap:8px;padding:3px 0}
+.creative-row dt {color:var(--muted)}
+.creative-row dd {margin:0;white-space:pre-wrap}
+.creative-hint,.creative-audit,.creative-checks {padding:12px 14px;background:var(--primary-soft);border-radius:10px;font-size:13px}
+.creative-paper .creative-hint,.creative-checks {margin-top:18px}
+.creative-audit {margin:0 0 14px}
+.creative-audit b {color:var(--primary)}
+.creative-checks h3:first-child {margin-top:0}
+.creative-issues {color:#8b4210}
+.creative-beats {list-style:none;margin:0;padding:0}
+.creative-beat {padding:12px 15px;border:1px solid var(--border);border-radius:10px}
+.creative-beat .creative-meta button {font-size:12px;padding:4px 8px}
+.creative-beat p {margin:8px 0 0}
+.creative-beat dl:not(:empty) {margin-top:7px;border-top:1px solid var(--border);padding-top:6px}
+@media(max-width:900px) {
+  #viewInteraction.creative-dialogue .pane-right {max-height:none;min-height:unset}
+  #viewInteraction.creative-dialogue #interactionPackets {overflow:visible}
+}

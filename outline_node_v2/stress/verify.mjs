@@ -5,7 +5,7 @@ import {strict as assert} from 'node:assert';
 import {fileURLToPath} from 'node:url';
 process.chdir(fileURLToPath(new URL('.',import.meta.url)));
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
-const atlas=read('../../scene_atlas_v1/index.json').entries;
+const atlas=read('../../scene_atlas_node_v2/library/index.json').entries;
 const rows=[];
 for(const id of ['01','02','03','04','05','06']){
  const dir='results/'+id+'/';

@@ -9,10 +9,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';
-import { loadAtlasIndex, resolveAtlasPath } from '../scene_atlas_v1/node.mjs';
+import { loadAtlasIndex, resolveAtlasPath } from '../scene_atlas_node_v2/library/node.mjs';
 
 test('场景图集共用索引、原图完整且服务重启后可读取', { timeout: 30000 }, async () => {
-  const indexBefore = await readFile(new URL('../scene_atlas_v1/index.json', import.meta.url));
+  const indexBefore = await readFile(new URL('../scene_atlas_node_v2/library/index.json', import.meta.url));
   const index = await loadAtlasIndex();
   const ready = index.entries.filter(entry => entry.status === 'ready');
   const imported = ready.filter(entry => entry.style === '3d_animation');
@@ -72,6 +72,14 @@ test('场景图集共用索引、原图完整且服务重启后可读取', { tim
       '/api/scene-atlas-image?atlas_id=' + encodeURIComponent(imported[0].atlas_id) + '&view=../../.env']) {
       assert.equal((await fetch(origin + path)).status, 404);
     }
+    const image = Object.values(imported[0].views)[0].image;
+    const currentPath = resolveAtlasPath(image);
+    const previousPath = join(fileURLToPath(new URL('../scene_atlas_v1/', import.meta.url)), image);
+    for (const path of [currentPath, previousPath]) {
+      const response = await fetch(origin + '/api/media?' + new URLSearchParams({path}));
+      assert.equal(response.status, 200);
+      assert.deepEqual(Buffer.from(await response.arrayBuffer()), await readFile(currentPath));
+    }
     assert.equal((await fetch(origin + '/api/media?path=/etc/passwd')).status, 403);
     assert.match(await (await fetch(origin + '/')).text(), /href="\/art-library"/);
     assert.match(await (await fetch(origin + '/art-library')).text(), /场景图集/);
@@ -87,7 +95,7 @@ test('场景图集共用索引、原图完整且服务重启后可读取', { tim
         await response.arrayBuffer();
       }
     }
-    assert.deepEqual(await readFile(new URL('../scene_atlas_v1/index.json', import.meta.url)), indexBefore, '浏览及重启不改变索引');
+    assert.deepEqual(await readFile(new URL('../scene_atlas_node_v2/library/index.json', import.meta.url)), indexBefore, '浏览及重启不改变索引');
 
     const sessionId = 'outline-abacdade';
     const sessionDir = join(runDir, sessionId);
@@ -171,7 +179,8 @@ test('场景图集共用索引、原图完整且服务重启后可读取', { tim
     assert.equal(job.status, 'completed', job.error);
     const base = job.result.results[0];
     assert.equal(base.meta.method, 'crop');
-    assert.equal(base.meta.source_image, selected.bindings.first_classroom[0].image);
+    assert.match(base.meta.source_image,/\/objects\//);
+    assert.deepEqual(await readFile(base.meta.source_image),await readFile(selected.bindings.first_classroom[0].image));
     await stop();
     await start();
     const state = await (await fetch(origin + '/api/session/state?session_id=' + sessionId)).json();
@@ -209,7 +218,15 @@ test('场景图集共用索引、原图完整且服务重启后可读取', { tim
     await stop();
     await start();
     const current = await snapshot();
-    assert.deepEqual(current.atlas_stage.bindings, automatic.bindings);
+    for(const [id,views] of Object.entries(automatic.bindings)) {
+      assert.equal(current.atlas_stage.bindings[id].length,4);
+      for(const [i,{image,...binding}] of views.entries()) {
+        const {image:stored,...saved}=current.atlas_stage.bindings[id][i];
+        assert.deepEqual(saved,binding);
+        assert.match(stored,/\/objects\//);
+        assert.deepEqual(await readFile(stored),await readFile(image));
+      }
+    }
     assert.equal(current.storyboard_stage, null);
     assert.equal(current.camera_fallback_stage, null);
     assert.equal(current.art_job.status, 'failed');

@@ -1,3 +1,6 @@
+import { nodeIssue } from '../shared/node-issue.mjs';
+import {retryInference} from '../shared/retry-inference.mjs';
+import {createHash} from 'node:crypto';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {mkdir,readFile,writeFile,realpath,rename,unlink} from 'node:fs/promises';
@@ -38,16 +41,44 @@ async function sibling(file,name){
   catch(e){if(e.code!=='ENOENT')throw e;return {}}
 }
 
-export async function runCameraSetup({sceneFile,cameraFile,outputDir,boxes={},live=false,vision,
-  review=false,concurrency=2,frames,specs,forceCuts=[],order}){
+// 独立命令行保持无框架依赖。工作流传入 LangGraph 调度器，两种入口共用单镜处理逻辑。
+async function standaloneShots({count,concurrency,run}){
+  const results=new Array(count);
+  let next=0;
+  async function worker(){
+    while(next<count){
+      const index=next++;
+      const row=await run(index);
+      results[index]=row.retry==null ? row : await run(index,row.retry);
+    }
+  }
+  await Promise.all(Array.from({length:Math.min(concurrency,count)},worker));
+  return results;
+}
+
+export async function runCameraSetup({scene,sceneRoot,cameras,sceneFile,cameraFile,outputDir,boxes={},live=false,vision,
+  diagnostics=true,scheduleShots=standaloneShots,
+  review=false,checkpoint,concurrency=2,frames,specs,forceCuts=[],order,retryCall=call=>retryInference(call),onCorrection}){
   if(!Number.isInteger(concurrency)||concurrency<1||concurrency>8)throw Error('并发数应为 1–8');
   const infer=vision??(live?createVision():null);
   if(review&&!infer)throw Error('视觉复核需要视觉模型');
-  frames??=await sibling(cameraFile,'first_frame');
-  specs??=await sibling(cameraFile,'shot_spec');
-  const {locations}=await json(sceneFile);
-  const cameras=await json(cameraFile);
-  const root=await realpath(dirname(sceneFile)),out=resolve(outputDir);
+  // 仅文件入口兼容相邻的旧交付包。内存入口不扫描目录。
+  if (cameras == null) {
+    if (!cameraFile) throw Error('需要 cameras 或 cameraFile');
+    cameras=await json(cameraFile);
+    frames??=await sibling(cameraFile,'first_frame');
+    specs??=await sibling(cameraFile,'shot_spec');
+  }
+  frames??={};
+  specs??={};
+  if (scene == null) {
+    if (!sceneFile) throw Error('需要 scene 或 sceneFile');
+    scene=await json(sceneFile);
+  }
+  sceneRoot??=sceneFile && dirname(sceneFile);
+  if (!sceneRoot || !Array.isArray(scene.locations)) throw Error('需要场景包根目录 sceneRoot 和 scene.locations');
+  const {locations}=scene;
+  const root=await realpath(sceneRoot),out=resolve(outputDir);
   const jobs=[],sizes=new Map(),names=new Set();
   const ids=order??Object.keys(cameras).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
   if(!ids.length||new Set(ids).size!==Object.keys(cameras).length)throw Error('镜头顺序必须覆盖全部分镜');
@@ -82,8 +113,8 @@ export async function runCameraSetup({sceneFile,cameraFile,outputDir,boxes={},li
   }
   await mkdir(dirname(out),{recursive:true});
   await mkdir(out);
-  const results=[];
-  async function render(job){
+  const sourceHashes=new Map();
+  async function render(job,feedback){
     const {id,size,source,draft}=job;
     const pending=issue=>({shot_id:id,status:'needs_input',issue});
     if(job.issue)return pending(job.issue);
@@ -93,68 +124,93 @@ export async function runCameraSetup({sceneFile,cameraFile,outputDir,boxes={},li
     const spec=specs[id];
     const input={shot_id:id,source_size:size,target_aspect_ratio:'16:9',opening_camera:cameras[id],
       first_frame:frames[id],shot_spec:spec&&{camera_movement:spec.camera_movement,action_sequence:spec.action_sequence}};
-    const manual=!!job.box;
-    job.attempts=[];
-    let feedback;
-    for(let n=0;n<2;n++){
-      const attempt={};
-      job.attempts.push(attempt);
-      if(!manual){
-        delete job.box;
-        const raw=await infer({source,input,feedback});
-        try{
-          const {decision,box}=parseDecision(raw,size);
-          attempt.decision=decision;
-          if(!box)return {...pending(decision.reason),match_level:decision.match_level,unmet_constraints:decision.unmet_constraints};
-          job.box=validateBox(box,size);
-        }catch(e){
-          feedback=attempt.issue=e.message;
-          if(n===1)return pending(feedback);
-          continue;
-        }
+    const correcting=feedback!=null;
+    const manual=!correcting && !!job.box;
+    // Only reuse delivered automatic crops for this exact input and source image.
+    let key;
+    if(checkpoint&&!manual){
+      if(!sourceHashes.has(source))sourceHashes.set(source,readFile(source).then(bytes=>
+        createHash('sha256').update(bytes).digest('hex')));
+      key='camera-'+createHash('sha256').update(JSON.stringify([input,review,await sourceHashes.get(source)])).digest('hex');
+      const saved=!correcting && await checkpoint.read(key);
+      if(saved?.attempts?.length){
+        job.box=validateBox(saved.box,size);
+        await cropPNG(source,job.box,temp);
+        await rename(temp,path);
+        job.attempts=saved.attempts;
+        job.resumed=job.ready=true;
+        return {shot_id:id,status:'succeeded',camera_base_image:path,...saved.details};
       }
-      await cropPNG(source,job.box,temp);
-      if(attempt.decision?.match_level==='partial'){
-        const {match_level,unmet_constraints,reason}=attempt.decision;
-        const candidates=join(out,'candidates');
-        await mkdir(candidates,{recursive:true});
-        const preview_image=join(candidates,id+'.png');
-        await rename(temp,preview_image);
-        return {...pending(reason),match_level,unmet_constraints,preview_image};
+    }
+    if(!correcting)job.attempts=[];
+    const attempt={};
+    job.attempts.push(attempt);
+    if(!manual){
+      delete job.box;
+      if(feedback)await onCorrection?.(id,feedback.issue ?? feedback);
+      const raw=await retryCall(()=>infer({source,input,feedback}),id);
+      try{
+        const {decision,box}=parseDecision(raw,size);
+        attempt.decision=decision;
+        if(!box)return {...pending(decision.unmet_constraints.join('；')),match_level:decision.match_level,unmet_constraints:decision.unmet_constraints};
+        job.box=validateBox(box,size);
+      }catch(e){
+        attempt.issue=e.message;
+        if(correcting)return {shot_id:id,status:'failed',issue:e.message,
+          error:nodeIssue(e,{code:'MODEL_OUTPUT_INVALID',shot_id:id})};
+        return {retry:attempt.issue};
       }
-      if(review){
-        const raw=await infer({source,input,review:{path:temp,box:job.box}});
-        const verdict=typeof raw==='string'?JSON.parse(raw):raw;
-        if(typeof verdict?.accepted!=='boolean'||typeof verdict.reason!=='string')throw Error('复核响应格式错误');
+    }
+    await cropPNG(source,job.box,temp);
+    const partial=attempt.decision?.match_level==='partial';
+    const gaps=partial ? attempt.decision.unmet_constraints : undefined;
+    if(review||partial||job.attempts[0].review?.accepted===false){
+      let verdict;
+      try{
+        const raw=await retryCall(()=>infer({source,input,review:{path:temp,box:job.box,unmet_constraints:gaps}}),id);
+        verdict=typeof raw==='string'?JSON.parse(raw):raw;
+        if(typeof verdict?.accepted!=='boolean'||typeof verdict.reason!=='string'||!verdict.reason.trim())
+          throw Error('复核响应格式错误');
         attempt.review=verdict;
-        if(!verdict.accepted){
-          await unlink(temp);
-          feedback={previous:attempt.decision?.crop_box,issue:verdict.reason};
-          if(n===1||manual)return pending(verdict.reason);
-          continue;
-        }
+      }catch(e){
+        if(!partial || e.code==='SUBMISSION_UNKNOWN')throw e;
+        attempt.issue='复核未完成：'+e.message;
+        verdict={accepted:false,reason:attempt.issue};
       }
-      await rename(temp,path);
-      if(draft)return {...pending('未提供裁剪框，仅生成居中预览'),preview_image:path};
-      job.ready=true;
-      return {shot_id:id,status:'succeeded',camera_base_image:path};
-    }
-  }
-  let next=0;
-  async function worker(){
-    while(next<jobs.length){
-      const i=next++,job=jobs[i];
-      try{results[i]=await render(job)}
-      catch(e){
-        await unlink(join(out,'.'+job.id+'.png')).catch(()=>{});
-        results[i]={shot_id:job.id,status:'failed',issue:e.message};
+      // A valid partial frame is deliverable. Review is advisory even if unavailable.
+      if(!partial&&!verdict.accepted){
+        await unlink(temp);
+        if(correcting||manual)return pending(verdict.reason);
+        return {retry:{previous:attempt.decision?.crop_box,issue:verdict.reason}};
       }
     }
+    await rename(temp,path);
+    if(draft)return {...pending('未提供裁剪框，仅生成居中预览'),preview_image:path};
+    const details={};
+    if(partial){
+      const note=attempt.issue || (attempt.review.accepted ? '' : '复核意见：'+attempt.review.reason);
+      Object.assign(details,{match_level:'partial',unmet_constraints:gaps,
+        warning:['部分匹配：'+gaps.join('；'),note].filter(Boolean).join('；')});
+    }
+    if(key)await checkpoint.write(key,{box:job.box,attempts:job.attempts,details});
+    job.ready=true;
+    return {shot_id:id,status:'succeeded',camera_base_image:path,...details};
   }
-  await Promise.all(Array.from({length:Math.min(concurrency,jobs.length)},worker));
+  const results=await scheduleShots({count:jobs.length,concurrency,async run(index,feedback){
+    const job=jobs[index];
+    try{return await render(job,feedback)}
+    catch(e){
+      await unlink(join(out,'.'+job.id+'.png')).catch(()=>{});
+      return {shot_id:job.id,status:'failed',issue:e.message,error:nodeIssue(e,{shot_id:job.id})};
+    }
+  }});
   const manifest={};
   for(const [i,job] of jobs.entries()){
-    job.result=results[i];
+    const result=results[i];
+    result.meta={source_image:job.source,reference_view_id:job.reference_view_id,crop_box:job.box,
+      method:'crop',target_shot_size:cameras[job.id]?.shot_size,
+      note:result.warning || job.attempts?.at(-1)?.decision?.reason};
+    job.result=result;
     job.analysis=compare(job,jobs[i+1]);
     if(job.ready){
       const {transition}=job.analysis;
@@ -163,7 +219,7 @@ export async function runCameraSetup({sceneFile,cameraFile,outputDir,boxes={},li
     }
   }
   const save=(name,value)=>writeFile(join(out,name),JSON.stringify(value,null,2)+'\n');
-  await save('crop-log.json',jobs);
+  if(diagnostics)await save('crop-log.json',jobs);
   if(jobs.every(j=>j.ready)){
     await save('.manifest.tmp',manifest);
     await rename(join(out,'.manifest.tmp'),join(out,'camera_setup.json'));

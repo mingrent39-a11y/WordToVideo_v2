@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Seedance V2 单镜输入",
+  "description": "按全序列解析转场后交付。连续镜头以紧邻下一镜首帧为尾帧。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "shot_id",
+    "shot_spec",
+    "reference_frames"
+  ],
+  "properties": {
+    "shot_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "shot_spec": {
+      "description": "取分镜 V2 交付的 shot_spec（工作流 video_spec），合并有效机位的场景布局与运镜。保留原始时轴。",
+      "type": "object",
+      "properties": {
+        "scene_layout": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "characters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "appearance": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id",
+              "appearance"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "camera_movement": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "action_sequence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "action_id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "performance_direction": {
+                "type": "string"
+              },
+              "start_sec": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end_sec": {
+                "type": "integer",
+                "minimum": 2
+              },
+              "action": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "dialogues": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "speaker": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "line": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "speaker",
+                    "line"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0
+              }
+            },
+            "required": [
+              "action_id",
+              "performance_direction",
+              "start_sec",
+              "end_sec",
+              "action",
+              "dialogues"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "continuity_locks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        },
+        "duration_sec": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 15
+        }
+      },
+      "required": [
+        "scene_layout",
+        "characters",
+        "camera_movement",
+        "action_sequence",
+        "continuity_locks",
+        "duration_sec"
+      ],
+      "additionalProperties": false
+    },
+    "reference_frames": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "first_frame"
+      ],
+      "properties": {
+        "first_frame": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "本镜已交付的首帧图片路径"
+        },
+        "last_frame": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "仅连续模式提供，取下一镜已交付的首帧图片路径"
+        }
+      }
+    },
+    "prompt": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "整段提示词覆盖，原样发送。仍校验结构化分镜。"
+    },
+    "duration_seconds": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 15,
+      "description": "按当前默认模型范围约束的执行时长。省略时按分镜时长收敛到模型范围。自动生成提示词时按比例缩放时间轴。"
+    }
+  }
+}

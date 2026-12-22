@@ -10,7 +10,7 @@
 node camera_setup_node_v2/cli.mjs scene_atlas_node_v2/examples/scene_package/scene.json storyboard_node_v2/examples/replay/delivery_packages/opening_camera.json runs/camera-example-v2 camera_setup_node_v2/boxes.example.json
 ```
 
-在线模式读取项目根目录 .env 的 WORKFLOW_API_URL、WORKFLOW_API_KEY 和 WORKFLOW_MODEL。--live 会将每镜指定原图和分镜数据发往配置的 HTTPS Chat Completions 服务，产生按量费用。--review 可选，会额外发送原图和实际底图复核。默认并发 2。非法坐标、格式错误或复核拒绝共享一次重试机会。明确不可行、网络或鉴权错误不自动重试。
+在线模式读取项目根目录 .env 的 WORKFLOW_API_URL、WORKFLOW_API_KEY 和 WORKFLOW_MODEL。--live 会将每镜指定原图和分镜数据发往配置的 HTTPS Chat Completions 服务，产生按量费用。partial 自动发送原图和实际裁剪图复核，--review 将复核扩大到其他正式取景。默认并发 2。非法坐标、取景格式错误或 exact 复核拒绝共享一次重试机会。明确不可行、网络或鉴权错误不自动重试。
 
 ```sh
 node camera_setup_node_v2/cli.mjs scene.json opening_camera.json out-001 --live
@@ -32,7 +32,17 @@ const results = await runCameraSetup({
 });
 ```
 
-可传 order 指定镜号顺序，frames、specs 覆盖同目录辅助包，boxes 指定手工框。forceCuts 填明确要求硬切或时间跳跃的出镜镜号。可注入 vision 函数进行离线回放。需要重新决策衔接时，直接读取 crop-log.json 的作业数组，调用 transition.mjs 的 compare(当前作业, 下一作业)，无需再次推理。
+工作流使用内存对象传递分镜信息。场景包的相对图片路径以 `sceneRoot` 为根。以下参数中的 `cameras`、`frames`、`specs` 均按镜号索引。
+
+```js
+const results = await runCameraSetup({
+  scene, sceneRoot, cameras, frames, specs, outputDir, vision, diagnostics: false
+});
+```
+
+直接从 `results[i].meta` 取原图路径、视图 ID、裁剪框和取景说明。内存入口不扫描同目录的 JSON。传入 `diagnostics: false` 可关闭裁剪日志，仍产出图像和成功清单。
+
+文件入口可传 order 指定镜号顺序，frames、specs 覆盖同目录辅助包，boxes 指定手工框。forceCuts 填明确要求硬切或时间跳跃的出镜镜号。可注入 vision 函数进行离线回放。需要重新决策衔接时，直接读取 crop-log.json 的作业数组，调用 transition.mjs 的 compare(当前作业, 下一作业)，无需再次推理。
 
 ## 交付
 
@@ -48,6 +58,10 @@ const results = await runCameraSetup({
 
 ## 视觉取景分级
 
-新版 prompts/system.txt 先选取景框再评价偏差。exact 走正式裁剪与可选复核，partial 在 candidates/ 保留独立 PNG，返回 needs_input、preview_image 和 unmet_constraints，供人工审阅。候选不做二次模型复核，不参与正式衔接或首帧交付。impossible 只返回问题。完整决定记录在 crop-log.json。确认候选后可将日志里的 box 作为该镜手工像素框使用。
+有明确 first_frame.content 时，取景参考完整动作，复核独立检查开场构图、站位、关键道具和活动空间。复核请求不传后续运镜、动作序列或前一次模型的偏差说明，后续表演风险保留在部分匹配警告中。缺少首帧描述时沿用完整分镜复核。
+
+exact 默认直接交付。partial 在通过像素校验和裁剪后正式交付，附带 warning 和 unmet_constraints。复核意见仅供参考，拒绝、超时或响应异常均记录警告，不再触发重复取景。impossible 仍阻断并报告未满足条件。缺失原图、无效框、裁剪失败不会发布底图。完整决定记录在 crop-log.json。
+
+工作台在相同任务失败续跑时复用已交付镜头的框与警告，按输入、复核选项和原图内容校验，重新裁图并计算衔接。
 
 prompts/baseline.txt 保留上轮二分类提示词，供 live-stress.mjs replay 匹配历史请求。历史可行和不可行在回放时分别映射为 exact 和 impossible，仅用于重现旧结果，不能衡量新版表现。新一轮实测应使用独立的输出目录。

@@ -1,12 +1,13 @@
 import {runCameraSetup} from './node.mjs';
 import {normalizeKeyframeInput} from '../keyframe_node_v1/handoff.mjs';
+import {resolveAtlasPath} from '../scene_atlas_node_v2/library/node.mjs';
 import {mkdirSync,readFileSync,writeFileSync,copyFileSync,existsSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 const mock=process.argv.includes('--mock');
 const batch=resolve('storyboard_node_v2/stress/skills-1797230560693'),out=resolve((mock?'runs/camera-mock-':'runs/camera-stress-')+Date.now());
-mkdirSync(out);console.log(out);
+mkdirSync(out,{recursive:true});console.log(out);
 const read=p=>JSON.parse(readFileSync(p)),save=(p,v)=>writeFileSync(p,JSON.stringify(v,null,2));
 const records=[];
 for(const label of ['01-scene_001','02-scene_001','03-scene_001','03-scene_002','04-scene_001','05-scene_001','06-scene_001']){
@@ -22,7 +23,10 @@ for(const label of ['01-scene_001','02-scene_001','03-scene_001','03-scene_002',
  const views={};
  for(const v of input.atlas.bindings[id]){
  const key=v.id.slice(id.length+1);views[key]={image:key+'.png',description:v.angle};
- copyFileSync(v.image,join(dir,key+'.png'));
+ // 历史样例带有采集机器的绝对路径，统一从随项目交付的图集中取图。
+ const relative=v.image.match(/(?:^|\/)(images\/[^/]+\/[^/]+)$/)?.[1];
+ assert.ok(relative,'样例缺少图集相对路径 '+label+' '+key);
+ copyFileSync(resolveAtlasPath(relative),join(dir,key+'.png'));
  }
  const sceneFile=join(dir,'scene.json');
  save(sceneFile,{locations:[{id,views}]});

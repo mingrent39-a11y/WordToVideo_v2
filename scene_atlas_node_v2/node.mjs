@@ -1,8 +1,9 @@
+import { NodeFailure } from '../shared/node-issue.mjs';
 import {readFile, writeFile, mkdir, mkdtemp, lstat, rename, rm} from 'node:fs/promises';
 import {readFileSync} from 'node:fs';
 import {dirname, resolve, join, basename} from 'node:path';
 import {check} from '../outline_node_v2/contracts.mjs';
-import {ATLAS_DIR, loadAtlasIndex, SCENE_TYPES} from '../scene_atlas_v1/node.mjs';
+import {ATLAS_DIR, loadAtlasIndex, SCENE_TYPES} from './library/node.mjs';
 
 const local = file => JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'));
 const inputSchema = local('schemas/scene_input.schema.json');
@@ -50,7 +51,7 @@ async function select(input, atlasDir, overrides) {
     const manual = Object.hasOwn(overrides,id);
     const entry = manual ? ready.find(e => e.atlas_id === overrides[id])
       : matches.find(e => e.default) ?? matches[0];
-    if (manual && !entry) throw Error('补选图集不存在或未验收 ' + id);
+    if (manual && !entry) throw new NodeFailure('USER_INPUT_REQUIRED', '补选图集不存在或未验收 ' + id, {location_id:id});
     return {id,name,entry,manual,candidates:matches.map(e => e.atlas_id)};
   });
   return {selections,ready};

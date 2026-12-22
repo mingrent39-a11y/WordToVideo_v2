@@ -1,3 +1,5 @@
+import { nodeIssue, NodeFailure } from '../shared/node-issue.mjs';
+import {attachLayout} from './dual-reference.mjs';
 import { readFile, stat } from 'node:fs/promises';
 import { checkFrameLimits } from '../seedance生成节点/seedance-node-v1/frame-limits.mjs';
 import { frameFields, normalizeKeyframeInput } from './handoff.mjs';
@@ -52,7 +54,7 @@ export function previewKeyframe(input, config = {}) {
     opening_state_source: plan.opening_state_source,
     visual_style: plan.visual_style,
     image_bindings: plan.roles.map(({ image, ...role }) => role),
-    writer_messages: placementMessages(placement, '<图1>'),
+    writer_messages: placementMessages(placement, '<图1>', '<图2>'),
     request: previewSeedreamRequest({ ...plan, prompt }, imageSettings(config)),
   };
 }
@@ -60,13 +62,13 @@ export function previewKeyframe(input, config = {}) {
 function visionClient(config) {
   const { visionModel = config.textModel, fetchImpl = fetch } = config;
   if (typeof visionModel !== 'string' || !visionModel.trim()) {
-    throw new Error('请配置支持图片输入的 KEYFRAME_VISION_MODEL 或 KEYFRAME_TEXT_MODEL');
+    throw new NodeFailure('CONFIG_INVALID','请配置支持图片输入的 KEYFRAME_VISION_MODEL 或 KEYFRAME_TEXT_MODEL');
   }
   const imageEndpoint = new URL(config.apiUrl ?? 'https://ark.cn-beijing.volces.com/api/v3/images/generations');
   let textUrl = config.visionApiUrl || config.textApiUrl;
   if (!textUrl) {
     if (!/\/images\/generations\/?$/.test(imageEndpoint.pathname)) {
-      throw new Error('请设置完整的 KEYFRAME_VISION_API_URL 或 KEYFRAME_TEXT_API_URL');
+      throw new NodeFailure('CONFIG_INVALID','请设置完整的 KEYFRAME_VISION_API_URL 或 KEYFRAME_TEXT_API_URL');
     }
     textUrl = new URL(imageEndpoint.pathname.replace(/\/images\/generations\/?$/, '/chat/completions'), imageEndpoint.origin);
   }
@@ -78,7 +80,7 @@ function visionClient(config) {
   const apiKey = config.visionApiKey || (sharedTextOrigin && config.textApiKey)
     || (endpoint.origin === imageEndpoint.origin && config.apiKey);
   if (typeof apiKey !== 'string' || !apiKey.trim()) {
-    throw new Error('请配置 KEYFRAME_VISION_API_KEY 或同一网关的 KEYFRAME_TEXT_API_KEY');
+    throw new NodeFailure('CONFIG_INVALID','请配置 KEYFRAME_VISION_API_KEY 或同一网关的 KEYFRAME_TEXT_API_KEY');
   }
 
   return async messages => {
@@ -137,12 +139,13 @@ async function resolvePlacement(context, imageRef, config, input) {
   if (context.missing.length) {
     return { status: 'needs_reframe', placements: [], missing: context.missing };
   }
-  if (!context.characters.size && !context.props.length && !context.trackedProps.size && !context.edit_instructions) {
+  if (!context.dual && !context.characters.size && !context.props.length && !context.trackedProps.size && !context.edit_instructions) {
     return { status: 'ready', placements: [], missing: [], source: 'empty_frame' };
   }
   const call = visionClient(config);
   const { maxTextAttempts = 2 } = config;
-  const baseMessages = placementMessages(context, await readReference(imageRef, config.inputDir));
+  const previousImage = context.dual ? await readReference(input.edit_reference.image, config.inputDir) : undefined;
+  const baseMessages = placementMessages(context, await readReference(imageRef, config.inputDir), previousImage);
   let previous = null;
   let feedback = null;
 
@@ -196,7 +199,7 @@ async function resolvePlacement(context, imageRef, config, input) {
           ...(position !== undefined && { parse_position: Number(position) }),
         }],
       }, input);
-      if (attempt === maxTextAttempts) throw new Error(feedback);
+      if (attempt === maxTextAttempts) throw new NodeFailure('MODEL_OUTPUT_INVALID',feedback);
       previous = typeof raw === 'string' ? raw : '';
     }
   }
@@ -207,7 +210,8 @@ const placementIssue = placement => [...placement.missing, ...(placement.missing
 
 function planPlacement(input, plan, context, config) {
   const scene = plan.roles.find(role => role.role === 'scene');
-  return resolvePlacement(context, scene.image, {
+  const base = input.edit_reference?.route_c ? input.edit_reference.image : scene.image;
+  return resolvePlacement(context, base, {
     ...config, placementOnTimeout: input.placement_on_timeout,
   }, input);
 }
@@ -218,7 +222,9 @@ export const compileKeyframePrompt = withNodeErrorLog(import.meta.url, async fun
   const initial = prepareKeyframe(input);
   const placement = await planPlacement(input, initial, preparePlacement(input, initial), config);
   if (placement.status !== 'ready') throw new Error(placementIssue(placement));
-  return fieldsFromPlacement(prepareKeyframe(input, placement.placements, placement.visible_props), placement);
+  const plan = prepareKeyframe(input, placement.placements, placement.visible_props);
+  if (input.edit_reference?.dual?.variant === 'D2') await attachLayout(plan,placement,config.outputDir ?? 'runs/keyframes');
+  return fieldsFromPlacement(plan, placement);
 });
 
 export const createKeyframe = withNodeErrorLog(import.meta.url, async function createKeyframe(input, config = {}) {
@@ -249,10 +255,13 @@ export const createKeyframe = withNodeErrorLog(import.meta.url, async function c
       return { ...failure, status: placement.status, issue: placementIssue(placement), placement_plan: placement };
     }
     plan = prepareKeyframe(input, placement.placements, placement.visible_props);
+    if (context.dual?.variant === 'D2') await attachLayout(plan,placement,config.outputDir ?? 'runs/keyframes');
     promptFields = fieldsFromPlacement(plan, placement);
   } catch (error) {
-    return { ...failure, status: 'failed', issue: error.message, ...(placement && { placement_plan: placement }) };
+    return { ...failure, status: 'failed', issue: error.message, error: nodeIssue(error,{shot_id}), ...(placement && { placement_plan: placement }) };
   }
+  // 可选的运行时观察器仅接收最终选用的参考图，不暴露网关配置。
+  await config.onFrameReferences?.(plan.roles.map(({ role, id, image }) => ({ role, id, image })), plan.artFields);
   const result = await generateSeedreamImage(
     { ...plan, prompt: JSON.stringify(promptFields) },
     { ...imageSettings(config), outputDir: config.outputDir ?? 'runs/keyframes' },

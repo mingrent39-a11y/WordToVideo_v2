@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {mkdtemp,readFile,readdir,writeFile,rm,cp} from 'node:fs/promises';
-import {ATLAS_DIR,loadAtlasIndex} from '../scene_atlas_v1/node.mjs';
+import {ATLAS_DIR,loadAtlasIndex} from './library/node.mjs';
 import {runSceneAtlas,validateOutput} from './node.mjs';
 
 const read = async path => JSON.parse(await readFile(path,'utf8'));

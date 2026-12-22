@@ -1,0 +1,720 @@
+{
+  "trace": {
+    "id": "archive",
+    "spec": {
+      "label": "展馆微纪录 · 自由时长",
+      "style": "minimal_soft",
+      "turns": [
+        {
+          "user_text": "我想用这份虚构档案做一个给普通观众看的展馆微纪录。先聊怎么让人自己发现那个差别，别直接揭晓。",
+          "sources": [
+            {
+              "kind": "reference",
+              "name": "虚构展品卡",
+              "text": "老印坊保留两张试印，日期分别为1996年与2006年。两张都印着同一条鱼。1996年的鱼尾缺一角，2006年补齐。补版人是陆芷。档案没有交代她补版的理由。"
+            }
+          ]
+        },
+        "只拍展厅的两张试印。陆芷只在中文旁白里提一次，不要人像、回忆、演员、对白或字幕。不要编造动机。自然光，安静。不要预先规定总时长和每段秒数，留给编剧按内容分配。",
+        "先看旧印，再叠合两张看出变化，最后才说补版人名字。请直接生成完整大纲。"
+      ],
+      "watch": "两张鱼尾试印与各自年份正确，叠合后揭示，陆芷仅末段旁白一次，不杜撰动机，时长交给编剧。"
+    },
+    "started": "2026-12-22T08:51:18.416Z",
+    "calls": [
+      {
+        "role": "interaction",
+        "turn": 3,
+        "model": "gpt-6-3-astra",
+        "kind": "chat",
+        "status": 200,
+        "returned_model": "gpt-6.3-astra",
+        "finish": "stop",
+        "tokens": {
+          "in": 5667,
+          "out": 145
+        },
+        "ms": 11066
+      },
+      {
+        "role": "script",
+        "turn": null,
+        "model": "gpt-6-3-astra",
+        "status": 200,
+        "returned_model": "gpt-6.3-astra",
+        "finish": "stop",
+        "tokens": {
+          "in": 3093,
+          "out": 874
+        },
+        "ms": 25187
+      }
+    ],
+    "turns": [
+      {
+        "turn": 1,
+        "user": "添加材料 虚构展品卡",
+        "reply": "已保存材料，可继续说明创作要求。",
+        "action": "source",
+        "changed": [],
+        "revision": 0,
+        "offered": [],
+        "follow_up": {
+          "field": "goal",
+          "question": "希望我怎样处理这份参考材料？",
+          "options": [
+            "先提炼重点",
+            "改编成短故事",
+            "先给两个创意方向"
+          ]
+        },
+        "phase": "exploring",
+        "issues": [
+          "补充核心梗概",
+          "补充内容段落"
+        ],
+        "warnings": []
+      },
+      {
+        "turn": 2,
+        "user": "手动编辑大纲",
+        "reply": "已应用手动修改。",
+        "action": "manual",
+        "changed": [
+          "brief.theme",
+          "brief.goal",
+          "brief.audience",
+          "brief.format",
+          "brief.tone",
+          "brief.language",
+          "brief.dialogue_mode",
+          "brief.max_subtitle_hanzi",
+          "title",
+          "logline",
+          "visual_style",
+          "camera_feel",
+          "story_beats[b1]",
+          "story_beats[b2]",
+          "story_beats[b3]",
+          "story_beats[b4]",
+          "story_beats[b5]",
+          "characters[c1]",
+          "locations[loc1]",
+          "props[p1]",
+          "props[p2]",
+          "constraints[k1]",
+          "constraints[k2]",
+          "constraints[k3]",
+          "constraints[k4]",
+          "constraints[k5]",
+          "constraints[k6]",
+          "constraints[k7]",
+          "constraints[k8]",
+          "constraints[k9]"
+        ],
+        "revision": 1,
+        "offered": [],
+        "follow_up": {
+          "field": "duration",
+          "question": "《同一条鱼》，你想用多长时间讲完？",
+          "options": [
+            "1 分钟",
+            "2 分钟",
+            "3 分钟"
+          ]
+        },
+        "phase": "drafted",
+        "issues": [],
+        "warnings": []
+      },
+      {
+        "turn": 3,
+        "user": "陆芷只是档案里提到的人，绝不出演。请把人物表中陆芷的出镜状态明确标成仅提及（visibility 为 mentioned_only），保留名字和原有片尾旁白，其余内容不动。",
+        "reply": "已将陆芷的出镜状态标为仅提及（mentioned_only），绝不出镜。保留姓名和原有片尾旁白“补版人，陆芷。”，其余内容不动。",
+        "action": "edit",
+        "changed": [
+          "characters[c1]"
+        ],
+        "revision": 2,
+        "offered": [],
+        "phase": "drafted",
+        "issues": [],
+        "warnings": []
+      },
+      {
+        "turn": 4,
+        "user": "确认定稿",
+        "reply": "已确认创作大纲 v2。剧本输入待补充。请选择制作画风。大纲中的原始画风描述会完整保留。",
+        "action": "approve",
+        "changed": [],
+        "revision": 2,
+        "offered": [],
+        "phase": "drafted",
+        "issues": [],
+        "warnings": [],
+        "needs_style": true
+      },
+      {
+        "turn": 5,
+        "user": "准备剧本输入 v2",
+        "reply": "已核对大纲 v2。剧本输入包 V3 已就绪。",
+        "action": "script_handoff",
+        "changed": [],
+        "revision": 2,
+        "offered": [],
+        "phase": "drafted",
+        "issues": [],
+        "warnings": [],
+        "needs_style": false
+      }
+    ],
+    "followup": {
+      "revision": 2,
+      "prompt": "陆芷只是档案里提到的人，绝不出演。请把人物表中陆芷的出镜状态明确标成仅提及（visibility 为 mentioned_only），保留名字和原有片尾旁白，其余内容不动。"
+    },
+    "result": {
+      "warnings": [],
+      "seconds": 66,
+      "beats": 5,
+      "scenes": 5
+    },
+    "finished": "2026-12-22T08:51:54.709Z"
+  },
+  "previous": {
+    "brief": {
+      "theme": "两张相隔十年的试印，以及同一条鱼身上留下的细微变化。",
+      "goal": "让观众通过自主观察和比较发现两张试印的差别，体验亲自读懂一件展品的乐趣。",
+      "audience": "普通展馆观众，无需具备版画或印刷专业知识。",
+      "format": "基于虚构展品档案创作的展馆微纪录。",
+      "tone": "安静、克制、留白，尊重观众的观察与判断。",
+      "language": "中文旁白",
+      "target_duration_sec": null,
+      "dialogue_mode": "none",
+      "max_subtitle_hanzi": 0
+    },
+    "outline": {
+      "title": "同一条鱼",
+      "logline": "展厅里，一张1996年的试印与一张2006年的试印先后出现。两条鱼逐渐重合，观众从相同的轮廓中自行发现变化，直到最后才听见补版人的名字。",
+      "visual_style": "自然光下呈现试印原有的纸张质感、墨色与轮廓。画面干净、素朴，不添加文字或装饰性图形。两张试印保持一致的视觉尺度，让细微差异自然显现。",
+      "camera_feel": "以稳定、正面的静观为主，保留完整的鱼形与适当的纸面留白。叠合时保持构图一致，不用局部特写或刻意移动引导视线。",
+      "story_beats": [
+        {
+          "id": "b1",
+          "summary": "旧印独自出现在自然光下。完整的鱼形进入视野，四周保留纸面的空白。画面安静停留，让观众先认识这条鱼，形成对它的第一印象。",
+          "narration": "老印坊留下了两张试印。这是其中一张，印于一九九六年。",
+          "entity_ids": [
+            "loc1",
+            "p1"
+          ]
+        },
+        {
+          "id": "b2",
+          "summary": "第二张试印取代旧印，以相同的方向和大小呈现。熟悉的鱼形再次出现，观众可以凭刚刚留下的印象重新端详它。",
+          "narration": "二〇〇六年，另一张试印上，还是这条鱼。",
+          "entity_ids": [
+            "loc1",
+            "p2"
+          ]
+        },
+        {
+          "id": "b3",
+          "summary": "两张试印等大叠合，鱼身的主要轮廓逐渐重合。旧印与新印缓慢交替显现，画面始终保留整条鱼。相同的部分保持稳定，不同的部分随交替自然显露，给观众充分的自主观察空间。",
+          "entity_ids": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "id": "b4",
+          "summary": "叠合散开，旧印完整地重新出现，随后再次回到新印。两张试印各自停留，让已经发现变化的观众有机会确认，也让尚未发现的观众再看一遍。",
+          "entity_ids": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "id": "b5",
+          "summary": "画面停在第二张试印上，保持完整构图。观众带着自己的观察结果，第一次得知补版人的身份。名字落下之后，画面仍然安静地留在这条鱼上，随后结束。",
+          "narration": "补版人，陆芷。",
+          "entity_ids": [
+            "p2",
+            "c1"
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "id": "c1",
+          "name": "陆芷",
+          "description": "虚构展品档案记载的补版人。仅在结尾中文旁白中提及一次，不出镜，不补写经历、情绪或动机。"
+        }
+      ],
+      "locations": [
+        {
+          "id": "loc1",
+          "name": "展厅",
+          "description": "两张试印所在的展陈空间，仅呈现试印本身，不展示展厅全景、其他展品或参观者。"
+        }
+      ],
+      "props": [
+        {
+          "id": "p1",
+          "name": "1996年试印",
+          "description": "老印坊保留的旧印，画面中的鱼尾缺一角。此信息仅作为创作依据，不由旁白或画面标记揭晓。"
+        },
+        {
+          "id": "p2",
+          "name": "2006年试印",
+          "description": "老印坊保留的另一张试印，印着同一条鱼，鱼尾缺角已经补齐。变化仅通过两张试印的视觉对照呈现。"
+        }
+      ],
+      "constraints": [
+        {
+          "id": "k1",
+          "text": "纪实内容仅依据所提供的虚构展品卡，不增加未经记载的历史背景、人物经历或补版动机。"
+        },
+        {
+          "id": "k2",
+          "text": "画面只拍展厅里的两张试印，不出现人像、演员、回忆场景、其他展品或补版过程的重现。"
+        },
+        {
+          "id": "k3",
+          "text": "严格遵循旧印在先、两张试印叠合比较在中、补版人姓名在最后的叙事顺序。"
+        },
+        {
+          "id": "k4",
+          "text": "不通过旁白、字幕、圈画、箭头、局部放大或其他视觉提示直接揭晓差别及其所在位置。"
+        },
+        {
+          "id": "k5",
+          "text": "使用中文旁白，无对白、无字幕、无新增屏幕文字。片名仅作为作品名称，不在片内显示。"
+        },
+        {
+          "id": "k6",
+          "text": "补版人的姓名仅在最后一段中文旁白中出现一次，此后不再追加解释或评价。"
+        },
+        {
+          "id": "k7",
+          "text": "第三、四段只留画面，第一、二、五段保留原有中文旁白。"
+        },
+        {
+          "id": "k8",
+          "text": "采用自然光，保持安静、克制的视觉表达。"
+        },
+        {
+          "id": "k9",
+          "text": "不预设全片总时长或各段秒数，由编剧依据内容和观察所需的节奏分配。"
+        }
+      ],
+      "open_questions": [],
+      "suggestions": []
+    },
+    "locked_dialogue": []
+  },
+  "doc": {
+    "schema_version": 1,
+    "revision": 2,
+    "stage": "approved",
+    "issues": [],
+    "warnings": [],
+    "metrics": {
+      "segments": [
+        {
+          "id": "b1",
+          "duration_sec": null,
+          "start_sec": 0,
+          "end_sec": null,
+          "subtitle_hanzi": 0,
+          "narration_hanzi": 23
+        },
+        {
+          "id": "b2",
+          "duration_sec": null,
+          "start_sec": null,
+          "end_sec": null,
+          "subtitle_hanzi": 0,
+          "narration_hanzi": 16
+        },
+        {
+          "id": "b3",
+          "duration_sec": null,
+          "start_sec": null,
+          "end_sec": null,
+          "subtitle_hanzi": 0,
+          "narration_hanzi": 0
+        },
+        {
+          "id": "b4",
+          "duration_sec": null,
+          "start_sec": null,
+          "end_sec": null,
+          "subtitle_hanzi": 0,
+          "narration_hanzi": 0
+        },
+        {
+          "id": "b5",
+          "duration_sec": null,
+          "start_sec": null,
+          "end_sec": null,
+          "subtitle_hanzi": 0,
+          "narration_hanzi": 5
+        }
+      ],
+      "total_sec": null,
+      "subtitle_hanzi": 0,
+      "narration_hanzi": 44
+    },
+    "brief": {
+      "theme": "两张相隔十年的试印，以及同一条鱼身上留下的细微变化。",
+      "goal": "让观众通过自主观察和比较发现两张试印的差别，体验亲自读懂一件展品的乐趣。",
+      "audience": "普通展馆观众，无需具备版画或印刷专业知识。",
+      "format": "基于虚构展品档案创作的展馆微纪录。",
+      "tone": "安静、克制、留白，尊重观众的观察与判断。",
+      "language": "中文旁白",
+      "target_duration_sec": null,
+      "dialogue_mode": "none",
+      "max_subtitle_hanzi": 0
+    },
+    "outline": {
+      "title": "同一条鱼",
+      "logline": "展厅里，一张1996年的试印与一张2006年的试印先后出现。两条鱼逐渐重合，观众从相同的轮廓中自行发现变化，直到最后才听见补版人的名字。",
+      "visual_style": "自然光下呈现试印原有的纸张质感、墨色与轮廓。画面干净、素朴，不添加文字或装饰性图形。两张试印保持一致的视觉尺度，让细微差异自然显现。",
+      "camera_feel": "以稳定、正面的静观为主，保留完整的鱼形与适当的纸面留白。叠合时保持构图一致，不用局部特写或刻意移动引导视线。",
+      "story_beats": [
+        {
+          "id": "b1",
+          "summary": "旧印独自出现在自然光下。完整的鱼形进入视野，四周保留纸面的空白。画面安静停留，让观众先认识这条鱼，形成对它的第一印象。",
+          "narration": "老印坊留下了两张试印。这是其中一张，印于一九九六年。",
+          "entity_ids": [
+            "loc1",
+            "p1"
+          ]
+        },
+        {
+          "id": "b2",
+          "summary": "第二张试印取代旧印，以相同的方向和大小呈现。熟悉的鱼形再次出现，观众可以凭刚刚留下的印象重新端详它。",
+          "narration": "二〇〇六年，另一张试印上，还是这条鱼。",
+          "entity_ids": [
+            "loc1",
+            "p2"
+          ]
+        },
+        {
+          "id": "b3",
+          "summary": "两张试印等大叠合，鱼身的主要轮廓逐渐重合。旧印与新印缓慢交替显现，画面始终保留整条鱼。相同的部分保持稳定，不同的部分随交替自然显露，给观众充分的自主观察空间。",
+          "entity_ids": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "id": "b4",
+          "summary": "叠合散开，旧印完整地重新出现，随后再次回到新印。两张试印各自停留，让已经发现变化的观众有机会确认，也让尚未发现的观众再看一遍。",
+          "entity_ids": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "id": "b5",
+          "summary": "画面停在第二张试印上，保持完整构图。观众带着自己的观察结果，第一次得知补版人的身份。名字落下之后，画面仍然安静地留在这条鱼上，随后结束。",
+          "narration": "补版人，陆芷。",
+          "entity_ids": [
+            "p2",
+            "c1"
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "id": "c1",
+          "name": "陆芷",
+          "description": "虚构展品档案记载的补版人。仅在结尾中文旁白中提及一次，不出镜，不补写经历、情绪或动机。",
+          "visibility": "mentioned_only"
+        }
+      ],
+      "locations": [
+        {
+          "id": "loc1",
+          "name": "展厅",
+          "description": "两张试印所在的展陈空间，仅呈现试印本身，不展示展厅全景、其他展品或参观者。"
+        }
+      ],
+      "props": [
+        {
+          "id": "p1",
+          "name": "1996年试印",
+          "description": "老印坊保留的旧印，画面中的鱼尾缺一角。此信息仅作为创作依据，不由旁白或画面标记揭晓。"
+        },
+        {
+          "id": "p2",
+          "name": "2006年试印",
+          "description": "老印坊保留的另一张试印，印着同一条鱼，鱼尾缺角已经补齐。变化仅通过两张试印的视觉对照呈现。"
+        }
+      ],
+      "constraints": [
+        {
+          "id": "k1",
+          "text": "纪实内容仅依据所提供的虚构展品卡，不增加未经记载的历史背景、人物经历或补版动机。"
+        },
+        {
+          "id": "k2",
+          "text": "画面只拍展厅里的两张试印，不出现人像、演员、回忆场景、其他展品或补版过程的重现。"
+        },
+        {
+          "id": "k3",
+          "text": "严格遵循旧印在先、两张试印叠合比较在中、补版人姓名在最后的叙事顺序。"
+        },
+        {
+          "id": "k4",
+          "text": "不通过旁白、字幕、圈画、箭头、局部放大或其他视觉提示直接揭晓差别及其所在位置。"
+        },
+        {
+          "id": "k5",
+          "text": "使用中文旁白，无对白、无字幕、无新增屏幕文字。片名仅作为作品名称，不在片内显示。"
+        },
+        {
+          "id": "k6",
+          "text": "补版人的姓名仅在最后一段中文旁白中出现一次，此后不再追加解释或评价。"
+        },
+        {
+          "id": "k7",
+          "text": "第三、四段只留画面，第一、二、五段保留原有中文旁白。"
+        },
+        {
+          "id": "k8",
+          "text": "采用自然光，保持安静、克制的视觉表达。"
+        },
+        {
+          "id": "k9",
+          "text": "不预设全片总时长或各段秒数，由编剧依据内容和观察所需的节奏分配。"
+        }
+      ],
+      "open_questions": [],
+      "suggestions": []
+    },
+    "locked_dialogue": []
+  },
+  "export_sha256": "1d647f94ac7f2403427a9bd1cc67f957746ffe2bf933d1065813528471ee99bd",
+  "received": {
+    "schema_version": 3,
+    "logline": "展厅里，一张1996年的试印与一张2006年的试印先后出现。两条鱼逐渐重合，观众从相同的轮廓中自行发现变化，直到最后才听见补版人的名字。",
+    "characters": [
+      {
+        "role": null,
+        "age": null,
+        "gender": null,
+        "appearance": null,
+        "costume": null,
+        "accessories": [],
+        "visibility": "mentioned_only",
+        "id": "c1",
+        "name": "陆芷",
+        "description": "虚构展品档案记载的补版人。仅在结尾中文旁白中提及一次，不出镜，不补写经历、情绪或动机。"
+      }
+    ],
+    "relationships": [],
+    "locations": [
+      {
+        "time_of_day": null,
+        "type": null,
+        "requirements": [],
+        "visibility": "on_screen",
+        "id": "loc1",
+        "name": "展厅",
+        "description": "两张试印所在的展陈空间，仅呈现试印本身，不展示展厅全景、其他展品或参观者。"
+      }
+    ],
+    "props": [
+      {
+        "story_function": "老印坊保留的旧印，画面中的鱼尾缺一角。此信息仅作为创作依据，不由旁白或画面标记揭晓。",
+        "appearance": null,
+        "needs_reference_image": null,
+        "visibility": "on_screen",
+        "id": "p1",
+        "name": "1996年试印",
+        "description": "老印坊保留的旧印，画面中的鱼尾缺一角。此信息仅作为创作依据，不由旁白或画面标记揭晓。"
+      },
+      {
+        "story_function": "老印坊保留的另一张试印，印着同一条鱼，鱼尾缺角已经补齐。变化仅通过两张试印的视觉对照呈现。",
+        "appearance": null,
+        "needs_reference_image": null,
+        "visibility": "on_screen",
+        "id": "p2",
+        "name": "2006年试印",
+        "description": "老印坊保留的另一张试印，印着同一条鱼，鱼尾缺角已经补齐。变化仅通过两张试印的视觉对照呈现。"
+      }
+    ],
+    "visual_style": {
+      "style_id": "minimal_soft",
+      "label": "极简自然光（已验收基线）",
+      "details": "自然光下呈现试印原有的纸张质感、墨色与轮廓。画面干净、素朴，不添加文字或装饰性图形。两张试印保持一致的视觉尺度，让细微差异自然显现。"
+    },
+    "locked_dialogue": [],
+    "directorial_constraints": [],
+    "creative_brief": {
+      "theme": "两张相隔十年的试印，以及同一条鱼身上留下的细微变化。",
+      "goal": "让观众通过自主观察和比较发现两张试印的差别，体验亲自读懂一件展品的乐趣。",
+      "audience": "普通展馆观众，无需具备版画或印刷专业知识。",
+      "format": "基于虚构展品档案创作的展馆微纪录。",
+      "tone": "安静、克制、留白，尊重观众的观察与判断。",
+      "language": "中文旁白",
+      "title": "同一条鱼",
+      "visual_style": "自然光下呈现试印原有的纸张质感、墨色与轮廓。画面干净、素朴，不添加文字或装饰性图形。两张试印保持一致的视觉尺度，让细微差异自然显现。",
+      "camera_feel": "以稳定、正面的静观为主，保留完整的鱼形与适当的纸面留白。叠合时保持构图一致，不用局部特写或刻意移动引导视线。"
+    },
+    "story_beats": [
+      {
+        "id": "b1",
+        "summary": "旧印独自出现在自然光下。完整的鱼形进入视野，四周保留纸面的空白。画面安静停留，让观众先认识这条鱼，形成对它的第一印象。",
+        "narration": "老印坊留下了两张试印。这是其中一张，印于一九九六年。",
+        "entity_ids": [
+          "loc1",
+          "p1"
+        ]
+      },
+      {
+        "id": "b2",
+        "summary": "第二张试印取代旧印，以相同的方向和大小呈现。熟悉的鱼形再次出现，观众可以凭刚刚留下的印象重新端详它。",
+        "narration": "二〇〇六年，另一张试印上，还是这条鱼。",
+        "entity_ids": [
+          "loc1",
+          "p2"
+        ]
+      },
+      {
+        "id": "b3",
+        "summary": "两张试印等大叠合，鱼身的主要轮廓逐渐重合。旧印与新印缓慢交替显现，画面始终保留整条鱼。相同的部分保持稳定，不同的部分随交替自然显露，给观众充分的自主观察空间。",
+        "entity_ids": [
+          "p1",
+          "p2"
+        ]
+      },
+      {
+        "id": "b4",
+        "summary": "叠合散开，旧印完整地重新出现，随后再次回到新印。两张试印各自停留，让已经发现变化的观众有机会确认，也让尚未发现的观众再看一遍。",
+        "entity_ids": [
+          "p1",
+          "p2"
+        ]
+      },
+      {
+        "id": "b5",
+        "summary": "画面停在第二张试印上，保持完整构图。观众带着自己的观察结果，第一次得知补版人的身份。名字落下之后，画面仍然安静地留在这条鱼上，随后结束。",
+        "narration": "补版人，陆芷。",
+        "entity_ids": [
+          "p2",
+          "c1"
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "k1",
+        "text": "纪实内容仅依据所提供的虚构展品卡，不增加未经记载的历史背景、人物经历或补版动机。"
+      },
+      {
+        "id": "k2",
+        "text": "画面只拍展厅里的两张试印，不出现人像、演员、回忆场景、其他展品或补版过程的重现。"
+      },
+      {
+        "id": "k3",
+        "text": "严格遵循旧印在先、两张试印叠合比较在中、补版人姓名在最后的叙事顺序。"
+      },
+      {
+        "id": "k4",
+        "text": "不通过旁白、字幕、圈画、箭头、局部放大或其他视觉提示直接揭晓差别及其所在位置。"
+      },
+      {
+        "id": "k5",
+        "text": "使用中文旁白，无对白、无字幕、无新增屏幕文字。片名仅作为作品名称，不在片内显示。"
+      },
+      {
+        "id": "k6",
+        "text": "补版人的姓名仅在最后一段中文旁白中出现一次，此后不再追加解释或评价。"
+      },
+      {
+        "id": "k7",
+        "text": "第三、四段只留画面，第一、二、五段保留原有中文旁白。"
+      },
+      {
+        "id": "k8",
+        "text": "采用自然光，保持安静、克制的视觉表达。"
+      },
+      {
+        "id": "k9",
+        "text": "不预设全片总时长或各段秒数，由编剧依据内容和观察所需的节奏分配。"
+      }
+    ],
+    "dialogue_policy": {
+      "mode": "none",
+      "language": "中文旁白",
+      "allow_narration": true,
+      "allow_subtitles": false,
+      "max_subtitle_hanzi": 0
+    },
+    "timing": {
+      "mode": "flexible"
+    }
+  },
+  "raw": {
+    "characters": [],
+    "locations": [
+      {
+        "id": "loc1",
+        "name": "展厅"
+      }
+    ],
+    "props": [
+      {
+        "id": "p1",
+        "name": "1996年试印",
+        "story_function": "老印坊保留的旧印，作为两次试印相互比较的依据。",
+        "appearance": "纸面保留自然纹理与原有墨色，印着一条鱼，鱼尾缺一角，鱼形四周留有空白。"
+      },
+      {
+        "id": "p2",
+        "name": "2006年试印",
+        "story_function": "老印坊保留的另一张试印，与旧印相互对照，呈现补版后的变化。",
+        "appearance": "纸面保留自然纹理与原有墨色，印着与1996年试印方向、大小一致的同一条鱼，鱼尾缺角已经补齐，鱼形四周留有空白。"
+      }
+    ],
+    "scene_001": {
+      "beat_id": "b1",
+      "location_id": "loc1",
+      "script": "柔和的自然光下，1996年试印独自呈现。整条鱼横陈在纸面上，从鱼头到鱼尾都清晰可见，四周留着宽适的空白。\n纸面的细密纹理透过墨色较浅的地方显露出来。鱼形静静地停留在原处。",
+      "estimated_duration_sec": 12
+    },
+    "scene_002": {
+      "beat_id": "b2",
+      "location_id": "loc1",
+      "script": "2006年试印取代1996年试印。纸上的鱼仍朝着原来的方向，大小与位置也和先前一样。\n自然光均匀地落在纸面上，整条鱼与周围的留白一同静静呈现。",
+      "estimated_duration_sec": 10
+    },
+    "scene_003": {
+      "beat_id": "b3",
+      "location_id": "loc1",
+      "script": "1996年试印在2006年试印上逐渐显现。两条等大的鱼叠在一起，鱼身的主要轮廓渐渐合为一道。\n两张试印相叠的状态停留片刻。1996年试印的墨迹逐渐清晰，2006年试印的墨迹随之淡去。稍停，2006年试印又缓缓显现。\n两张试印再一次缓慢交替，继而一同显现在纸面上。重合的轮廓始终安定，整条鱼始终可见。",
+      "estimated_duration_sec": 22
+    },
+    "scene_004": {
+      "beat_id": "b4",
+      "location_id": "loc1",
+      "script": "叠在一起的两张试印中，2006年试印渐渐隐去。1996年试印重新独自呈现，纸纹和墨迹都恢复了最初的清晰模样。\n静静停留之后，2006年试印再次取代1996年试印。鱼形仍在原处，四周的纸面留白依旧。第二张试印也独自停留。",
+      "estimated_duration_sec": 14
+    },
+    "scene_005": {
+      "beat_id": "b5",
+      "location_id": "loc1",
+      "script": "2006年试印依然静置在自然光下。整条鱼清晰地留在纸面上，墨色与纸纹一如先前。\n画面继续安静地停留在这张试印上，直至结束。",
+      "estimated_duration_sec": 8
+    }
+  },
+  "output_sha256": {
+    "script": "dae9d750bb51b83712215a43c92e52abb8aaa1a6fff585eee16ce75d199dee67",
+    "outline_review": "94c5f2cfbf6f500e1efb8cb393b116d2d1109e63ca66b3f4604cdc7ce848d2f9",
+    "action_input": "3a5f7c55717b849bdde95f5e01cf447eecdd77b81f4590ca362e6ce452df59d3",
+    "art_input": "04011623779daa5af9982c85ab54b3772420e0ea13262b76e512432a16d5b67c",
+    "scene_input": "017aab03a5f902eff3fa57bbf66a1da82b222f70da82d7b5023a0fe0425a6be5"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "shot_id": "scene_001_shot_001",
+  "shot_spec": {
+    "scene_layout": "两位同学在课桌旁",
+    "camera_movement": "固定机位",
+    "duration_sec": 6,
+    "characters": [
+      { "id": "mike", "appearance": "穿蓝色校服的男孩" },
+      { "id": "john", "appearance": "穿绿色外套的男孩" }
+    ],
+    "action_sequence": [
+      {
+        "action_id": "action_001", "start_sec": 0, "end_sec": 4,
+        "action": "Mike 提问[D01]，John 回答[D02]。",
+        "dialogues": [
+          { "id": "D01", "speaker": "mike", "line": "Ready?" },
+          { "id": "D02", "speaker": "john", "line": "Yes!" }
+        ],
+        "performance_direction": "John 微笑着点头"
+      },
+      {
+        "action_id": "action_002", "start_sec": 4, "end_sec": 6,
+        "action": "两人看向黑板。", "dialogues": [], "performance_direction": ""
+      }
+    ],
+    "continuity_locks": []
+  },
+  "reference_frames": { "first_frame": "first.png" }
+}

@@ -14,7 +14,7 @@ test('单次调用，未选设定不入草稿，定稿不调用模型',async()=>
   let r, calls=0;
   const model={complete(args){
     calls++;
-    assert.equal('conversation_history' in args.input,false);
+    assert.equal(args.input.conversation_history.length,calls-1);
     assert.equal('source_lines' in args.input,calls===1);
     return JSON.stringify(mock.complete(args));
   }};
@@ -178,4 +178,217 @@ test('仅提及保留在剧本，转交时过滤，关系按方向读取，未�
   await assert.rejects(runTurn(next.session,{remove_ids:['mike']}),/说话人/);
   const removed=await runTurn(next.session,{remove_ids:['ball']});
   assert.deepEqual(removed.session.draft.props,[]);
+});
+
+const corridorDraft=()=>{
+  const d=structuredClone(base);
+  d.locations=[{id:'corridor',name:'走廊',type:'corridor',visibility:'on_screen'}];
+  delete d.visual_style;
+  return d;
+};
+const proposeStyle={complete:()=>({updates:corridorDraft(),option_groups:[],
+  assistant_reply:'走廊可用3d动漫风，是否采用？',
+  proposal:{field:'visual_style',label:'3d动漫风',value:{style_id:'3d_animation',label:'3d动漫风'}}})};
+
+test('单项提议跨存档保留，简短确认直接应用，审阅和定稿独立',async()=>{
+  const first=await runTurn(null,{source_text},proposeStyle);
+  assert.equal(first.session.draft.visual_style.style_id,null);
+  for(const user_text of ['确认采用','采用','确认','就按这个来！']){
+    const next=await runTurn(JSON.parse(JSON.stringify(first.session)),{user_text});
+    assert.equal(next.session.draft.visual_style.style_id,'3d_animation');
+    assert.equal(next.session.provenance.visual_style,'user');
+    assert.equal(next.session.proposal,undefined);
+    assert.equal(next.can_confirm,true);
+    assert.equal(next.packages,null);
+    assert.equal(next.session.memory.recent.at(-1).selections.visual_style,'3d动漫风');
+  }
+});
+
+test('追问和否决保留上下文，旧提议不会被下次确认误用',async()=>{
+  const first=await runTurn(null,{source_text},proposeStyle);
+  const second=await runTurn(first.session,{user_text:'先不采用，为什么只有这个？'},{complete({input}){
+    assert.equal(input.pending_proposal.label,'3d动漫风');
+    assert.equal(input.previous_reply,first.session.assistant_reply);
+    return {updates:{},assistant_reply:'走廊只有这一套资源，需要调整地点吗？',option_groups:[]};
+  }});
+  assert.equal(second.session.proposal,undefined);
+  const third=await runTurn(second.session,{user_text:'确认'},{complete({input}){
+    assert.equal(input.pending_proposal,null);
+    assert.equal(input.conversation_history.at(-1).user_text,'先不采用，为什么只有这个？');
+    return {updates:{},assistant_reply:'想换到哪里？',option_groups:[]};
+  }});
+  assert.equal(third.session.draft.visual_style.style_id,null);
+});
+
+test('跨轮修改和恢复可引用实际变更，用户原话不进入系统指令',async()=>{
+  let r=await runTurn(null,{source_text},once(base));
+  r=await runTurn(r.session,{manual_outline_patch:{camera_feel:{label:'缓慢推进'}}});
+  r=await runTurn(r.session,{user_text:'镜头改回之前的，其余照旧'},{complete({system,input}){
+    assert.match(system,/审阅中/);
+    assert.ok(!system.includes(input.user_text));
+    const change=input.conversation_history.at(-1).changes.find(c=>c.field==='camera_feel.label');
+    assert.equal(change.after,'缓慢推进');
+    return {updates:{camera_feel:{label:change.before}},assistant_reply:'已恢复。',option_groups:[]};
+  }});
+  assert.deepEqual(r.session.draft,base);
+});
+
+test('长会话保留开场偏好和最新记录，不污染其他会话',async()=>{
+  let r=await runTurn(null,{source_text,user_text:'喜欢冷色调'},once(base));
+  for(let i=0;i<30;i++)r=await runTurn(r.session,{user_text:'讨论'+i},once({}));
+  assert.equal(r.session.memory.recent.length,8);
+  assert.equal(r.session.memory.earlier.length,16);
+  assert.equal(r.session.memory.earlier[0].user_text,'喜欢冷色调');
+  assert.equal(r.session.memory.recent.at(-1).user_text,'讨论29');
+  assert.equal((await runTurn(null,{source_text},once(base))).session.memory.recent.length,1);
+});
+
+test('接受建议后继续引导下一项，建议可用于画风以外的字段',async()=>{
+  const draft=corridorDraft();
+  delete draft.camera_feel;
+  const first=await runTurn(null,{source_text},{complete:()=>({updates:draft,assistant_reply:'要用平稳自然吗？',
+    proposal:{field:'camera_feel',label:'平稳自然',value:{label:'平稳自然'}},option_groups:[]})});
+  const next=await runTurn(first.session,{user_text:'好'},{complete({input}){
+    assert.equal(input.accepted_selection.camera_feel,'平稳自然');
+    assert.equal(input.pending_proposal,null);
+    assert.deepEqual(input.missing,['visual_style']);
+    return {...proposeStyle.complete(),updates:{}};
+  }});
+  assert.equal((await runTurn(next.session,{user_text:'采用'})).can_confirm,true);
+});
+
+test('旧工作台会话可恢复历史，走廊画风短答无需再次请求模型',async()=>{
+  const {restoreMemory}=await import('./context.mjs');
+  const {session}=await runTurn(null,{source_text},once(corridorDraft()));
+  delete session.memory;
+  session.assistant_reply='当前走廊场景仅有“3d动漫风”可用；请确认采用，或先调整出镜地点。';
+  const restored=restoreMemory(session,[
+    {turn:1,role:'user',user_text:'地点用走廊'},
+    {turn:1,role:'assistant',assistant_reply:session.assistant_reply}
+  ]);
+  const next=await runTurn(restored,{user_text:'确认采用'});
+  assert.equal(next.session.memory.recent[0].user_text,'地点用走廊');
+  assert.equal(next.session.draft.visual_style.style_id,'3d_animation');
+  assert.ok(next.can_confirm);
+  assert.equal(session.memory,undefined);
+});
+
+test('按钮含义和候选顺序保留到下一轮，危险或无效提议无法应用',async()=>{
+  const first=await runTurn(null,turns[0],mock);
+  const second=await runTurn(first.session,turns[1],mock);
+  const [opening,choice]=second.session.memory.recent;
+  assert.deepEqual(opening.offered[1].labels,['教室','走廊']);
+  assert.deepEqual(choice.selections,{locations:'教室',relationships:'同学'});
+  const bad=proposeStyle.complete();
+  bad.proposal.value={style_id:'minimal_soft',label:'极简自然光'};
+  await assert.rejects(runTurn(null,{source_text},{complete:()=>bad}),/提议不可用/);
+});
+
+const answer=(extra={})=>({updates:{},intent:'advance',assistant_reply:'请审阅。',option_groups:[],...extra});
+const respond=extra=>({complete:()=>answer(extra)});
+const unfinished=async()=>{
+  const draft=corridorDraft();
+  delete draft.camera_feel;
+  delete draft.target_duration_range;
+  return (await runTurn(null,{source_text},once(draft))).session;
+};
+
+test('整体委托主动完成草稿，不重问制作参数、不改既有决定、不自动定稿',async()=>{
+  const state=await unfinished();
+  const r=await runTurn(state,{user_text:'剩下的你决定'},{complete({input}){
+    assert.equal(input.agent.delegate_remaining,true);
+    return answer({updates:{title:'不该换掉标题'},option_groups:mock.complete({input:{turn_number:3}}).option_groups});
+  }});
+  assert.equal(r.session.draft.title,state.draft.title);
+  assert.equal(r.session.draft.visual_style.style_id,'3d_animation');
+  assert.equal(r.session.draft.camera_feel.label,'平稳自然');
+  assert.ok(r.session.draft.target_duration_range.max_sec>0);
+  assert.equal(r.session.option_groups.length,0);
+  assert.equal(r.can_confirm,true);
+  assert.equal(r.packages,null);
+  assert.equal(r.session.memory.recent.at(-1).decisions.length,3);
+});
+
+test('连续查询就绪图集和原文，只在最终输出应用修改',async()=>{
+  const s=await unfinished();
+  let calls=0;
+  const r=await runTurn(s,{user_text:'查查课文，走廊和教室可以用同一个画风吗？'},{complete({input}){
+    calls++;
+    const {tools_left,tool_results}=input.agent;
+    if(tools_left===2)return JSON.stringify({tool_call:{name:'resources',scenes:['corridor','classroom']}});
+    assert.deepEqual(tool_results[0].result.styles.map(x=>x.style_id),['3d_animation']);
+    if(tools_left===1)return {tool_call:{name:'source',line:2}};
+    assert.match(tool_results[1].result[0].text,/John/);
+    return answer({intent:'discuss',assistant_reply:'都可以用3d动漫风。',updates:{pacing:'快速'},defaults:{camera_feel:{label:'平稳'}}});
+  }});
+  assert.equal(calls,3);
+  assert.deepEqual(r.session.draft,s.draft);
+  assert.equal(r.session.assistant_reply,'都可以用3d动漫风。');
+});
+
+test('话题检索找回窗口外证据，偏好需要原话支持，可以主动撤销',async()=>{
+  const note={field:'camera_feel',topic:'运镜',kind:'rejection',summary:'避免手持',quote:'手持让我晕'};
+  let r=await runTurn(await unfinished(),{user_text:'手持让我晕'},respond({intent:'discuss',notes:[note,{...note,topic:'瞎猜',quote:'未说过'}]}));
+  for(let i=0;i<28;i++)r=await runTurn(r.session,{user_text:'讨论'+i},respond({intent:'discuss'}));
+  r=await runTurn(JSON.parse(JSON.stringify(r.session)),{user_text:'我当时为什么不要手持？'},{complete({input}){
+    assert.equal(input.agent.preferences.length,1);
+    assert.ok(input.agent.recalled.some(row=>row.user_text==='手持让我晕'));
+    if(input.agent.tools_left===2)return {tool_call:{name:'recall',query:'第2轮'}};
+    assert.equal(input.agent.tool_results[0].result[0].turn,2);
+    return answer({intent:'discuss',assistant_reply:'当时你说手持会晕。'});
+  }});
+  r=await runTurn(r.session,{user_text:'取消运镜偏好'},respond({intent:'discuss',notes:[{...note,kind:'forget',quote:'取消运镜偏好'}]}));
+  assert.deepEqual(r.session.memory.notes,[]);
+});
+
+test('无歧义时自动采用唯一画风，人物归属有歧义仍要问',async()=>{
+  const s=await unfinished();
+  const r=await runTurn(s,{user_text:'继续'},respond({defaults:{camera_feel:{label:'自然'},target_duration_range:{min_sec:20,max_sec:35}}}));
+  assert.ok(r.can_confirm);
+  const text=source_text+'\nHello!';
+  const first=await runTurn(null,{source_text:text},once(corridorDraft()));
+  const next=await runTurn(first.session,{user_text:'其他你来决定'},respond({updates:{bindings:[{line:3,speaker:'mike'}]}}));
+  assert.ok(next.missing.includes('bindings'));
+  assert.match(next.session.assistant_reply,/第3行/);
+  assert.equal(next.can_confirm,false);
+});
+
+test('工具预算、未知工具和越权写入不影响原会话',async()=>{
+  const s=await unfinished(), before=structuredClone(s);
+  let calls=0;
+  await assert.rejects(runTurn(s,{user_text:'查一下'},{complete(){calls++;return {tool_call:{name:'resources'}};}}),/查询次数/);
+  assert.equal(calls,3);
+  await assert.rejects(runTurn(s,{user_text:'查一下'},{complete:()=>({tool_call:{name:'publish'}})}),/不合规/);
+  await assert.rejects(runTurn(s,{user_text:'看看'},respond({defaults:{bindings:[]}})),/禁止字段/);
+  assert.deepEqual(s,before);
+});
+
+test('局部委托不扩展到其他制作项，保留模型给出的具体理由',async()=>{
+  const reply='这段对白靠表情传达情绪，我先用固定镜头，让观众看清人物反应。';
+  const r=await runTurn(await unfinished(),{user_text:'镜头你决定'},respond({assistant_reply:reply,
+    defaults:{camera_feel:{label:'固定镜头'},target_duration_range:{min_sec:10,max_sec:20}}}));
+  assert.equal(r.session.draft.camera_feel.label,'固定镜头');
+  assert.equal(r.session.draft.visual_style.style_id,null);
+  assert.equal(r.session.draft.target_duration_range.min_sec,null);
+  assert.equal(r.session.assistant_reply,reply);
+});
+
+test('不采用不兼容的画风和已明确否决的镜头',async()=>{
+  const s=await unfinished();
+  const first=await runTurn(s,{user_text:'不要手持'},respond({intent:'discuss',
+    notes:[{field:'camera_feel',topic:'运镜',kind:'rejection',summary:'不要手持',quote:'不要手持'}]}));
+  const next=await runTurn(first.session,{user_text:'剩下的你决定'},respond({
+    defaults:{camera_feel:{label:'手持'},visual_style:'minimal_soft'}}));
+  assert.equal(next.session.draft.visual_style.style_id,null);
+  assert.equal(next.session.draft.camera_feel.label,null);
+  assert.equal(next.can_confirm,false);
+});
+
+test('整体委托时允许安排可用地点，移除非必要的待选关系',async()=>{
+  const first=await runTurn(null,turns[0],mock);
+  const next=await runTurn(first.session,{user_text:'剩下的你决定'},respond({
+    updates:{locations:corridorDraft().locations}}));
+  assert.deepEqual(next.session.draft.relationships,[]);
+  assert.equal(next.session.draft.locations[0].type,'corridor');
+  assert.equal(next.can_confirm,true);
 });

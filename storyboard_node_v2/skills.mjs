@@ -1,18 +1,21 @@
+import {reviewSpace,reviseSpace} from './recovery.mjs';
+import {createRecovery} from '../shared/recovery.mjs';
 import {readFileSync} from 'node:fs';
 import {stageSchema,planSchema,checkCamera,checkCast} from './contracts.mjs';
 import {validateShape} from './validation.mjs';
 import {generateStage,checkBatch} from './stages.mjs';
-import {modelInput,assemble,prepareInput} from './node.mjs';
+import {continuity,modelInput,assemble,prepareInput} from './node.mjs';
 export function stagePrompt(i,strict=false){
   const name=['shot-planning','first-frame-prompt','seedance-prompt'][i];
   const text=readFileSync(new URL('../storyboard-skills/'+name+'/SKILL.md',import.meta.url),'utf8');
+  const cameraScope='opening_camera 描述无人底图，composition.must_exclude 中的演员和新增道具仅从底图排除。合成人物首帧及表演时按 start_state、原动作与导演约束加入人物和道具，仍须遵守地标、画框及明确的画外要求。';
   const instructions=[
-    'beats 只写 action_id 和 change，由程序回填其余字段。'+(strict?'状态的 visible、offscreen 和 props 均改用 [{"key":"角色ID或道具名","value":"状态"}]，无记录用 []。':''),
-    '首帧名单遵循 start_state.visible。如原文要求纠正入画人物，必须在 visibility_reason 写明依据，否则填空字符串。此字段仅供审核。',
-    'characters 仅含 id，表演只写在 action_sequence 中。'
+    '把相邻动作的衔接写入 change，核对起点和落点。beats 只写 action_id 和 change，由程序回填其余字段。'+(strict?'状态的 visible、offscreen 和 props 均改用 [{"key":"角色ID或道具名","value":"状态"}]，无记录用 []。每镜 start_state 和 end_state 均必须包含这三项。':'每镜 start_state 和 end_state 都要写 visible、offscreen 和 props，无记录也要写 {}。'),
+    'staging 是按动作 ID 给出的调度建议，仅用于判断变化前的姿态。首帧名单遵循 start_state.visible。如原文要求纠正入画人物，必须在 visibility_reason 写明依据，否则填空字符串。此字段仅供审核。',
+    '有 landing_frame 时它是本镜必须到达的尾帧。对照 landing_camera 写清运镜落幅，未走动者相对地标站定，推拉只改变取景，禁止滑步、回漂或提前演下镜动作。结合 staging 的调度建议和核准首帧，将衔接落实在对应动作的 performance_direction，保留原文。characters 仅含 id，表演只写在 action_sequence 中。'
   ];
   const schema=stageSchema(i,['镜号'],strict);
-  return text.replace(/^---[\s\S]*?---\n/,'')+'\n仅输出合法 JSON。'+instructions[i]+
+  return text.replace(/^---[\s\S]*?---\n/,'')+'\n'+continuity+'\n仅输出合法 JSON。'+(i?cameraScope:'')+instructions[i]+
     (i?'只返回本次输入 shots 的全部镜号，以实际 shot_id 替换示意键“镜号”。无法解决的冲突放入对应镜号的 needs_input 对象。':'')+
     '\n本次输出以此 JSON Schema 为准：'+JSON.stringify(schema);
 }
@@ -133,9 +136,11 @@ export async function runStages(input,call){
   const byId=new Map(shots.map((s,i)=>[s.shot_id,{s,i}]));
   const ids=[...byId.keys()];
   const originals=s=>s.beats.map(({change,...a})=>a);
-  const frameInput={characters:req.characters,props:req.props,shots:shots.map((s,i)=>({
+  const staging=s=>Object.fromEntries(s.beats.map(b=>[b.action_id,b.change]));
+  const context={characters:req.characters,direction_spec:req.direction_spec};
+  const frameInput={...context,props:req.props,shots:shots.map((s,i)=>({
     shot_id:s.shot_id,opening_camera:s.opening_camera,start_state:s.start_state,
-    original_actions:originals(s),previous_end_state:shots[i-1]?.end_state??null,
+    original_actions:originals(s),staging:staging(s),previous_end_state:shots[i-1]?.end_state??null,
     previous_transition:shots[i-1]?.transition_to_next??null
   }))};
   const selected=views.filter(v=>shots.some(s=>s.opening_camera.reference_view_id===v.id));
@@ -159,16 +164,19 @@ export async function runStages(input,call){
       planned:Object.keys(byId.get(id).s.start_state.visible),actual:frame.characters.map(c=>c.name)});
     return [id,frame];
   }));
-  const corrected=shots.map(s=>{
+  const corrected=shots.map((s,i)=>{
     const f=frames[s.shot_id];
     return {shot_id:s.shot_id,opening_camera:s.opening_camera,camera_intent:s.camera_intent,
       end_state:s.end_state,
-      transition_to_next:s.transition_to_next,beats:originals(s),
+      ...(s.transition_to_next==='continuous' && shots[i+1] && {
+        landing_frame:frames[shots[i+1].shot_id],landing_camera:shots[i+1].opening_camera
+      }),
+      transition_to_next:s.transition_to_next,beats:originals(s),staging:staging(s),
       start_state:{visible:Object.fromEntries(f.characters.map(c=>[c.name,c.position+' '+c.pose])),
         props:Object.fromEntries(f.props.map(p=>[p.item,p.state]))}};
   });
-  const videoInput={shots:corrected,characters:req.characters,first_frames:frames};
-  const draft=x=>({status:'ready',issues:[],shots:shots.map(s=>({
+  const videoInput={...context,shots:corrected,first_frames:frames};
+  const draft=x=>({status:'ready',issues:[],shots:corrected.map(s=>({
     opening_camera:s.opening_camera,first_frame:frames[s.shot_id],
     shot_spec:x[s.shot_id],transition_to_next:s.transition_to_next
   }))});
@@ -192,11 +200,35 @@ export async function runStages(input,call){
   return result;
 }
 
-export async function runSkillStoryboard(source,model,{batchSize=4}={}){
+export async function runSkillStoryboard(source,model,{batchSize=4,onRaw,onRecovery,maxExtraCalls,retryCall}={}){
   const input=await prepareInput(source);
+  const recovery=createRecovery({node:'storyboard',scene_id:input.scene_id,maxExtraCalls,onEvent:onRecovery});
+  const resolutions=[];
   let attempts=0;
-  const counted={strict:model.strict,complete(args){attempts++;return model.complete(args)}};
-  const result=await runStages(input,(stage,data,images,validate)=>
-    generateStage({stage,data,images,validate,system:stagePrompt(stage,model.strict),model:counted,batchSize}));
-  return {...result,attempts};
+  const counted={strict:model.strict,async complete(args){
+    const attempt=++attempts;
+    const raw=await model.complete(args);
+    await onRaw?.({attempt,stage:args.stage,kind:args.kind,raw});
+    return raw;
+  }};
+  let result=await runStages(input,(stage,data,images,validate)=>
+    generateStage({stage,data,images,validate,system:stagePrompt(stage,model.strict),model:counted,batchSize,recovery,resolutions,retryCall}));
+  if(resolutions.length && result.status==='ready'){
+    let problem=await reviewSpace(input,result,resolutions,counted,recovery);
+    if(problem){
+      const revision=await reviseSpace(input,result,resolutions,problem,counted,recovery);
+      if(revision?.draft){
+        const candidate=assemble(input,revision.draft);
+        const cast=input.art_input.characters;
+        for(const shot of candidate.storyboard.shots){
+          checkMotion(shot.first_frame,shot.shot_spec,cast,shot.shot_id);
+          for(const beat of shot.shot_spec.action_sequence)checkPerformance(beat,beat.performance_direction,cast);
+        }
+        problem=await reviewSpace(input,candidate,resolutions,counted,recovery);
+        if(!problem)result={...result,...candidate};
+      }else if(revision?.problem)problem+='；修订受阻：'+revision.problem;
+    }
+    if(problem)result=assemble(input,{status:'needs_input',issues:[problem],shots:[]});
+  }
+  return {...result,attempts,...(recovery.events.length&&{recovery:recovery.events})};
 }

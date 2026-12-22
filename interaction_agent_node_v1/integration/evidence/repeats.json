@@ -1,0 +1,304 @@
+[
+  {
+    "id": "radio-strict",
+    "draw": 2,
+    "export_sha256": "b4a728adcb06c7f1d9e7d5a8f5bb447513b535714e97405e0d60e62e26cd2cd6",
+    "started": "2026-12-22T08:51:46.646Z",
+    "model": "gpt-6-3-astra",
+    "status": 200,
+    "raw": {
+      "characters": [
+        {
+          "id": "xia_an",
+          "age": 19,
+          "gender": "female",
+          "appearance": "圆脸，黑色齐肩短发，左侧别着一枚黄色发夹，穿杏色针织衫，身形纤细。"
+        },
+        {
+          "id": "a_lan",
+          "age": 14,
+          "gender": "male",
+          "appearance": "短而蓬松的黑发，眉毛浓密，鼻梁上有几颗雀斑，穿湖蓝色连帽雨衣和深蓝色雨靴。"
+        }
+      ],
+      "locations": [
+        {
+          "id": "recording_room",
+          "name": "录音间"
+        },
+        {
+          "id": "rooftop",
+          "name": "天台"
+        }
+      ],
+      "props": [
+        {
+          "id": "tin_box",
+          "name": "铁盒",
+          "story_function": "接住雨点并发出录音所需声响的盒子。",
+          "appearance": "扁平的银白色长方形铁盒，盒盖边缘有一道浅绿色细边。"
+        },
+        {
+          "id": "intercom",
+          "name": "对讲机",
+          "story_function": "姐弟两地联络的唯一方式。",
+          "appearance": "一对橘黄色手持对讲机，顶部有短天线，侧面有黑色通话键。"
+        },
+        {
+          "id": "headphones",
+          "name": "监听耳机",
+          "story_function": "供夏安在录制前后监听铁盒上的雨声。",
+          "appearance": "深蓝色包耳式耳机，带柔软的圆形耳罩。"
+        },
+        {
+          "id": "recorder",
+          "name": "录音设备",
+          "story_function": "接收天台拾音器传来的声音，单独录制雨点敲击铁盒的声响。",
+          "appearance": "灰白色桌面录音机，带绿色电平显示屏、红色录音键和存储卡槽。"
+        },
+        {
+          "id": "pickup",
+          "name": "接触式拾音器",
+          "story_function": "采集铁盒受雨点敲击产生的振动，通过独立线路送至录音间。",
+          "appearance": "贴在铁盒盒盖内侧的黑色圆片，细线从盒盖边缘引出。"
+        },
+        {
+          "id": "memory_card",
+          "name": "存储卡",
+          "story_function": "保存姐弟为搬走的朋友录制的春雨声。",
+          "appearance": "黑色小卡片，正面有一枚绿色雨滴贴纸。"
+        },
+        {
+          "id": "envelope",
+          "name": "信封",
+          "story_function": "装入录有春雨声的存储卡，准备寄给搬走的朋友。",
+          "appearance": "浅黄色信封，正面已写好朋友的新住址，封口画着两片嫩绿的叶子。"
+        }
+      ],
+      "scene_001": {
+        "beat_id": "b1",
+        "location_id": "rooftop",
+        "script": "细雨刚落下来。阿岚把装好接触式拾音器的铁盒平放在天台的矮台上，盒盖朝上。零星的雨点落在盒盖边缘，发出两声轻响。",
+        "estimated_duration_sec": 4
+      },
+      "scene_002": {
+        "beat_id": "b1",
+        "location_id": "recording_room",
+        "script": "夏安戴好监听耳机，打开录音设备。绿色电平条偶尔跳动一下，录音键还没亮。她拿起对讲机，按住通话键。\n夏安: Can you hear it?",
+        "estimated_duration_sec": 5
+      },
+      "scene_003": {
+        "beat_id": "b1",
+        "location_id": "rooftop",
+        "script": "阿岚把对讲机贴在耳边听完，没按通话键。他俯下身，侧耳细听铁盒上的动静。",
+        "estimated_duration_sec": 3
+      },
+      "scene_004": {
+        "beat_id": "b2",
+        "location_id": "rooftop",
+        "script": "一串雨点落在铁盒旁的矮台上。阿岚把铁盒往外挪了挪，直到雨点接连敲在盒盖中央。他松开手，清脆的嗒嗒声持续响着。",
+        "estimated_duration_sec": 4
+      },
+      "scene_005": {
+        "beat_id": "b2",
+        "location_id": "recording_room",
+        "script": "监听耳机里，每一滴雨敲在铁盒上的声音都清晰可辨。夏安放下对讲机，听着那串轻快的响声，笑了起来。\n夏安: 盒子里，装进了今年的第一场春雨。\n话音落尽，夏安才按下录音键。红灯亮起，录音设备只收进雨点敲击铁盒的声音。",
+        "estimated_duration_sec": 8
+      },
+      "scene_006": {
+        "beat_id": "b3",
+        "location_id": "recording_room",
+        "script": "雨点敲着铁盒，先是密密的一串，接着是两声间隔稍长的脆响。夏安按下停止键，红灯熄灭。存储卡里留下的只有这段雨声。",
+        "estimated_duration_sec": 5
+      },
+      "scene_007": {
+        "beat_id": "b3",
+        "location_id": "rooftop",
+        "script": "阿岚仍蹲在天台的矮台旁。铁盒上的雨声越发响亮，他笑着举起对讲机，按住通话键。\n阿岚: Now I can.",
+        "estimated_duration_sec": 3
+      },
+      "scene_008": {
+        "beat_id": "b3",
+        "location_id": "recording_room",
+        "script": "夏安听见对讲机里传来的回答，抿嘴一笑。她取出存储卡，装进写好朋友新住址的信封，贴紧封口。",
+        "estimated_duration_sec": 4
+      }
+    },
+    "warnings": [],
+    "ms": 36614,
+    "tokens": {
+      "input": 2738,
+      "output": 1239
+    }
+  },
+  {
+    "id": "radio-strict",
+    "draw": 3,
+    "export_sha256": "b4a728adcb06c7f1d9e7d5a8f5bb447513b535714e97405e0d60e62e26cd2cd6",
+    "started": "2026-12-22T08:52:23.260Z",
+    "model": "gpt-6-3-astra",
+    "status": 200,
+    "raw": {
+      "characters": [
+        {
+          "id": "xia_an",
+          "age": 19,
+          "gender": "female",
+          "appearance": "圆脸，深棕色齐肩短发，左侧眉梢有一颗小痣，身形纤细，穿杏黄色针织开衫和白色圆领衫。"
+        },
+        {
+          "id": "a_lan",
+          "age": 14,
+          "gender": "male",
+          "appearance": "脸颊略圆，黑色短发，额前一绺头发向上翘起，个子清瘦，穿湖蓝色连帽雨衣和深蓝色长裤。"
+        }
+      ],
+      "locations": [
+        {
+          "id": "recording_room",
+          "name": "录音间"
+        },
+        {
+          "id": "rooftop",
+          "name": "天台"
+        }
+      ],
+      "props": [
+        {
+          "id": "tin_box",
+          "name": "铁盒",
+          "story_function": "承接春雨，让雨点敲击盒面发出清脆的声响。",
+          "appearance": "扁平的长方形银色铁盒，盒盖中央印着一株绿色嫩芽，边缘有细小的磨痕。"
+        },
+        {
+          "id": "intercom",
+          "name": "对讲机",
+          "story_function": "供夏安和阿岚在录音间与天台之间联络，是姐弟唯一的通话方式。",
+          "appearance": "一对橙色手持对讲机，带黑色短天线和侧面通话键。"
+        },
+        {
+          "id": "headphones",
+          "name": "监听耳机",
+          "story_function": "供夏安在正式录制前和录制过程中监听铁盒传来的雨声。",
+          "appearance": "深绿色包耳式耳机，带宽厚的软垫和黑色连接线。"
+        },
+        {
+          "id": "contact_mic",
+          "name": "接触式拾音器",
+          "story_function": "贴在铁盒内侧采集雨点敲击盒面产生的振动，通过专线传入录音间。",
+          "appearance": "一枚贴在盒盖内侧的薄圆片，黑色细线从铁盒侧边引出。"
+        },
+        {
+          "id": "recorder",
+          "name": "录音设备",
+          "story_function": "独立监听并录制接触式拾音器传来的声音，将录音保存至存储卡。",
+          "appearance": "浅灰色桌面录音机，配有绿色电平显示条、红色录音键和方形停止键。"
+        },
+        {
+          "id": "memory_card",
+          "name": "存储卡",
+          "story_function": "保存仅有雨点敲击铁盒声的录音，作为送给搬走的朋友的礼物。",
+          "appearance": "一张深蓝色存储卡，正面贴着小小的嫩芽贴纸。"
+        },
+        {
+          "id": "envelope",
+          "name": "信封",
+          "story_function": "收纳录好春雨的存储卡，表明这份礼物留给已经搬走的朋友。",
+          "appearance": "浅绿色纸信封，正面写着给搬走的朋友，右下角画着一辆载着纸箱的小货车。"
+        }
+      ],
+      "scene_001": {
+        "beat_id": "b1",
+        "location_id": "rooftop",
+        "script": "细雨刚落下来。阿岚合好装着接触式拾音器的铁盒，把它平放在天台的矮台上。几颗雨点擦过盒盖边缘，响起零落的轻叩声。",
+        "estimated_duration_sec": 4
+      },
+      "scene_002": {
+        "beat_id": "b1",
+        "location_id": "recording_room",
+        "script": "夏安戴好监听耳机，打开录音设备。绿色电平条偶尔跳动，红色录音键还暗着。夏安拿起对讲机，按住通话键。\n夏安: Can you hear it?",
+        "estimated_duration_sec": 5
+      },
+      "scene_003": {
+        "beat_id": "b1",
+        "location_id": "rooftop",
+        "script": "阿岚听完对讲机里传来的问话，俯身侧耳靠近铁盒。雨点大多落在盒子旁边，他没有出声。",
+        "estimated_duration_sec": 3
+      },
+      "scene_004": {
+        "beat_id": "b2",
+        "location_id": "rooftop",
+        "script": "阿岚把铁盒往矮台外侧挪了挪。雨点接连敲在盒盖中央，清脆的叮咚声连成一串。阿岚松开手，让铁盒稳稳停在雨里。",
+        "estimated_duration_sec": 4
+      },
+      "scene_005": {
+        "beat_id": "b2",
+        "location_id": "recording_room",
+        "script": "监听耳机里的雨声清晰起来，电平条随着每一声轻响起伏。夏安听着，嘴角弯了起来。\n夏安: 盒子里，装进了今年的第一场春雨。\n夏安说完，才按下录音键。红灯亮起，录音设备只收进雨点敲击铁盒的声音。",
+        "estimated_duration_sec": 8
+      },
+      "scene_006": {
+        "beat_id": "b3",
+        "location_id": "recording_room",
+        "script": "雨点敲击铁盒的声音时密时疏，一声格外清亮的轻响落下。夏安按下停止键，红灯熄灭。只有铁盒雨声的录音保存在存储卡里。",
+        "estimated_duration_sec": 4
+      },
+      "scene_007": {
+        "beat_id": "b3",
+        "location_id": "rooftop",
+        "script": "阿岚仍蹲在天台的铁盒旁。听着盒盖上接连响起的雨声，他笑着举起对讲机，按住通话键。\n阿岚: Now I can.",
+        "estimated_duration_sec": 4
+      },
+      "scene_008": {
+        "beat_id": "b3",
+        "location_id": "recording_room",
+        "script": "夏安听见对讲机里传来的回答，笑了。她从录音设备里取出存储卡，装进写给搬走的朋友的浅绿色信封，轻轻封好。",
+        "estimated_duration_sec": 4
+      }
+    },
+    "warnings": [
+      "待审阅 b2 未找到关联对象全名 对讲机（intercom）"
+    ],
+    "ms": 41558,
+    "tokens": {
+      "input": 2738,
+      "output": 1639
+    }
+  },
+  {
+    "id": "radio-text",
+    "draw": 2,
+    "export_sha256": "b1fe8809c832a0f3ca581e7da27b55ef1e435affd174d7f277b9f56b8d77723f",
+    "started": "2026-12-22T08:51:46.625Z",
+    "model": "gpt-6-3-astra",
+    "status": 200,
+    "error": {
+      "code": "MODEL_OUTPUT_INVALID",
+      "message": "scene_007 原文台词重复或乱序 阿岚: Now I can."
+    },
+    "text": "{\"characters\":[{\"id\":\"xia_an\",\"age\":30,\"gender\":\"female\",\"appearance\":\"短发齐耳，身形纤细，穿深色圆领上衣，戴封闭式耳机。\"},{\"id\":\"a_lan\",\"age\":16,\"gender\":\"male\",\"appearance\":\"黑色短发，身形清瘦，穿浅色连帽外套。\"}],\"locations\":[{\"id\":\"recording_room\",\"name\":\"录音间\"},{\"id\":\"rooftop\",\"name\":\"天台\"}],\"props\":[{\"id\":\"tin_box\",\"name\":\"铁盒\",\"story_function\":\"接住雨点并发出录音所需声响。\",\"appearance\":\"银灰色长方形薄铁盒，盒盖敞开。\"},{\"id\":\"intercom\",\"name\":\"对讲机\",\"story_function\":\"供留在天台的阿岚与录音间里的夏安联络。\",\"appearance\":\"一对小型黑色手持对讲机。\"}],\"scene_001\":{\"beat_id\":\"b1\",\"location_id\":\"rooftop\",\"script\":\"阿岚留在天台，将敞开的铁盒放到雨里。雨点落上盒面，发出零散的轻响。他拿起对讲机，朝录音间呼叫。\",\"estimated_duration_sec\":4},\"scene_002\":{\"beat_id\":\"b1\",\"location_id\":\"recording_room\",\"script\":\"夏安戴好耳机，打开录音设备，将对讲机放在手边。她调整监听，等候天台传来的雨声。\\n夏安: Can you hear it?\",\"estimated_duration_sec\":4},\"scene_003\":{\"beat_id\":\"b1\",\"location_id\":\"rooftop\",\"script\":\"阿岚握着对讲机听见夏安的询问。他确认雨点已落进铁盒，回应后仍守在天台。\\n阿岚: Now I can.\",\"estimated_duration_sec\":4},\"scene_004\":{\"beat_id\":\"b2\",\"location_id\":\"rooftop\",\"script\":\"雨点落得断续。阿岚把铁盒挪到更开阔的位置，盒面很快响起均匀的敲击声。他没有离开天台，只通过对讲机让夏安听着变化。\",\"estimated_duration_sec\":5},\"scene_005\":{\"beat_id\":\"b2\",\"location_id\":\"recording_room\",\"script\":\"夏安听着耳机里逐渐清晰的雨声，确认录音设备仍未开始收录。她对着对讲机说完这句话，停顿片刻，才按下录制键。\\n夏安: 盒子里，装进了今年的第一场春雨。\",\"estimated_duration_sec\":7},\"scene_006\":{\"beat_id\":\"b3\",\"location_id\":\"recording_room\",\"script\":\"录音设备持续收录。耳机里只有雨点打在铁盒上的声音，没有对讲机声或其他声响。夏安结束录制，保留这段干净的雨声。她按下对讲机通话键，向天台确认录音完成。\",\"estimated_duration_sec\":6},\"scene_007\":{\"beat_id\":\"b3\",\"location_id\":\"rooftop\",\"script\":\"阿岚仍在天台，铁盒留在雨中。他通过对讲机回应夏安。姐弟将这段只收录铁盒雨声的春雨录音留给搬走的朋友。\\n阿岚: Now I can.\",\"estimated_duration_sec\":6}}",
+    "ms": 25087,
+    "tokens": {
+      "input": 2595,
+      "output": 764
+    }
+  },
+  {
+    "id": "radio-text",
+    "draw": 3,
+    "export_sha256": "b1fe8809c832a0f3ca581e7da27b55ef1e435affd174d7f277b9f56b8d77723f",
+    "started": "2026-12-22T08:52:11.713Z",
+    "model": "gpt-6-3-astra",
+    "status": 200,
+    "error": {
+      "code": "MODEL_OUTPUT_INVALID",
+      "message": "scene_006 原文台词重复或乱序 阿岚: Now I can."
+    },
+    "text": "{\"characters\":[{\"id\":\"xia_an\",\"age\":24,\"gender\":\"female\",\"appearance\":\"年轻女性，短黑发，身形清瘦，穿浅色针织上衣和深色长裤。\"},{\"id\":\"a_lan\",\"age\":19,\"gender\":\"male\",\"appearance\":\"年轻男性，微卷短发，身形纤长，穿深绿色外套和浅色长裤。\"}],\"locations\":[{\"id\":\"recording_room\",\"name\":\"录音间\"},{\"id\":\"rooftop\",\"name\":\"天台\"}],\"props\":[{\"id\":\"tin_box\",\"name\":\"铁盒\",\"story_function\":\"接住雨点并发出录音所需声响的盒子。\",\"appearance\":null},{\"id\":\"intercom\",\"name\":\"对讲机\",\"story_function\":\"姐弟两地联络的唯一方式。\",\"appearance\":null}],\"scene_001\":{\"beat_id\":\"b1\",\"location_id\":\"rooftop\",\"script\":\"阿岚把铁盒放在天台空处，雨点落上盒面，发出稀疏而清脆的敲击声。他确认铁盒稳稳接住雨水，拿起对讲机。\",\"estimated_duration_sec\":6},\"scene_002\":{\"beat_id\":\"b1\",\"location_id\":\"recording_room\",\"script\":\"夏安戴好耳机，打开录音设备，确认录音尚未开始。她按下对讲机通话键。\\n夏安: Can you hear it?\",\"estimated_duration_sec\":6},\"scene_003\":{\"beat_id\":\"b2\",\"location_id\":\"rooftop\",\"script\":\"阿岚听见雨点落在铁盒上的声音，稍稍挪动铁盒，让更多雨点敲在盒面。他守在天台，拿着对讲机回应。\\n阿岚: Now I can.\",\"estimated_duration_sec\":6},\"scene_004\":{\"beat_id\":\"b2\",\"location_id\":\"recording_room\",\"script\":\"夏安在耳机里听见清晰的雨声。她对着对讲机说出这句话，随后等话音结束，才启动录音设备。\\n夏安: 盒子里，装进了今年的第一场春雨。\\n录音设备开始工作，夏安安静地听着，录下的只有雨点打在铁盒上的声音。\",\"estimated_duration_sec\":6},\"scene_005\":{\"beat_id\":\"b3\",\"location_id\":\"recording_room\",\"script\":\"夏安结束录制，保存这段只有雨点敲击铁盒声的录音。她按下对讲机通话键，确认录音已经完成。\",\"estimated_duration_sec\":6},\"scene_006\":{\"beat_id\":\"b3\",\"location_id\":\"rooftop\",\"script\":\"阿岚仍留在天台，雨点继续落在铁盒上。他听见夏安的确认，拿起对讲机回应。姐弟把这段春雨录音留给搬走的朋友。\\n阿岚: Now I can.\",\"estimated_duration_sec\":6}}",
+    "ms": 17714,
+    "tokens": {
+      "input": 2595,
+      "output": 856
+    }
+  }
+]

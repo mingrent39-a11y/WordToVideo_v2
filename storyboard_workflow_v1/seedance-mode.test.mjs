@@ -117,7 +117,7 @@ test('视频模式按镜保存、重启恢复，并用于单镜、批量和 CLI 
   try {
     const example = JSON.parse(await readFile(new URL('../seedance生成节点/seedance-node-v1/input.example.json', import.meta.url), 'utf8'));
     const shots = ['A', 'B', 'C'].map((shot_id, index) => ({
-      shot_id, transition_to_next: ['cut', 'continuous', 'scene_end'][index],
+      shot_id, scene_id:'room', transition_to_next: ['cut', 'continuous', 'scene_end'][index],
       shot_spec: structuredClone(example.shot_spec),
       media: { keyframe: { first_frame: { file_path: join(runDir, shot_id + '.png') } } },
     }));
@@ -133,6 +133,21 @@ test('视频模式按镜保存、重启恢复，并用于单镜、批量和 CLI 
     await writeFile(join(runDir, 'workspace_state.json'), JSON.stringify(snapshot));
     await writeFile(join(runDir, '05_final_storyboard_sheet.json'), JSON.stringify(sheet));
     await start();
+    const setRoute = async (shot_id,route,status=200) => {
+      const response=await fetch(origin+'/api/node/keyframe/route',{
+        method:'POST', headers:{'content-type':'application/json'},
+        body:JSON.stringify({session_id:sid,shot_id,route}),
+      });
+      assert.equal(response.status,status);
+      return (await response.json()).keyframe_routes;
+    };
+    await setRoute('A','C',400);
+    await setRoute('missing','A',400);
+    await setRoute('B','bad',400);
+    assert.deepEqual(await setRoute('B','C'),{B:'C'});
+    assert.deepEqual(await setRoute('C','D'),{B:'C',C:'D'});
+    assert.deepEqual(await setRoute('B','D1'),{B:'D1',C:'D'});
+    assert.deepEqual(await setRoute('C','D2'),{B:'D1',C:'D2'});
     const original = await post('', { dry_run: true, shot_ids: ['A', 'B'] });
     assert.deepEqual(original.shots.map(shot => shot.mode), ['cut', 'continuous']);
     await post('/mode', { shot_id: 'A', mode: 'continuous' });
@@ -150,6 +165,9 @@ test('视频模式按镜保存、重启恢复，并用于单镜、批量和 CLI 
     await post('/mode', { shot_id: 'A' }, 400);
     await stop();
     await start();
+    const restored=await (await fetch(origin+'/api/session/state?session_id='+sid)).json();
+    assert.deepEqual(restored.storyboard_stage.keyframe_routes,{B:'D1',C:'D2'});
+    assert.deepEqual(await setRoute('B','auto'),{C:'D2'});
     const settings = await (await fetch(origin + '/api/node/seedance/prompts?session_id=' + sid)).json();
     assert.deepEqual(settings.modes, { A: 'continuous', B: 'cut' });
     assert.equal(settings.prompts.A, '保留自定义 Prompt');

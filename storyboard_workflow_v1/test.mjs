@@ -18,11 +18,11 @@ import {
 import { createChatJsonModel, createWorkflowModels, unwrapJsonFence } from './gateway.mjs';
 import { attachVisualResults, cameraFramingRevision, keyframePlacementContext, restoreSavedKeyframes, runArtStage, matchSceneAtlas, runCameraFallbackStage, runKeyframeStage } from './visual-stages.mjs';
 import { probeImageDimensions } from '../art_asset_node_v1/crop_grid.mjs';
-import { resolveSceneAtlas } from '../scene_atlas_v1/node.mjs';
-import { checkSceneViews } from '../storyboard_node_v1/opening-camera.mjs';
+import { resolveSceneAtlas } from '../scene_atlas_node_v2/library/node.mjs';
+import { checkSceneViews } from '../shared/storyboard/opening-camera.mjs';
 
 const exampleOutlineInput = JSON.parse(
-  await readFile(new URL('../outline_node_v1/input.example.json', import.meta.url), 'utf8'),
+  await readFile(new URL('./input.example.json', import.meta.url), 'utf8'),
 );
 
 /** 并发栅栏：凑够 n 个调用同时在场再一起放行；超时兜底，串行实现会以「没凑够」的形式失败而不是挂住。 */
@@ -673,7 +673,7 @@ test(artFails ? '工作流：美术仍在运行时完成分镜与机位，美术
       assert.deepEqual(storyboardInput.scene_views_by_location.park_bench.map(view => view.id), viewIds);
       assert.equal(grids.length, 0);
       assert.equal(pipelineRes.art_result.locations.length, 0);
-      assert.ok(pipelineRes.atlas_stage.bindings.park_bench[0].image.endsWith('/scene_atlas_v1/images/公园+3d动漫风/01-正面.png'));
+      assert.ok(pipelineRes.atlas_stage.bindings.park_bench[0].image.endsWith('/scene_atlas_node_v2/library/images/公园+3d动漫风/01-正面.png'));
       assert.equal(pipelineRes.storyboard_sheet.scenes[0].shots[0].media.camera_setup.status, 'succeeded');
       assert.ok(storyboardInput.scene_views_by_location.park_bench.every(view => !('image' in view)));
       assert.match(storyboardInput.spatial_context, /场景图集布局.*喷泉/);
@@ -821,7 +821,7 @@ test('直接传 script_input + direction_spec 时保留结构化字段，机位�
   assert.equal(res.storyboard_sheet.meta.total_shots, 1);
   const { camera_setup, keyframe } = res.storyboard_sheet.shots[0].media;
   assert.equal(camera_setup.status, 'succeeded');
-  assert.match(camera_setup.meta.source_image, /scene_atlas_v1/);
+  assert.match(camera_setup.meta.source_image, /scene_atlas_node_v2\/library/);
   assert.equal(keyframe, null);
 });
 
@@ -1401,8 +1401,8 @@ test('分镜网关用完输出 token 仍无正文时解释模型停止原因', a
 });
 
 test('分镜检查失败保留失败状态，不报告阶段完成；重跑只复用成功检查点', async () => {
-  const source = JSON.parse(await readFile(new URL('../storyboard_node_v1/input.example.json', import.meta.url), 'utf8'));
-  const sample = JSON.parse(await readFile(new URL('../storyboard_node_v1/output.example.json', import.meta.url), 'utf8'));
+  const source = JSON.parse(await readFile(new URL('./compat/storyboard/input.example.json', import.meta.url), 'utf8'));
+  const sample = JSON.parse(await readFile(new URL('./compat/storyboard/output.example.json', import.meta.url), 'utf8'));
   const scene = {
     id: source.scene_id, location: source.location, script: source.scene_script,
     spatial_context: source.spatial_context,
@@ -1498,4 +1498,72 @@ test('首帧普通续跑复用检查点，点名重画更新图和提示词，�
   assert.equal((await readResult('A_input.json')).camera_base_image, oldImage);
   assert.equal((await readResult('A_attempt_input.json')).camera_base_image, nextImage);
   assert.equal((await readResult('A_failed_attempt.json')).status, 'failed');
+});
+
+test('HTTP 400 提供请求字节数和追踪号，不回显密钥和请求内容',async()=>{
+  let bytes;
+  const api=createChatJsonModel({key:'private-token',model:'story-model',fetchImpl:async(_,options)=>{
+    bytes=Buffer.byteLength(options.body);
+    return Response.json({error:{message:'Upstream request failed private-token',code:'bad_request',param:'messages'}},
+      {status:400,headers:{'x-request-id':'req-123'}});
+  }});
+  await assert.rejects(api.complete({system:'私密内容',input:'测试'}),error=>{
+    assert.match(error.message,/HTTP 400.*story-model.*bad_request.*messages.*req-123/);
+    assert.ok(error.message.includes(bytes+' 字节'));
+    assert.doesNotMatch(error.message,/private-token|私密内容/);
+    return true;
+  });
+});
+
+test('工作流分镜使用严格 Schema，显式配置可退回普通 JSON',async()=>{
+  const env={WORKFLOW_API_KEY:'test-key',WORKFLOW_MODEL:'gpt-6-3-astra'};
+  assert.equal(createWorkflowModels(env).storyboardModel.strict,true);
+  assert.equal(createWorkflowModels({...env,STORYBOARD_V2_RESPONSE_FORMAT:'json_object'}).storyboardModel.strict,false);
+  const schema={type:'object',properties:{},required:[],additionalProperties:false};
+  const api=createChatJsonModel({responseFormat:'json_schema',key:'test-key',fetchImpl:async(_,opts)=>{
+    assert.deepEqual(JSON.parse(opts.body).response_format,{type:'json_schema',json_schema:{name:'storyboard',strict:true,schema}});
+    return Response.json({choices:[{message:{content:'{}'}}]});
+  }});
+  await api.complete({system:'test',input:'test',schema});
+});
+
+test('首帧混合路由按当前镜号生效，切换路由不复用旧结果，不改视频转场', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'keyframe-routes-'));
+  t.after(() => rm(dir,{recursive:true,force:true}));
+  const shots = ['one','two','three','four','five','six'].map((shot_id,index) => ({
+    shot_id, scene_id:'room', transition_to_next:index===0?'continuous':'cut',
+  }));
+  const camera = {results:shots.map(({shot_id},index)=>({
+    shot_id,status:'succeeded',camera_base_image:index<4?'same.png':'other.png',
+  }))};
+  const art = { downstream_bindings:{} };
+  const inputs = new Map();
+  const models = { async keyframeFn(input) {
+    const id=input.storyboard_shot.shot_id;
+    inputs.set(id,input.edit_reference);
+    const file=join(dir,id+'.png');
+    await writeFile(file,id);
+    return {status:'succeeded',first_frame_image:file};
+  }};
+  const keyframeRoutes = {two:'A',three:'B',four:'D',five:'C',six:'C'};
+  const previous = await runKeyframeStage(shots,art,camera,models,{runDir:dir,keyframeRoutes});
+  assert.equal(previous.all_ready,true,JSON.stringify(previous.failed_shots));
+  assert.equal(inputs.get('two'),undefined);
+  assert.equal(inputs.get('three').image,join(dir,'two.png'));
+  assert.equal(inputs.get('three').mode,'edit');
+  assert.equal(inputs.get('four').mode,'reference');
+  assert.equal(inputs.get('four').image,join(dir,'three.png'));
+  assert.deepEqual(previous.results.map(r=>r.used_route),[undefined,'A','B','D','D','B']);
+  assert.match(previous.results[4].route_fallback,/母图/);
+  assert.match(previous.results[5].route_fallback,/无需裁切/);
+  assert.equal(shots[0].transition_to_next,'continuous');
+  assert.equal(shots[2].transition_to_next,'cut');
+  inputs.clear();
+  await runKeyframeStage(shots,art,camera,models,{runDir:dir,previous,keyframeRoutes:{...keyframeRoutes,four:'B'}});
+  assert.deepEqual([...inputs.keys()],['four']);
+  assert.equal(inputs.get('four').mode,'edit');
+  const single=await runKeyframeStage(shots,art,camera,models,{runDir:dir,previous,onlyShotId:'two',keyframeRoutes:{two:'D'}});
+  assert.equal(single.shot_attempt.used_route,'D');
+  assert.equal(inputs.get('two').image,join(dir,'one.png'));
+  await assert.rejects(runKeyframeStage(shots,art,camera,models,{keyframeRoutes:{one:'C'}}),/第一镜/);
 });

@@ -312,6 +312,64 @@ try {
   assert.equal(continuation.status, 'succeeded', continuation.issue);
   assert.equal(continuation.placement_plan.source, 'reviewed_timeout_fallback');
 
+  for (const variant of ['D1','D2']) {
+    let requests=0;
+    const dualResult=await createKeyframe({
+      ...flat,
+      edit_reference:{mode:'reference',image:reference,continuous:true,
+        dual:{variant,previous_actions:[{action:'原地转身'}]}},
+    },{
+      ...config,fetchImpl:async (url,options)=>{
+        const body=JSON.parse(options.body);
+        if(url===config.textApiUrl){
+          requests++;
+          const [base,prior,story]=body.messages[1].content;
+          assert.equal(base.image_url.url,flat.camera_base_image);
+          assert.equal(prior.image_url.url,reference);
+          assert.match(story.text,/原地转身/);
+          return reply({placements:[{...actorPlacement,previous_position:'跑道边',movement:'站定',relative_position:'栏杆左侧',
+            ...(variant==='D2' && {bbox:[100,150,300,950],head_center:requests===1?[610,880]:[200,220]})}],
+            missing:[],conflicts:[],continuity_locks:['跑道边缘不变']});
+        }
+        const prompt=JSON.parse(body.prompt);
+        assert.match(prompt.content,/跑道边缘不变/);
+        assert.match(prompt.content,/栏杆左侧/);
+        assert.deepEqual(body.image.slice(0,2),[flat.camera_base_image,reference]);
+        assert.equal(body.image.length,variant==='D2'?5:4);
+        if(variant==='D2'){
+          assert.match(body.image.at(-1),/^data:image\/png/);
+          assert.equal(prompt.reference_roles.at(-1).role,'layout');
+          assert.match(prompt.content,/100,150,300,950/);
+        }
+        return Response.json({data:[{b64_json:png}]});
+      },
+    });
+    assert.equal(dualResult.status,'succeeded',dualResult.issue);
+    assert.equal(requests,variant==='D2'?2:1);
+    assert.equal(Boolean(dualResult.placement_plan.layout_image),variant==='D2');
+  }
+
+  const cropEdit = await createKeyframe({
+    ...flat,
+    edit_reference: {mode:'edit', image:reference, continuous:true, route_c:true, instructions:'老师走到蓝门右侧'},
+  }, {
+    ...config,
+    fetchImpl: async (url, options) => {
+      const request = JSON.parse(options.body);
+      if (url === config.textApiUrl) {
+        assert.equal(request.messages[1].content[0].image_url.url, reference);
+        assert.match(request.messages[0].content, /已有人物/);
+        assert.match(request.messages[1].content[1].text, /蓝门右侧/);
+        return Response.json({choices:[{message:{content: JSON.stringify(written)}}]});
+      }
+      assert.equal(request.image[0], reference);
+      assert.equal(request.image[1], flat.camera_base_image);
+      assert.match(JSON.parse(request.prompt).content, /老师走到蓝门右侧/);
+      return Response.json({data:[{b64_json:png}]});
+    },
+  });
+  assert.equal(cropEdit.status,'succeeded',cropEdit.issue);
+
   const anchored = await compileKeyframePrompt({
     ...flat,
     placement_context: {

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "revision": 2,
+  "stage": "approved",
+  "brief": {
+    "theme": "停摆的钟与延迟送达的约定",
+    "goal": "让观众从三次不同的声音线索推断出钟没有坏，最后理解守钟人的选择。",
+    "audience": "喜欢解谜的青少年和成年人",
+    "format": "五分钟悬疑剧情片",
+    "tone": "前半段克制神秘，后半段温暖",
+    "language": "中文",
+    "target_duration_sec": 300,
+    "dialogue_mode": "locked_only",
+    "max_narration_hanzi": 0,
+    "max_subtitle_hanzi": 10
+  },
+  "outline": {
+    "title": "少响的一声",
+    "logline": "许禾和师傅齐远修复旧车站钟楼，却发现每到六点只响五声。原来第六声一直留给晚归的人。",
+    "visual_style": "水彩绘本，旧车站用低饱和蓝灰色，晚霞透过钟盘时带出暖色。",
+    "camera_feel": "听见声响后才看清来源，最后一次例外。",
+    "characters": [
+      {"id": "he", "name": "许禾", "description": "二十四岁的钟表修复师，习惯逐项排除故障。"},
+      {"id": "yuan", "name": "齐远", "description": "六十五岁的老守钟人，许禾的师傅，沉默寡言。"}
+    ],
+    "locations": [
+      {"id": "station", "name": "旧车站站台", "description": "无人运营的站台，抬头可看到钟盘。"},
+      {"id": "tower", "name": "钟楼机房", "description": "有可看清齿轮、钟锤和制动杆的老式报时机构。"}
+    ],
+    "props": [
+      {"id": "book", "name": "值班簿", "description": "一本蓝布面的旧册子，记着当年列车到站的时间。"},
+      {"id": "watch", "name": "怀表", "description": "许禾带来的银色怀表，用于校准时间。"}
+    ],
+    "story_beats": [
+      {"id": "b1", "summary": "傍晚，许禾在站台用怀表核对修复后的钟盘。六点整响了五声。她等过本应响起第六声的间隔，怀表仍在走，钟盘分针也动了。她把对时间的疑问说出口。", "duration_sec": 30, "entity_ids": ["he","watch","station"], "line_ids": ["s1_l1"]},
+      {"id": "b2", "summary": "许禾在钟楼找到齐远。她依次比对报时轮的六个凸齿，拨动离合，观察每次释放后钟锤都能回到原位。没有断齿，也没有卡死的痕迹。齐远只指出要听哪一种声音。", "duration_sec": 45, "entity_ids": ["he","yuan","tower"], "line_ids": ["s1_l2"]},
+      {"id": "b3", "summary": "许禾试转一圈，前五次传来一模一样的机械轻响，第六次却有一声更软的摩擦声。她发现一根从制动杆通向楼下的细索。齐远从机架背后取出值班簿，交给她。", "duration_sec": 40, "entity_ids": ["he","yuan","book","tower"]},
+      {"id": "b4", "summary": "先在钟楼机房，许禾翻到多年前的记录，发现每次晚点都伴有一个单独的小圆圈，最晚的一班正是六点零七分。换到旧车站站台，许禾带着值班簿找到细索的另一头，拉动它，楼上传来和之前同样的摩擦声。齐远走到她身边，确认她的推断。本段在两个地点各有一场，依次为四十秒、三十五秒。", "duration_sec": 75, "entity_ids": ["he","yuan","book","tower","station"], "line_ids": ["s1_l3","s1_l4"]},
+      {"id": "b5", "summary": "站台上，许禾读懂最后一个圆圈旁边的铅笔小字。它记录的并非故障，而是守钟人留下最后一次报时，等晚归的人下车再敲。齐远把索头递给许禾。此时距六点零七分只剩一点时间。", "duration_sec": 45, "entity_ids": ["he","yuan","book","station"], "line_ids": ["s1_l5"]},
+      {"id": "b6", "summary": "许禾一度想立刻把钟敲响，却收回手。她看着怀表，齐远在站台边和她并排等候。先是细索绷紧的轻响，然后是怀表走到第七分钟的声音。这一次，许禾准确地把最后一声送到空站台上。", "duration_sec": 45, "entity_ids": ["he","yuan","watch","station"]},
+      {"id": "b7", "summary": "钟声还在回荡。许禾在站台的值班簿上补画一个小圆圈，齐远将册子留在她的手中。两人没有等来列车，观众看到的是这份约定有了新的守护者。最后落下片名。", "duration_sec": 20, "entity_ids": ["he","yuan","book","station"], "subtitle": "少响的一声"}
+    ],
+    "constraints": [
+      {"id": "k1", "text": "不出现第三人、列车、闪回或画外人声。只用已指定的五句原文。"},
+      {"id": "k2", "text": "只能在第五段揭晓延迟敲钟的含义。"},
+      {"id": "k3", "beat_id": "b7", "text": "结尾字幕保留片名。", "required_text": "少响的一声"}
+    ],
+    "open_questions": [],
+    "suggestions": []
+  },
+  "locked_dialogue": [
+    {"id": "s1_l1", "speaker": "许禾", "text": "明明是六点。", "source_id": "s1", "line": 1},
+    {"id": "s1_l2", "speaker": "齐远", "text": "听钟锤落下之前。", "source_id": "s1", "line": 2},
+    {"id": "s1_l3", "speaker": "许禾", "text": "是这根索子拦住了它？", "source_id": "s1", "line": 3},
+    {"id": "s1_l4", "speaker": "齐远", "text": "你找到了。", "source_id": "s1", "line": 4},
+    {"id": "s1_l5", "speaker": "齐远", "text": "最后一声，得等他们回来。", "source_id": "s1", "line": 5}
+  ]
+}

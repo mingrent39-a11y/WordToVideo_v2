@@ -1,8 +1,8 @@
 import {readFileSync} from 'node:fs';
-import {ATLAS_STYLES} from '../scene_atlas_v1/styles.mjs';
-import {SCENE_TYPES} from '../scene_atlas_v1/types.mjs';
+import {ATLAS_STYLES} from '../scene_atlas_node_v2/library/styles.mjs';
+import {SCENE_TYPES} from '../scene_atlas_node_v2/library/types.mjs';
 
-const {entries}=JSON.parse(readFileSync(new URL('../scene_atlas_v1/index.json',import.meta.url),'utf8'));
+const {entries}=JSON.parse(readFileSync(new URL('../scene_atlas_node_v2/library/index.json',import.meta.url),'utf8'));
 export const registry={
   scenes:Object.fromEntries(Object.entries(SCENE_TYPES).map(([key,s])=>[key,s.label])),
   styles:Object.fromEntries(Object.entries(ATLAS_STYLES).map(([key,s])=>[key,{

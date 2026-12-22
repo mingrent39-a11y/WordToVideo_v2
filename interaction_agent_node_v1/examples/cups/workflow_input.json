@@ -1,0 +1,179 @@
+{
+  "outline": {
+    "title": "碰杯",
+    "logline": "老人每天早晨都摆好两只杯子，照例碰杯。直到他决定收起其中一只，观众才发现，开头那次看似亲密的碰杯，其实是他一个人完成的。",
+    "visual_style": "普通住宅的清晨，自然光，保留日用品的使用痕迹，不刻意渲染冷清。",
+    "camera_feel": "前段只呈现桌面局部，让观众自然补全另一位用餐者。结尾才交代双手与身体的完整关系。",
+    "story_beats": [
+      {
+        "id": "b1",
+        "summary": "两只旧杯相碰后各自退回。",
+        "duration_sec": 3
+      },
+      {
+        "id": "b2",
+        "summary": "清晨，蓝杯被端起；白杯水未动。",
+        "duration_sec": 4
+      },
+      {
+        "id": "b3",
+        "summary": "老人给蓝杯倒水，欲倒白杯又收壶。",
+        "duration_sec": 4
+      },
+      {
+        "id": "b4",
+        "summary": "两杯再靠近，未碰即停。",
+        "duration_sec": 3
+      },
+      {
+        "id": "b5",
+        "summary": "老人独坐，左右手各握一杯；放下蓝杯，将白杯收进橱柜。",
+        "duration_sec": 6
+      }
+    ],
+    "characters": [
+      {
+        "id": "c1",
+        "name": "老人",
+        "description": "独自生活，仍保留着两个人一起吃早餐的习惯。没有明显的悲伤表情。"
+      }
+    ],
+    "locations": [
+      {
+        "id": "l1",
+        "name": "家中餐桌",
+        "description": "紧邻橱柜的小餐桌，承载几个清晨重复发生的日常。"
+      }
+    ],
+    "props": [
+      {
+        "id": "p1",
+        "name": "蓝边瓷杯",
+        "description": "老人自己使用的旧杯子。"
+      },
+      {
+        "id": "p2",
+        "name": "白瓷杯",
+        "description": "属于缺席之人的杯子，最后被收起。"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "k1",
+        "text": "不使用遗书。"
+      },
+      {
+        "id": "k2",
+        "text": "无对白，不借助旁白或解释性字幕揭示人物关系。"
+      },
+      {
+        "id": "k3",
+        "text": "开头两杯相碰，后来重做同一碰杯动作，却在两杯相碰前停住。前段不暴露两只手属于同一个人，也不虚构另一位在场者。"
+      },
+      {
+        "id": "k4",
+        "text": "不交代另一人离开的原因，不以哭泣、遗照或回忆画面强化情绪。"
+      },
+      {
+        "id": "k5",
+        "text": "本稿全部情节发生在家中。"
+      }
+    ],
+    "open_questions": [],
+    "suggestions": [],
+    "brief": {
+      "theme": "道别与残留的生活习惯",
+      "goal": "让观众在最后一刻重新理解开场的日常动作。",
+      "audience": null,
+      "format": "剧情短片",
+      "tone": "克制、平静、留白",
+      "language": null,
+      "target_duration_sec": 20,
+      "dialogue_mode": "none"
+    },
+    "locked_dialogue": [],
+    "revision": 4
+  },
+  "script_input": {
+    "logline": "【3秒】两只旧杯相碰后各自退回。\n【4秒】清晨，蓝杯被端起；白杯水未动。\n【4秒】老人给蓝杯倒水，欲倒白杯又收壶。\n【3秒】两杯再靠近，未碰即停。\n【6秒】老人独坐，左右手各握一杯；放下蓝杯，将白杯收进橱柜。",
+    "characters": [
+      {
+        "role": "独自生活，仍保留着两个人一起吃早餐的习惯。没有明显的悲伤表情。",
+        "age": null,
+        "gender": null,
+        "appearance": null,
+        "costume": null,
+        "accessories": [],
+        "visibility": "on_screen",
+        "id": "c1",
+        "name": "老人"
+      }
+    ],
+    "relationships": [],
+    "locations": [
+      {
+        "time_of_day": null,
+        "type": "living_room",
+        "requirements": [
+          "紧邻橱柜的小餐桌，承载几个清晨重复发生的日常。"
+        ],
+        "visibility": "on_screen",
+        "id": "l1",
+        "name": "家中餐桌"
+      }
+    ],
+    "props": [
+      {
+        "story_function": "老人自己使用的旧杯子。",
+        "appearance": null,
+        "needs_reference_image": null,
+        "visibility": "on_screen",
+        "id": "p1",
+        "name": "蓝边瓷杯"
+      },
+      {
+        "story_function": "属于缺席之人的杯子，最后被收起。",
+        "appearance": null,
+        "needs_reference_image": null,
+        "visibility": "on_screen",
+        "id": "p2",
+        "name": "白瓷杯"
+      }
+    ],
+    "visual_style": {
+      "style_id": "3d_animation",
+      "label": "3d动漫风",
+      "details": "普通住宅的清晨，自然光，保留日用品的使用痕迹，不刻意渲染冷清。"
+    },
+    "locked_dialogue": [],
+    "target_duration_range": {
+      "min_sec": 19,
+      "max_sec": 21
+    },
+    "directorial_constraints": [
+      "不使用遗书。",
+      "无对白，不借助旁白或解释性字幕揭示人物关系。",
+      "开头两杯相碰，后来重做同一碰杯动作，却在两杯相碰前停住。前段不暴露两只手属于同一个人，也不虚构另一位在场者。",
+      "不交代另一人离开的原因，不以哭泣、遗照或回忆画面强化情绪。",
+      "本稿全部情节发生在家中。",
+      "目标全片 20 秒。",
+      "全片无对白，不增加任何人物台词。"
+    ]
+  },
+  "direction_spec": {
+    "camera_feel": {
+      "label": "前段只呈现桌面局部，让观众自然补全另一位用餐者。结尾才交代双手与身体的完整关系。",
+      "details": null
+    },
+    "pacing": null,
+    "directorial_constraints": [
+      "不使用遗书。",
+      "无对白，不借助旁白或解释性字幕揭示人物关系。",
+      "开头两杯相碰，后来重做同一碰杯动作，却在两杯相碰前停住。前段不暴露两只手属于同一个人，也不虚构另一位在场者。",
+      "不交代另一人离开的原因，不以哭泣、遗照或回忆画面强化情绪。",
+      "本稿全部情节发生在家中。",
+      "目标全片 20 秒。",
+      "全片无对白，不增加任何人物台词。"
+    ]
+  }
+}

@@ -1,4 +1,5 @@
 import {check, packages} from '../outline_node_v2/contracts.mjs';
+import {creativeInputSchema,referenceId,validateCreativeInput} from './creative-input.mjs';
 
 const text = {type:'string',pattern:'\\S'};
 const nullable = {...text,type:['string','null']};
@@ -21,10 +22,11 @@ const assets = {
   locations:list(object({id,name}),1),
   props:list(object({id,name,story_function:text,appearance:nullable}))
 };
-const scene = object({script:text,estimated_duration_sec:{type:'integer',minimum:1}});
-const withScenes = properties => ({
-  ...object({...properties,scene_001:scene}),
-  patternProperties:{'^scene_(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$':scene}
+const actionScene = object({script:text,estimated_duration_sec:{type:'integer',minimum:1}});
+const scene = object({location_id:id,...actionScene.properties});
+const withScenes = (properties,entry=scene) => ({
+  ...object({...properties,scene_001:entry}),
+  patternProperties:{'^scene_(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$':entry}
 });
 const art = {
   visual_style:upstream.visual_style,
@@ -38,21 +40,44 @@ export function readArtCharacters(packet) {
   return packet.characters.map(c=>({...c,gender:c.gender===null ? null : canonicalGender(c.gender)}));
 }
 
+const modelOutput = withScenes({characters:list(object(portrait),1),...assets});
+const master = minCast => withScenes({logline:upstream.logline,...art,
+  characters:list(object({name,role,...portrait}),minCast),locations:assets.locations});
+// Optional so existing saved responses can still be replayed.
+modelOutput.properties.visibility_changes = list(object({id,visibility:upstream.characters.items.properties.visibility}));
 export const schemas = {
-  model_output:withScenes({characters:list(object(portrait),1),...assets}),
-  script:withScenes({logline:upstream.logline,...art,characters:list(object({name,role,...portrait}),1),locations:assets.locations}),
-  action_input:withScenes({logline:upstream.logline}),
+  model_output:modelOutput,
+  script:master(1),
+  action_input:withScenes({logline:upstream.logline},actionScene),
   art_input:object(art),
   scene_input:object({visual_style:art.visual_style,locations:assets.locations})
 };
 
+// beat_id 只存在于创作模型的响应，母版和三个交付包均不含该字段。
+export const creativeSchemas = {
+  creative_script_input:creativeInputSchema,
+  creative_model_output:withScenes({characters:list(object(portrait)),...assets},
+    object({beat_id:referenceId,...scene.properties})),
+  creative_script:master(0)
+};
+
 // 上游 check 只处理固定键。将场次按数量展开，额外检查连续编号。
 export function validate(name,value) {
-  const schema = schemas[name];
+  if (name==='creative_script_input') return validateCreativeInput(value);
+  const schema = schemas[name]??creativeSchemas[name];
   if (!schema.patternProperties) return check(schema,value,name);
   const count = Object.keys(value ?? {}).filter(k=>k.startsWith('scene_')).length;
   const fields = {...schema.properties};
-  for (let i=2;i<=count;i++) fields['scene_'+String(i).padStart(3,'0')] = scene;
-  check(object(fields),value,name);
-  return Object.keys(fields).filter(k=>k.startsWith('scene_'));
+  for (let i=2;i<=count;i++) fields['scene_'+String(i).padStart(3,'0')] = schema.properties.scene_001;
+  const expanded = object(fields);
+  expanded.required = expanded.required.filter(k=>schema.required.includes(k) || k.startsWith('scene_'));
+  check(expanded,value,name);
+  const keys = Object.keys(fields).filter(k=>k.startsWith('scene_'));
+  if (schema.properties.locations) {
+    const ids = new Set(value.locations.map(location => location.id));
+    for (const key of keys) {
+      if (!ids.has(value[key].location_id)) throw Error(key+' 的 location_id 未登记在 locations 中');
+    }
+  }
+  return keys;
 }

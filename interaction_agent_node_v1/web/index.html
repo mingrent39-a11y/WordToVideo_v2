@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>灵稿 · 创作工作台</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <img src="/mark.svg" width="34" height="34" alt=""><strong>灵稿</strong>
+    <span class="brand-sub">创作工作台</span>
+    <span class="grow"></span>
+    <span id="model" class="model">连接中</span>
+    <button id="sessions" data-icon="clock">历史对话</button>
+    <button id="create" data-icon="plus" class="primary">新建对话</button>
+  </header>
+  <nav class="tabs"><button id="tabChat" aria-pressed="true">创作对话</button><button id="tabDraft" aria-pressed="false">实时大纲</button></nav>
+  <main id="workspace">
+    <section class="chat" aria-label="创作对话">
+      <div class="bar"><h2 data-icon="bubble">创作对话</h2><span id="round" class="small"></span>
+        <span class="grow"></span><button id="memory" data-icon="pin" class="quiet">项目记忆</button>
+        <button id="example" data-icon="book" class="quiet">打开示例</button>
+      </div>
+      <div id="chatScroll">
+        <div id="welcome">
+          <img class="plane" src="/plane.svg" alt="">
+          <h1>今天想创作什么？</h1>
+          <p>先聊清楚想法，再由你决定什么时候生成大纲。</p>
+          <div class="ideas">
+            <button data-icon="clapper">构思一个关于时间旅行的科幻短片</button>
+            <button data-icon="bulb">用有趣的方式，给孩子讲讲月食的原理</button>
+            <button data-icon="box">为一款便携咖啡机设计 30 秒广告</button>
+          </div>
+        </div>
+        <div id="messages" role="log" aria-live="polite"></div>
+      </div>
+      <div class="bottom">
+        <div id="error" role="alert" hidden></div>
+        <form id="composer">
+          <div id="chips"></div>
+          <textarea id="text" rows="2" maxlength="30000" placeholder="说说你的创作想法，或提出修改意见…" aria-label="对话内容"></textarea>
+          <div class="tools">
+            <button type="button" id="attach" data-icon="clip" title="添加参考材料或锁定台词">添加材料</button>
+            <button type="button" id="discuss" data-icon="chat" aria-pressed="false" title="只讨论，不修改大纲">仅讨论</button>
+            <span class="grow"></span>
+            <button id="send" class="primary" data-icon="up" aria-label="发送" title="发送 (Enter)" disabled></button>
+          </div>
+        </form>
+        <div class="hint">Enter 发送<span>·</span>Shift + Enter 换行</div>
+      </div>
+    </section>
+    <section class="draft" aria-labelledby="paperTitle">
+      <div class="bar"><h2 data-icon="doc" id="paperTitle"><span id="paperLabel">创作需求</span></h2><span id="rev"></span><span class="grow"></span>
+        <button id="versions" data-icon="clock" class="quiet" disabled>版本历史</button>
+        <button id="export" data-icon="download" class="outline" disabled>导出</button>
+      </div>
+      <div class="paper-wrap" id="paperScroll">
+        <div id="preview" hidden></div>
+        <article id="paper"></article>
+      </div>
+      <div class="paper-actions">
+        <span id="saved" data-icon="cloud">自动保存到本地</span>
+        <span class="grow"></span>
+        <button id="draftRequest" class="primary" data-icon="doc" title="填入起稿请求，发送后生成第一版" hidden>生成第一版大纲</button>
+        <button id="review" class="quiet" data-icon="bulb" title="调用一次文本模型，审阅当前版本并保留原稿" disabled>审稿</button>
+        <button id="handoff" class="outline" data-icon="box" title="核对实际交付内容，不会触发生成" disabled>检查交付</button>
+        <button id="approve" class="primary" data-icon="check" disabled>确认大纲</button>
+      </div>
+    </section>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <div class="dialog-head"><h2 id="dialogTitle"></h2><span class="grow"></span><button class="icon" id="close" data-icon="x" aria-label="关闭"></button></div>
+    <div id="dialogBody"></div>
+  </dialog>
+  <div role="status" id="toast" hidden></div>
+</body>
+</html>

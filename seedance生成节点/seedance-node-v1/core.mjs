@@ -203,7 +203,11 @@ export function buildArkRequest(input, config, preparedFrames) {
     },
   };
 
-  const hasLastFrame = input.reference_frames.last_frame !== undefined && input.reference_frames.last_frame !== null;
+  return videoPayload(overridePrompt ?? JSON.stringify(canonical, null, 2), duration,
+    input.reference_frames.last_frame != null, config, preparedFrames);
+}
+
+export function videoPayload(prompt, duration, hasLastFrame, config, preparedFrames) {
   const requiredRoles = hasLastFrame ? ["first_frame", "last_frame"] : ["first_frame"];
   for (const role of requiredRoles) {
     if (!textValue(preparedFrames?.[role])) throw new NodeError("INVALID_FRAME", "缺少已准备好的参考帧", "build", { role });
@@ -211,7 +215,7 @@ export function buildArkRequest(input, config, preparedFrames) {
 
   const content = [
     // 用户改过的 prompt 原样发送；没有覆盖时才把 shot_spec 序列化成提示词。
-    { type: "text", text: overridePrompt ?? JSON.stringify(canonical, null, 2) },
+    { type: "text", text: prompt },
     { type: "image_url", image_url: { url: preparedFrames.first_frame }, role: "first_frame" },
   ];
   if (hasLastFrame) {
@@ -276,6 +280,10 @@ export function buildRequest(input, config, preparedFrames) {
  */
 export function buildNewApiRequest(input, config, preparedFrames) {
   const ark = buildArkRequest(input, config, preparedFrames);
+  return newApiPayload(ark, config);
+}
+
+export function newApiPayload(ark, config) {
   const text = ark.content.find(item => item.type === "text")?.text;
   if (!textValue(text)) throw new NodeError("INVALID_REQUEST", "文本提示词缺失", "build");
   // 方舟官方文档（创建视频生成任务接口）明确：三种场景互斥——
@@ -455,7 +463,9 @@ export class ArkClient {
     if (response.status < 200 || response.status >= 300) {
       const ambiguous = response.status >= 500 || response.status === 408 || response.status < 100;
       throw new NodeError(ambiguous ? "SUBMISSION_UNKNOWN" : "SUBMIT_REJECTED",
-        ambiguous ? "提交返回异常，受理结果不确定；请核对平台任务记录" : "接口拒绝了生成请求",
+        ambiguous ? "提交返回异常，受理结果不确定；请核对平台任务记录"
+          : response.status === 401 ? "视频网关鉴权失败（HTTP 401），请核对 SEEDANCE_API_KEY 和 SEEDANCE_ENDPOINT"
+          : "接口拒绝了生成请求",
         "submit", this.errorDetails(response), ambiguous ? "unknown" : "failed");
     }
     if (!textValue(response.body?.id)) {
@@ -611,7 +621,9 @@ export class NewApiVideoClient {
     if (response.status < 200 || response.status >= 300) {
       const ambiguous = response.status >= 500 || response.status === 408 || response.status < 100;
       throw new NodeError(ambiguous ? "SUBMISSION_UNKNOWN" : "SUBMIT_REJECTED",
-        ambiguous ? "提交返回异常，受理结果不确定；请核对平台任务记录" : "接口拒绝了生成请求",
+        ambiguous ? "提交返回异常，受理结果不确定；请核对平台任务记录"
+          : response.status === 401 ? "视频网关鉴权失败（HTTP 401），请核对 SEEDANCE_API_KEY 和 SEEDANCE_ENDPOINT"
+          : "接口拒绝了生成请求",
         "submit", providerErrorDetails(this.config, response), ambiguous ? "unknown" : "failed");
     }
     const taskId = gatewayTaskId(response.body);
@@ -799,26 +811,29 @@ export class SeedanceNode {
     }
   }
   /** 校验 + 读帧 + 组装请求 + 记录 prepared 事件。stage 回调用于把出错阶段带回给调用方。 */
+  buildRequest(input, frames) {
+    return buildRequest(input, this.config, frames);
+  }
   async prepare(input, onStage = () => {}) {
     const stage = "prepare";
     onStage(stage);
-    const report = validateInput(input);
-    if (!report.valid) throw new NodeError("INVALID_INPUT", "输入校验失败", "validate", report.errors);
+
     // Snapshot before async I/O, so later caller mutations cannot alter the request.
-    const snapshot = JSON.parse(JSON.stringify(input));
+    const snapshot = structuredClone(input);
     // Validate execution options before reading images.
-    buildRequest(snapshot, this.config, snapshot.reference_frames);
+    this.buildRequest(snapshot, snapshot?.reference_frames);
     onStage("prepare_frames");
     const frames = await this.runtime.prepareFrames(snapshot.reference_frames);
     onStage("build");
-    const request = buildRequest(snapshot, this.config, frames);
+    const request = this.buildRequest(snapshot, frames);
     // content/prompt/metadata 都是同一份提示词的不同包装，事件里只留一次。
     const parameters = { ...request };
     delete parameters.content;
     delete parameters.prompt;
     delete parameters.metadata;
     await this.runtime.record({
-      event: "prepared", prompt_version: "seedance-shot-json-v2",
+      event: "prepared", prompt_version: snapshot.shot_id ? "seedance-storyboard-v2" : "seedance-shot-json-v2",
+      ...(snapshot.shot_id && { shot_id: snapshot.shot_id }),
       prompt_source: textValue(snapshot.prompt) ? "override" : "generated",
       ...(textValue(snapshot.prompt) && { prompt_chars: snapshot.prompt.length }),
       shot_spec: snapshot.shot_spec, request_parameters: parameters,
@@ -841,6 +856,30 @@ export class SeedanceNode {
     }
   }
   async resume(taskId) {
+    const result = await this.poll(taskId);
+    return result.status === "generated" ? this.deliver(taskId, result.content) : result;
+  }
+  async deliver(taskId, content) {
+    return this.finish(taskId, "save", async () => {
+      let path;
+      try {
+        if (textValue(content.video_url)) {
+          path = await this.runtime.saveVideo(content.video_url, taskId);
+        } else if (typeof this.runtime.saveVideoBytes === "function") {
+          path = await this.runtime.saveVideoBytes(content.video_bytes ?? content.video_base64, taskId);
+        } else {
+          throw new Error("运行环境不支持直接保存视频字节");
+        }
+      } catch (e) {
+        throw new NodeError("VIDEO_SAVE_FAILED", "视频已生成，但下载或文件校验失败；使用同一任务 ID 恢复即可", "save");
+      }
+      if (!textValue(path)) throw new NodeError("VIDEO_SAVE_FAILED", "视频保存未返回有效文件路径", "save");
+      const output = { status: "succeeded", video: { file_path: path }, task_id: taskId, error: null };
+      await this.runtime.record({ event: "delivered", ...output });
+      return output;
+    });
+  }
+  async poll(taskId) {
     return this.finish(taskId, "poll", async () => {
       if (!textValue(taskId)) throw new NodeError("INVALID_TASK_ID", "续查必须提供任务 ID", "poll");
       const interval = this.config.poll_interval_ms ?? 5000;
@@ -870,22 +909,7 @@ export class SeedanceNode {
             throw new NodeError("MISSING_VIDEO_URL", "任务成功但未返回视频地址，可用原任务 ID 续查", "poll", null, "pending");
           }
           await this.runtime.record({ event: "generated", task_id: taskId });
-          let path;
-          try {
-            if (textValue(content.video_url)) {
-              path = await this.runtime.saveVideo(content.video_url, taskId);
-            } else if (typeof this.runtime.saveVideoBytes === "function") {
-              path = await this.runtime.saveVideoBytes(content.video_bytes ?? content.video_base64, taskId);
-            } else {
-              throw new Error("运行环境不支持直接保存视频字节");
-            }
-          } catch (e) {
-            throw new NodeError("VIDEO_SAVE_FAILED", "视频已生成，但下载或文件校验失败；使用同一任务 ID 恢复即可", "save");
-          }
-          if (!textValue(path)) throw new NodeError("VIDEO_SAVE_FAILED", "视频保存未返回有效文件路径", "save");
-          const output = { status: "succeeded", video: { file_path: path }, task_id: taskId, error: null };
-          await this.runtime.record({ event: "delivered", ...output });
-          return output;
+          return { status: "generated", task_id: taskId, content };
         }
         if (["failed", "cancelled", "expired"].includes(result.status)) {
           await this.runtime.record({ event: "generation_stopped", task_id: taskId, provider_status: result.status });

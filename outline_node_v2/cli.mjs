@@ -10,12 +10,7 @@ const root=resolve(directory);
 const path=join(root,'session.json');
 const session=await readFile(path,'utf8').then(JSON.parse).catch(e=>{if(e.code!=='ENOENT')throw e;});
 const input=JSON.parse(await readFile(file,'utf8'));
-const model=mode==='--live'?{async complete(args){
-  const gateway=createModel();
-  const value=await gateway.complete(args);
-  this.usage=gateway.usage;
-  return value;
-}}:null;
+const model=mode==='--live'?createModel():null;
 const r=await runTurn(session,input,model);
 await mkdir(root,{recursive:true});
 const tmp=path+'.'+process.pid;

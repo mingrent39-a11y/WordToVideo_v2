@@ -1,8 +1,8 @@
 import {validateShape} from './validation.mjs';
 import {check, packages} from '../outline_node_v2/contracts.mjs';
 import {readArtCharacters} from '../script_node_v2/contracts.mjs';
-import {VIEW_DIRECTIONS} from '../scene_atlas_v1/types.mjs';
-import {checkSceneViews} from '../storyboard_node_v1/opening-camera.mjs';
+import {VIEW_DIRECTIONS} from '../scene_atlas_node_v2/library/types.mjs';
+import {checkSceneViews} from '../shared/storyboard/opening-camera.mjs';
 
 const string = {type:'string'};
 const text = {...string, pattern:'\\S'};

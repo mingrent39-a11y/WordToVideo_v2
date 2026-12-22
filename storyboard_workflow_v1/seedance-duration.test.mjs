@@ -73,11 +73,22 @@ test('duration API saves and reloads per-shot selections; single and batch previ
     await post('/prompt', { shot_id: 'A', prompt: '保留我的原文' });
     await post('/mode', { shot_id: 'A', mode: 'continuous' });
     const single = await post('', { dry_run: true, shot_ids: ['A'] });
+    assert.match(single.review_id,/^[a-f0-9]{64}$/);
+    assert.equal((await fetch(origin+'/frame-review.js')).status,200);
+    // 只测试拒绝分支，不触发真实网关。替换同名尾帧必须使审核过期。
+    assert.match((await post('',{shot_ids:['A']},409)).error,/人工确认/);
+    const tail=shots[1].media.keyframe.first_frame.file_path;
+    await writeFile(tail,'new-frame');
+    const changed=await post('',{dry_run:true,shot_ids:['A']});
+    assert.notEqual(changed.review_id,single.review_id);
+    assert.match((await post('',{shot_ids:['A'],approved_review_id:single.review_id},409)).error,/重新审核/);
+    await writeFile(tail,'path-fixture');
     assert.equal(single.shots[0].duration_source, 'override');
     assert.deepEqual(single.shots[0].request_parameters, { duration: 4, seconds: '4', metadata: { duration: 4 } });
     assert.equal(single.shots[0].mode, 'continuous');
     const batch = await post('', { dry_run: true, shot_ids: ['A', 'B'] });
     assert.deepEqual(batch.shots.map(s => s.request_parameters.duration), [4, 15]);
+    assert.notEqual(batch.review_id,single.review_id);
     for (const value of [0, 3, 16, 4.5, '4', false]) await post('/duration', { shot_id: 'A', duration_seconds: value }, 400);
     await post('/duration', { shot_id: 'A' }, 400);
     await post('/duration', { shot_id: 'missing', duration_seconds: 4 }, 400);
@@ -91,6 +102,8 @@ test('duration API saves and reloads per-shot selections; single and batch previ
     assert.equal(settings.modes.A, 'continuous');
     const restored = await post('', { dry_run: true, shot_ids: ['A'] });
     assert.equal(restored.shots[0].request_parameters.seconds, '4');
+    assert.equal(restored.review.fingerprint,single.review.fingerprint);
+    assert.notEqual(restored.review_id,single.review_id); // 另一批次已替换等待中的审核。
     await post('/duration', { shot_id: 'A', duration_seconds: null });
     const reset = await post('', { dry_run: true, shot_ids: ['A'] });
     assert.equal(reset.shots[0].duration_source, 'storyboard');

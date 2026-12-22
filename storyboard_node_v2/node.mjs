@@ -1,14 +1,16 @@
+import { NodeFailure } from '../shared/node-issue.mjs';
 import {upgradeLayout} from '../shared/first-frame.mjs';
 import {readFile,writeFile,mkdir,mkdtemp,rename,rm,lstat} from 'node:fs/promises';
 import {resolve,join,dirname} from 'node:path';
-import {resolveSceneAtlas} from '../scene_atlas_v1/node.mjs';
+import {resolveSceneAtlas} from '../scene_atlas_node_v2/library/node.mjs';
 
 import {unwrapJsonFence} from '../shared/unwrap-json-fence.mjs';
 import {validateMaster,schemas,validateDraft,validateInput} from './contracts.mjs';
 import {buildContent} from './gateway.mjs';
 
 export {validateDraft,validateInput,schemas};
-export const system=await readFile(new URL('prompts/system.txt',import.meta.url),'utf8');
+export const continuity=await readFile(new URL('prompts/continuity.txt',import.meta.url),'utf8');
+export const system=(await readFile(new URL('prompts/system.txt',import.meta.url),'utf8'))+'\n'+continuity;
 
 export async function prepareInput(input) {
   if (input.atlas) return input;
@@ -95,7 +97,7 @@ export async function runStoryboard(source,model,{maxAttempts=2}={}) {
       draft=parse(raw);
       validateDraft(input,draft);
     } catch (error) {
-      if (attempt===maxAttempts) throw Error('分镜校验失败：'+error.message,{cause:error});
+      if (attempt===maxAttempts) throw new NodeFailure('MODEL_OUTPUT_INVALID','分镜校验失败：'+error.message,{cause:error});
       previous=typeof raw==='string'?raw:JSON.stringify(raw);
       feedback=error.message;
       continue;

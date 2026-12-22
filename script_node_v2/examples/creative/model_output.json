@@ -1,0 +1,33 @@
+{
+  "characters": [
+    {"id": "xiaoman", "age": 8, "gender": "female", "appearance": "齐耳短发，圆脸，穿黄色背带短裤和白色短袖上衣。"}
+  ],
+  "locations": [
+    {"id": "beach", "name": "礁石沙滩"}
+  ],
+  "props": [],
+  "scene_001": {
+    "beat_id": "b1",
+    "location_id": "beach",
+    "script": "小满蹲在礁石旁，沿着石头上深深的水印往下找。海水已经退到湿沙尽头。\n\n小满: 你还回来吗？",
+    "estimated_duration_sec": 5
+  },
+  "scene_002": {
+    "beat_id": "b2",
+    "location_id": "beach",
+    "script": "小满用手指在湿沙上画了一把大椅子，宽宽的椅面正对着大海。她挪开脚，给最后一条椅腿腾出地方。",
+    "estimated_duration_sec": 4
+  },
+  "scene_003": {
+    "beat_id": "b2",
+    "location_id": "beach",
+    "script": "礁石的影子转到了椅子另一侧。小满的脚印一个个被浪花抹平，水线刚好挨到第一条椅腿。",
+    "estimated_duration_sec": 4
+  },
+  "scene_004": {
+    "beat_id": "b3",
+    "location_id": "beach",
+    "script": "一团圆鼓鼓的泡沫挤进椅面。小满往旁边让了让。\n\n小满: 欢迎回来！\n\n又一道小浪越过椅背，小满扑哧笑了。",
+    "estimated_duration_sec": 7
+  }
+}

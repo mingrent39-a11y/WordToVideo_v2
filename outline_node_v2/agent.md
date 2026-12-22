@@ -92,3 +92,23 @@
 
 - **复现**　模拟模型返回 `updates: {"logline":null}`、`assistant_reply: "已完成，可定稿。"` 和空选项。程序返回 `stage: "collecting"`、`can_confirm: false`，仍展示可定稿的回复。
 - **待处理**　在 [node.mjs](node.mjs) 根据更新后的缺项、资源冲突和待选项统一生成定稿提示及按钮状态。未满足条件时，明确展示下一步需要补齐的内容。
+
+### 2026-12-15 17:08:22 · 工作台节点请求 · failed · outline-acb580ec
+
+- 阶段与错误代码 · request · HTTP 500
+- 调用结果 · 行号无效、重复或原文已经标明说话人
+
+### 2026-12-16 11:54:42 · 工作台节点请求 · failed · outline-4028b42d
+
+- 阶段与错误代码 · request · HTTP 500
+- 调用结果 · $.logline 文本不合规
+
+### 2026-12-22 16:39:04 · 工作台节点请求 · failed · outline-38d6fd3d
+
+- 阶段与错误代码 · request · HTTP 500
+- 调用结果 · $.logline 文本不合规
+
+### 2026-12-22 16:41:18 · 工作台节点请求 · failed · outline-38d6fd3d
+
+- 阶段与错误代码 · request · HTTP 500
+- 调用结果 · $.logline 文本不合规

@@ -1,0 +1,47 @@
+{
+  "characters": [],
+  "locations": [
+    {
+      "id": "display_platform",
+      "name": "微斜的白色展台"
+    }
+  ],
+  "props": [
+    {
+      "id": "fabric_a",
+      "name": "普通布样",
+      "story_function": "展示水迹向外扩散",
+      "appearance": "左侧浅灰布样，方形"
+    },
+    {
+      "id": "fabric_b",
+      "name": "防泼水布样",
+      "story_function": "展示水珠滚离表面",
+      "appearance": "右侧蓝灰布样，方形"
+    },
+    {
+      "id": "water_drops",
+      "name": "水滴",
+      "story_function": "对照展示水在两种布面上的不同状态",
+      "appearance": "两滴大小相近、清澈透明的水滴"
+    }
+  ],
+  "scene_001": {
+    "beat_id": "b1",
+    "location_id": "display_platform",
+    "script": "微斜的白色展台上，浅灰色的普通布样与蓝灰色的防泼水布样左右并排铺平，下缘齐平。柔和的侧光映出两块布样细密的织纹。两滴大小相近的水滴同时落下，分别落在两块布样的中央。",
+    "estimated_duration_sec": 3
+  },
+  "scene_002": {
+    "beat_id": "b2",
+    "location_id": "display_platform",
+    "script": "普通布样中央的水滴渐渐摊平，接触水的织纹颜色加深，湿痕沿着纹理一点点向外扩散。防泼水布样上的水滴则从边缘向内收拢，聚成一颗饱满透亮的水珠，弧面上映出一小片柔亮的光。两块布样始终平整不动。",
+    "estimated_duration_sec": 5
+  },
+  "scene_003": {
+    "beat_id": "b3",
+    "location_id": "display_platform",
+    "script": "普通布样中央留下一片深灰色的湿痕。防泼水布样上的水珠顺着斜面向下滚动，越过下缘，离开布面。左侧湿痕仍清晰可见，右侧水珠滚过的地方保持着原有的蓝灰色。",
+    "estimated_duration_sec": 4
+  }
+}

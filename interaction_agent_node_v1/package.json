@@ -1,0 +1,18 @@
+{
+  "name": "interaction-agent-node-v1",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.16" },
+  "exports": "./node.mjs",
+  "scripts": {
+    "test": "node --test test.mjs web.test.mjs workflow.test.mjs quality.test.mjs guidance.test.mjs conversation.test.mjs script-handoff.test.mjs preflight.test.mjs",
+    "test:script": "node --test script-handoff.test.mjs",
+    "test:integration": "node --test integration/test.mjs integration/regression/test.mjs && node integration/regression/report.mjs --check",
+    "test:workflow": "node --test workflow.test.mjs",
+    "test:live": "node live-check.mjs",
+    "web": "node server.mjs",
+    "demo": "node demo.mjs",
+    "start": "node cli.mjs --live"
+  }
+}

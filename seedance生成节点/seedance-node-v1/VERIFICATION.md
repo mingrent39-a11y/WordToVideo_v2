@@ -250,8 +250,8 @@ server 新增 `GET /api/node/seedance/prompts`、`POST /api/node/seedance/prompt
 3. 对真实分镜 run `storyboard_workflow_v1/workflow-run-20261202-152507-25892` 执行：
    - `sequence-plan` → 解析到 `outline-e2c75d38/05_final_storyboard_sheet.json`，16 镜全部 `cut`
      （该分镜表 15 处都写 cut，最后 S01-16 是 scene_end），`blocked: 0`；
-   - 首帧路径重定位生效：分镜结果里记录的是 `/Users/edy/agent node/...`，本地挂载在
-     `/Users/edy/Desktop/agent node/...`，节点按 `05_media/...` 之后的部分重定位并全部找到；
+   - 首帧路径重定位生效：分镜结果里记录的是 `./...`，本地挂载在
+     `./...`，节点按 `05_media/...` 之后的部分重定位并全部找到；
    - `sequence-dry-run --shots S01-06` → `prepared`，请求含 `prompt`、`seconds:"4"`、单张
      `reference_image`，完整请求写进 `shots/S01-06/request.json`，终端输出不含 Base64。
 4. **真跑一条（2026-12-10 16:59–17:03，约 3 分 52 秒）**：`sequence-run --shots S01-06` 走 newapi_video：

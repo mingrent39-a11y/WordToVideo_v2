@@ -1,0 +1,133 @@
+{
+  "brief": {
+    "theme": "教室里的铅笔小误会",
+    "goal": null,
+    "audience": null,
+    "format": "3D动漫短片",
+    "tone": "轻松自然",
+    "language": "英语",
+    "target_duration_sec": 18,
+    "dialogue_mode": "locked_only",
+    "max_subtitle_hanzi": 0,
+    "max_narration_hanzi": 0
+  },
+  "outline": {
+    "title": "铅笔上的星星",
+    "logline": "Mia误以为Ben手里的铅笔是自己的，Ben指给她看笔杆上的星星标记，Mia恍然大悟，笑着化解了误会。",
+    "visual_style": "3D动漫风，人物表情生动自然。",
+    "camera_feel": "镜头平稳自然，动作衔接流畅。",
+    "story_beats": [
+      {
+        "id": "b1",
+        "summary": "课桌上，Mia的铅笔和Ben手里的铅笔颜色、长短、外形几乎一样。Ben握着笔杆，红星标记恰好藏在手心。Mia看了看两支铅笔，疑惑地指向Ben手里的那支，抬头看向他。",
+        "duration_sec": 6,
+        "entity_ids": [
+          "c1",
+          "c2",
+          "loc1",
+          "p1"
+        ],
+        "line_ids": [
+          "s1_l1"
+        ]
+      },
+      {
+        "id": "b2",
+        "summary": "Ben微笑着转动铅笔，指向笔杆上露出的星星标记。",
+        "duration_sec": 6,
+        "entity_ids": [
+          "c1",
+          "c2",
+          "loc1",
+          "p1"
+        ],
+        "line_ids": [
+          "s1_l2"
+        ]
+      },
+      {
+        "id": "b3",
+        "summary": "Mia凑近看清星星，恍然大悟地收回手，两人相视一笑。",
+        "duration_sec": 6,
+        "entity_ids": [
+          "c1",
+          "c2",
+          "loc1",
+          "p1"
+        ],
+        "line_ids": [
+          "s1_l3"
+        ]
+      }
+    ],
+    "characters": [
+      {
+        "id": "c1",
+        "name": "Mia",
+        "description": "学生，误认铅笔后恍然大悟。",
+        "visibility": "on_screen"
+      },
+      {
+        "id": "c2",
+        "name": "Ben",
+        "description": "学生，微笑着展示自己的铅笔标记。",
+        "visibility": "on_screen"
+      }
+    ],
+    "locations": [
+      {
+        "id": "loc1",
+        "name": "教室",
+        "description": "两位学生所在的教室，全部动作发生在课桌旁。",
+        "visibility": "on_screen"
+      }
+    ],
+    "props": [
+      {
+        "id": "p1",
+        "name": "铅笔",
+        "description": "Ben的铅笔，笔杆上有清晰可辨的星星标记。",
+        "visibility": "on_screen"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "k1",
+        "text": "全片仅使用教室一个地点，Mia和Ben均须出镜。"
+      },
+      {
+        "id": "k2",
+        "text": "仅使用三句锁定台词，保持原文、说话人及顺序，不增加对白、旁白或字幕。"
+      },
+      {
+        "id": "k3",
+        "text": "星星标记在Ben转动铅笔后清晰露出，使误会的化解直观可见。"
+      }
+    ],
+    "open_questions": [],
+    "suggestions": []
+  },
+  "locked_dialogue": [
+    {
+      "id": "s1_l1",
+      "speaker": "Mia",
+      "text": "Is that my pencil?",
+      "source_id": "s1",
+      "line": 1
+    },
+    {
+      "id": "s1_l2",
+      "speaker": "Ben",
+      "text": "Look at the star.",
+      "source_id": "s1",
+      "line": 2
+    },
+    {
+      "id": "s1_l3",
+      "speaker": "Mia",
+      "text": "Oh, it is yours!",
+      "source_id": "s1",
+      "line": 3
+    }
+  ]
+}
