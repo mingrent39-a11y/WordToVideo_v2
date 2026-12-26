@@ -41,13 +41,15 @@ export function markdown(s) {
   const {revision,stage,issues,warnings,metrics,brief,outline:o,locked_dialogue} = outlineDocument(s);
   const lines = ['# '+(o.title || '未命名大纲'),'','版本 v'+revision+' · '+({draft:'草稿',review:'待审阅',approved:'已确认'})[stage]];
   const labels = {theme:'主题',goal:'目标',audience:'受众',format:'形式',tone:'基调',language:'语言',
+    audio_mode:'声音',aspect_ratio:'画幅',
     target_duration_sec:'目标时长',dialogue_mode:'对白',dialogue_count:'全片对白句数',visual_style:'画风',camera_feel:'镜头气质',
     max_subtitle_hanzi:'每行字幕汉字上限',max_narration_hanzi:'旁白总汉字上限'};
   const values = {...brief,visual_style:o.visual_style,camera_feel:o.camera_feel};
   for (const [k,v] of Object.entries(values)) {
     if (v === null) continue;
     const value = k === 'target_duration_sec' ? v+' 秒' : k === 'dialogue_mode'
-      ? {none:'无对白',allowed:'可以创作',locked_only:'只保留指定原句'}[v] : v;
+      ? {none:'无对白',allowed:'可以创作',locked_only:'只保留指定原句'}[v]
+      : k==='audio_mode' ? {auto:'按制作设置',silent:'全片静音'}[v] : v;
     lines.push('','- **'+labels[k]+'**　'+value);
   }
   if (o.logline) lines.push('','## 梗概','',o.logline);
@@ -61,6 +63,7 @@ export function markdown(s) {
     const seg=metrics.segments[index];
     const time=b.duration_sec && seg.start_sec!=null?'（'+seg.start_sec+'–'+seg.end_sec+' 秒）':'';
     lines.push('',(index+1)+'. '+time+b.summary);
+    if(b.purpose)lines.push('','   **段落目的**　'+b.purpose);
     for (const [field,label] of [['subtitle','字幕'],['narration','旁白']]) {
       if (b[field]) lines.push('','   **'+label+' · '+seg[field+'_hanzi']+' 个汉字**　'+b[field].replaceAll('\n','  \n   '));
     }
@@ -79,7 +82,13 @@ export function markdown(s) {
   for (const [k,label] of Object.entries({characters:'人物',locations:'地点',props:'道具',constraints:'创作限制',suggestions:'暂定建议'})) {
     if (!o[k].length) continue;
     lines.push('','## '+label,'');
-    for (const row of o[k]) lines.push('- '+(row.text ?? [row.name,row.visibility==='mentioned_only'?'仅提及':null,row.description].filter(Boolean).join('　')));
+    for (const row of o[k]) {
+      const assets=[...o.characters,...o.locations,...o.props];
+      const scope=row.beat_id?'第 '+(o.story_beats.findIndex(b=>b.id===row.beat_id)+1)+' 段':'全片';
+      const target=row.entity_ids?.map(id=>assets.find(x=>x.id===id)?.name??id).join('、');
+      const prefix=k==='constraints'?'〔'+[scope,target].filter(Boolean).join(' · ')+'〕':'';
+      lines.push('- '+prefix+(row.text ?? [row.name,row.visibility==='mentioned_only'?'仅提及':null,row.description].filter(Boolean).join('　')));
+    }
   }
   if (issues.length) lines.push('','## 待解决','',...issues.map(t=>'- '+t));
   if (warnings.length) lines.push('','## 核对建议','',...warnings.map(t=>'- '+t));

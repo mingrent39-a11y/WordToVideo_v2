@@ -1,5 +1,6 @@
 import {createRecovery,diagnose} from '../shared/recovery.mjs';
 import {resolveSpace,spatialConflict} from './recovery.mjs';
+import {canReconcileSubjects,subjectFeedback} from './subjects.mjs';
 import { NodeFailure } from '../shared/node-issue.mjs';
 import {retryInference} from '../shared/retry-inference.mjs';
 import {buildContent} from './gateway.mjs';
@@ -24,6 +25,52 @@ function visibilityCut(data,blocked,issues){
     if(end.length===landing.length && end.every(id=>landing.includes(id)))return;
   }
   return targets;
+}
+
+const payloadKeys=['start_state','end_state','camera_intent','transition_to_next','beats'];
+
+// A generator may concatenate complete shot_id/opening_camera pairs in
+// one object. JSON.parse then silently discards all but the last pair.
+// Recover only this exact spelling in the model's raw JSON. Never infer a
+// shot, invent an ID or reinterpret an ordinary array of independent shots.
+function unpackShots(plan,source) {
+  if (!source || plan?.status!=='ready' || !Array.isArray(plan.shots) || plan.shots.length!==1) return plan;
+  const row=plan.shots[0];
+  if (!row?.opening_camera?.beats) return plan;
+  const count=source.match(/"shot_id"\s*:/gu)?.length??0;
+  if (count<2) return plan;
+  const fail=()=>{throw Error('同一镜头对象重复包含镜号，请把每个镜头分别写成 shots 数组的一项');};
+  if (source.match(/"opening_camera"\s*:/gu)?.length!==count)fail();
+  // The literal key syntax cannot occur inside an escaped JSON string.
+  const expanded=source.replace(/\}\s*,\s*(?="shot_id"\s*:\s*"scene_\d+_shot_\d+"\s*,\s*"opening_camera"\s*:)/gu,'}},{');
+  let restored;
+  try {restored=JSON.parse(expanded);} catch {fail();}
+  if (restored.shots.length!==count ||
+      JSON.stringify({...restored,shots:null})!==JSON.stringify({...plan,shots:null}) ||
+      JSON.stringify(restored.shots.at(-1))!==JSON.stringify(row) ||
+      restored.shots.some(s=>Object.keys(s).join(',')!=='shot_id,opening_camera' ||
+        !s.opening_camera || !payloadKeys.every(k=>Object.hasOwn(s.opening_camera,k))))fail();
+  return restored;
+}
+
+// A single misplaced brace can move the *entire* plan payload into the camera.
+// Restore only a complete, non-overlapping group on the parsed copy. All values,
+// camera fields, action coverage and intermediate transitions still get validated.
+function normalizePlanEnvelope(plan) {
+  if(plan?.status!=='ready' || !Array.isArray(plan.shots))return;
+  for(const shot of plan.shots){
+    const camera=shot?.opening_camera;
+    if(!camera || typeof camera!=='object' || Array.isArray(camera) ||
+       !payloadKeys.every(k=>Object.hasOwn(camera,k) && !Object.hasOwn(shot,k)))continue;
+    for(const key of payloadKeys){
+      shot[key]=camera[key];
+      delete camera[key];
+    }
+  }
+  const last=plan.shots.at(-1);
+  if(last && typeof last==='object' && !Array.isArray(last) &&
+     (last.transition_to_next==null || ['cut','continuous'].includes(last.transition_to_next)))
+    last.transition_to_next='scene_end';
 }
 
 function decodePlan(plan){
@@ -108,6 +155,7 @@ function stateRepair(plan,data,schema,strict){
   return {
     schema:patchSchema,
     request:{characters:data.characters,props:data.props,action_sequence:data.action_sequence,
+      ...(data.scene_context && {scene_context:data.scene_context}),
       direction_spec:data.direction_spec,shots:plan.shots,missing:targets.map(({path,shot_id})=>({path,shot_id}))},
     system:'只补全 missing 指定的镜头状态字段。按相邻镜头、原动作和道具变化推断，offscreen 只记画外人物，props 记录道具状态。只返回匹配以下 JSON Schema 的补丁，不能重写整场。'+JSON.stringify(patchSchema),
     preview(){
@@ -151,10 +199,13 @@ export async function generateStage({stage,data,images,validate,system,model,bat
       }
       let value,batch;
       try{
-        value=typeof raw==='string'?JSON.parse(unwrapJsonFence(raw)):structuredClone(raw);
+        const source=typeof raw==='string'?unwrapJsonFence(raw):null;
+        value=source===null?structuredClone(raw):JSON.parse(source);
         if(!stage){
           if(repair)value=repair.apply(value);
           else {
+            value=unpackShots(value,source);
+            normalizePlanEnvelope(value);
             const missing=stateRepair(value,data,schema,model.strict);
             if(missing&&!n){
               // Validate a disposable copy before spending the retry on just the missing fields.
@@ -174,16 +225,19 @@ export async function generateStage({stage,data,images,validate,system,model,bat
           }
           const plan=validate(value);
           onValidation?.(null);
-          if(plan.status==='needs_input')loop.reserve(diagnose({status:plan.status,message:plan.issues.join('；')}),null);
-          else if(n)loop.record('validated');
-          return plan;
-        }
-        batch=validate(value,pending,model.strict);
-        onValidation?.(null);
-        if(batch.status!=='needs_input'){
-          Object.assign(accepted,value);
-          if(n)loop.record('validated',{shot_ids:pending});
-          break;
+          if(plan.status!=='needs_input'){
+            if(n)loop.record('validated');
+            return plan;
+          }
+          batch=plan;
+        }else{
+          batch=validate(value,pending,model.strict);
+          onValidation?.(null);
+          if(batch.status!=='needs_input'){
+            Object.assign(accepted,value);
+            if(n)loop.record('validated',{shot_ids:pending});
+            break;
+          }
         }
       }catch(error){
         onValidation?.(error);
@@ -192,7 +246,7 @@ export async function generateStage({stage,data,images,validate,system,model,bat
         if(!loop.reserve(diagnostic,corrected?null:'correct_output',targets))throw new NodeFailure('MODEL_OUTPUT_INVALID', ['规划','首帧','视频'][stage]+'校验失败 '+error.message,
           {cause:error,shot_id:error.failed?.length===1?error.failed[0]:undefined});
         corrected=true;
-        feedback=error.message;
+        feedback=error.message+(/未知人物|未知角色|同时在画内外/.test(error.message)?'。'+subjectFeedback(data.characters):'');
         if(error.failed?.length){
           for(const id of pending)if(!error.failed.includes(id))accepted[id]=value[id];
           pending=error.failed;
@@ -201,7 +255,24 @@ export async function generateStage({stage,data,images,validate,system,model,bat
         continue;
       }
       const {issues,blocked,invalid}=batch;
-      const stop=()=>({status:'needs_input',issues});
+      const stop=()=>stage?{status:'needs_input',issues}:batch;
+      if(!invalid && canReconcileSubjects(issues,request)){
+        const targets=blocked??pending;
+        const diagnostic=diagnose({status:'needs_input',message:issues.join('；')},'SEMANTIC_CONFLICT');
+        if(!loop.reserve(diagnostic,'reconcile_subjects',targets))return stop();
+        if(blocked){
+          for(const id of pending)if(!blocked.includes(id))accepted[id]=value[id];
+          pending=blocked;
+        }
+        previous=JSON.stringify(blocked?Object.fromEntries(blocked.map(id=>[id,value[id]])):value);
+        feedback=subjectFeedback(data.characters);
+        repair=undefined;
+        continue;
+      }
+      if(!stage){
+        loop.reserve(diagnose({status:batch.status,message:issues.join('；')}),null);
+        return stop();
+      }
       const cuts=stage===2 && !invalid && visibilityCut(data,blocked,issues);
       if(cuts){
         const diagnostic=diagnose({status:'needs_input',message:issues.join('；')},'SEMANTIC_CONFLICT');

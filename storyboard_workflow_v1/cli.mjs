@@ -302,7 +302,7 @@ async function runFullInteractiveCli(inputPath, runDirArg, autoRepair) {
 }
 
 function reportWaiting(waiting) {
-  const actions={revise_scene:'核对剧本与分镜反馈',select_atlas:'补选场景图集',adjust_frame:'调整取景',
+  const actions={revise_scene:'核对剧本与分镜反馈',select_atlas:'补选场景图集',adjust_frame:'调整取景',review_frame:'核对首帧候选并人工采用或重画',
     configure_model:'检查模型配置',provide_input:'补充输入',verify_receipt:'先核对供应商回执，避免重复提交'};
   for(const item of waiting?.items??[]){
     const scope=[item.node,item.scene_id,item.shot_id,item.location_id,item.asset_id].filter(Boolean).join(' / ');

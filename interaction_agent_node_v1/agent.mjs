@@ -5,8 +5,9 @@ import {context,recall,recordPreferences} from './memory.mjs';
 import {fillBriefNotes,guidanceContext} from './guidance.mjs';
 import {creativeGuide} from './creative.mjs';
 import {correctMetrics} from './correction.mjs';
+import {castRules} from '../shared/creative-cast.mjs';
 
-const system = readFileSync(new URL('./prompts/system.txt',import.meta.url),'utf8');
+const system = readFileSync(new URL('./prompts/system.txt',import.meta.url),'utf8')+'\n'+castRules;
 function queryTool(s,call,resources) {
   switch (call?.name) {
     case 'recall':
@@ -32,8 +33,21 @@ function queryTool(s,call,resources) {
   }
 }
 
+function targetPaths(targets) {
+  const paths=list(targets,'对应字段',12);
+  ensure(paths.length && new Set(paths).size===paths.length,'要求须对应至少一个不重复的字段');
+  for(const path of paths)
+    ensure(/^(?:brief\.[a-z_]+|outline\.(?:title|logline|camera_feel|visual_style|(?:story_beats|characters|locations|props|constraints)\[[a-z][a-z_0-9]{0,63}\])|locked_dialogue)$/.test(text(path,'对应字段',120)),'请用稳定 ID 指明对应的大纲字段');
+}
 function validateAnswer(result) {
-  object(result,['intent','reply','proposals','selected','rejected','notes','patch','restore','follow_up'],'模型答复');
+  object(result,['intent','reply','proposals','selected','rejected','notes','patch','restore','follow_up','requirement_links'],'模型答复');
+  const links=list(result.requirement_links??[],'历史要求对应关系',100);
+  ensure(!links.length || result.intent==='edit','仅在起稿或改稿时对应历史要求');
+  for(const link of links){
+    object(link,['id','targets'],'历史要求对应关系');
+    text(link.id,'要求编号',64);
+    targetPaths(link.targets);
+  }
   ensure(['discuss','edit','restore'].includes(result.intent),'未知对话意图');
   text(result.reply,'reply',16000);
   if (result.intent !== 'edit') ensure(!('patch' in result) && !result.selected?.length,'讨论或恢复不能附带修改');
@@ -44,8 +58,10 @@ function validateAnswer(result) {
     text(p.label,'label',120);
     text(p.description,'description',2000);
   }
-  for (const note of list(result.notes ?? [],'偏好',12)) {
-    object(note,['topic','kind','summary','quote'],'偏好');
+  for (const note of list(result.notes ?? [],'偏好',24)) {
+    object(note,['topic','kind','summary','quote','strength','targets'],'偏好');
+    if(note.strength!==undefined) ensure(['must','prefer'].includes(note.strength),'要求强度须为 must 或 prefer');
+    if(note.targets!==undefined && !(Array.isArray(note.targets) && !note.targets.length))targetPaths(note.targets);
     text(note.topic,'topic',60);
     text(note.quote,'quote',500);
     text(note.summary,'summary',500);
@@ -57,7 +73,7 @@ function validateAnswer(result) {
 // A first outline can arrive as a list of new rows. Only a still-empty
 // collection can accept this spelling: an array must never mean delete/replace.
 function firstDraftRows(answer,input) {
-  if (input.creation_mode!=='compose' || answer.intent!=='edit') return;
+  if (input.creation_mode!=='compose' || answer?.intent!=='edit') return;
   const patch=answer.patch?.outline;
   if (!patch || Array.isArray(patch)) return;
   const collections=['characters','locations','props','constraints','open_questions','suggestions'];
@@ -74,6 +90,19 @@ function firstDraftRows(answer,input) {
   }
   for (const key of ['story_beats',...collections]) {
     if (Array.isArray(patch[key]) && input.draft.outline[key].length===0) patch[key]={upsert:patch[key]};
+  }
+  // A collection reference is unambiguous only on initial creation. Freeze it
+  // to the new IDs so removing or changing a single row invalidates the link.
+  if (Array.isArray(answer.notes)) for (const note of answer.notes) {
+    if (!Array.isArray(note?.targets) || note.targets.length>12) continue;
+    note.targets=note.targets.flatMap(target=>{
+      if (typeof target!=='string') return [target];
+      const key=/^outline\.(characters|locations|props|constraints|story_beats)$/.exec(target)?.[1];
+      if (!key || input.draft.outline[key].length) return [target];
+      const rows=patch[key]?.upsert;
+      if (!Array.isArray(rows) || !rows.length || rows.length>12 || rows.some(row=>typeof row?.id!=='string')) return [target];
+      return rows.map(row=>target+'['+row.id+']');
+    });
   }
   if (Array.isArray(patch.story_beats?.upsert) && input.draft.outline.story_beats.length===0) {
     for (const beat of patch.story_beats.upsert) for (const k of ['subtitle','narration']) {
@@ -94,8 +123,8 @@ export async function consult(s, user, model, {resources,...hints}, accept=x=>x)
         answer = typeof raw === 'string' ? JSON.parse(raw.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'')) : structuredClone(raw);
       } catch { throw Error('模型未返回有效 JSON，原会话未修改'); }
       if (!answer || !Object.hasOwn(answer,'tool_call')) {
-        validateAnswer(answer);
         if (model.correctInvalidOutput===true) firstDraftRows(answer,input);
+        validateAnswer(answer);
         const result=accept(answer);
         if (model.correctInvalidOutput===true && input.tools_left>0 && !input.correction && !input.discuss_only && answer.intent==='edit')
           return correctMetrics({model,answer,result,accept,input});
@@ -132,7 +161,7 @@ export function remember(s, result, user, explicit, turn) {
   if (proposals.length) {
     s.proposals = proposals.map((p,i)=>({...p,id:'p'+turn+'_'+(i+1),turn}));
   } else if (result.intent !== 'discuss' || selected.size) s.proposals = [];
-  recordPreferences(s,fillBriefNotes(s,user,result.notes ?? []),user,turn);
+  recordPreferences(s,fillBriefNotes(s,user,result.notes ?? []),user,turn,result.requirement_links);
 }
 
 // Sometimes the model lists alternatives in the message without the structured array.

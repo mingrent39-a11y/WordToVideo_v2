@@ -1,8 +1,7 @@
 /**
  * 图集场景类型与四视图契约。
  *
- * scene_type 与 scene_layout_node_v1 的 12 套模板 id 一一对应，
- * 这样图集只按"模板"兜底，不依赖某个具体剧目的地名。
+ * 常规场景沿用布局模板 ID，独立四视图也可以直接登记专用类型。
  */
 export const VIEW_DIRECTIONS = ['front', 'left', 'right', 'back'];
 
@@ -36,12 +35,18 @@ export const SCENE_TYPES = {
   basketball_court: { id: 'basketball_court', label: '篮球场', enclosure: 'open' },
   playground: { id: 'playground', label: '操场', enclosure: 'open' },
   park: { id: 'park', label: '公园', enclosure: 'open' },
+  humen_destruction_pool: { id: 'humen_destruction_pool', label: '虎门销烟池与海滩', enclosure: 'open' },
+  humen_battery: { id: 'humen_battery', label: '虎门炮台炮位', enclosure: 'open' },
+  nanjing_treaty_cabin: { id: 'nanjing_treaty_cabin', label: '南京江面英舰舱内', enclosure: 'enclosed' },
+  humen_estuary: { id: 'humen_estuary', label: '虎门外的海面', enclosure: 'open' },
+  humen_battery_site: { id: 'humen_battery_site', label: '今日虎门炮台遗址', enclosure: 'open' },
 };
 
 export const SCENE_TYPE_IDS = Object.keys(SCENE_TYPES);
 
-/** 图集已收录、但 scene_layout_node_v1 暂无模板的类型：先可入库，等模板补齐后即可被流水线命中。 */
-export const ATLAS_ONLY_TYPE_IDS = ['laboratory', 'canteen'];
+/** 由图集直接提供场景，未依赖旧版布局模板。 */
+export const ATLAS_ONLY_TYPE_IDS = ['laboratory', 'canteen', 'humen_destruction_pool',
+  'humen_battery', 'nanjing_treaty_cabin', 'humen_estuary', 'humen_battery_site'];
 
 export function isSceneType(id) {
   return Object.hasOwn(SCENE_TYPES, id);
@@ -70,6 +75,8 @@ const locationPatterns = {
 
 export function atlasSceneType(location) {
   if (isSceneType(location.type)) return location.type;
+  const exact=SCENE_TYPE_IDS.find(id=>SCENE_TYPES[id].label===location.name?.trim());
+  if (exact) return exact;
   for (const field of [location.name, location.type, location.visual_detail]) {
     const match = field && Object.entries(locationPatterns).find(([, pattern]) => pattern.test(field));
     if (match) return match[0];

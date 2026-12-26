@@ -1,4 +1,5 @@
 import {randomUUID} from 'node:crypto';
+import {withCostTracking} from './state/usage.mjs';
 import {join} from 'node:path';
 import {Command} from '@langchain/langgraph';
 import {SQLiteCheckpointer,readStages} from './state/checkpointer.mjs';
@@ -217,7 +218,8 @@ export function createDirectorRuntime({workspace,tools,model,pollMs,waitMs}) {
       if(launch) {
         live.add(record.run_id);
         handedOff=true;
-        void run(saver,db,record,recover).catch(()=>console.error('导演任务状态写入失败，请检查项目运行库。'));
+        void withCostTracking(ws.run_dir,{node:'director',job:record.run_id},()=>run(saver,db,record,recover))
+          .catch(()=>console.error('导演任务状态写入失败，请检查项目运行库。'));
       }
       return statusOf(record,!record.replayed || db.read('latest')===record.run_id);
     } finally {if(!handedOff)saver.close();}

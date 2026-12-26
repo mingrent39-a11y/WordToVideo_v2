@@ -43,7 +43,8 @@ export class SQLiteCheckpointer extends BaseCheckpointSaver {
           thread TEXT, ns TEXT, id TEXT, task TEXT, idx INTEGER, path TEXT, channel TEXT,
           type TEXT NOT NULL, value BLOB NOT NULL, PRIMARY KEY(thread,ns,id,task,idx)) STRICT;
         CREATE TABLE IF NOT EXISTS stage_results (
-          thread TEXT, key TEXT, digest TEXT NOT NULL, body TEXT NOT NULL, PRIMARY KEY(thread,key)) STRICT;`);
+          thread TEXT, key TEXT, digest TEXT NOT NULL, body TEXT NOT NULL, PRIMARY KEY(thread,key)) STRICT;
+        CREATE INDEX IF NOT EXISTS stage_results_by_key ON stage_results(key);`);
     } catch(error) {this.close(); throw error;}
   }
   close(){this.db.close();}
@@ -112,12 +113,17 @@ export class SQLiteCheckpointer extends BaseCheckpointSaver {
   stages(thread) {
     const read=this.db.prepare('SELECT body,digest FROM stage_results WHERE thread=? AND key=?');
     const write=this.db.prepare('INSERT OR REPLACE INTO stage_results VALUES(?,?,?,?)');
-    // 机位补跑可能由全量变为单镜，切换任务线程。同一请求的未决登记和本次占用须原子检查。
+    // 从全量切到单镜会换线程。检查未决请求和占用须原子完成。
+    // 图片仅在后续明确重开且同一目标成功落盘后解除旧占位，保留原始回执以便核账。
     const claim=this.db.prepare(`INSERT INTO stage_results SELECT ?,?,?,?
       WHERE ?=0 OR NOT EXISTS (
-        SELECT 1 FROM stage_results WHERE key=? AND json_extract(body,'$.status')='sending'
+        SELECT 1 FROM stage_results AS pending WHERE pending.key=? AND json_extract(pending.body,'$.status')='sending'
+          AND (pending.key NOT LIKE 'image/%' OR NOT EXISTS (
+            SELECT 1 FROM stage_results AS done WHERE done.key=pending.key AND done.rowid>pending.rowid
+              AND json_extract(done.body,'$.status')='received'
+          ))
       )
-      ON CONFLICT(thread,key) DO UPDATE SET digest=excluded.digest,body=excluded.body
+      ON CONFLICT(thread,key) DO UPDATE SET rowid=excluded.rowid,digest=excluded.digest,body=excluded.body
       WHERE stage_results.digest=?`);
     return {
       claim(key,previous,value,{blockPending=false}={}) {

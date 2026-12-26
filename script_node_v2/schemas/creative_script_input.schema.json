@@ -205,6 +205,11 @@
               "basketball_court",
               "playground",
               "park",
+              "humen_destruction_pool",
+              "humen_battery",
+              "nanjing_treaty_cabin",
+              "humen_estuary",
+              "humen_battery_site",
               null
             ]
           },
@@ -481,6 +486,14 @@
             "type": "string",
             "pattern": "\\S"
           },
+          "purpose": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "\\S",
+            "maxLength": 500
+          },
           "duration_sec": {
             "type": [
               "integer",
@@ -711,6 +724,34 @@
               "null"
             ],
             "pattern": "\\S"
+          },
+          "kind": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "visibility",
+              "order",
+              "text",
+              "audio",
+              "timing",
+              "style",
+              "continuity",
+              "content",
+              null
+            ]
+          },
+          "entity_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "minItems": 0,
+            "maxItems": 1000
           }
         },
         "required": [
@@ -721,6 +762,28 @@
       },
       "minItems": 0,
       "maxItems": 1000
+    },
+    "production_settings": {
+      "type": "object",
+      "properties": {
+        "audio_mode": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "silent"
+          ]
+        },
+        "aspect_ratio": {
+          "type": "string",
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
     }
   },
   "required": [

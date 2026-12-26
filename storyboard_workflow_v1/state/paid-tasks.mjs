@@ -3,6 +3,7 @@ import {join} from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {conflict,hash,storeObject} from './manager.mjs';
 import {withStore} from './runs.mjs';
+import {trackVideoTransport} from '../../shared/model-usage.mjs';
 
 const provider=config=>'seedance/'+hash(JSON.stringify([config.protocol,config.tasks_url,config.status_url]));
 const lookup=`SELECT t.*,o.target_key AS shot_id,r.target_json,r.base_id,e.input_fingerprint
@@ -91,6 +92,7 @@ export function guardedVideoNode(ws,node,context) {
     if(!clip) throw conflict('该请求已经发布，请查看视频历史');
     return {run:async()=>clip};
   }
+  trackVideoTransport(node.client,{task:row.id,model:context.config.model,seconds:context.seconds});
   if(row.status==='new') {
     const submit=node.client.submit.bind(node.client);
     context.sent=false;

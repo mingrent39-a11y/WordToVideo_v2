@@ -68,7 +68,9 @@ node cli.mjs examples/creative/clock.json --replay examples/creative/clock_respo
 - `dialogue_policy.exact_lines` 是全片对白行数，来自创作稿的 `brief.dialogue_count`，包括原句。每段可给 `dialogue_slots`，按顺序列出 `{speaker_id, text?, language?, after_action?}`。空数组禁止该段对白，省略字段表示没有额外的逐句安排。每项对应一行，用人物全名、英文冒号和空格标记，锁定原句不重复计数。语言检查区分汉字和拉丁文字，无法判断方言、语法、纯拉丁文字是否确为英语。
 - `action_order` 为同一段各场叙述中必须依次出现的动作原文，`reveal_terms` 规定首次展示的字面词，`forbidden_terms` 约束本段禁用词。`reveal_after` 和发言项的 `after_action` 必须引用本段指定动作。仅在关键位置使用这些字段。逐字约束会拒绝一些同义改写。已有 V3 输入可省略所有新增字段。
 - [真实网关](gateway.mjs)对 V3 默认启用 [逐段审阅](fidelity.mjs)。先校验结构、出镜权限、对白、动作与时序，再将同一份大纲、候选剧本和已保留的旁白字幕交给审阅模型。每段须有可从该段场次检索的引文，必须改动的问题要标明场号。含糊的全局错误和结构错误会阻止交付。
-- 只允许修改问题场次的正文，复核整稿，最多两轮修订。已在同段独立保留的重复文案能确定边界时由程序移除。无偏差时通常调用两次，初稿 JSON 与审阅格式错误合用一次重试机会，最多七次模型调用。网关不支持 JSON 模式时设置 `SCRIPT_JSON_MODE=off`。失败时不会发布剧本，接口可从 `error.fidelity_review` 查看已有记录。成功后可保存与母版同级的 `fidelity_review.json`，不改变三个下游交付包。
+- 灵稿、编剧、审阅和修订共用[人物出镜规则](../shared/creative-cast.mjs)。`on_screen` 给出全片可用人物，`mentioned_only` 禁止出镜和发言。段落 `entity_ids` 记录关联，也要核对摘要和台词指定的主体。大纲已要求的无名群体或局部只完成原定动作，不升级成其他段落的具名角色。既有大纲只读，预检会提示缺失的人物关联。
+- 只允许改问题场次的正文，修改后复核整稿。程序发现的明确跨段出镜与模型反馈合并处理，未改动场次的遗留问题会带到下一轮。每场最多接受两次模型改写，全片最多四批，按实际改动场号计数。独立重复文案和对白断行等确定性修正另限两批。无偏差时通常调用两次，初稿 JSON 与审阅格式错误合用一次重试机会，不计传输重试最多十一次模型调用。
+- 网关不支持 JSON 模式时设置 `SCRIPT_JSON_MODE=off`。失败时不会发布剧本，接口可从 `error.fidelity_review` 查看已有记录。成功后可保存与母版同级的 `fidelity_review.json`，不改变三个下游交付包。
 - 自定义适配器可声明 `reviewFidelity:true`，或调用 `runScript(input,model,{fidelity:true})`。适配器须识别 `input.task` 为 `review_script`、`repair_script` 的请求。普通离线 `--replay`、`assemble` 和单次响应适配器只做程序校验，不会宣称完成语义审阅。独立联调示例见[两节点回归](../interaction_agent_node_v1/integration/regression/README.md)。
 
 秒数是剧本估时，影片实际长度仍取决于制作。程序能核对引用、原句、文字与秒数，内容是否完整体现每段意图、隐含对白或出镜行为、历史与科普事实是否准确仍需人工审阅。

@@ -1,4 +1,5 @@
 import {boardAtlasChange} from './state/atlas.mjs';
+import {sameActionBudget} from '../action_sequence_node_v3/timing.mjs';
 import {isDeepStrictEqual as equal} from 'node:util';
 import {needsScript} from './state/outlines.mjs';
 import {keyframeRepairRevisions,keyframePlacementRevisions} from './visual-stages.mjs';
@@ -57,6 +58,7 @@ function boardChange(ws,scene,input,action) {
   const direction=directionChanged(ws)?ws.session.last_result.direction_spec:script.direction_spec;
   const previous=Object.hasOwn(input,'direction_spec')?input.direction_spec:script.direction_spec;
   if(!equal(previous??null,direction??null)) return 'direction_spec';
+  if(!equal(input.scene_context,scene.scene_context)) return 'scene_context';
   if(input.location_id!==location) return 'location_id';
   if(!equal(input.action_output?.[id]?.action_sequence,action?.action_sequence)) return 'action_sequence';
   for(const group of ['characters','props']) {
@@ -91,7 +93,7 @@ export function stageDecision(ws,name,settings) {
       if(name==='storyboard') {
         if(stage && Boolean(stage.uses_atlas)!==usesAtlas) field='uses_atlas';
         else if(row) field=boardChange(ws,scene,input,actions.get(id));
-      } else if(job?.sceneKey && row && (!equal(input?.input,job.input) || !equal(input?.lines,job.lines))) {
+      } else if(job?.sceneKey && row && (!sameActionBudget(input,job) || !equal(input?.input,job.input) || !equal(input?.lines,job.lines))) {
         field='action_input';
       }
       if(field) fields.set(id,field);

@@ -15,8 +15,10 @@ import { existsSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { join, relative, sep } from 'node:path';
 import { deliveredFrame, frameFields } from '../../keyframe_node_v1/handoff.mjs';
+import { previousFrameContext } from '../../keyframe_node_v1/quality.mjs';
+import {renderFrameConstraints} from '../../shared/scene-guards.mjs';
 import { atlasMedia, attachVisualResults } from '../visual-stages.mjs';
-import { assembleStoryboardSheet, renderStoryboardMarkdown } from '../pipeline.mjs';
+import { assembleStoryboardSheet, renderStoryboardMarkdown } from '../storyboard-sheet.mjs';
 import { StateManager, checkPublicationBase, conflict, hash, objectPath, storeObject } from './manager.mjs';
 
 const scope = ws => ws.storyboard_stage?.frame_scope;
@@ -29,9 +31,9 @@ function using(ws,fn,initialize=false) {
   const store = new StateManager(ws.run_dir,ws.session_id);
   try { return fn(store); } finally { store.close(); }
 }
-function recordFrames(store,ws,frames,baseId,requestId,model,base=store.openSnapshot(baseId)) {
+function recordFrames(store,ws,frames,baseId,requestId,model,base=store.openSnapshot(baseId),pending=false) {
   const images=new Map(frames.map(frame=>{
-    const data=readImage(ws.run_dir,deliveredFrame(frame,frame.shot_id));
+    const data=readImage(ws.run_dir,pending?frame.candidate_image:deliveredFrame(frame,frame.shot_id));
     return [frame.shot_id,storeObject(store.root,data,imageType(data))];
   }));
   const art=artInputs(ws);
@@ -72,7 +74,7 @@ function recordFrames(store,ws,frames,baseId,requestId,model,base=store.openSnap
       add(source,'image',digest ?? 'missing');
     }
     delete metadata.reference_source_image;
-    if (frame.edit_reference?.mode==='repair' && base.selections[slot(ws,id)]) {
+    if (frame.edit_reference?.mode==='repair' && frame.repair_source!=='candidate' && base.selections[slot(ws,id)]) {
       add(slot(ws,id),'image',store.getRevision(base.selections[slot(ws,id)]).output_hash,'pinned');
     }
     const shot=sheet(ws).shots.find(s=>s.shot_id===id);
@@ -81,7 +83,18 @@ function recordFrames(store,ws,frames,baseId,requestId,model,base=store.openSnap
     const field=(selector,value)=>dependencies.push({source:board,selector,revision:base.selections[board],
       hash:hash(JSON.stringify(value??null)),purpose:'generation'});
     field('first_frame',shot.first_frame);
+    if(shot.frame_constraints)field('frame_constraints',shot.frame_constraints);
+    // Prior deliveries only recorded frame_constraints. Add renderer-specific
+    // dependencies to new frames without silently invalidating old approvals.
+    if(shot.fixed_framing || shot.frame_text_exclusions?.length)field('render_constraints',renderFrameConstraints(shot));
     field('incoming',incoming(sheet(ws).shots,id,frame));
+    if(frame.quality_review?.previous_shot_id){
+      const prev=sheet(ws).shots.find(s=>s.shot_id===frame.quality_review.previous_shot_id);
+      if(!prev)throw conflict('审核使用的前镜已变化');
+      const source=shotSlot(ws,prev.shot_id);
+      dependencies.push({source,selector:'previous_frame_context',revision:base.selections[source],
+        hash:hash(JSON.stringify(previousFrameContext(prev))),purpose:'generation'});
+    }
     const cast=shot.video_spec?.characters??shot.shot_spec?.shot?.characters??[];
     for(const actor of shot.first_frame?.characters??[]) {
       const name=actor.id??actor.name;
@@ -95,6 +108,23 @@ function recordFrames(store,ws,frames,baseId,requestId,model,base=store.openSnap
       dependencies.push({source,selector:'framing',hash:cameraContext(camera),revision:base.selections[source],purpose:'generation'});
     }
     const assets=[{...image,role:'image'}];
+    // Compare the same pixels after reload, project copy, or cleanup of temporary render files.
+    // Only the selected candidate is a publishable revision. Other attempts are evidence.
+    for(const [index,attempt] of (frame.quality_review?.attempts??[]).entries()){
+      const stored=metadata.quality_review.attempts[index];
+      let asset=image;
+      if(attempt.index!==frame.quality_review.selected){
+        if(!attempt.image || !existsSync(attempt.image)){stored.image=null;continue;}
+        const bytes=readImage(ws.run_dir,attempt.image);
+        if(attempt.image_sha && hash(bytes)!==attempt.image_sha){stored.image=null;continue;}
+        asset=storeObject(store.root,bytes,imageType(bytes));
+        assets.push({...asset,role:'quality_candidate'});
+      }else if(attempt.image_sha && image.sha!==attempt.image_sha){
+        throw conflict('首帧图片与送审内容不一致，已停止采用');
+      }
+      stored.image='project:/'+relative(ws.run_dir,objectPath(ws.run_dir,asset.sha,asset.type));
+      stored.image_sha=asset.sha;
+    }
     if (frame.camera_override?.camera_base_image) {
       const view=viewOf(ws.atlas_stage,frame.camera_override.meta?.reference_view_id);
       if(view) {
@@ -163,12 +193,24 @@ function resolveFrames(store,ws,selections,previous,affected,changes) {
     const {metadata,image,type}=rev.data;
     const path=objectPath(ws.run_dir,image,type);
     const frame={...local(metadata,ws.run_dir),...frameFields(path),revision_id:rev.id,image_sha:image,freshness:'fresh'};
+    // Only selections enter this projection. Pending revisions are never auto-published or
+    // pulled from unpublished history. Explicit adoption is checked in changeFrames.
+    if(frame.quality_review?.status==='needs_review') {
+      frame.quality_review={...frame.quality_review,status:'manual_pass'};
+      frame.status='succeeded';
+      for(const key of ['candidate_image','stage','error','issue'])delete frame[key];
+    }
     try {
       store.readObject(image);
       if(frame.camera_override?.image_sha) store.readObject(frame.camera_override.image_sha);
     }
     catch { frame.freshness='missing'; frame.issue='首帧文件已丢失或损坏'; }
     const shot=sheet(ws).shots.find(s=>s.shot_id===frame.shot_id);
+    if(frame.freshness==='fresh' && shot?.frame_constraints &&
+        !rev.dependencies.some(d=>d.selector==='frame_constraints')) {
+      frame.freshness='stale';
+      frame.issue='本镜新增了首帧画面限制，请重新生成';
+    }
     if(frame.freshness==='fresh' && ws.storyboard_stage.pending_script?.[shot?.scene_id]) {
       frame.freshness='stale';
       frame.issue='剧本已更新，请先更新本场分镜';
@@ -188,7 +230,11 @@ function resolveFrames(store,ws,selections,previous,affected,changes) {
         let actual;
         if(dep.source_key.startsWith('storyboard/')) {
           const cast=shot?.video_spec?.characters??shot?.shot_spec?.shot?.characters??[];
-          const value=dep.selector==='incoming' ? incoming(sheet(ws).shots,frame.shot_id,frame)
+          const prev=dep.selector==='previous_frame_context' && sheet(ws).shots.find(s=>s.shot_id===frame.quality_review?.previous_shot_id);
+          const value=dep.selector==='previous_frame_context' ? prev && previousFrameContext(prev)
+            : dep.selector==='incoming' ? incoming(sheet(ws).shots,frame.shot_id,frame)
+            : dep.selector==='frame_constraints' ? shot?.frame_constraints
+            : dep.selector==='render_constraints' ? shot && renderFrameConstraints(shot)
             : dep.selector.startsWith('appearance/') ? cast.find(c=>c.id===dep.selector.slice(11))?.appearance
             : shot?.first_frame;
           actual=hash(JSON.stringify(value??null));
@@ -494,13 +540,20 @@ export function prepareFrames(ws,transitions={},cameraOnly=false) {
 export function finishFrames(ws,prepared,result,{requestId,manual=false,transitions={}}) {
   if(prepared.scope!==scope(ws)) throw conflict('分镜已更新');
   return using(ws,store=>{
-    const frames=successful({results:result.shot_attempts??result.results}).filter(frame=>!frame.revision_id);
+    const attempts=result.shot_attempts??result.results;
+    const frames=successful({results:attempts}).filter(frame=>!frame.revision_id);
+    const pending=attempts.filter(f=>f?.status==='needs_review' && f.candidate_image &&
+      f.quality_review?.status==='needs_review' && !f.revision_id);
+    const pendingReviews={...ws.keyframe_stage?.pending_reviews};
+    for(const frame of frames)delete pendingReviews[slot(ws,frame.shot_id)];
+    if(pending.length)Object.assign(pendingReviews,recordFrames(store,ws,pending,prepared.baseId,requestId+'/review',
+      result.model,store.openSnapshot(prepared.baseId),true));
     let candidates={};
     if(frames.length) {
       candidates=recordFrames(store,ws,frames,prepared.baseId,requestId,result.model);
       if(!manual) adopt(store,ws,prepared.baseId,requestId,candidates,transitions);
     }
-    return apply(store,ws,{...result,candidates:manual?candidates:{}},transitions);
+    return apply(store,ws,{...result,candidates:manual?candidates:{},pending_reviews:pendingReviews},transitions);
   });
 }
 export function frameHistory(ws,id) {
@@ -508,14 +561,20 @@ export function frameHistory(ws,id) {
   return using(ws,store=>{
     const snapshot=store.openSnapshot();
     const key=slot(ws,id);
+    const published=new Set(store.publishedRevisions(key).map(row=>row.id));
     return {base_id:snapshot.id,selected:snapshot.selections[key]??null,
       revisions:store.listRevisions(key).map(r=>{
-        const {image,type}=store.getRevision(r.id).data;
-        return {...r,path:objectPath(ws.run_dir,image,type)};
+        const {image,type,metadata}=store.getRevision(r.id).data;
+        const pending=metadata.quality_review?.status==='needs_review' && !published.has(r.id);
+        const report=metadata.quality_review;
+        const comparisons=report?.attempts?.filter(a=>a.image && a.index!==report.selected)
+          .map(({index,route,image,score,status})=>({index,route,path:local(image,ws.run_dir),score,status}));
+        return {...r,path:objectPath(ws.run_dir,image,type),...(pending && {requires_review:true,issue:metadata.issue}),
+          ...(comparisons?.length && {comparisons})};
       })};
   });
 }
-export function changeFrames(ws,{base_id,request_id,shot_id,revision_id,restore_id},preview,transitions={}) {
+export function changeFrames(ws,{base_id,request_id,shot_id,revision_id,restore_id,confirm_review},preview,transitions={}) {
   if(!scope(ws)) throw conflict('尚无首帧版本');
   return using(ws,store=>{
     const source=store.openSnapshot(restore_id??base_id);
@@ -526,6 +585,9 @@ export function changeFrames(ws,{base_id,request_id,shot_id,revision_id,restore_
       const keys=Object.keys(source.selections).filter(k=>k.startsWith('keyframe/'));
       if(!keys.length || keys.some(k=>!k.startsWith(prefix(ws)))) throw conflict('只能恢复本组分镜的首帧');
     } else if(!revision_id || store.getRevision(revision_id).slot_id!==key) throw conflict('版本与镜头不匹配');
+    const pending=!restore_id && store.getRevision(revision_id).data.metadata.quality_review?.status==='needs_review' &&
+      !store.publishedRevisions(key).some(r=>r.id===revision_id);
+    if(pending && !preview && confirm_review!==true)throw conflict('这张首帧未通过自动审核，请先看图并确认人工采用');
     // 接入机位管理之前的快照没有机位成员，恢复时保留当前机位并重新检查依赖。
     const retained={outline:store.openSnapshot(base_id).selections.outline??null};
     if (restore_id && ws.storyboard_stage.camera_scope &&
@@ -558,13 +620,23 @@ export function changeFrames(ws,{base_id,request_id,shot_id,revision_id,restore_
       throw conflict('快照引用的美术图片缺失或损坏');
     if (restore_id && camera?.results.some(c=>c.freshness==='missing')) throw conflict('快照引用的机位底图缺失或损坏');
     if(next.results.some(f=>f.freshness==='missing' && (restore_id || f.shot_id===shot_id))) throw conflict('选中的首帧文件已丢失或损坏');
+    if(pending) {
+      const chosen=next.results.find(f=>f.shot_id===shot_id);
+      if(chosen?.freshness!=='fresh' || chosen.revision_id!==revision_id ||
+         (chosen.requested_route??'auto')!==(ws.storyboard_stage.keyframe_routes?.[shot_id]??'auto'))
+        throw conflict('待审核候选的生成依据已经改变，请重新生成');
+    }
     if(preview) {
       if(store.head!==base_id) throw conflict('项目已有新版本');
       return {frames:next.failed_shots,restored_videos:restored, videos:videos?.results.filter(r=>r.frame_invalidated).map(r=>r.shot_id)??[]};
     }
     const receipt=restore_id ? store.publish({baseId:base_id,requestId:request_id,restoreId:restore_id,derived:{...retained,...derived}})
       : store.publish({baseId:base_id,requestId:request_id,changes:{[key]:revision_id},derived});
-    apply(store,ws,{...ws.keyframe_stage,candidates:{}},transitions);
+    const pending_reviews={...ws.keyframe_stage.pending_reviews};
+    delete pending_reviews[key];
+    apply(store,ws,{...ws.keyframe_stage,candidates:{},pending_reviews,
+      shot_attempts:ws.keyframe_stage.shot_attempts?.filter(row=>row.shot_id!==shot_id),
+      shot_attempt:ws.keyframe_stage.shot_attempt?.shot_id===shot_id?undefined:ws.keyframe_stage.shot_attempt},transitions);
     return {publication_id:receipt.publicationId};
   });
 }
@@ -702,12 +774,17 @@ function importAtlas(ws) {
 }
 
 export function finishAtlas(ws,stage,transitions={},locationIds) {
-  if(!readyAtlas(stage)) {
+  const previous=ws.atlas_stage;
+  // 剧本一次改了多个地点时，可以逐个采用生成的候选。禁止丢弃已经采用的地点。
+  const supplement=atlasScope(ws) && locationIds?.length && stage.scene && stage.status==='needs_input' &&
+    stage.unmatched?.length && stage.unmatched.every(p=>previous?.unmatched?.some(q=>q.location_id===p.location_id)) &&
+    locationIds.every(id=>stage.bindings[id]?.length===4) &&
+    Object.keys(previous.bindings).every(id=>stage.bindings[id]?.length===4);
+  if(!readyAtlas(stage) && !supplement) {
     if(atlasScope(ws)) throw conflict(stage.errors?.join('；') || '图集不完整，已保留原版本');
     ws.atlas_stage=stage;
     return false;
   }
-  const previous=ws.atlas_stage;
   // 剧本只改部分地点时，补配保留其他地点已采用的单张底图。
   const filling=Boolean(!locationIds && previous?.unmatched?.length && atlasScope(ws) && previous.scene);
   const retain=retainLocations(previous,stage,locationIds);

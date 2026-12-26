@@ -1,0 +1,340 @@
+{
+  "intent": "edit",
+  "reply": "按你给的三段结构出稿了：信封在两张紧挨着的课桌之间走一个来回——林乔递过去求证、陈越摇头推回、林乔自己拆开，金色五角星卡片只在第三段第一次露面，前两段只看得见封好的红信封。三句对白逐字锁在对应段落，全片无旁白无字幕，每段10秒。",
+  "patch": {
+    "brief": {
+      "theme": "校园里一封没署名的信，从误会变成欢迎",
+      "goal": "让小学生看懂一次善意的小误会怎样落成对新班长的欢迎",
+      "audience": "小学生",
+      "format": "3D动漫校园短片",
+      "tone": "轻快温暖，前两段带一点小疑问",
+      "language": "中文",
+      "target_duration_sec": 30,
+      "aspect_ratio": "16:9",
+      "dialogue_mode": "locked_only",
+      "dialogue_count": 3,
+      "max_narration_hanzi": 0,
+      "max_subtitle_hanzi": 0
+    },
+    "outline": {
+      "title": "留给谁的信",
+      "logline": "放学后的教室里，林乔把桌下捡到的封口红信封交给邻桌陈越求证，被摇头推回；她亲手拆开，看清里面唯一那张卡片，才明白这封信留给的是自己。",
+      "visual_style": "3d动漫风，色彩明亮干净，人物造型圆润，教室光线柔和",
+      "camera_feel": "以中近景为主，视线跟着红信封在两张相邻课桌之间来回移动，第三段停在卡片与林乔的表情上",
+      "story_beats": {
+        "upsert": [
+          {
+            "id": "b1",
+            "summary": "放学后的教室只剩他们两人，林乔和陈越的课桌紧挨着。林乔弯腰从桌下捡起一个封好的红信封，指腹压过没有署名的封口，转身把信封放到陈越面前的桌上，开口问这封信是不是陈越写的。",
+            "purpose": "让观众看清信来路不明，并被交到陈越手上，产生「是谁写的」的疑问。",
+            "duration_sec": 10,
+            "entity_ids": [
+              "c1",
+              "c2",
+              "p1",
+              "l1"
+            ],
+            "dialogue_slots": [
+              {
+                "speaker_id": "c1",
+                "text": "是你写的吗？"
+              }
+            ],
+            "action_order": [
+              "从桌下捡起一个封好的红信封",
+              "把信封放到陈越面前的桌上"
+            ],
+            "forbidden_terms": [
+              "金色",
+              "五角星",
+              "卡片",
+              "班长"
+            ]
+          },
+          {
+            "id": "b2",
+            "summary": "陈越低头看了一眼桌上的信封，摇头否认，伸手把信封轻轻推回林乔面前的桌上，抬眼看她，示意她自己拆开确认。",
+            "purpose": "排除陈越这个答案，把主动权交回林乔，让观众和她一起等拆开的那一刻。",
+            "duration_sec": 10,
+            "entity_ids": [
+              "c1",
+              "c2",
+              "p1",
+              "l1"
+            ],
+            "dialogue_slots": [
+              {
+                "speaker_id": "c2",
+                "text": "你拆开看看。"
+              }
+            ],
+            "action_order": [
+              "摇头否认",
+              "把信封轻轻推回林乔面前的桌上"
+            ],
+            "forbidden_terms": [
+              "金色",
+              "五角星",
+              "卡片",
+              "班长"
+            ]
+          },
+          {
+            "id": "b3",
+            "summary": "林乔在自己桌前拆开信封，抽出里面唯一的一张金色五角星卡片，双手举到眼前看清；陈越看着她说出这是给新班长的欢迎，林乔先愣住，随后笑着把卡片贴到胸前。",
+            "purpose": "揭示信是留给林乔的欢迎，让前两段的疑问变成她当上新班长被同学接住的暖意。",
+            "duration_sec": 10,
+            "entity_ids": [
+              "c1",
+              "c2",
+              "p1",
+              "p2",
+              "l1"
+            ],
+            "dialogue_slots": [
+              {
+                "speaker_id": "c2",
+                "text": "欢迎新班长！",
+                "after_action": "抽出里面唯一的一张金色五角星卡片"
+              }
+            ],
+            "action_order": [
+              "拆开信封",
+              "抽出里面唯一的一张金色五角星卡片"
+            ],
+            "reveal_terms": [
+              "金色五角星卡片",
+              "新班长"
+            ],
+            "reveal_after": "拆开信封"
+          }
+        ]
+      },
+      "characters": {
+        "upsert": [
+          {
+            "id": "c1",
+            "name": "林乔",
+            "description": "小学生，穿白衬衫， newly 当选的班长本人并不知情；全片出镜。",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "c2",
+            "name": "陈越",
+            "description": "小学生，穿灰色卫衣，林乔的邻桌同学，知情并送出这封信；全片出镜。",
+            "visibility": "on_screen"
+          }
+        ]
+      },
+      "locations": {
+        "upsert": [
+          {
+            "id": "l1",
+            "name": "教室",
+            "description": "放学后的小学教室，两张紧挨着的课桌，窗外自然光，黑板与空座位作背景。",
+            "visibility": "on_screen"
+          }
+        ]
+      },
+      "props": {
+        "upsert": [
+          {
+            "id": "p1",
+            "name": "红信封",
+            "description": "红色信封，封口封好，封面没有署名，可单手拿取；全片只有一个。",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "p2",
+            "name": "金色五角星卡片",
+            "description": "金色五角星形状卡片，唯一一张，装在红信封内，第三段拆开后才第一次可见。",
+            "visibility": "on_screen"
+          }
+        ]
+      },
+      "constraints": {
+        "upsert": [
+          {
+            "id": "k1",
+            "kind": "continuity",
+            "entity_ids": [
+              "l1"
+            ],
+            "text": "全片自始至终在同一间教室内，不切换到走廊、操场或其他场景。"
+          },
+          {
+            "id": "k2",
+            "kind": "visibility",
+            "entity_ids": [
+              "c1",
+              "c2"
+            ],
+            "text": "全片只有林乔（白衬衫）与陈越（灰色卫衣）两人出镜，不出现其他同学、老师、画外人物或倒影中的第三人。"
+          },
+          {
+            "id": "k3",
+            "kind": "text",
+            "text": "对白只有三句中文，按 b1 林乔「是你写的吗？」、b2 陈越「你拆开看看。」、b3 陈越「欢迎新班长！」的顺序逐字出现；全片无旁白、无字幕、无其他对白。"
+          },
+          {
+            "id": "k4",
+            "kind": "visibility",
+            "beat_id": "b1",
+            "entity_ids": [
+              "p1",
+              "p2"
+            ],
+            "text": "本段只能看见封好的红信封外观，内部卡片不得露出任何一角、颜色或形状。"
+          },
+          {
+            "id": "k5",
+            "kind": "visibility",
+            "beat_id": "b2",
+            "entity_ids": [
+              "p1",
+              "p2"
+            ],
+            "text": "本段信封仍保持封好状态，只看得见红色封面，内部卡片不得露出任何一角、颜色或形状。"
+          },
+          {
+            "id": "k6",
+            "kind": "visibility",
+            "beat_id": "b3",
+            "entity_ids": [
+              "p2"
+            ],
+            "text": "信封内只有一张金色五角星卡片，在本段林乔拆开信封后第一次露出，不出现第二张卡片或其他信纸。"
+          },
+          {
+            "id": "k7",
+            "kind": "continuity",
+            "entity_ids": [
+              "p1"
+            ],
+            "text": "信封位置连贯：b1 由林乔放到陈越面前的桌上，b2 由陈越推回林乔面前的桌上，b3 林乔在自己桌前拆开，中途不换手、不落地、不提前开封。"
+          },
+          {
+            "id": "k8",
+            "kind": "timing",
+            "text": "三段各10秒，合计30秒，横屏16:9。"
+          }
+        ]
+      },
+      "suggestions": {
+        "upsert": [
+          {
+            "id": "s1",
+            "text": "第三段可让金色五角星卡片在画面中心停留约一秒，方便小观众看清形状。"
+          },
+          {
+            "id": "s2",
+            "text": "结尾可停在林乔把卡片贴在胸前、陈越在旁笑的同框画面，不加任何文字。"
+          }
+        ]
+      }
+    }
+  },
+  "notes": [
+    {
+      "topic": "受众",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "面向小学生的校园短片",
+      "quote": "给小学生拍一部校园短片",
+      "targets": [
+        "brief.audience"
+      ]
+    },
+    {
+      "topic": "时长",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "全片30秒",
+      "quote": "30 秒",
+      "targets": [
+        "brief.target_duration_sec",
+        "outline.constraints[k8]"
+      ]
+    },
+    {
+      "topic": "结构",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "分三段，每段10秒",
+      "quote": "分三段，每段 10 秒",
+      "targets": [
+        "outline.story_beats[b1]",
+        "outline.story_beats[b2]",
+        "outline.story_beats[b3]"
+      ]
+    },
+    {
+      "topic": "画幅",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "横屏16:9",
+      "quote": "横屏 16:9",
+      "targets": [
+        "brief.aspect_ratio"
+      ]
+    },
+    {
+      "topic": "画风",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "3d动漫风",
+      "quote": "3d动漫风",
+      "targets": [
+        "outline.visual_style"
+      ]
+    },
+    {
+      "topic": "场景",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "全片只在教室",
+      "quote": "全片只在教室",
+      "targets": [
+        "outline.constraints[k1]",
+        "outline.locations[l1]"
+      ]
+    },
+    {
+      "topic": "人物",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "只有穿白衬衫的林乔和穿灰色卫衣的陈越两人",
+      "quote": "只有穿白衬衫的林乔和穿灰色卫衣的陈越",
+      "targets": [
+        "outline.characters[c1]",
+        "outline.characters[c2]",
+        "outline.constraints[k2]"
+      ]
+    },
+    {
+      "topic": "对白",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "三句中文对白按指定顺序逐字保留，不加旁白、字幕或其他对白",
+      "quote": "三句中文对白按上述顺序逐字保留，不加旁白、字幕或其他对白",
+      "targets": [
+        "brief.dialogue_mode",
+        "brief.dialogue_count",
+        "outline.constraints[k3]"
+      ]
+    },
+    {
+      "topic": "揭示时机",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "第三段拆开信封后才第一次露出里面唯一的一张金色五角星卡片",
+      "quote": "第一次露出里面唯一的一张金色五角星卡片",
+      "targets": [
+        "outline.story_beats[b3]",
+        "outline.constraints[k4]",
+        "outline.constraints[k5]",
+        "outline.constraints[k6]"
+      ]
+    }
+  ]
+}

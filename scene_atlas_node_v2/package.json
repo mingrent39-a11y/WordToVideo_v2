@@ -6,7 +6,7 @@
   "exports": "./node.mjs",
   "engines": {"node": ">=22"},
   "scripts": {
-    "test": "node --test test.mjs",
+    "test": "node --test test.mjs local-atlas.test.mjs library/test.mjs",
     "demo": "node cli.mjs examples/scene_input.json"
   }
 }

@@ -134,6 +134,22 @@ try {
   const openaiPreview = previewKeyframe(flat, { model: 'gpt-image-2' });
   assert.equal(openaiPreview.request.size, '1536x864');
 
+  const sunburst = await createKeyframe(flat, {
+    ...config,
+    model: 'gpt-image-2.6-sunburst',
+    apiUrl: 'https://api.openai.com/v1/images/generations',
+    fetchImpl: async (url, options) => {
+      if (url === config.textApiUrl) return reply(written);
+      if (url.startsWith('https://assets.example.test/')) return new Response(Buffer.from(png, 'base64'));
+      assert.equal(url, 'https://api.openai.com/v1/images/edits');
+      assert.equal(options.body.get('model'), 'gpt-image-2.6-sunburst');
+      assert.equal(options.body.get('size'), '1536x864');
+      assert.equal(options.body.getAll('image[]').length, 3);
+      return Response.json({ data: [{ b64_json: png }] });
+    },
+  });
+  assert.equal(sunburst.status, 'succeeded', sunburst.issue);
+
   const timeout = mock.method(AbortSignal, 'timeout');
   let result;
   try {
@@ -199,6 +215,13 @@ try {
   assert.equal(small.reference_frames, null);
   assert.equal(small.first_frame_image, null);
   assert.equal((await readFile(small.candidate_image)).toString('base64'), tooSmall);
+  const sideways=await createKeyframe(bundle,{...config,aspectRatio:'9:16',fetchImpl:async url=>
+    url===config.textApiUrl?reply(written):Response.json({data:[{b64_json:png}]})});
+  assert.equal(sideways.stage,'delivery');
+  assert.equal(sideways.status,'failed');
+  assert.match(sideways.issue,/640x360.*9:16/);
+  assert.equal(sideways.reference_frames,null);
+  assert.equal((await readFile(sideways.candidate_image)).toString('base64'),png);
 
   // 支持 markdown 代码块包裹，以及校验失败后自动带反馈重试修复
   let retryStep = 0;
@@ -265,6 +288,7 @@ try {
   calls = [];
   const wrongSize = await createKeyframe(flat, {
     ...config,
+    aspectRatio:'16:9',
     size: '1536x864',
     verifySize: true,
     fetchImpl: async (url, options) => {

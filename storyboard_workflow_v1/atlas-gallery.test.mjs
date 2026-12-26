@@ -6,17 +6,22 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, sep } from 'node:path';
 import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';
 import { loadAtlasIndex, resolveAtlasPath } from '../scene_atlas_node_v2/library/node.mjs';
 
-test('场景图集共用索引、原图完整且服务重启后可读取', { timeout: 30000 }, async () => {
+// 两次启动服务并逐张读取所有 PNG。Windows 冷磁盘与并行媒体测试下可能超过 30 秒。
+test('场景图集共用索引、原图完整且服务重启后可读取', { timeout: 120000 }, async () => {
   const indexBefore = await readFile(new URL('../scene_atlas_node_v2/library/index.json', import.meta.url));
   const index = await loadAtlasIndex();
   const ready = index.entries.filter(entry => entry.status === 'ready');
   const imported = ready.filter(entry => entry.style === '3d_animation');
-  assert.equal(imported.filter(entry => entry.default).length, 11);
+  const defaults=imported.filter(entry=>entry.default).map(entry=>entry.scene_type);
+  assert.equal(new Set(defaults).size,defaults.length,'同一类场景只设一套默认图集');
+  for (const type of ['library','classroom','playground','soccer_field','basketball_court','park',
+    'laboratory','corridor','stage','canteen','living_room','humen_destruction_pool','humen_battery',
+    'nanjing_treaty_cabin','humen_estuary','humen_battery_site']) assert.ok(defaults.includes(type),type);
   assert.equal(new Set(imported.map(entry => entry.atlas_id)).size, imported.length);
   const probe = createServer();
   probe.listen(0, '127.0.0.1');
@@ -88,7 +93,11 @@ test('场景图集共用索引、原图完整且服务重启后可读取', { tim
     const restored = await start();
     assert.deepEqual(restored, first, '重启后从相同磁盘索引恢复全部图集');
     for (const entry of restored.entries.filter(entry => entry.style === '3d_animation')) {
-      assert.match(entry.name, /\+3d动漫风$/);
+      const saved=ready.find(item=>item.atlas_id===entry.atlas_id);
+      if (saved.custom_name) {
+        assert.match(saved.variant,/^[0-9a-f]{64}$/);
+        assert.equal(entry.name,saved.custom_name+'+3d动漫风 · '+saved.variant.slice(0,6));
+      } else assert.match(entry.name, /\+3d动漫风$/);
       for (const view of entry.views) {
         const response = await fetch(origin + view.url);
         assert.equal(response.status, 200);
@@ -169,7 +178,7 @@ test('场景图集共用索引、原图完整且服务重启后可读取', { tim
     assert.equal((await post('camera')).status, 404);
     assert.equal((await post('keyframe', { camera_source: 'camera' })).status, 400);
     const started = await (await post('camera_fallback')).json();
-    assert.equal(started.model, '本地选图与裁剪');
+    assert.equal(started.model, '本地选图与裁剪', started.error);
     let job;
     for (let n = 0; n < 100; n++) {
       job = await (await fetch(origin + '/api/node/status?job_id=' + started.job_id)).json();
@@ -179,7 +188,7 @@ test('场景图集共用索引、原图完整且服务重启后可读取', { tim
     assert.equal(job.status, 'completed', job.error);
     const base = job.result.results[0];
     assert.equal(base.meta.method, 'crop');
-    assert.match(base.meta.source_image,/\/objects\//);
+    assert.ok(base.meta.source_image.includes(sep + 'objects' + sep));
     assert.deepEqual(await readFile(base.meta.source_image),await readFile(selected.bindings.first_classroom[0].image));
     await stop();
     await start();
@@ -223,7 +232,7 @@ test('场景图集共用索引、原图完整且服务重启后可读取', { tim
       for(const [i,{image,...binding}] of views.entries()) {
         const {image:stored,...saved}=current.atlas_stage.bindings[id][i];
         assert.deepEqual(saved,binding);
-        assert.match(stored,/\/objects\//);
+        assert.ok(stored.includes(sep + 'objects' + sep));
         assert.deepEqual(await readFile(stored),await readFile(image));
       }
     }

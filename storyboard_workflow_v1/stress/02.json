@@ -1,0 +1,10 @@
+{
+  "user_text": "给五年级学生做英语听力短片《找错的那一本》。只在图书馆，只有 Mia 和 Ben。48 秒，横屏 16:9，3d动漫风。分八段，每段 6 秒，每段依次说一行锁定台词。先拿错一本封面有船的书，第二次拿到封面有鲸鱼的书，最后两人坐在窗边共读。Mia 说第 1 行时犹豫，重复这句问话的第 5 行要很有把握。八句是全片全部对白，保留两次相同的问句、说话人、大小写、缩写和标点。不要翻译、旁白或字幕。请直接生成完整大纲。",
+  "sources": [
+    {
+      "kind": "dialogue",
+      "name": "图书馆听力练习",
+      "text": "Mia: Is this the one?\nBen: No, it isn't.\nMia: What's on the cover?\nBen: There's a blue whale.\nMia: Is this the one?\nBen: Yes, that's it!\nMia: Let's read it together.\nBen: By the window!"
+    }
+  ]
+}

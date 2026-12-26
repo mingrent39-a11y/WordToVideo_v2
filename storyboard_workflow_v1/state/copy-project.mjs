@@ -40,6 +40,11 @@ export async function copyProject(source,targetRoot,{preserveId=false}={}) {
     const initial=check(db);
     if(initial?.id!==old)throw Error('项目身份不匹配');
     await backup(db,join(stage,'state.sqlite'));
+    // 迁移同一个项目保留原计量。新编号副本不能把原项目的费用记作新增支出。
+    if (preserveId && await exists(join(root,'usage.sqlite'))) {
+      const ledger = new DatabaseSync(join(root,'usage.sqlite'),{readOnly:true});
+      try { await backup(ledger,join(stage,'usage.sqlite')); } finally { ledger.close(); }
+    }
     const replica=new DatabaseSync(join(stage,'state.sqlite'));
     try {
       replica.exec('PRAGMA foreign_keys=ON');
@@ -71,7 +76,7 @@ export async function copyProject(source,targetRoot,{preserveId=false}={}) {
     async function copyTree(src,dest) {
       for(const entry of await readdir(src,{withFileTypes:true})) {
         const name=entry.name;
-        if(name.startsWith('.') || name.endsWith('.tmp') || /^(state|checkpoints)\.sqlite($|-)/.test(name)
+        if(name.startsWith('.') || name.endsWith('.tmp') || /^(state|checkpoints|usage)\.sqlite($|-)/.test(name)
           || (src===root && ['checkpoints','objects','staging','cache'].includes(name)))continue;
         const path=join(src,name), out=join(dest,name);
         if(entry.isDirectory()) {

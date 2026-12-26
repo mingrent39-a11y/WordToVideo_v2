@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {childReady} from './test-support/child-ready.mjs';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -49,7 +50,7 @@ async function retryPipeline(t, crashAfterPublish=false) {
         AGENT_NODE_LOG_DISABLE: '1', LANGSMITH_TRACING: 'false', LANGCHAIN_TRACING_V2: 'false' },
     });
     try {
-      const [port] = await once(child, 'message', { signal: AbortSignal.timeout(8000) });
+      const port = await childReady(child);
       const base = 'http://127.0.0.1:' + port + '/api/pipeline/';
       const start = async () => {
         const response = await fetch(base + 'start', { method: 'POST', headers: { 'content-type': 'application/json' },

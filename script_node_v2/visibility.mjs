@@ -1,3 +1,5 @@
+import {beatCast,castMentions} from '../shared/creative-cast.mjs';
+
 // 只分析叙述，台词交给说话人和原文校验。按每一次命中取局部语境，
 // 同一句中前面的谈论不能为后面的实际出场放行。
 function occurrences(text,name) {
@@ -6,15 +8,15 @@ function occurrences(text,name) {
   return text.matchAll(new RegExp(pattern,'gi'));
 }
 
+function contextAt(line,index,length) {
+  const before=line.slice(0,index).split(/[。！？；]/).at(-1);
+  const left=before.split(/[，,]/).at(-1).trimEnd();
+  const right=line.slice(index+length).trimStart();
+  return {left,right,before};
+}
+
 function contexts(line,name) {
-  const result=[];
-  for(const hit of occurrences(line,name)) {
-    const before=line.slice(0,hit.index).split(/[。！？；]/).at(-1);
-    const left=before.split(/[，,]/).at(-1).trimEnd();
-    const right=line.slice(hit.index+hit[0].length).trimStart();
-    result.push({left,right,before});
-  }
-  return result;
+  return Array.from(occurrences(line,name),hit=>contextAt(line,hit.index,hit[0].length));
 }
 
 const plan=/(?:计划(?!表|书|单|卡|本|稿|图|纸)|准备|打算|约好|商定|希望|等到|明天|下周|将来|将要|想要|如果|假如)[^，,]*$/;
@@ -28,6 +30,7 @@ function classify({left,right,before},person) {
   if (topic.test(left)) return 'mention';
   if (plan.test(left) && !/(?:却|这时|此时|突然|随即|然后|接着|马上就)[^，,]*$/.test(left)) return 'mention';
   if (person) {
+    if (/^(?:登上|踏上|走上|闯入|冲入|爬上|跨进|迈入|露出正脸|现身)/.test(right)) return 'present';
     if (/^(?:的)?(?:声音|说话声|脚步声|身影|背影|手臂|脸庞|笑声|喊声|身形|照片|画像)/.test(right) ||
         /(?:传来|响起|听见|听到|看见|看到了|迎面遇见|递给|交给|拉住|拥抱|拍了拍)$/.test(left) ||
         activity.test(right)) return 'present';
@@ -42,6 +45,39 @@ function classify({left,right,before},person) {
 
 const commonProps=['书包','背包','铅笔','钢笔','圆珠笔','记号笔','笔','橡皮','尺子','笔记本','课本','纸张','卡片','剪刀','胶带','水杯','足球','篮球','手机','雨伞'];
 
+// Flag a concrete performance by an unrelated identified actor. A name alone,
+// a quoted line, sparse old outlines and incidental parts are not proof.
+export function castIssues(input,scenes) {
+  const plan=beatCast(input);
+  const mentions=castMentions(input.characters);
+  const linked=new Set([...plan.values()].flatMap(b=>b.linked));
+  const speakers=new Map(input.characters.map(c=>[c.name,c]));
+  const issues=[];
+  for (const [key,scene] of Object.entries(scenes)) {
+    const beat=plan.get(scene.beat_id);
+    if (!beat) continue;
+    const present=new Set();
+    for (const line of scene.script.split(/\r?\n/)) {
+      const speaker=speakers.get(line.split(': ',1)[0]);
+      if (speaker && line.includes(': ')) {
+        present.add(speaker);
+        continue;
+      }
+      for (const {person,index} of mentions(line)) {
+        if (classify(contextAt(line,index,person.name.length),true)==='present') present.add(person);
+      }
+    }
+    for (const actor of present) {
+      if (actor.visibility!=='on_screen' || beat.supported.has(actor.id)) continue;
+      if (!beat.linked.length && !linked.has(actor.id)) continue;
+      issues.push({scene_ids:[key],
+        problem:scene.beat_id+' 中「'+actor.name+'」('+actor.id+') 有出镜动作或发言，但本段没有相应人物依据。',
+        fix:'删除无依据的身份和行动，按本段原定主体和可见范围保留必要动作，不扩大局部描写。'});
+    }
+  }
+  return issues;
+}
+
 export function auditVisibility(input,output,narration) {
   const warnings=new Set(), used=new Set();
   const warn=(key,message,line)=>warnings.add('待审阅 '+key+' '+message+' ｜'+line);
@@ -55,16 +91,15 @@ export function auditVisibility(input,output,narration) {
   const candidates=new Set([...allowed.map(x=>x.name),...commonProps]);
   const missing=new Set();
   const observed=new Set();
+  const mentions=castMentions(input.characters);
   for (const {key,line} of narration) {
-    for (const c of input.characters) {
-      for (const context of contexts(line,c.name)) {
-        const kind=classify(context,true);
-        if (c.visibility==='on_screen') {
-          if (kind!=='mention') used.add(c.id);
-        } else if (kind==='present') {
-          throw new Error(key+' 仅提及人物进入剧情 '+c.name+' ｜'+line);
-        } else if (kind==='review') warn(key,'请核对人物是否出镜 '+c.name,line);
-      }
+    for (const {person:c,index} of mentions(line)) {
+      const kind=classify(contextAt(line,index,c.name.length),true);
+      if (c.visibility==='on_screen') {
+        if (kind!=='mention') used.add(c.id);
+      } else if (kind==='present') {
+        throw new Error(key+' 仅提及人物进入剧情 '+c.name+' ｜'+line);
+      } else if (kind==='review') warn(key,'请核对人物是否出镜 '+c.name,line);
     }
     for (const p of props) {
       if (contexts(line,p.name).some(c=>classify(c,false)!=='mention')) observed.add(p.id);

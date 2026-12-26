@@ -1,0 +1,460 @@
+{
+  "intent": "edit",
+  "reply": "大纲已按八段六秒排好，每段一句锁定原文。关键处理是把「词」放在「图」前面：第四段 Ben 只说出 blue whale，目标书仍书脊朝外，学生先靠听力建立特征；第五段 Mia 举起蓝鲸封面才第一次给画面确认，同一句 Is this the one? 从迟疑变成笃定。船封面那本在第三段被放回原位，结尾窗边共读时它不再出现。",
+  "notes": [
+    {
+      "topic": "主题",
+      "kind": "preference",
+      "summary": "片名与类型：英语听力短片《找错的那一本》",
+      "quote": "英语听力短片《找错的那一本》",
+      "strength": "must",
+      "targets": [
+        "brief.theme",
+        "brief.format",
+        "outline.title"
+      ]
+    },
+    {
+      "topic": "受众",
+      "kind": "preference",
+      "summary": "面向小学五年级学生",
+      "quote": "五年级学生",
+      "strength": "must",
+      "targets": [
+        "brief.audience"
+      ]
+    },
+    {
+      "topic": "场景人物",
+      "kind": "preference",
+      "summary": "全片仅图书馆一个场景，仅 Mia 与 Ben 两人出镜",
+      "quote": "只在图书馆，只有 Mia 和 Ben",
+      "strength": "must",
+      "targets": [
+        "outline.constraints[k1]",
+        "outline.characters",
+        "outline.locations"
+      ]
+    },
+    {
+      "topic": "时长",
+      "kind": "preference",
+      "summary": "总时长 48 秒",
+      "quote": "48 秒",
+      "strength": "must",
+      "targets": [
+        "brief.target_duration_sec"
+      ]
+    },
+    {
+      "topic": "形式",
+      "kind": "preference",
+      "summary": "分八段，每段 6 秒",
+      "quote": "分八段，每段 6 秒",
+      "strength": "must",
+      "targets": [
+        "outline.story_beats"
+      ]
+    },
+    {
+      "topic": "画幅",
+      "kind": "preference",
+      "summary": "横屏 16:9",
+      "quote": "横屏 16:9",
+      "strength": "must",
+      "targets": [
+        "brief.aspect_ratio"
+      ]
+    },
+    {
+      "topic": "画风",
+      "kind": "preference",
+      "summary": "3d动漫风",
+      "quote": "3d动漫风",
+      "strength": "must",
+      "targets": [
+        "outline.visual_style"
+      ]
+    },
+    {
+      "topic": "对白",
+      "kind": "preference",
+      "summary": "八句锁定台词即全片全部对白，保留两次相同问句、说话人、大小写、缩写与标点",
+      "quote": "八句是全片全部对白，保留两次相同的问句、说话人、大小写、缩写和标点",
+      "strength": "must",
+      "targets": [
+        "brief.dialogue_mode",
+        "brief.dialogue_count",
+        "outline.constraints[k3]",
+        "locked_dialogue"
+      ]
+    },
+    {
+      "topic": "台词分配",
+      "kind": "preference",
+      "summary": "八段按顺序各说一行锁定台词",
+      "quote": "每段依次说一行锁定台词",
+      "strength": "must",
+      "targets": [
+        "outline.constraints[k3]",
+        "outline.story_beats"
+      ]
+    },
+    {
+      "topic": "文字与旁白",
+      "kind": "preference",
+      "summary": "不要翻译、旁白或字幕",
+      "quote": "不要翻译、旁白或字幕",
+      "strength": "must",
+      "targets": [
+        "brief.max_subtitle_hanzi",
+        "brief.max_narration_hanzi",
+        "outline.constraints[k2]"
+      ]
+    },
+    {
+      "topic": "关键动作",
+      "kind": "preference",
+      "summary": "先拿错船封面书，第二次拿到鲸鱼封面书，最后两人窗边共读",
+      "quote": "先拿错一本封面有船的书，第二次拿到封面有鲸鱼的书，最后两人坐在窗边共读",
+      "strength": "must",
+      "targets": [
+        "outline.story_beats[b1]",
+        "outline.story_beats[b5]",
+        "outline.story_beats[b8]",
+        "outline.constraints[k4]"
+      ]
+    },
+    {
+      "topic": "语气对比",
+      "kind": "preference",
+      "summary": "Mia 第 1 行犹豫，第 5 行同一问句要很有把握",
+      "quote": "Mia 说第 1 行时犹豫，重复这句问话的第 5 行要很有把握",
+      "strength": "must",
+      "targets": [
+        "outline.constraints[k5]",
+        "outline.constraints[k6]"
+      ]
+    }
+  ],
+  "patch": {
+    "brief": {
+      "theme": "图书馆里靠封面特征找对一本书",
+      "goal": "让五年级学生在没有字幕和翻译的情况下，听懂「确认—否定—询问特征—描述—再确认—邀请」这组问答，并靠封面画面自我验证",
+      "audience": "小学五年级学生",
+      "format": "英语听力短片，八段等长",
+      "tone": "轻松专注，一次小失误后转为笃定",
+      "language": "英文",
+      "target_duration_sec": 48,
+      "aspect_ratio": "16:9",
+      "dialogue_mode": "locked_only",
+      "dialogue_count": 8,
+      "max_subtitle_hanzi": 0,
+      "max_narration_hanzi": 0
+    },
+    "outline": {
+      "title": "找错的那一本",
+      "logline": "图书馆里 Mia 先抽出封面画船的书被 Ben 否定，问清封面上有蓝鲸后换对一本，两人到窗边并肩共读。",
+      "visual_style": "3d动漫风，圆润角色造型，木质书架与窗边暖自然光，封面图案清晰可辨",
+      "camera_feel": "平视中近景为主，稳定跟随手部与封面，举书时给足正面停留",
+      "characters": {
+        "upsert": [
+          {
+            "id": "c1",
+            "name": "Mia",
+            "description": "五年级女生，负责找书与发问；第一次举书迟疑，第二次举书笃定",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "c2",
+            "name": "Ben",
+            "description": "五年级男生，知道目标书的封面特征，负责否定、描述与确认",
+            "visibility": "on_screen"
+          }
+        ]
+      },
+      "locations": {
+        "upsert": [
+          {
+            "id": "l1",
+            "name": "学校图书馆儿童区",
+            "description": "矮书架与窗边并排矮座，全片唯一场景，窗外自然光",
+            "visibility": "on_screen"
+          }
+        ]
+      },
+      "props": {
+        "upsert": [
+          {
+            "id": "p1",
+            "name": "封面有船的书",
+            "description": "浅色封面画一艘帆船，Mia 第一次拿错的书，第三段被放回书架原位",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "p2",
+            "name": "封面有蓝鲸的书",
+            "description": "深蓝封面画一头蓝鲸，两人要找的目标书；第五段前只露书脊",
+            "visibility": "on_screen"
+          }
+        ]
+      },
+      "story_beats": {
+        "upsert": [
+          {
+            "id": "b1",
+            "summary": "Mia 在矮书架前踮脚，从书架抽出一本封面画着帆船的书，双手举起把封面转向 Ben，眉头微皱、尾音上扬带着迟疑。",
+            "purpose": "让学生看到第一次猜测，并从迟疑的语气判断说话人没有把握",
+            "duration_sec": 6,
+            "entity_ids": [
+              "c1",
+              "c2",
+              "l1",
+              "p1"
+            ],
+            "line_ids": [
+              "s1_l1"
+            ],
+            "dialogue_slots": [
+              {
+                "speaker_id": "c1",
+                "text": "Is this the one?"
+              }
+            ],
+            "action_order": [
+              "从书架抽出",
+              "双手举起"
+            ]
+          },
+          {
+            "id": "b2",
+            "summary": "Ben 看了一眼封面上的帆船，轻轻摇头，食指点向那艘船，Mia 举书的手停在半空。",
+            "purpose": "用否定加指向图案，让学生把 isn't 与「封面不对」对应起来",
+            "duration_sec": 6,
+            "entity_ids": [
+              "c1",
+              "c2",
+              "l1",
+              "p1"
+            ],
+            "line_ids": [
+              "s1_l2"
+            ],
+            "dialogue_slots": [
+              {
+                "speaker_id": "c2",
+                "text": "No, it isn't."
+              }
+            ]
+          },
+          {
+            "id": "b3",
+            "summary": "Mia 把船封面的书塞回书架原位，空出的手转向 Ben，眉毛一挑追问目标书的封面特征。",
+            "purpose": "错误的那本被排除，问题从「是不是这本」转成「该找什么」",
+            "duration_sec": 6,
+            "entity_ids": [
+              "c1",
+              "c2",
+              "l1",
+              "p1"
+            ],
+            "line_ids": [
+              "s1_l3"
+            ],
+            "dialogue_slots": [
+              {
+                "speaker_id": "c1",
+                "text": "What's on the cover?"
+              }
+            ]
+          },
+          {
+            "id": "b4",
+            "summary": "Ben 抬手指向斜对面那排书架，只用语言说出封面上的动物，目标书仍书脊朝外，画面不给封面，Mia 顺着方向转头。",
+            "purpose": "关键特征先只靠听觉给出，学生必须在看到画面前记住 blue whale",
+            "duration_sec": 6,
+            "entity_ids": [
+              "c1",
+              "c2",
+              "l1",
+              "p2"
+            ],
+            "line_ids": [
+              "s1_l4"
+            ],
+            "dialogue_slots": [
+              {
+                "speaker_id": "c2",
+                "text": "There's a blue whale."
+              }
+            ]
+          },
+          {
+            "id": "b5",
+            "summary": "Mia 循着方向抽出另一本书，把印着蓝鲸的封面正对镜头举起，下巴微抬、语气干脆笃定，与第一次举书形成对照。",
+            "purpose": "蓝鲸封面首次正面出现，验证上一段听到的词，同一问句变成有把握的确认",
+            "duration_sec": 6,
+            "entity_ids": [
+              "c1",
+              "c2",
+              "l1",
+              "p2"
+            ],
+            "line_ids": [
+              "s1_l5"
+            ],
+            "dialogue_slots": [
+              {
+                "speaker_id": "c1",
+                "text": "Is this the one?"
+              }
+            ],
+            "action_order": [
+              "抽出另一本书",
+              "封面正对镜头举起"
+            ]
+          },
+          {
+            "id": "b6",
+            "summary": "Ben 凑近看清蓝鲸封面，重重点头并竖起拇指，Mia 笑着把书抱到胸前。",
+            "purpose": "给出肯定答复，让学生听出同一问句可以得到相反答案",
+            "duration_sec": 6,
+            "entity_ids": [
+              "c1",
+              "c2",
+              "l1",
+              "p2"
+            ],
+            "line_ids": [
+              "s1_l6"
+            ],
+            "dialogue_slots": [
+              {
+                "speaker_id": "c2",
+                "text": "Yes, that's it!"
+              }
+            ]
+          },
+          {
+            "id": "b7",
+            "summary": "Mia 抱着蓝鲸封面的书侧身让出位置，朝窗边矮座偏头示意，邀请一起读，Ben 点头跟上。",
+            "purpose": "从找书转入共读，把地点线索留给下一句",
+            "duration_sec": 6,
+            "entity_ids": [
+              "c1",
+              "c2",
+              "l1",
+              "p2"
+            ],
+            "line_ids": [
+              "s1_l7"
+            ],
+            "dialogue_slots": [
+              {
+                "speaker_id": "c1",
+                "text": "Let's read it together."
+              }
+            ]
+          },
+          {
+            "id": "b8",
+            "summary": "两人并肩坐到窗边的矮座上，Mia 把蓝鲸封面的书摊在两人膝间，Ben 指向窗外洒进来的光，两颗头凑近同一页。",
+            "purpose": "用窗边共读的画面落实最后一句地点，回应开场的找书任务",
+            "duration_sec": 6,
+            "entity_ids": [
+              "c1",
+              "c2",
+              "l1",
+              "p2"
+            ],
+            "line_ids": [
+              "s1_l8"
+            ],
+            "dialogue_slots": [
+              {
+                "speaker_id": "c2",
+                "text": "By the window!"
+              }
+            ],
+            "action_order": [
+              "并肩坐到窗边",
+              "摊在两人膝间"
+            ]
+          }
+        ]
+      },
+      "constraints": {
+        "upsert": [
+          {
+            "id": "k1",
+            "text": "全片只在图书馆儿童区及其窗边矮座拍摄，只有 Mia 与 Ben 出镜发声，不得出现其他学生、老师或馆员，也不加入倒影、回忆中的第三人。",
+            "kind": "visibility",
+            "entity_ids": [
+              "c1",
+              "c2",
+              "l1"
+            ]
+          },
+          {
+            "id": "k2",
+            "text": "全片无旁白、无字幕、无中文翻译或任何屏幕文字，信息只靠八句英文对白与画面动作传达。",
+            "kind": "text"
+          },
+          {
+            "id": "k3",
+            "text": "八句锁定台词按原顺序每段一句，说话人不变，大小写、缩写与标点逐字保留；第 1 行与第 5 行必须是完全相同的 Is this the one?，不得增写任何对白。",
+            "kind": "text"
+          },
+          {
+            "id": "k4",
+            "text": "封面顺序不可颠倒：第一次举起的是船封面书并在第三段放回书架，第二次举起的才是蓝鲸封面书；结尾窗边共读只用蓝鲸封面那本。",
+            "kind": "continuity",
+            "entity_ids": [
+              "p1",
+              "p2"
+            ]
+          },
+          {
+            "id": "k5",
+            "text": "本段 Mia 的问话迟疑：语速偏慢、尾音上扬，配合皱眉与举书的停顿。",
+            "kind": "audio",
+            "beat_id": "b1",
+            "entity_ids": [
+              "c1"
+            ]
+          },
+          {
+            "id": "k6",
+            "text": "本段 Mia 重复同一问句时很有把握：语速稳、重音落在 this，动作果断，与第一段的迟疑明显区分。",
+            "kind": "audio",
+            "beat_id": "b5",
+            "entity_ids": [
+              "c1"
+            ]
+          },
+          {
+            "id": "k7",
+            "text": "蓝鲸封面在第五段之前不得正面露出，第四段只让目标书书脊朝外，学生必须先听懂特征再看到图案。",
+            "kind": "order",
+            "beat_id": "b5",
+            "entity_ids": [
+              "p2"
+            ]
+          }
+        ]
+      },
+      "suggestions": {
+        "upsert": [
+          {
+            "id": "g1",
+            "text": "第四段可让 Ben 说话时用手比一个宽大的弧形轮廓，给听力较弱的学生一点非语言支架，但不提前露出封面。"
+          },
+          {
+            "id": "g2",
+            "text": "结尾窗边光斑落在摊开的书页上，与开场书架前的阴影形成明暗呼应，强化「找对了」的收束感。"
+          }
+        ]
+      }
+    }
+  }
+}

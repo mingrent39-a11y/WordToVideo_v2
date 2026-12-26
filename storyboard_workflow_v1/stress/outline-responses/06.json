@@ -1,0 +1,436 @@
+{
+  "intent": "edit",
+  "reply": "按你的设定起稿了：六段严格舞台—走廊交替，敲击动作全部留在走廊，所以第三段余秋只是举手悬停、始终没落下，舞台不出现敲击声源。绿灯锁在第四段「敲完第三声→翻转话筒」之后，前三段正文禁用相关字样，第二段只贴话筒背面。第五段拔电源是对声音来源的验证，第六段第四声只剩原声，回应开场那声无人敲击。舞台暖光、走廊冷光的对比只放在建议里，你可以否掉。",
+  "notes": [
+    {
+      "topic": "主题",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "校园悬疑短片，片名《第三声敲门》",
+      "quote": "拍一部校园悬疑短片《第三声敲门》",
+      "targets": [
+        "brief.theme",
+        "outline.title"
+      ]
+    },
+    {
+      "topic": "时长",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "全片72秒",
+      "quote": "72 秒",
+      "targets": [
+        "brief.target_duration_sec"
+      ]
+    },
+    {
+      "topic": "分段结构",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "六段，每段12秒",
+      "quote": "六段各 12 秒",
+      "targets": [
+        "outline.constraints[k2]",
+        "brief.target_duration_sec"
+      ]
+    },
+    {
+      "topic": "画幅",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "横屏16:9",
+      "quote": "横屏 16:9",
+      "targets": [
+        "brief.aspect_ratio"
+      ]
+    },
+    {
+      "topic": "画风",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "3D动漫风",
+      "quote": "3d动漫风",
+      "targets": [
+        "outline.visual_style"
+      ]
+    },
+    {
+      "topic": "场景交替",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "只在舞台与教学楼走廊之间交替，第一段从舞台开始",
+      "quote": "只在舞台和教学楼走廊之间交替切换，第一段从舞台开始",
+      "targets": [
+        "outline.constraints[k2]",
+        "outline.locations[l1]",
+        "outline.locations[l2]"
+      ]
+    },
+    {
+      "topic": "人物",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "只有短发的余秋（始终在舞台）与戴眼镜的周辰（始终在走廊），两人不见面",
+      "quote": "短发的余秋始终在舞台上，戴眼镜的周辰始终在走廊里，只有两人，不见面",
+      "targets": [
+        "outline.characters[c1]",
+        "outline.characters[c2]",
+        "outline.constraints[k1]"
+      ]
+    },
+    {
+      "topic": "对白",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "全片无对白、无旁白、无字幕",
+      "quote": "不加对白、旁白、字幕",
+      "targets": [
+        "brief.dialogue_mode",
+        "brief.max_subtitle_hanzi",
+        "brief.max_narration_hanzi",
+        "outline.constraints[k7]"
+      ]
+    },
+    {
+      "topic": "声音",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "保留敲击声与环境声，非静音片",
+      "quote": "保留敲击与环境声",
+      "targets": [
+        "outline.constraints[k7]",
+        "brief.audio_mode"
+      ]
+    },
+    {
+      "topic": "敲击规则",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "可见敲击动作只发生在走廊；音箱重放与对应敲击算同一事件，不另计次数",
+      "quote": "敲击动作只发生在走廊，音箱重放和对应的敲击算同一个事件",
+      "targets": [
+        "outline.constraints[k3]",
+        "outline.constraints[k8]"
+      ]
+    },
+    {
+      "topic": "话筒背面",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "第二段只拍黑色话筒背面",
+      "quote": "只拍话筒背面",
+      "targets": [
+        "outline.story_beats[b2]",
+        "outline.constraints[k5]"
+      ]
+    },
+    {
+      "topic": "绿灯揭底",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "第四段敲出第三声后翻转话筒，观众第一次看见开关旁亮着的绿灯",
+      "quote": "周辰敲出第三声后，把话筒翻过来，观众第一次看见开关旁亮着的绿灯",
+      "targets": [
+        "outline.story_beats[b4]",
+        "outline.constraints[k6]"
+      ]
+    },
+    {
+      "topic": "第三段动作",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "第三段余秋听到第二声后举手准备敲回去，但不落下",
+      "quote": "余秋听到第二声，举起手准备敲回去",
+      "targets": [
+        "outline.story_beats[b3]",
+        "outline.constraints[k4]"
+      ]
+    }
+  ],
+  "patch": {
+    "brief": {
+      "theme": "校园悬疑：舞台与走廊之间被无线传送的敲门声",
+      "goal": "让观众看懂舞台上的敲击声是走廊里没关的无线话筒被音箱重放，拔掉电源后敲击只剩原声",
+      "format": "六段交替的3D动画悬疑短片",
+      "tone": "克制、悬疑、无解说",
+      "target_duration_sec": 72,
+      "aspect_ratio": "16:9",
+      "dialogue_mode": "none",
+      "dialogue_count": 0,
+      "max_subtitle_hanzi": 0,
+      "max_narration_hanzi": 0,
+      "audio_mode": "auto"
+    },
+    "outline": {
+      "title": "第三声敲门",
+      "logline": "白色音箱把敲击声送上空舞台，余秋举起手想敲回去，第三声响起后拔掉了电源线；走廊里的周辰仍在轻敲黑色话筒，第四声只剩无人接收的轻响。",
+      "visual_style": "3D动漫风",
+      "camera_feel": "两地各自稳定的中近景，舞台略宽、走廊略窄；只在手部与话筒上做贴近的特写，不用花哨运镜",
+      "story_beats": {
+        "upsert": [
+          {
+            "id": "b1",
+            "summary": "舞台上，短发的余秋蹲在白色音箱前调试接线和音量，音箱里突然传出一声敲击；她抬头环视空荡的舞台，手停在旋钮上，四下没有人。",
+            "purpose": "先让观众接受舞台上无人却响起敲击声这个疑问",
+            "duration_sec": 12,
+            "entity_ids": [
+              "c1",
+              "l1",
+              "p1"
+            ],
+            "dialogue_slots": [],
+            "forbidden_terms": [
+              "绿灯",
+              "开关",
+              "话筒"
+            ]
+          },
+          {
+            "id": "b2",
+            "summary": "教学楼走廊里，戴眼镜的周辰握着黑色无线话筒，用指节在话筒背面轻敲第二声；画面只贴着话筒背面和他的手，话筒正面朝向他自己的掌心。",
+            "purpose": "把声源交给走廊，同时藏起话筒正在工作的证据",
+            "duration_sec": 12,
+            "entity_ids": [
+              "c2",
+              "l2",
+              "p2"
+            ],
+            "dialogue_slots": [],
+            "forbidden_terms": [
+              "绿灯",
+              "开关"
+            ]
+          },
+          {
+            "id": "b3",
+            "summary": "舞台上，白色音箱里传出第二声敲击，余秋站起来，对着音箱举起手准备敲回去；手悬在半空停住，音箱没有再响，她始终没有落下这一下。",
+            "purpose": "让观众确认两地听到的是同一串敲击，并把余秋的回应停在半空",
+            "duration_sec": 12,
+            "entity_ids": [
+              "c1",
+              "l1",
+              "p1"
+            ],
+            "dialogue_slots": [],
+            "forbidden_terms": [
+              "绿灯",
+              "开关",
+              "话筒"
+            ]
+          },
+          {
+            "id": "b4",
+            "summary": "走廊里，周辰用指节敲出第三声，随后把话筒翻过来，开关旁亮着的绿灯第一次出现在画面里，他的拇指停在开关边缘，没有关掉。",
+            "purpose": "揭示敲击一直被这支开着的话筒传送出去",
+            "duration_sec": 12,
+            "entity_ids": [
+              "c2",
+              "l2",
+              "p2"
+            ],
+            "dialogue_slots": [],
+            "action_order": [
+              "敲出第三声",
+              "把话筒翻过来"
+            ],
+            "reveal_after": "把话筒翻过来",
+            "reveal_terms": [
+              "绿灯"
+            ]
+          },
+          {
+            "id": "b5",
+            "summary": "舞台上，余秋悬在半空的手还没落下，第三声敲击就从白色音箱里传出；她收回手，绕到音箱背后拔下音箱电源线，音箱彻底安静，插头垂在她手边。",
+            "purpose": "用断电验证声音来自音箱重放，而不是有人在舞台上敲门",
+            "duration_sec": 12,
+            "entity_ids": [
+              "c1",
+              "l1",
+              "p1",
+              "p3"
+            ],
+            "dialogue_slots": [],
+            "action_order": [
+              "收回手",
+              "拔下音箱电源线"
+            ]
+          },
+          {
+            "id": "b6",
+            "summary": "走廊里，周辰侧耳等了一会儿，又用指节敲了一次话筒；只有指节碰到外壳的轻微原声在走廊里散开，没有任何重放声，话筒上的绿灯依旧亮着。",
+            "purpose": "证明去掉重放后敲击只剩原声，回应开场那声无人的敲击",
+            "duration_sec": 12,
+            "entity_ids": [
+              "c2",
+              "l2",
+              "p2"
+            ],
+            "dialogue_slots": []
+          }
+        ]
+      },
+      "characters": {
+        "upsert": [
+          {
+            "id": "c1",
+            "name": "余秋",
+            "description": "短发，全程留在舞台上，只与白色音箱和电源线打交道",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "c2",
+            "name": "周辰",
+            "description": "戴眼镜，全程留在教学楼走廊里，手持黑色无线话筒",
+            "visibility": "on_screen"
+          }
+        ]
+      },
+      "locations": {
+        "upsert": [
+          {
+            "id": "l1",
+            "name": "舞台",
+            "description": "校内舞台，白色音箱放在台面上并接着电源线，余秋所在的一侧",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "l2",
+            "name": "教学楼走廊",
+            "description": "周辰所在的走廊，与舞台不相通、不相见",
+            "visibility": "on_screen"
+          }
+        ]
+      },
+      "props": {
+        "upsert": [
+          {
+            "id": "p1",
+            "name": "白色音箱",
+            "description": "舞台上的白色音箱，重放走廊传来的敲击声；第五段被拔下电源线后不再发声",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "p2",
+            "name": "黑色无线话筒",
+            "description": "周辰手中的黑色无线话筒，开关旁有亮着的绿灯；第二段只呈现背面，第四段翻转后首次露出开关与绿灯",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "p3",
+            "name": "音箱电源线",
+            "description": "连接舞台插座与白色音箱，第五段被余秋拔下后保持断开",
+            "visibility": "on_screen"
+          }
+        ]
+      },
+      "constraints": {
+        "upsert": [
+          {
+            "id": "k1",
+            "text": "全片只有余秋与周辰两人：余秋只在舞台，周辰只在走廊，两人不同框、不见面、不互相呼喊，也不出现第三个人。",
+            "kind": "continuity",
+            "entity_ids": [
+              "c1",
+              "c2",
+              "l1",
+              "l2"
+            ]
+          },
+          {
+            "id": "k2",
+            "text": "六段严格交替：舞台—走廊—舞台—走廊—舞台—走廊，第一段从舞台开始，每段12秒，合计72秒。",
+            "kind": "order",
+            "entity_ids": [
+              "l1",
+              "l2"
+            ]
+          },
+          {
+            "id": "k3",
+            "text": "可见的敲击动作只发生在走廊，由周辰用指节敲话筒完成；舞台上不出现任何敲击落下的动作或舞台自身的敲击声源。",
+            "kind": "content",
+            "entity_ids": [
+              "c2",
+              "l2",
+              "p2"
+            ]
+          },
+          {
+            "id": "k4",
+            "text": "余秋只是对着音箱举起手准备敲回去，手悬在半空停住，全段不落下敲击，也不产生舞台侧的敲击声。",
+            "kind": "content",
+            "beat_id": "b3",
+            "entity_ids": [
+              "c1",
+              "p1"
+            ]
+          },
+          {
+            "id": "k5",
+            "text": "本段只拍黑色话筒背面与周辰的手，不得出现话筒正面、开关或任何指示灯。",
+            "kind": "visibility",
+            "beat_id": "b2",
+            "entity_ids": [
+              "p2"
+            ]
+          },
+          {
+            "id": "k6",
+            "text": "开关与亮着的绿灯首次出现在第四段，且必须在周辰敲完第三声、把话筒翻过来之后才可见；前三段不得以任何形式明示或暗示指示灯。",
+            "kind": "visibility",
+            "beat_id": "b4",
+            "entity_ids": [
+              "p2"
+            ]
+          },
+          {
+            "id": "k7",
+            "text": "全片无对白、无旁白、无字幕，画面不出现文字；保留敲击声、音箱重放声与舞台和走廊的环境声，不做静音处理。",
+            "kind": "audio"
+          },
+          {
+            "id": "k8",
+            "text": "音箱重放与走廊里对应的敲击是同一个事件，全片共四次敲击：第一声只从音箱传出、不展示来源；第二声在走廊可见并在舞台重放；第三声在走廊可见并在舞台重放；第四声只在走廊。不得额外增加敲击次数。",
+            "kind": "content",
+            "entity_ids": [
+              "p1",
+              "p2"
+            ]
+          },
+          {
+            "id": "k9",
+            "text": "电源线在第五段被拔下后保持断开，白色音箱此后不再发声；话筒始终保持开启，绿灯不灭。",
+            "kind": "continuity",
+            "entity_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "k10",
+            "text": "本段只保留指节碰到话筒外壳的轻微原声与走廊环境声，不出现音箱重放声，也不切回舞台。",
+            "kind": "audio",
+            "beat_id": "b6",
+            "entity_ids": [
+              "p2",
+              "l2"
+            ]
+          }
+        ]
+      },
+      "suggestions": {
+        "upsert": [
+          {
+            "id": "s1",
+            "text": "建议舞台用偏暖侧光、走廊用偏冷顶灯，靠色温反差帮观众辨认两地交替，可随时替换。"
+          },
+          {
+            "id": "s2",
+            "text": "建议结尾停在周辰侧耳等待的姿态与安静走廊上，不加任何文字提示，让第四声的干瘪原声自己收尾。"
+          }
+        ]
+      }
+    }
+  }
+}

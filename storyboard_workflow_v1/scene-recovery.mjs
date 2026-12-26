@@ -5,6 +5,7 @@ import {isDeepStrictEqual as equal} from 'node:util';
 import {join} from 'node:path';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {repairScriptScene} from '../script_node_v2/repair.mjs';
+import {actionIssues} from '../script_node_v2/story-rules.mjs';
 import {runAction} from '../action_sequence_node_v3/node.mjs';
 import {buildContent} from '../storyboard_node_v2/gateway.mjs';
 import {validateShape} from '../storyboard_node_v2/validation.mjs';
@@ -26,6 +27,7 @@ export function repairRequest(input,failure){
   if(!/底图|场景图|参考图|视图/.test(issues)||!/空间|通道|窗台|桌面|台面|拐角|走道|家具|结构|入口|放置|路径|转角/.test(issues))return;
   const {scene_id,location_id,action_output}=input;
   return {source_node:'storyboard',target_node:'script',category:'SCENE_INCOMPATIBLE',scene_id,location_id,
+    ...(input.scene_context && {scene_context:input.scene_context}),
     issues:failure.issues,affected_shots:[...new Set(issues.match(/scene_\d+_shot_\d+/g)??[])],
     actions:action_output[scene_id].action_sequence.map(({action_id,action})=>({action_id,action})),
     attempted:failure.recovery?.filter(e=>e.strategy).map(({strategy,outcome,message})=>({strategy,outcome,message}))??[]};
@@ -132,14 +134,27 @@ export async function recoverScene({stage,index,input,failure,models,checkpoint,
     if(calls>=maxCalls)return human('RECOVERY_BUDGET','跨节点修复请求预算已用完。'+(reason??''));
     return {round:round+1,action:null,board:null,reason:'',next:'repair_script'};
   }
-  async function repairScript({round,profile,history}){
+  async function repairScript(state){
+    const {round,profile,history}=state;
     const change=await repairScriptScene({master:original,scene_id:id,profile,request,history,
       script_input:stage.script_input,direction_spec:stage.direction_spec},budgetedModel(models.scriptModel,reserve));
     if(change.status==='needs_input')return human('SCRIPT_NEEDS_INPUT',change.reason);
+    const entry={round,reason:change.reason,...(change.script && {script:change.script})};
+    const proposed={...state,history:[...history,entry]};
+    if(change.status==='invalid_description')return retry(proposed,'script',[change.reason]);
     if(history.some(r=>r.script===change.script))return human('REPAIR_DUPLICATE','重复的剧本修订方案');
+    // Check the whole bound beat so phrases which belong to a sibling scene
+    // aren't demanded twice. Only literal defects go back to the writer.
+    const binding=stage.scene_bindings?.find(b=>b.scene_ids.includes(id));
+    if(binding && stage.script_input?.schema_version===3){
+      const group=Object.fromEntries(binding.scene_ids.map(key=>[key,{beat_id:binding.beat_id,
+        script:key===id?change.script:original[key].script}]));
+      const issues=actionIssues(stage.script_input,group,binding.scene_ids);
+      if(issues.length)return retry(proposed,'script',issues.map(issue=>issue.problem+'。'+issue.fix));
+    }
     const current=candidate(change.script);
     await save(round+'-script',masterOf(current));
-    return {history:[...history,{round,reason:change.reason,script:change.script}],next:'regenerate_action'};
+    return {history:proposed.history,next:'regenerate_action'};
   }
   async function regenerateAction(state){
     const job=candidate(state.history.at(-1).script).action_inputs[index];
@@ -183,7 +198,7 @@ export async function recoverScene({stage,index,input,failure,models,checkpoint,
     assess:[assess,'inspect_space'],
     inspect_space:[inspectSpace,'begin_round'],
     begin_round:[beginRound,'repair_script'],
-    repair_script:[repairScript,'regenerate_action'],
+    repair_script:[repairScript,'regenerate_action','begin_round'],
     regenerate_action:[regenerateAction,'replan_storyboard','begin_round'],
     replan_storyboard:[replanStoryboard,'review_candidate','begin_round'],
     review_candidate:[reviewCandidate,'accept','begin_round'],

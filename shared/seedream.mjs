@@ -1,7 +1,12 @@
 import { execFile } from 'node:child_process';
+import { createRequire } from 'node:module';
 import { mkdir, mkdtemp, open, rename, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { promisify } from 'node:util';
+import {setTimeout as delay} from 'node:timers/promises';
+import {productionSize,ratioUnits} from './creative-fields.mjs';
+import {createImageRateGate} from './image-rate.mjs';
+import {trackRequest,recordModelUsage} from './model-usage.mjs';
 
 const exec = promisify(execFile);
 const DEFAULT_MODEL = 'doubao-seedream-5-0-lite-260128';
@@ -13,16 +18,36 @@ const TIMEOUT_MS = Number(process.env.SEEDREAM_TIMEOUT_MS) > 0
 
 const isSeedreamModel = model => /seedream/i.test(String(model || DEFAULT_MODEL));
 
-export const isGptImage2Model = model => /(?:^|[^a-z0-9])gpt-image-2(?:$|[-_])/i.test(model ?? '');
+// Node fetch 不会自动读取 Windows 系统代理。只让官方生图请求使用指定的代理。
+let openaiProxy;
+function imageDispatcher(endpoint, fallback) {
+  const uri = process.env.WORKFLOW_OPENAI_IMAGE_PROXY?.trim();
+  if (!uri || new URL(endpoint).origin !== 'https://api.openai.com') return fallback;
+  if (!openaiProxy) {
+    const { ProxyAgent } = createRequire(new URL('../keyframe_node_v1/package.json', import.meta.url))('undici');
+    openaiProxy = new ProxyAgent({ uri, headersTimeout: TIMEOUT_MS, bodyTimeout: TIMEOUT_MS });
+  }
+  return openaiProxy;
+}
 
-export function imageRequestSize(model, size) {
-  if (!isGptImage2Model(model)) return size;
+export const isGptImage2Model = model => /(?:^|[^a-z0-9])gpt-image-2(?:\.\d+)?(?:$|[-_])/i.test(model ?? '');
+
+export function imageRequestSize(model, size, aspectRatio) {
+  const [x,y]=ratioUnits(aspectRatio);
+  if (!isGptImage2Model(model)) {
+    if(!aspectRatio)return size;
+    if(/seedream/i.test(model??DEFAULT_MODEL) && (!size || size==='2K' || size==='auto'))
+      return x===y?'2048x2048':productionSize('2560x1440',aspectRatio);
+    return productionSize(size,aspectRatio);
+  }
+  const fallback=x===y?'1024x1024':productionSize('1536x864',aspectRatio);
   const match = typeof size === 'string' && /^([1-9]\d*)x([1-9]\d*)$/.exec(size);
-  if (!match) return '1536x864';
+  if (!match) return fallback;
   const width = Number(match[1]);
   const height = Number(match[2]);
-  if (width % 16 === 0 && height % 16 === 0 && width * 9 === height * 16) return size;
-  return '1536x864';
+  if (width % 16 === 0 && height % 16 === 0 && width * y === height * x) return size;
+  if(aspectRatio && width % 16 === 0 && height % 16 === 0 && width*x===height*y)return height+'x'+width;
+  return fallback;
 }
 
 /**
@@ -84,9 +109,9 @@ export async function readReference(ref, inputDir = '.') {
   }
 }
 
-function requestFields(prompt, { model = DEFAULT_MODEL, size: requestedSize = '2K', quality }, singleImage) {
+function requestFields(prompt, { model = DEFAULT_MODEL, size: requestedSize = '2K', quality,aspectRatio }, singleImage) {
   if (typeof model !== 'string' || !model.trim()) throw new Error('需要设置有效的生图模型 ID');
-  const size = imageRequestSize(model, requestedSize);
+  const size = imageRequestSize(model, requestedSize,aspectRatio);
   const isSeedream = /seedream/i.test(model);
   if (typeof size !== 'string' || !/^(?:auto|[1-9]K|[1-9]\d*x[1-9]\d*)$/.test(size)) {
     throw new Error('size 应使用 2K 这样的分辨率档位、2560x1440 这样的宽高，或 auto');
@@ -175,6 +200,15 @@ export async function writeWhiteTurnaroundPng(source, destination) {
   }
 }
 
+// Only an error from the POST transport *before* the HTTP request can
+// prove it was not submitted. A generic reset or response timeout cannot.
+function beforeImageSubmit(error) {
+  const cause=error?.cause??error;
+  if (!cause || [error,cause].some(e=>e.name==='AbortError' || e.name==='TimeoutError')) return false;
+  return ['EAI_AGAIN','ECONNREFUSED','UND_ERR_CONNECT_TIMEOUT'].includes(cause.code) ||
+    (cause.code==='ECONNRESET' && cause.message==='Client network socket disconnected before secure TLS connection was established');
+}
+
 export async function generateSeedreamImage(plan, config, {
   dirPrefix, basename, label, apiKeySetting, singleImage, resolvePrompt,
   exactDir = false, whiteBackground = false, submitTimeoutMs = TIMEOUT_MS, submitDispatcher, reportSize = false,
@@ -217,8 +251,9 @@ export async function generateSeedreamImage(plan, config, {
     let submitHeaders = { Authorization: `Bearer ${apiKey.trim()}` };
     let submitBody;
     if (useEdits) {
-      // 图生图：multipart/form-data，字段名 image（可重复），网关才会真正读取参考图。
+      // OpenAI 官方接口以 image[] 接收多张参考图，其他网关沿用重复的 image 字段。
       submitUrl = httpsUrl(editsEndpoint(apiUrl));
+      const field = images.length > 1 && new URL(submitUrl).origin === 'https://api.openai.com' ? 'image[]' : 'image';
       const form = new FormData();
       form.append('model', model);
       form.append('prompt', request.prompt);
@@ -226,29 +261,48 @@ export async function generateSeedreamImage(plan, config, {
       if (config.quality) form.append('quality', config.quality);
       for (const [index, image] of images.entries()) {
         const { bytes, mime } = await readImageBytes(image, fetchImpl, TIMEOUT_MS);
-        form.append('image', new Blob([bytes], { type: mime }), `image_${index + 1}.${mime.split('/')[1]}`);
+        form.append(field, new Blob([bytes], { type: mime }), `image_${index + 1}.${mime.split('/')[1]}`);
       }
       submitBody = form;
     } else {
       submitHeaders['Content-Type'] = 'application/json';
       submitBody = JSON.stringify(request);
     }
-    const guard=await config.imageGuard?.([config.shotId,dirPrefix,basename],[submitUrl,request,images]);
-    if(guard?.result) return guard.result;
-    const response = await fetchImpl(submitUrl, {
-      method: 'POST',
-      headers: submitHeaders,
-      body: submitBody,
-      redirect: 'error',
-      signal: AbortSignal.timeout(submitTimeoutMs),
-      ...(submitDispatcher ? { dispatcher: submitDispatcher } : {}),
-    });
-    if (!response.ok) {
+    const dispatcher = imageDispatcher(submitUrl, submitDispatcher);
+    const gate=config.imageRateGate??createImageRateGate();
+    let guard,response,connectRetries=0,rateRetries=0;
+    for (;;) {
+      await gate.acquire();
+      guard=await config.imageGuard?.([config.shotId,dirPrefix,basename],[submitUrl,request,images]);
+      if(guard?.result) return guard.result;
+      const signal=AbortSignal.timeout(submitTimeoutMs);
+      try {
+        response = await trackRequest({kind:'image',model},()=>fetchImpl(submitUrl, {
+          method: 'POST',
+          headers: submitHeaders,
+          body: submitBody,
+          redirect: 'error',
+          signal,
+          ...(dispatcher ? { dispatcher } : {}),
+        }));
+      } catch(error) {
+        if (signal.aborted || !beforeImageSubmit(error)) throw error;
+        await guard?.reject();
+        if (config.retryConnections===false) return fail('failed',label+'未建立连接，未重试（'+(error.cause??error).code+'）');
+        if (connectRetries>=2) return fail('failed',label+'未建立连接，已重试 2 次，未提交请求（'+(error.cause??error).code+'）');
+        await delay(500 * 2**connectRetries++);
+        continue;
+      }
+      if (response.ok) break;
       if(response.status>=400 && response.status<500 && response.status!==408) await guard?.reject();
+      let failure;
       let detail = '';
       try {
         const errText = (await readBody(response, 32_768)).toString('utf8');
+        failure=errText;
         const errJson = JSON.parse(errText);
+        recordModelUsage(response,errJson);
+        failure=errJson?.error??errJson;
         const msg = errJson?.error?.message || errJson?.message || errText;
         if (typeof msg === 'string' && msg.trim()) {
           detail = `：${msg.trim().replaceAll(apiKey.trim(), '[已隐藏]').slice(0, 300)}`;
@@ -256,13 +310,19 @@ export async function generateSeedreamImage(plan, config, {
       } catch {
         await response.body?.cancel().catch(() => {});
       }
+      if (response.status===429 && gate.retry(response,failure,rateRetries++)) continue;
       const requestId = response.headers.get('x-request-id') || response.headers.get('x-tt-logid');
-      const service = useEdits ? '图生图接口' : 'Seedream';
-      return fail(response.status >= 500 ? 'unknown' : 'failed', `${service} HTTP ${response.status}${requestId ? `，请求 ID ${requestId}` : ''}${detail}`);
+      const service = useEdits ? '图生图接口' : isSeedreamModel(model) ? 'Seedream' : '文生图接口';
+      const unknown=response.status===408 || response.status>=500;
+      return fail(unknown?'unknown':'failed', service+' HTTP '+response.status+(requestId?'，请求 ID '+requestId:'')+detail+
+        (unknown?'，已停止自动重发，请先核对平台记录':''));
     }
 
     stage = 'read_result';
-    const payload = JSON.parse(await readBody(response, Math.ceil(MAX_IMAGE_BYTES / 3) * 4 + 65_536));
+    let payload;
+    try {
+      payload = JSON.parse(await readBody(response, Math.ceil(MAX_IMAGE_BYTES / 3) * 4 + 65_536));
+    } finally { recordModelUsage(response,payload); }
     if (!Array.isArray(payload?.data) || payload.data.length !== 1 || payload.data[0]?.error) {
       throw new Error(`接口应返回一张可用的${label}`);
     }
@@ -306,7 +366,13 @@ export async function generateSeedreamImage(plan, config, {
       '-of', 'csv=p=0:s=x', file,
     ], { timeout: 15_000 }).then(({ stdout }) => stdout.trim(), () => '');
     const result={ status: 'succeeded', file_path: file, ...(dimensions && { image_size: dimensions }) };
-    await guard?.complete(result);
+    // The decoded file is already paid for. Preserve it if recording the
+    // receipt fails so an operator can reconcile it without regenerating.
+    try {await guard?.complete(result);}
+    catch {
+      return {...fail('unknown',label+'已保存但回执写入失败，已停止自动重发，请先核对候选图和平台记录'),
+        candidate_image:file,...(dimensions && {image_size:dimensions})};
+    }
     return result;
   } catch (error) {
     if (runDir) await rm(runDir, { recursive: true, force: true }).catch(() => {});
@@ -320,7 +386,12 @@ export async function generateSeedreamImage(plan, config, {
       const detail = [error?.name, error?.message, causeText].filter(Boolean).join(' / ');
       const timedOut = error?.name === 'TimeoutError' || error?.name === 'AbortError'
         || cause?.code === 'UND_ERR_HEADERS_TIMEOUT';
-      return fail('unknown', `${timedOut ? '生成请求超时' : '生成请求未得到确认'}（${detail || '无错误详情'}），先核对平台记录再重试`);
+      return fail('unknown', (timedOut?'生成请求超时':'生成请求未得到确认')+'（'+
+        (detail||'无错误详情').replaceAll(apiKey.trim(),'[已隐藏]').slice(0,600)+'），已停止自动重发，请先核对平台记录');
+    }
+    if (stage==='read_result' || stage==='save') {
+      return fail('unknown',label+'请求已返回，但'+(stage==='read_result'?'读取响应':'保存图片')+'失败（'+
+        String(error.message).replaceAll(apiKey.trim(),'[已隐藏]').slice(0,300)+'），已停止自动重发，请先核对平台记录');
     }
     return fail('failed', error.message);
   }

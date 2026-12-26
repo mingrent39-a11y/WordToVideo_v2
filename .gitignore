@@ -1,5 +1,6 @@
 .env
 .env.*
+/pricing.local.json
 !.env.example
 /dist/
 __pycache__/
@@ -17,3 +18,8 @@ storyboard_workflow_v1/runs/
 # 各节点测试 / 调试产物
 keyframe_node_v1/runs/
 scene_atlas_node_v2/library/gallery-tmp/
+scene_atlas_node_v2/library/local/
+
+# Windows 便携版 FFmpeg
+/tools/ffmpeg/
+/tools/keyframe-python/

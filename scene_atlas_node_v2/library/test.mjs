@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, isAbsolute } from 'node:path';
 import {
   ATLAS_DIR,
   atlasName,
@@ -50,7 +50,7 @@ await test('validateIndex 拒绝未知场景类型与重复 atlas_id', () => {
   const base = { schema_version: '1.0.0', entries: [] };
   assert.throws(() => validateIndex({ ...base, entries: [{
     atlas_id: 'x', scene_type: 'basement', style: 'minimal_soft', variant: 'x', status: 'ready', views: {},
-  }] }), /不在 12 套模板内/);
+  }] }), /未登记/);
   assert.throws(() => validateIndex({ ...base, entries: [
     { atlas_id: 'a', scene_type: 'park', style: 'minimal_soft', variant: 'a', status: 'planned' },
     { atlas_id: 'a', scene_type: 'park', style: 'minimal_soft', variant: 'b', status: 'planned' },
@@ -84,7 +84,7 @@ await test('绑定结果与美术节点契约同构：四视图、id、邻接、
   assert.deepEqual(views[0].adjacent_view_ids, ['classroom-left', 'classroom-right']);
   assert.deepEqual(views[1].adjacent_view_ids, ['classroom-front', 'classroom-back']);
   for (const view of views) {
-    assert.ok(view.image.startsWith('/'), `${view.id} 应为绝对路径`);
+    assert.ok(isAbsolute(view.image), `${view.id} 应为绝对路径`);
     assert.ok(view.angle.length > 0);
   }
 });
@@ -144,7 +144,7 @@ await test('registerEntry 覆盖同 atlas_id 并拒绝非法条目', async () =>
     const saved = JSON.parse(await readFile(join(dir, 'index.json'), 'utf8'));
     assert.equal(saved.entries.length, 1);
     assert.equal(saved.entries[0].label, 'updated');
-    await assert.rejects(registerEntry({ ...entry, scene_type: 'nope' }, { atlasDir: dir }), /不在 12 套模板内/);
+    await assert.rejects(registerEntry({ ...entry, scene_type: 'nope' }, { atlasDir: dir }), /scene_type「nope」未登记/);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

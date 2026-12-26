@@ -7,9 +7,10 @@ import {resolveSceneAtlas} from '../scene_atlas_node_v2/library/node.mjs';
 import {unwrapJsonFence} from '../shared/unwrap-json-fence.mjs';
 import {validateMaster,schemas,validateDraft,validateInput} from './contracts.mjs';
 import {buildContent} from './gateway.mjs';
+import {canReconcileSubjects,subjectFeedback,subjectRules} from './subjects.mjs';
 
 export {validateDraft,validateInput,schemas};
-export const continuity=await readFile(new URL('prompts/continuity.txt',import.meta.url),'utf8');
+export const continuity=(await readFile(new URL('prompts/continuity.txt',import.meta.url),'utf8'))+'\n'+subjectRules;
 export const system=(await readFile(new URL('prompts/system.txt',import.meta.url),'utf8'))+'\n'+continuity;
 
 export async function prepareInput(input) {
@@ -25,6 +26,7 @@ export function modelInput(input) {
   const {actions,views,characters}=validateInput(input);
   const {scene_id,location_id,direction_spec,art_input}=input;
   return {scene_id,location_id,direction_spec,action_sequence:actions,
+    ...(input.scene_context && {scene_context:structuredClone(input.scene_context)}),
     characters:characters.map(({id,name})=>({id,name})),
     props:art_input.props.map(({id,name})=>({id,name})),
     bindings:{[location_id]:views.map(({id,angle,adjacent_view_ids})=>({id,angle,adjacent_view_ids}))}};
@@ -89,7 +91,7 @@ export async function runStoryboard(source,model,{maxAttempts=2}={}) {
   const input=await prepareInput(source);
   const request=modelInput(input);
   const content=await buildContent(request,input.atlas.bindings[input.location_id]);
-  let previous,feedback;
+  let previous,feedback,reconciled=false;
   for (let attempt=1;attempt<=maxAttempts;attempt++) {
     const raw=await model.complete({system,schema:schemas.model_output,input:request,content,previous,feedback});
     let draft;
@@ -99,7 +101,13 @@ export async function runStoryboard(source,model,{maxAttempts=2}={}) {
     } catch (error) {
       if (attempt===maxAttempts) throw new NodeFailure('MODEL_OUTPUT_INVALID','分镜校验失败：'+error.message,{cause:error});
       previous=typeof raw==='string'?raw:JSON.stringify(raw);
-      feedback=error.message;
+      feedback=error.message+(/未知人物/.test(error.message)?'。'+subjectFeedback(request.characters):'');
+      continue;
+    }
+    if(draft.status==='needs_input' && attempt<maxAttempts && !reconciled && canReconcileSubjects(draft.issues,request)){
+      reconciled=true;
+      previous=JSON.stringify(draft);
+      feedback=subjectFeedback(request.characters);
       continue;
     }
     return {...deliver(input,draft),attempts:attempt};

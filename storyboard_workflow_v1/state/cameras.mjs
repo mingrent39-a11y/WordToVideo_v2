@@ -33,6 +33,7 @@ export function recordCameras(store,ws,results,baseId,requestId,model,selections
       revision:selections[source],purpose:'generation'});
     const source=shotSlot(ws,id);
     add(source,'opening_camera',shot.opening_camera);
+    if(shot.aspect_ratio)add(source,'aspect_ratio',shot.aspect_ratio);
     if (!shot.opening_camera?.crop_box) add(source,'first_frame',shot.first_frame);
     if (shot.video_spec && !shot.opening_camera?.crop_box) {
       add(source,'video_spec.camera_movement',shot.video_spec.camera_movement);
@@ -75,7 +76,8 @@ function transitionsFor(shots,results) {
   });
   for (const [i,job] of jobs.entries()) {
     if (job.ready && Object.hasOwn(job.camera,'transition')) {
-      job.camera.transition=compare(job,jobs[i+1]).transition;
+      job.camera.transition_analysis=compare(job,jobs[i+1]);
+      job.camera.transition=job.camera.transition_analysis.transition;
     }
   }
 }
@@ -107,6 +109,10 @@ export function resolveCameras(store,ws,selections,changedViews,changes,changedS
       if(ws.storyboard_stage.pending_script?.[shot.scene_id]) {
         result.status=result.freshness='stale';
         result.issue='剧本已更新，请先更新本场分镜';
+      }
+      if((result.meta?.target_aspect_ratio??'16:9')!==(shot.aspect_ratio??'16:9')){
+        result.status=result.freshness='stale';
+        result.issue='画幅已变更，请重新取景';
       }
       const view=viewOf(ws.atlas_stage,result.meta?.reference_view_id);
       let dependencies=revision.dependencies;

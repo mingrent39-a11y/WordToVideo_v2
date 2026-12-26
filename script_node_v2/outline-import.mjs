@@ -112,8 +112,10 @@ export function readOutlineDocument(source,{style_id}={}) {
   if (o.open_questions?.length) throw Error('大纲有未解决的问题 '+o.open_questions.map(q=>q.text).join('、'));
   const {brief,locked_dialogue}=legacy?o:source;
   fields(brief,['theme','goal','audience','format','tone','language','target_duration_sec','dialogue_mode',
-    'max_narration_hanzi','max_subtitle_hanzi','dialogue_count'],'brief');
-  const {target_duration_sec:target,dialogue_mode,dialogue_count,max_narration_hanzi,max_subtitle_hanzi,...creative_brief}=brief;
+    'max_narration_hanzi','max_subtitle_hanzi','dialogue_count','aspect_ratio','audio_mode'],'brief');
+  const {target_duration_sec:target,dialogue_mode,dialogue_count,max_narration_hanzi,max_subtitle_hanzi,
+    aspect_ratio,audio_mode,...creative_brief}=brief;
+  const settings={...(aspect_ratio!=null && {aspect_ratio}),...(audio_mode!=null && {audio_mode})};
   const {title,logline,visual_style,camera_feel,story_beats,constraints=[]}=o;
   if (!Array.isArray(story_beats) || !story_beats.every(b=>b && typeof b==='object'))
     throw Error('outline.story_beats 应为段落对象数组');
@@ -139,6 +141,7 @@ export function readOutlineDocument(source,{style_id}={}) {
     ...(legacy?{target_duration_range:legacy.target_duration_range}:{}),
     creative_brief:{...creative_brief,title:title??null,visual_style:visual_style??null,camera_feel:camera_feel??null},
     story_beats,constraints,dialogue_policy:policy,
+    ...(Object.keys(settings).length && {production_settings:settings}),
     timing:target!=null?{mode:'exact',target_duration_sec:target}:{mode:legacy?'range':'flexible'}
   };
 }

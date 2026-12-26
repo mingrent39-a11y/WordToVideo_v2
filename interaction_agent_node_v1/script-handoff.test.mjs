@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {mkdtemp,readdir,readFile,rm} from 'node:fs/promises';
-import {join} from 'node:path';
+import {basename,join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {classroomExample} from './example.mjs';
 import {runTurn,inspectScriptHandoff,buildScriptInput} from './node.mjs';
@@ -198,7 +198,7 @@ run('CLI 可跨进程确认并导出单独的 script_input.json，导出草稿�
   assert.equal(JSON.parse(out.at(-1)).ready,true);
   const ready=await call('/script v1 flat_vector');
   const file=out.at(-1).split('保存到 ').at(-1);
-  assert.ok(file.endsWith('/script_input.json'));
+  assert.equal(basename(file),'script_input.json');
   assert.deepEqual(await json(file),await buildScriptInput(ready));
   assert.deepEqual((await files(ready)).sort(),['outline.json','outline.md','script_input.json']);
   await assert.rejects(call('/script v2'),/版本/);

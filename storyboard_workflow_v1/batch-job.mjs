@@ -2,7 +2,7 @@ import {mkdir} from 'node:fs/promises';
 import {projectPlan,verifyPlan} from './incremental-plan.mjs';
 import {join} from 'node:path';
 import {runWorkflow} from './workflow-service.mjs';
-import {renderStoryboardMarkdown} from './pipeline.mjs';
+import {renderStoryboardMarkdown} from './storyboard-sheet.mjs';
 import {assertRun} from './state/runs.mjs';
 import {finishAtlas, prepareArt, openStoryboard, prepareFrames, finishFrames} from './state/keyframes.mjs';
 
@@ -79,6 +79,8 @@ export function runBatchJob({pipelineInput, models, job, workspace, jobRunDir, c
       job.result = {
         script_input: pipelineResult.script_input,
         outline_review: pipelineResult.outline_review,
+        scene_contexts: pipelineResult.scene_contexts,
+        scene_bindings: pipelineResult.scene_bindings,
         fidelity_review: pipelineResult.fidelity_review,
         direction_spec: pipelineResult.direction_spec,
         atlas_stage: pipelineResult.atlas_stage,
@@ -108,6 +110,8 @@ export function runBatchJob({pipelineInput, models, job, workspace, jobRunDir, c
           model: models.scriptModel.model,
           script_input: pipelineResult.script_input,
           outline_review: pipelineResult.outline_review,
+          scene_contexts: pipelineResult.scene_contexts,
+          scene_bindings: pipelineResult.scene_bindings,
           fidelity_review: pipelineResult.fidelity_review,
           direction_spec: pipelineResult.direction_spec,
           scene_plan: pipelineResult.scene_plan,

@@ -1,7 +1,8 @@
 import {isDeepStrictEqual as equal} from 'node:util';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { INDEX_PATH, resolveAtlasPath } from '../../scene_atlas_node_v2/library/node.mjs';
+import { ATLAS_DIR,INDEX_PATH, resolveAtlasPath } from '../../scene_atlas_node_v2/library/node.mjs';
+import {localEntries} from '../../scene_atlas_node_v2/library/local-atlas.mjs';
 import { VIEW_DIRECTIONS } from '../../scene_atlas_node_v2/library/types.mjs';
 import { hash, conflict, objectPath, storeObject } from './manager.mjs';
 import { imageType, readImage } from './images.mjs';
@@ -35,6 +36,7 @@ export function retainLocations(previous,stage,locationIds) {
 
 function catalog() {
   const {entries}=JSON.parse(readFileSync(INDEX_PATH,'utf8'));
+  entries.push(...localEntries(ATLAS_DIR));
   return new Map(entries.filter(e=>e.status==='ready').map(e=>[e.atlas_id,e]));
 }
 
@@ -120,7 +122,7 @@ export function resolveAtlas(store,ws,selections,affected,override) {
   const data=override??store.getRevision(manifest).data;
   const unmatched=data.unmatched??[];
   const stage={...data,status:unmatched.length?'needs_input':'ready',all_ready:!unmatched.length,unmatched,
-    issues:[],errors:unmatched.map(p=>'请为「'+p.name+'」补选场景图集'),view_versions:[],manifest_id:manifest};
+    issues:[],errors:unmatched.map(p=>p.message??'请为「'+p.name+'」补选场景图集'),view_versions:[],manifest_id:manifest};
   if(stage.scene) {
     stage.sceneRoot=join(ws.run_dir,'01_scene_atlas','current');
     stage.sceneFile=join(stage.sceneRoot,'scene.json');

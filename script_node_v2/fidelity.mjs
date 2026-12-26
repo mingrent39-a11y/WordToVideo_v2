@@ -3,15 +3,26 @@ import {withoutCue} from './cue-lines.mjs';
 import {readFile} from 'node:fs/promises';
 import {validate} from './contracts.mjs';
 import {actionIssues,readDialogue} from './story-rules.mjs';
+import {castRules} from '../shared/creative-cast.mjs';
 
-const reviewSystem=await readFile(new URL('./prompts/fidelity.txt',import.meta.url),'utf8');
-const repairSystem=await readFile(new URL('./prompts/repair-creative.txt',import.meta.url),'utf8');
-const MAX_REPAIRS=2;
+const reviewSystem=await readFile(new URL('./prompts/fidelity.txt',import.meta.url),'utf8')+'\n'+castRules;
+const repairSystem=await readFile(new URL('./prompts/repair-creative.txt',import.meta.url),'utf8')+'\n'+castRules;
+const MAX_SCENE_REPAIRS=2, MAX_MODEL_REPAIRS=4, MAX_LOCAL_REPAIRS=2;
 const parse=value=>typeof value==='string'?JSON.parse(value):structuredClone(value);
 const ensure=(ok,msg)=>{if(!ok) throw Error(msg);};
 const fields=(row,keys)=>row && typeof row==='object' && !Array.isArray(row) &&
   Object.keys(row).length===keys.length && keys.every(k=>Object.hasOwn(row,k));
 const text=(value,limit)=>typeof value==='string' && value.trim() && value.length<=limit;
+
+function uniqueIssues(issues) {
+  const seen=new Set();
+  return issues.filter(issue=>{
+    const key=JSON.stringify([issue.problem,...issue.scene_ids.toSorted()]);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
 
 function verifyReview(outline,candidate,keys,raw) {
   const review=parse(raw);
@@ -127,6 +138,8 @@ function propUsage(outline,candidate,keys) {
 // full review. Only the final pass can be returned to a caller for publication.
 export async function runFidelity(outline,raw,model,assemble,writerSystem) {
   const report={passed:false,rounds:[],repairs:[]};
+  const attempts=new Map();
+  let modelRepairs=0,localRepairs=0,pending=[];
   try {
     // An unavailable reviewer is not a failed content check. Preserve the
     // original transport classification and stop without publishing a script.
@@ -154,7 +167,8 @@ export async function runFidelity(outline,raw,model,assemble,writerSystem) {
     const ask=(system,task,extra)=>request({system,input:structuredClone({task,outline,candidate,...extra})});
     for (;;) {
       let output,issues,breaks;
-      try { output=assemble(candidate); }
+      const cast=[];
+      try { output=assemble(candidate,cast); }
       catch (error) {
         const issue=hardIssue(outline,candidate,keys,error);
         issues=error.issues??(issue?[issue]:[]);
@@ -167,12 +181,17 @@ export async function runFidelity(outline,raw,model,assemble,writerSystem) {
         if (!issue) throw error;
       }
       if (output) {
+        // A partial patch cannot make an untouched issue disappear simply
+        // because a later reviewer overlooked it. Recheck the whole draft.
+        const outstanding=uniqueIssues([...pending,...cast]);
         const delivered_cues=output.outline_review.beats.filter(b=>b.narration || b.subtitle)
           .map(({id,scene_ids,narration,subtitle})=>({beat_id:id,scene_ids,narration,subtitle}));
         const prop_usage=propUsage(outline,candidate,keys);
         let beats,correction;
         while (!beats) {
-          const response=await ask(reviewSystem,'review_script',{delivered_cues,...(prop_usage.length?{prop_usage}:{}),...(correction?{correction}:{})});
+          const response=await ask(reviewSystem,'review_script',{delivered_cues,
+            ...(outstanding.length?{pending_issues:outstanding}:{}),
+            ...(prop_usage.length?{prop_usage}:{}),...(correction?{correction}:{})});
           try { beats=verifyReview(outline,candidate,keys,response); }
           catch (error) {
             report.rounds.push({kind:'invalid_review',problem:error.message});
@@ -181,13 +200,20 @@ export async function runFidelity(outline,raw,model,assemble,writerSystem) {
             correction='上次审阅结果无法核验，请重新审阅每段并返回完整 JSON。'+error.message;
           }
         }
-        report.rounds.push({kind:'review',beats});
-        issues=beats.flatMap(b=>b.issues);
+        const reported=uniqueIssues(beats.flatMap(b=>b.issues));
+        issues=uniqueIssues([...reported,...outstanding]);
+        const retained=issues.slice(reported.length);
+        report.rounds.push({kind:'review',beats,...(retained.length?{retained}: {})});
         if (!issues.length) return {...output,fidelity_review:{...report,passed:true}};
       }
-      ensure(report.repairs.length<MAX_REPAIRS,'两轮定向修订后仍有偏差，停止交付。'+issues.map(i=>i.problem).join(' / '));
-      const editable_scene_ids=[...new Set(issues.flatMap(i=>i.scene_ids))];
-      const local=breaks || !output && duplicateCuePatch(outline,candidate,editable_scene_ids,issues);
+      const targets=[...new Set(issues.flatMap(i=>i.scene_ids))];
+      const local=breaks || !output && duplicateCuePatch(outline,candidate,targets,issues);
+      const editable_scene_ids=local?targets:targets.filter(k=>(attempts.get(k)??0)<MAX_SCENE_REPAIRS);
+      const exhausted=issues.filter(i=>!i.scene_ids.some(k=>editable_scene_ids.includes(k)));
+      const describe=rows=>rows.map(i=>i.scene_ids.join('、')+' '+i.problem).join(' / ');
+      ensure(!exhausted.length,'同一场次两轮定向修订后仍有偏差，停止交付。'+describe(exhausted));
+      ensure(local?localRepairs<MAX_LOCAL_REPAIRS:modelRepairs<MAX_MODEL_REPAIRS,
+        (local?'本地格式修订':'全片模型修订')+'达到上限，停止交付。'+describe(issues));
       const preserve=editable_scene_ids.map(k=>{
         const scene=candidate[k],b=outline.story_beats.find(b=>b.id===scene.beat_id);
         const phrases=[...(b?.action_order??[]),...(b?.reveal_terms??[])].filter(s=>scene.script.includes(s));
@@ -195,6 +221,14 @@ export async function runFidelity(outline,raw,model,assemble,writerSystem) {
       });
       const response=local || await ask(repairSystem,'repair_script',{editable_scene_ids,issues,preserve});
       const {next,scene_ids}=patch(candidate,editable_scene_ids,response);
+      if (local) localRepairs++;
+      else {
+        modelRepairs++;
+        for (const k of scene_ids) attempts.set(k,(attempts.get(k)??0)+1);
+      }
+      // Hard validation can interrupt semantic review. Keep earlier pending
+      // findings until at least one of their target scenes actually changed.
+      pending=(output?issues:pending).filter(i=>!i.scene_ids.some(k=>scene_ids.includes(k)));
       report.repairs.push({editable_scene_ids,scene_ids,...(local?{method:breaks?'insert_dialogue_break':'remove_duplicate_cue'}:{})});
       candidate=next;
     }

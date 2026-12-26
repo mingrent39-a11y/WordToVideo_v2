@@ -126,9 +126,11 @@
 
   function render() {
     const {nodes,tasks,requests,head,warning}=snapshot;
-    const sections=[['节点版本',nodes],['任务恢复',tasks],['付费请求',requests]];
-    const content=tab===0?nodesPanel(nodes):tab===1?tasks.map(task).join(''):requests.map(request).join('');
-    body.innerHTML=`<div class="dash-meta">${note('当前发布 · '+(head||'尚未登记'))}${note('更新于 '+snapshot.time)}</div>
+    const studio='<a class="dash-studio" href="/studio?session='+encodeURIComponent(snapshot.sid)+'" target="_blank" rel="noopener">可视化工作流 ↗</a>';
+    const sections=[['节点版本',nodes],['任务恢复',tasks],['付费请求',requests],['调用成本',{length:snapshot.usage?.total.calls??0}]];
+    const content=tab===0?nodesPanel(nodes):tab===1?tasks.map(task).join(''):tab===2?requests.map(request).join(''):
+      globalThis.workflowUsage.usageHtml(snapshot.usage,snapshot.sid);
+    body.innerHTML=`<div class="dash-meta">${note('当前发布 · '+(head||'尚未登记'))}${studio}${note('更新于 '+snapshot.time)}</div>
       <div class="dash-tabs">${sections.map(([title,list],i)=>`<button data-section="${i}" aria-pressed="${tab===i}">${title} ${list.length}</button>`).join('')}
       ${nodes.some(flagged)?badge(nodes.filter(flagged).length+' 个节点待处理','attention'):''}</div>
       ${warn(warning)}${tab===0?content:`<div class="dash-scroll">${content||empty(warning?'记录不可用':tab===1?'暂无运行中或待恢复的任务':'暂无待核对或待续查的请求')}</div>`}`;
@@ -155,6 +157,7 @@
   }
 
   body.addEventListener('input',()=>{
+    if(!body.querySelector('[data-query]'))return;
     const query=body.querySelector('[data-query]').value.trim().toLowerCase();
     const issues=body.querySelector('[data-issues]').checked;
     let visible=0;
@@ -170,7 +173,18 @@
     const button=event.target.closest('button');
     if(!button) return;
     if(snapshot.sid!==state.session?.session_id) return refresh();
-    const {section,node,jump,open,shot}=button.dataset;
+    const {section,node,jump,open,shot,usagePage}=button.dataset;
+    if(usagePage!==undefined) {
+      const snap=snapshot;
+      requestJson('/api/session/usage?session_id='+encodeURIComponent(snap.sid)+'&offset='+Number(usagePage))
+        .then(usage=>{
+          if(snap!==snapshot || tab!==3)return;
+          snapshot.usage=usage;
+          render();
+          body.querySelector('.usage-title')?.scrollIntoView({block:'nearest'});
+        }).catch(error=>{if(snap===snapshot)button.textContent=error.message;});
+      return;
+    }
     if(open) {
       dialog.close();
       switchView(open,{historyMode:'push',focus:true});

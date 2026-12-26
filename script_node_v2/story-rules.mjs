@@ -1,4 +1,5 @@
 import {withoutCue} from './cue-lines.mjs';
+import {actionPosition} from '../shared/scene-guards.mjs';
 import {dialogueLanguage,matchesLanguage} from './language.mjs';
 
 // Structured V3 rules are optional. Older outlines can still state an explicit
@@ -177,14 +178,6 @@ function reject(message,keys) {
   throw Object.assign(Error(message),{scene_ids:[...new Set(keys)]});
 }
 
-function actionPosition(body,phrase,start) {
-  let pos=body.indexOf(phrase,start);
-  while (pos>=0 && /(?:未曾|没有|没能|从未|并未|不曾|拒绝|不肯|不能|不要|未|没|并不|还不|打算|试图|正要|准备)(?:再|立即|真的|去)?$/.test(body.slice(Math.max(0,pos-8),pos))) {
-    pos=body.indexOf(phrase,pos+1);
-  }
-  return pos;
-}
-
 function orderedActions(input,b,keys,full,missingActions) {
   const body=full.split('\n').map(line=>input.characters.some(c=>line.startsWith(c.name+': '))
     ? ' '.repeat(line.length):line).join('\n');
@@ -221,6 +214,7 @@ export function actionIssues(input,candidate,keys) {
 // silence when the maker explicitly describes the whole film as silent.
 // Exceptions (e.g. music or ambient sound) remain for contextual review.
 function silentFilm(input) {
+  if(input.production_settings?.audio_mode==='silent')return true;
   const limits=[input.creative_brief.format,...(input.directorial_constraints??[]),...(input.constraints??[]).filter(c=>!c.beat_id).map(c=>c.text)].filter(Boolean);
   if (!limits.some(s=>/(?:全片|整片|全程|通篇)(?:保持|完全|必须|均为)?(?:静音|无声(?!音效)|没有任何声音)|无声[^，。；\n]{0,6}(?:短片|影片|电影|演示|广告|动画)|^(?:静音|无声)(?:[，。；、\s]|$)/.test(s))) return false;
   return input.dialogue_policy.mode==='none' && !input.dialogue_policy.allow_narration &&

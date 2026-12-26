@@ -38,6 +38,7 @@ const beforeWriting=[
   '我还没想好，不要你现在就帮我生成大纲','我希望你别一上来就给我一版。','我先提供要求，晚点再写。',
 ];
 const writeNow=[
+  '生成第一版大纲','请根据我们讨论的需求直接生成第一版完整大纲。',
   '直接生成','直接生成大纲','请直接写一个讲草船借箭的故事。','我想拍校园片，直接生成大纲',
   '不要问了直接写一版','帮我写个大纲','就按上面说的起草吧','不用再问，给我一版','我要一份关于小猫的大纲',
   '请直接给我一个题材自选的故事','按这个来，开始写吧','直接生成个短片大纲，不写对白',
@@ -203,6 +204,21 @@ test('用户退回讨论或开启仅讨论时，旧的确认失效；点选提�
   }
   const reply=await respond(c.session,'是的，开始吧！',draft,'compose');
   assert.equal(reply.session.revision,1);
+});
+
+test('明确起稿后不接受模型再次询问，校正后只保存一轮完整大纲',async()=>{
+  const prior=await respond(null,first,answer(),'clarify');
+  let calls=0;
+  const result=await runTurn(prior.session,'生成第一版大纲',{correctInvalidOutput:true,complete({input}){
+    assert.equal(input.creation_mode,'compose');
+    if(++calls===1)return answer({reply:'按这些要求生成第一版大纲吗？'});
+    assert.match(input.correction.error,/无需再次确认/);
+    return draft;
+  }});
+  assert.equal(calls,2);
+  assert.equal(result.phase,'drafted');
+  assert.equal(result.session.messages.length,2);
+  assert.equal(result.session.messages.at(-1).action,'edit');
 });
 
 test('请求起稿时仅更新 brief 不算第一版，校正成功才创建版本，讨论轮次仍可回看',async()=>{

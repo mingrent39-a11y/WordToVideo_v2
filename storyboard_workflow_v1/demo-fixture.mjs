@@ -16,7 +16,7 @@ export async function demoOutline() {
     direction_spec: confirmed.direction_spec };
 }
 
-export function demoModels(fault) {
+export function demoModels(fault,{finishProject=false}={}) {
   const id='scene_001_shot_001';
   const state={visible:{john:'坐在桌前',mike:'站在桌边'},offscreen:{},props:{}};
   const opening_camera={location_id:'classroom',reference_view_id:'classroom-back',shot_size:'中景',
@@ -29,14 +29,25 @@ export function demoModels(fault) {
     {[id]:{scene_layout:'两人在课桌边',camera_movement:'固定机位',characters:cast.map(id=>({id})),
       action_sequence:[{action_id:'action_001',performance_direction:'Mike 看向 John，John 点头回应'}],continuity_locks:[]}},
   ];
+  // 22 秒定长用例保留三句对白，再用第二镜完成记录本上的操作。
+  if(finishProject){
+    const next='scene_001_shot_002';
+    replies[0].shots.push({...replies[0].shots[0],shot_id:next,
+      beats:[{action_id:'action_002',change:'一起补上第一步'}]});
+    replies[0].shots[0].transition_to_next='cut';
+    replies[1][next]={...replies[1][id],content:'两人低头看桌上的记录本'};
+    replies[2][next]={...replies[2][id],action_sequence:[{action_id:'action_002',performance_direction:'两人一起补上第一步'}]};
+  }
   const calls = { script: 0, action: 0, storyboard: 0, vision: 0, art: 0, keyframe: 0 };
+  const deliveries=new Map();
   let delivered, injected = false;
   const models = {
     scriptModel:{complete:async()=>{ calls.script++; return JSON.parse(await readFile(new URL('../script_node_v2/examples/model_output.json',import.meta.url))); }},
     actionModel:{complete:({input})=>{
       calls.action++;
       assert.match(input.scene_001.script,/\[D03\]/);
-      return [{duration_sec:15,action:'Mike 走到课桌边。[D01] John 抬起头。[D02] Mike 指向记录本。[D03]'}];
+      return [{duration_sec:15,action:'Mike 走到课桌边。[D01] John 抬起头。[D02] Mike 指向记录本。[D03]'},
+        ...(finishProject?[{duration_sec:7,action:'两人一起在记录本上补上了第一步。'}]:[])];
     }},
     storyboardModel:{complete:({content,feedback})=>{
       calls.storyboard++;
@@ -58,8 +69,9 @@ export function demoModels(fault) {
     keyframeFn:async input=>{
       calls.keyframe++;
       delivered=input;
+      deliveries.set(input.camera_setup.shot_id,input);
       return {status:'succeeded',first_frame_image:input.camera_setup.camera_base_image};
     },
   };
-  return { models, calls, get delivered() { return delivered; }, get injected() { return injected; } };
+  return { models, calls, deliveries, get delivered() { return delivered; }, get injected() { return injected; } };
 }

@@ -10,7 +10,8 @@ const casesView=[];
 for (const [id,row] of Object.entries(samples)) {
   const session=await replayChat(id,row);
   const {out,first,changes,stats}=await replayScript(row);
-  const {creative_brief:brief,story_beats:beats,visual_style,characters,constraints}=row.packet;
+  const {creative_brief:brief,story_beats:beats,visual_style,characters}=row.packet;
+  const {constraints}=session.draft.outline;
   const review=out.fidelity_review;
   casesView.push({
     id,name:row.name,source:row.source,label:cases[id].label,watch:cases[id].watch,title:brief.title,goal:brief.goal,

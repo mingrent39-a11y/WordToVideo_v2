@@ -60,7 +60,7 @@ flowchart LR
 ```
 
 - [图定义](downstream-graph.mjs)将分镜和机位放在同一个子图中，美术仍在运行时就能开始裁剪。分镜抛错会等美术写完，再把错误返回给调用方。美术失败时保留可用的分镜与机位，`visual_all_ready` 为假。
-- [节点适配](pipeline.mjs)校验 V3、V2 和历史输入。灵稿项目在定稿、提交剧本和恢复时核对用户批准的版本与制作画风。图集未匹配时分镜等待补选，动作和美术可继续。机位部分失败时按镜记录结果，请在工作台核对缺失镜头。
+- [节点适配](batch-pipeline.mjs)校验 V3、V2 和历史输入。灵稿项目在定稿、提交剧本和恢复时核对用户批准的版本与制作画风。图集未匹配时分镜等待补选，动作和美术可继续。机位部分失败时按镜记录结果，请在工作台核对缺失镜头。
 - 工作台连续执行、项目批量流程与项目 CLI 挂载 [LangGraph 原生检查点](state/checkpointer.mjs)。运行库和业务库分开保存。逐场、逐资产和逐镜的图见[架构导航](EDGES.md#代码导航)，恢复流程见[操作手册](state/RECOVERY.md)。
 - [接口](server.mjs)在任务事件中记录 `graph_step`，字段包含节点、状态、错误列表、耗时和时间戳。并行节点耗时可能重叠。耗时包含所在步骤的本地工作。
 
@@ -98,7 +98,7 @@ console.log(script.status, script.metadata.duration_ms, script.data.script.scene
 | [美术](../art_asset_node_v1/node.mjs) | 剧本中的人物和道具 | 交付参考图和绑定。失败时保留已完成的分镜与机位 | `artResult` |
 | [机位](../camera_setup_node_v2/node.mjs) | 图集、构图、景别和镜号 | 按镜交付裁剪图、元数据和问题，保留可用镜头 | `camera` |
 | [首帧](../keyframe_node_v1/node.mjs) | 分镜、机位底图、资产及连续镜参考 | 交付首帧路径，缺底图时对应镜头不调用生图服务 | `keyframes` |
-| [汇总交付](pipeline.mjs) | 分镜与视觉分支结果 | 输出分镜表与 Markdown，视觉不齐时标记部分交付 | `delivery` |
+| [汇总交付](storyboard-sheet.mjs) | 分镜与视觉分支结果 | 输出分镜表与 Markdown，视觉不齐时标记部分交付 | `delivery` |
 | [用户审核](frame-review.mjs) | 本次视频参数和参考图 | 用户确认、退回或取消，图片或参数变化后原确认失效 | 审核交互图 |
 | [视频](../seedance生成节点/seedance-node-v2/node.mjs) | 审核后的参考图与逐镜视频参数 | 预览、提交和查询，工作台错误保留视频节点错误码，不自动重提 | 审核通过后走视频子图 |
 

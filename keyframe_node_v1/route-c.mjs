@@ -1,4 +1,5 @@
 import {execFile} from 'node:child_process';
+import {python} from './python.mjs';
 import {randomUUID} from 'node:crypto';
 import {mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
@@ -24,7 +25,7 @@ export async function routeCCrop(previous,current,image,dir){
   try{
     await mkdir(dir,{recursive:true});
     const path=join(dir,'route-c-'+randomUUID()+'.png');
-    const {stdout}=await run('python3',['-B',script,previous.camera_base_image,image,path,JSON.stringify(rect)],{timeout:20000});
+    const {stdout}=await run(python,['-B',script,previous.camera_base_image,image,path,JSON.stringify(rect)],{timeout:20000});
     const result=JSON.parse(stdout);
     return result.box ? {...result,path} : result;
   }catch(error){

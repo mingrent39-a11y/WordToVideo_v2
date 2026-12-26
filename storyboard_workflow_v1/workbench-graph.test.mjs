@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {childReady} from './test-support/child-ready.mjs';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {runInNewContext} from 'node:vm';
@@ -131,6 +132,7 @@ const offline = `
   registerHooks({resolve(url,context,next){
     if (url === './gateway.mjs' && context.parentURL.endsWith('/server.mjs')) return {
       shortCircuit:true,url:'data:text/javascript,'+encodeURIComponent(
+      'export function createSceneImageModels(){throw Error("本离线测试不允许生成场景图")}; '+
       'export function createDirectorModel(){return globalThis.directorModel}; export function inspectWorkflowConfig(){return {}}; export function createWorkflowModels(_,config){globalThis.repairConflict=config?.fault==="repair";globalThis.failScene=config?.fault==="scene";globalThis.failArt=config?.fault==="art";globalThis.cameraFault=config?.fault;return {...globalThis.models,artConfig:{apiKey:"mock"},keyframeConfig:{apiKey:"mock"}}}')
     };
     return next(url,context);
@@ -171,7 +173,9 @@ async function fixture(t,multi=false,previous,dialogue=false,recovery=false) {
     await stop();
     await rm(root,{recursive:true,force:true});
   });
-  const listen=async()=>{[port]=await once(child,'message',{signal:AbortSignal.timeout(8000)});};
+  const listen=async()=>{
+    port=await childReady(child);
+  };
   const restart=async()=>{
     await stop();
     child=launch();

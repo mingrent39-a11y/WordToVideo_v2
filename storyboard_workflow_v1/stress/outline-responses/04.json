@@ -1,0 +1,362 @@
+{
+  "intent": "edit",
+  "reply": "大纲已按记录写好了：四段各12秒，平纸桥清楚分开「第1枚放稳」和「第2枚压塌」，折纸桥逐枚数到四枚就停手，第五枚只在旁白说明没试。并排回看用台面左侧的托盘保留塌下的平纸和垫圈，不重做一次实验，右边折纸桥仍托着四枚，俯拍一眼对比。结论只说这次的这组纸和间距。",
+  "notes": [
+    {
+      "topic": "主题",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "片名《纸桥能托几枚》，纸桥承重对比实验",
+      "quote": "《纸桥能托几枚》",
+      "targets": [
+        "outline.title"
+      ]
+    },
+    {
+      "topic": "受众",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "面向小学三年级学生",
+      "quote": "给三年级学生看的",
+      "targets": [
+        "brief.audience"
+      ]
+    },
+    {
+      "topic": "出镜限制",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "全片在实验室，只有实验员小宁出镜操作",
+      "quote": "全片在实验室，只有实验员小宁出镜操作",
+      "targets": [
+        "outline.constraints[k1]",
+        "outline.characters[c1]",
+        "outline.locations[l1]"
+      ]
+    },
+    {
+      "topic": "画幅",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "方形1:1",
+      "quote": "方形 1:1",
+      "targets": [
+        "brief.aspect_ratio"
+      ]
+    },
+    {
+      "topic": "画风",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "3d动漫风",
+      "quote": "3d动漫风",
+      "targets": [
+        "outline.visual_style"
+      ]
+    },
+    {
+      "topic": "时长",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "总48秒，四段各12秒",
+      "quote": "48 秒，四段各 12 秒",
+      "targets": [
+        "brief.target_duration_sec"
+      ]
+    },
+    {
+      "topic": "结构",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "摆条件、平纸桥、折纸桥、并排回看四段顺序",
+      "quote": "先摆好相同的桥墩和两张纸，再试平纸桥，再换折纸桥，最后并排回看两次结果",
+      "targets": [
+        "outline.constraints[k2]"
+      ]
+    },
+    {
+      "topic": "关键动作",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "按记录逐枚放垫圈，放稳与塌下的那一枚必须区分清楚",
+      "quote": "按记录逐枚放垫圈，明确区分放稳和塌下的那一枚",
+      "targets": [
+        "outline.story_beats[b2]",
+        "outline.story_beats[b3]",
+        "outline.constraints[k4]"
+      ]
+    },
+    {
+      "topic": "对白",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "无人物对白；每段一条中文旁白加一条不超过8个汉字的中文字幕",
+      "quote": "不要人物对白，每段各一条中文旁白和一条不超过 8 个汉字的中文字幕",
+      "targets": [
+        "brief.dialogue_mode",
+        "brief.max_subtitle_hanzi",
+        "outline.constraints[k8]"
+      ]
+    },
+    {
+      "topic": "结论范围",
+      "kind": "preference",
+      "strength": "must",
+      "summary": "结论只针对这次实验，不外推",
+      "quote": "结论只针对这次实验",
+      "targets": [
+        "outline.constraints[k7]",
+        "outline.story_beats[b4]"
+      ]
+    }
+  ],
+  "patch": {
+    "brief": {
+      "theme": "纸桥承重对比实验：平纸桥与手风琴折纸桥",
+      "goal": "让三年级学生看清在同纸、同间距、同垫圈的条件下，这次平纸桥托稳1枚、第2枚压塌，折纸桥托稳4枚，并明白结论只属于这次实验",
+      "audience": "小学三年级学生",
+      "format": "实验演示短片",
+      "tone": "清楚、克制、动手感",
+      "language": "中文",
+      "target_duration_sec": 48,
+      "max_subtitle_hanzi": 8,
+      "dialogue_mode": "none",
+      "dialogue_count": 0,
+      "aspect_ratio": "1:1"
+    },
+    "outline": {
+      "title": "纸桥能托几枚",
+      "logline": "实验员小宁在实验室摆好同样的桥墩和两张纸，平纸桥托稳一枚、第二枚压塌，手风琴折纸桥逐枚托稳四枚，最后并排回看，得出只属于这次实验的一枚与四枚。",
+      "visual_style": "3d动漫风",
+      "camera_feel": "以固定机位为主，侧平视看纸面下沉、俯拍数垫圈，方形画面始终把两个桥墩和整段桥面框在内",
+      "characters": {
+        "upsert": [
+          {
+            "id": "c1",
+            "name": "小宁",
+            "description": "实验员，全片唯一出镜者，只动手操作不说话",
+            "visibility": "on_screen"
+          }
+        ]
+      },
+      "locations": {
+        "upsert": [
+          {
+            "id": "l1",
+            "name": "实验室",
+            "description": "实验台居中，光线均匀，台面左侧留放托盘的位置",
+            "visibility": "on_screen"
+          }
+        ]
+      },
+      "props": {
+        "upsert": [
+          {
+            "id": "p1",
+            "name": "桥墩",
+            "description": "两个一样高的桥墩，摆好后间距全程固定",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "p2",
+            "name": "平纸",
+            "description": "第一张纸，平放搭桥，与第二张同尺寸同材质",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "p3",
+            "name": "手风琴折纸",
+            "description": "第二张纸，沿桥长方向折成手风琴状，折痕清楚可见",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "p4",
+            "name": "垫圈",
+            "description": "一盒垫圈，每枚一样重，每次只取一枚",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "p5",
+            "name": "托盘",
+            "description": "台面左侧的空托盘，用来留存塌下的平纸和落下的垫圈",
+            "visibility": "on_screen"
+          }
+        ]
+      },
+      "story_beats": {
+        "upsert": [
+          {
+            "id": "b1",
+            "summary": "实验室里只有小宁。她把两个一样高的桥墩摆上实验台，量好间距后固定不动，再把同尺寸同材质的两张纸并排放在台面：一张平放，一张已经沿桥长方向折成手风琴状。旁边一盒垫圈每枚一样重，台面左侧留一个空托盘。",
+            "purpose": "让学生看清两次实验的条件完全相同，唯一不同的是纸的形状",
+            "duration_sec": 12,
+            "subtitle": "同纸同墩同垫圈",
+            "narration": "小宁摆好两个一样高的桥墩，间距固定不变；两张纸同尺寸同材质，垫圈每枚一样重。",
+            "entity_ids": [
+              "c1",
+              "l1",
+              "p1",
+              "p2",
+              "p3",
+              "p4",
+              "p5"
+            ],
+            "dialogue_slots": []
+          },
+          {
+            "id": "b2",
+            "summary": "小宁把第一张纸平放在两个桥墩上，放上第一枚垫圈，纸面微微下沉仍托住；接着放上第二枚垫圈，纸桥中部塌下，两枚垫圈落到台面。小宁把塌下的纸和两枚垫圈收进台面左侧的托盘，桥墩清空。",
+            "purpose": "让学生看到平纸桥的极限正好出现在第二枚上",
+            "duration_sec": 12,
+            "subtitle": "第二枚压塌平纸",
+            "narration": "第一张纸平放搭上去，第一枚垫圈放稳了；第二枚刚放上去，纸桥就塌了下来。",
+            "entity_ids": [
+              "c1",
+              "l1",
+              "p1",
+              "p2",
+              "p4",
+              "p5"
+            ],
+            "action_order": [
+              "放上第一枚垫圈",
+              "纸面微微下沉仍托住",
+              "放上第二枚垫圈",
+              "纸桥中部塌下"
+            ],
+            "dialogue_slots": []
+          },
+          {
+            "id": "b3",
+            "summary": "桥墩已清空，间距没动。小宁把沿桥长方向折成手风琴状的第二张纸架在同一对桥墩上，折痕朝向镜头，然后逐枚放上垫圈：第一枚、第二枚、第三枚、第四枚依次放稳，折痕只被轻轻压紧，桥面没有塌。放到第四枚后小宁收手，不再往上加。",
+            "purpose": "让学生一枚一枚数出折纸桥稳稳托住的四枚",
+            "duration_sec": 12,
+            "subtitle": "折纸托稳四枚",
+            "narration": "换上折成手风琴状的第二张纸，一枚一枚往上放，四枚垫圈全都稳稳托住。",
+            "entity_ids": [
+              "c1",
+              "l1",
+              "p1",
+              "p3",
+              "p4"
+            ],
+            "action_order": [
+              "逐枚放上垫圈",
+              "桥面没有塌"
+            ],
+            "dialogue_slots": []
+          },
+          {
+            "id": "b4",
+            "summary": "小宁把左侧托盘端到桥墩旁并排放好，俯看画面里左边是塌下的平纸和落下的两枚垫圈，右边是仍稳稳托着四枚垫圈的折纸桥。她先指左边塌下的纸，再指右边的四枚垫圈，然后收回双手，画面停在这个并排对比上。",
+            "purpose": "让学生并排比较两次结果，并知道这个结论只算这次实验",
+            "duration_sec": 12,
+            "subtitle": "这次一枚对四枚",
+            "narration": "并排回看：这次平纸桥托稳一枚，第二枚就塌了；折纸桥托稳四枚，第五枚没有试。结论只算这次实验。",
+            "entity_ids": [
+              "c1",
+              "l1",
+              "p1",
+              "p2",
+              "p3",
+              "p4",
+              "p5"
+            ],
+            "dialogue_slots": []
+          }
+        ]
+      },
+      "constraints": {
+        "upsert": [
+          {
+            "id": "k1",
+            "text": "全片只在实验室，只有实验员小宁出镜操作；不出现其他人物、旁白者或观众，手部特写也只属于小宁。",
+            "kind": "visibility",
+            "entity_ids": [
+              "c1",
+              "l1"
+            ]
+          },
+          {
+            "id": "k2",
+            "text": "四段顺序固定为摆条件、平纸桥、折纸桥、并排回看；前两段不得出现折纸桥承重画面，也不得提前说出四枚的结果。",
+            "kind": "order"
+          },
+          {
+            "id": "k3",
+            "text": "两张纸同尺寸同材质，桥墩间距全程不变，垫圈每枚一样重；每次只放一枚，逐枚累加，不一次堆叠。",
+            "kind": "continuity",
+            "entity_ids": [
+              "p1",
+              "p2",
+              "p3",
+              "p4"
+            ]
+          },
+          {
+            "id": "k4",
+            "text": "必须分别看得见第一枚放稳和第二枚放上即塌这两个瞬间，不能只给塌落后的结果。",
+            "kind": "content",
+            "beat_id": "b2",
+            "entity_ids": [
+              "p2",
+              "p4"
+            ]
+          },
+          {
+            "id": "k5",
+            "text": "换纸前桥墩清空，第二张纸沿桥长方向折成手风琴状且折痕可见；第一到第四枚逐枚放稳的过程都要出现。",
+            "kind": "content",
+            "beat_id": "b3",
+            "entity_ids": [
+              "p1",
+              "p3",
+              "p4"
+            ]
+          },
+          {
+            "id": "k6",
+            "text": "折纸桥只到第四枚为止，不得出现放第五枚或继续加重的画面。",
+            "kind": "content",
+            "beat_id": "b3",
+            "entity_ids": [
+              "p3",
+              "p4"
+            ]
+          },
+          {
+            "id": "k7",
+            "text": "结论只针对这次实验的这组纸、这个间距和这些垫圈：平纸桥托稳一枚，折纸桥托稳四枚；不下普遍结论，不承诺换纸或换间距的结果。",
+            "kind": "content"
+          },
+          {
+            "id": "k8",
+            "text": "全片无人物对白；每段恰好一条中文旁白和一条中文字幕，字幕不超过8个汉字。",
+            "kind": "text"
+          },
+          {
+            "id": "k9",
+            "text": "方形1:1构图，3d动漫风；桥墩、纸面状态和垫圈数量在画面中要能数清。",
+            "kind": "style"
+          }
+        ]
+      },
+      "suggestions": {
+        "upsert": [
+          {
+            "id": "g1",
+            "text": "建议垫圈用与纸面对比明显的颜色，每放稳一枚停顿半拍，方便三年级学生跟着数。"
+          },
+          {
+            "id": "g2",
+            "text": "建议第二段塌落时保持机位不动，让纸面下沉到塌下的过程在同一画面里完成。"
+          },
+          {
+            "id": "g3",
+            "text": "建议第四段用正俯拍，左托盘右折纸桥各占半幅，对比一眼看清。"
+          }
+        ]
+      }
+    }
+  }
+}

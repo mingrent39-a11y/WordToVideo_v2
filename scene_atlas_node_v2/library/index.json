@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-24",
   "notes": "场景图集索引。image 路径相对 scene_atlas_v1/ 目录；status=ready 的条目才会被流水线兜底命中。styles.mjs 是风格与提示词的唯一来源，types.mjs 是场景类型与四视图契约的唯一来源。",
   "entries": [
     {
@@ -880,6 +880,166 @@
       "generated_at": "2026-12-08",
       "style_name": "3d动漫风",
       "scene_json": "images/教室（暖阳版）+3d动漫风/scene.json"
+    },
+    {
+      "atlas_id": "humen_destruction_pool@3d_animation/虎门销烟池与海滩+3d动漫风",
+      "scene_type": "humen_destruction_pool",
+      "style": "3d_animation",
+      "variant": "虎门销烟池与海滩+3d动漫风",
+      "name": "虎门销烟池与海滩+3d动漫风",
+      "label": "虎门销烟池与海滩+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "ImageGen · 同一片海",
+      "views": {
+        "front": {
+          "image": "images/虎门销烟池与海滩+3d动漫风/01-正面.png",
+          "angle": "正视图。从棚下越过石砌池沿望海，竹筐在左下，木闸居中偏右，滩涂外左有双峰岛，右有岩岬。"
+        },
+        "back": {
+          "image": "images/虎门销烟池与海滩+3d动漫风/02-反面.png",
+          "angle": "反视图。隔池向陆地看，竹木草棚在岸上居中，棚边放藤筐，右上山坡露出石砌炮台。"
+        },
+        "left": {
+          "image": "images/虎门销烟池与海滩+3d动漫风/03-左侧面.png",
+          "angle": "左视图。棚檐和竹柱在左，土路从池边通往远处礁岸，石池在右下，海水露在右后。"
+        },
+        "right": {
+          "image": "images/虎门销烟池与海滩+3d动漫风/04-右侧面.png",
+          "angle": "右视图。木闸占近景中央，池水在右，出水沟沿左侧滩涂蜿蜒入海，右后是芦苇和坡地。"
+        }
+      },
+      "generated_at": "2026-12-24",
+      "style_name": "3d动漫风",
+      "scene_json": "images/虎门销烟池与海滩+3d动漫风/scene.json"
+    },
+    {
+      "atlas_id": "humen_battery@3d_animation/虎门炮台炮位+3d动漫风",
+      "scene_type": "humen_battery",
+      "style": "3d_animation",
+      "variant": "虎门炮台炮位+3d动漫风",
+      "name": "虎门炮台炮位+3d动漫风",
+      "label": "虎门炮台炮位+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "ImageGen · 同一片海",
+      "views": {
+        "front": {
+          "image": "images/虎门炮台炮位+3d动漫风/01-正面.png",
+          "angle": "正视图。面向海峡，低矮石墙中部开宽垛口，前景石板留出炮位，海上左为双峰岛，右为岩岬。"
+        },
+        "back": {
+          "image": "images/虎门炮台炮位+3d动漫风/02-反面.png",
+          "angle": "反视图。背海看向内侧，宽石阶通往敞开的木柱灰瓦棚，两侧有石墙，棚后为密林。"
+        },
+        "left": {
+          "image": "images/虎门炮台炮位+3d动漫风/03-左侧面.png",
+          "angle": "左视图。木架上的铜警钟靠近侧墙，左边是瓦棚和台阶，右边越过矮墙能看到海面与远山。"
+        },
+        "right": {
+          "image": "images/虎门炮台炮位+3d动漫风/04-右侧面.png",
+          "angle": "右视图。低木架沿石墙摆放，左侧矮墙外可见海湾、岩岬脚下的木码头和相连的滩头，右缘为瓦棚木柱与石阶，中央保留通道。"
+        }
+      },
+      "generated_at": "2026-12-24",
+      "style_name": "3d动漫风",
+      "scene_json": "images/虎门炮台炮位+3d动漫风/scene.json"
+    },
+    {
+      "atlas_id": "nanjing_treaty_cabin@3d_animation/南京江面英舰舱内+3d动漫风",
+      "scene_type": "nanjing_treaty_cabin",
+      "style": "3d_animation",
+      "variant": "南京江面英舰舱内+3d动漫风",
+      "name": "南京江面英舰舱内+3d动漫风",
+      "label": "南京江面英舰舱内+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "ImageGen · 同一片海",
+      "views": {
+        "front": {
+          "image": "images/南京江面英舰舱内+3d动漫风/01-正面.png",
+          "angle": "正视图。沿长桌望向五扇船尾格窗，窗外是江面和远岸，桌面中央留作签署条约的区域。"
+        },
+        "back": {
+          "image": "images/南京江面英舰舱内+3d动漫风/02-反面.png",
+          "angle": "反视图。长桌尽头是深木护壁和敞开的舱门，门外走道通向甲板，可见桅索和日光。"
+        },
+        "left": {
+          "image": "images/南京江面英舰舱内+3d动漫风/03-左侧面.png",
+          "angle": "左视图。横看长桌，后方墙上有两个铜圈圆舷窗，下方为木长凳，右缘接船尾格窗，舱门在左。"
+        },
+        "right": {
+          "image": "images/南京江面英舰舱内+3d动漫风/04-右侧面.png",
+          "angle": "右视图。桌后靠墙为木柜，右侧方舷窗向外打开，可见甲板木板、缆绳和江面，左缘是船尾格窗。"
+        }
+      },
+      "generated_at": "2026-12-24",
+      "style_name": "3d动漫风",
+      "scene_json": "images/南京江面英舰舱内+3d动漫风/scene.json"
+    },
+    {
+      "atlas_id": "humen_estuary@3d_animation/虎门外的海面+3d动漫风",
+      "scene_type": "humen_estuary",
+      "style": "3d_animation",
+      "variant": "虎门外的海面+3d动漫风",
+      "name": "虎门外的海面+3d动漫风",
+      "label": "虎门外的海面+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "ImageGen · 同一片海",
+      "views": {
+        "front": {
+          "image": "images/虎门外的海面+3d动漫风/01-正面.png",
+          "angle": "正视图。沿炮台垛口朝向望向外海，左边双峰岛与右边岩岬之间留出航道，水面从地平线延伸至前景。"
+        },
+        "back": {
+          "image": "images/虎门外的海面+3d动漫风/02-反面.png",
+          "angle": "反视图。回望岸上的林丘，岸线从左向右升高，右侧山脚有临水的灰石炮台，近处为宽阔海面。"
+        },
+        "left": {
+          "image": "images/虎门外的海面+3d动漫风/03-左侧面.png",
+          "angle": "左视图。左侧林木覆盖的山坡伸向水中，山脊向右渐低，右端开向远海，近景波面有细碎反光。"
+        },
+        "right": {
+          "image": "images/虎门外的海面+3d动漫风/04-右侧面.png",
+          "angle": "右视图。向右望岩岬，右岸有成片浅色礁石和绿树，左侧海面开阔，可见远山与逆光波纹。"
+        }
+      },
+      "generated_at": "2026-12-24",
+      "style_name": "3d动漫风",
+      "scene_json": "images/虎门外的海面+3d动漫风/scene.json"
+    },
+    {
+      "atlas_id": "humen_battery_site@3d_animation/今日虎门炮台遗址+3d动漫风",
+      "scene_type": "humen_battery_site",
+      "style": "3d_animation",
+      "variant": "今日虎门炮台遗址+3d动漫风",
+      "name": "今日虎门炮台遗址+3d动漫风",
+      "label": "今日虎门炮台遗址+3d动漫风",
+      "default": true,
+      "status": "ready",
+      "source": "ImageGen · 同一片海",
+      "views": {
+        "front": {
+          "image": "images/今日虎门炮台遗址+3d动漫风/01-正面.png",
+          "angle": "正视图。前方展台石座沿中轴指向海墙垛口，清蓝海面上左侧双峰岛和右侧岩岬与旧炮位同向。"
+        },
+        "back": {
+          "image": "images/今日虎门炮台遗址+3d动漫风/02-反面.png",
+          "angle": "反视图。从海墙向内看，前景石座纵向指向宽石阶，后方是修缮过的木柱瓦棚与林地。"
+        },
+        "left": {
+          "image": "images/今日虎门炮台遗址+3d动漫风/03-左侧面.png",
+          "angle": "左视图。石座长边横贯中景，左侧是瓦棚和石阶，后方矮墙与细栏杆外可见海湾，树冠从左上伸入。"
+        },
+        "right": {
+          "image": "images/今日虎门炮台遗址+3d动漫风/04-右侧面.png",
+          "angle": "右视图。石座横放在洁净石板铺地上，右侧瓦棚石阶通向平台，左侧海面与后方岩岬相接。"
+        }
+      },
+      "generated_at": "2026-12-24",
+      "style_name": "3d动漫风",
+      "scene_json": "images/今日虎门炮台遗址+3d动漫风/scene.json"
     }
   ]
 }

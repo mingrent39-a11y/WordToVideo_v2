@@ -1,8 +1,9 @@
 import {runFidelity} from './fidelity.mjs';
+import {castRules,beatCast} from '../shared/creative-cast.mjs';
 import {checkDialogueBreaks} from './cue-lines.mjs';
 import {checkRepeatedCues} from './story-rules.mjs';
 import { annotateError } from '../shared/node-issue.mjs';
-import {auditVisibility} from './visibility.mjs';
+import {auditVisibility,castIssues} from './visibility.mjs';
 import {readFile,mkdir,writeFile,rename,rm,lstat,mkdtemp} from 'node:fs/promises';
 import {resolve,join,dirname} from 'node:path';
 import {validateScriptInput,prepareScriptInput,isCreativeInput} from './input.mjs';
@@ -10,7 +11,7 @@ import {checkNewLine,checkNarrative,reviewOutline} from './creative-review.mjs';
 import {validate,canonicalGender} from './contracts.mjs';
 
 export {validateScriptInput,prepareScriptInput};
-export const creativeSystem = await readFile(new URL('./prompts/creative.txt',import.meta.url),'utf8');
+export const creativeSystem = await readFile(new URL('./prompts/creative.txt',import.meta.url),'utf8')+'\n'+castRules;
 const basePrompt = await readFile(new URL('./prompts/system.txt',import.meta.url),'utf8');
 const storySkill = await readFile(new URL('./skills/childs-play/SKILL.md',import.meta.url),'utf8');
 export const system = [basePrompt, storySkill.replace(/^---[\s\S]*?\n---\s*/, '')].join('\n\n');
@@ -150,7 +151,7 @@ export function restoreSceneLocations(master) {
   return master;
 }
 
-function assemblePrepared(input,raw,{legacyReplay=false}={}) {
+function assemblePrepared(input,raw,{legacyReplay=false}={},pendingCastIssues) {
   const creative=isCreativeInput(input);
   const output = typeof raw==='string' ? JSON.parse(raw) : structuredClone(raw);
   if (!creative && legacyReplay) restoreSceneLocations(output);
@@ -164,6 +165,13 @@ function assemblePrepared(input,raw,{legacyReplay=false}={}) {
   const characters = assembleCharacters(input,output.characters,used);
   if (creative) {
     checkRepeatedCues(input,scenes);
+    const issues=castIssues(input,scenes);
+    // Joint review can submit all fixes in one patch. Direct assembly has
+    // no reviewer, so reject the same violations here.
+    if (pendingCastIssues) pendingCastIssues.push(...issues);
+    else if (issues.length) throw Object.assign(Error(issues.map(i=>i.problem).join(' / ')),{
+      scene_ids:[...new Set(issues.flatMap(i=>i.scene_ids))],issues
+    });
     for (const scene of Object.values(scenes)) delete scene.beat_id;
   }
   const script = {logline:input.logline,visual_style:structuredClone(input.visual_style),
@@ -177,6 +185,19 @@ function assemblePrepared(input,raw,{legacyReplay=false}={}) {
   return result;
 }
 
+// A user edit or targeted repair no longer has the writer's transient fields.
+// Reattach the reviewed IDs just for validation. Never change the master or
+// reissue the model's fidelity approval for the edited text.
+export function checkCreativeEdit(input,master,bindings,visibilityChanges=[]) {
+  const effective=applyVisibility(input,visibilityChanges);
+  const scenes=Object.fromEntries(bindings.flatMap(({beat_id,scene_ids})=>
+    scene_ids.map(id=>[id,{...master[id],beat_id}])));
+  checkDialogueBreaks(effective,scenes);
+  const {warnings}=verifyStory(effective,scenes,master);
+  checkRepeatedCues(effective,scenes);
+  return warnings;
+}
+
 export function assemble(input,raw,options) {
   return assemblePrepared(prepareScriptInput(input,options),raw,options);
 }
@@ -186,11 +207,13 @@ export function assemble(input,raw,options) {
 export function writerInstructions(input) {
   if (!isCreativeInput(input)) return system;
   const locations=new Set(input.locations.filter(a=>a.visibility==='on_screen').map(a=>a.id));
+  const cast=beatCast(input);
   const schedule=input.story_beats.map(b=>({
-    beat_id:b.id,seconds:b.duration_sec,required_location_ids:(b.entity_ids??[]).filter(id=>locations.has(id))
+    beat_id:b.id,seconds:b.duration_sec,required_location_ids:(b.entity_ids??[]).filter(id=>locations.has(id)),
+    related_character_ids:[...cast.get(b.id).supported]
   }));
-  if (!schedule.some(b=>b.required_location_ids.length>1)) return creativeSystem;
-  return creativeSystem+'\n程序核对出的逐段地点表如下。每个列出的地点都须有独立场次，不能仅写在别处剧情中。按剧情顺序分配各场时间。seconds 是整段总秒数。\n'+
+  if (!schedule.some(b=>b.required_location_ids.length>1) && input.characters.length<2) return creativeSystem;
+  return creativeSystem+'\n程序核对出的逐段地点表如下。每个列出的地点都须有独立场次，不能仅写在别处剧情中。按剧情顺序分配各场时间。seconds 是整段总秒数。related_character_ids 包含本段已关联、摘要点名或分配台词的可用人物，仅作核对，不强制出镜。\n'+
     JSON.stringify(schedule);
 }
 
@@ -200,7 +223,7 @@ export async function runScript(input,model,options) {
   const writerSystem=writerInstructions(input);
   const raw = await model.complete({system:writerSystem,input:structuredClone(input)});
   try {
-    const assembleCandidate=candidate=>assemblePrepared(input,candidate,options);
+    const assembleCandidate=(candidate,pending)=>assemblePrepared(input,candidate,options,pending);
     if (isCreativeInput(input) && (options?.fidelity??model.reviewFidelity))
       return await runFidelity(input,raw,model,assembleCandidate,writerSystem);
     return assembleCandidate(raw);

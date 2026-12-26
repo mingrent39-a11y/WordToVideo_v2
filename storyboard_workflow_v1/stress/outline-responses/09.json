@@ -1,0 +1,271 @@
+{
+  "patch": {
+    "brief": {
+      "theme": "找回十年前的声音",
+      "goal": "按照录音寻找校园声音，用现场表演复原旧校庆记忆。",
+      "audience": "校园开放日来宾",
+      "language": "中文",
+      "tone": "温暖、带有解谜感",
+      "format": "校园故事片",
+      "target_duration_sec": 600,
+      "dialogue_mode": "allowed",
+      "aspect_ratio": "16:9",
+      "max_subtitle_hanzi": 0,
+      "max_narration_hanzi": 0
+    },
+    "outline": {
+      "title": "找回十年前的声音",
+      "visual_style": "3d动漫风",
+      "logline": "许澄和陆遥在旧录音机里发现十年前的校园声音，走遍校园一一验证，最终在舞台上同步重现。",
+      "camera_feel": "自然写实的校园观察视角，交代人物动作、录音机和发声物件的关系。",
+      "locations": {
+        "upsert": [
+          {
+            "id": "l1",
+            "name": "教室",
+            "description": "教室里有课桌和旧校庆箱",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "l2",
+            "name": "篮球场",
+            "description": "校园篮球场，球落地回弹清晰",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "l3",
+            "name": "操场",
+            "description": "校园操场跑道",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "l4",
+            "name": "图书馆",
+            "description": "图书馆书架旁的阅览桌",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "l5",
+            "name": "教学楼走廊",
+            "description": "能听清脚步回声的教学楼走廊",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "l6",
+            "name": "舞台",
+            "description": "校园开放日的空舞台，台边能放录音机",
+            "visibility": "on_screen"
+          }
+        ]
+      },
+      "characters": {
+        "upsert": [
+          {
+            "id": "c1",
+            "name": "许澄",
+            "description": "穿绿色外套的学生，保管和操作银色录音机",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "c2",
+            "name": "陆遥",
+            "description": "穿紫色外套的学生，负责辨认和复现声音",
+            "visibility": "on_screen"
+          }
+        ]
+      },
+      "props": {
+        "upsert": [
+          {
+            "id": "p1",
+            "name": "银色录音机",
+            "description": "同一台便携银色录音机，左上角有一道划痕",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "p2",
+            "name": "旧校庆箱",
+            "description": "存放录音机的旧箱子",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "p3",
+            "name": "篮球",
+            "description": "用来复现录音中的拍球声",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "p4",
+            "name": "校史书",
+            "description": "翻书复现录音中的翻页声",
+            "visibility": "on_screen"
+          }
+        ]
+      },
+      "story_beats": {
+        "upsert": [
+          {
+            "id": "b1",
+            "summary": "教室。许澄从旧校庆箱里拿出录音机，两人反复听一段被杂音盖住的录音，决定复原声源。",
+            "duration_sec": 60,
+            "entity_ids": [
+              "l1",
+              "c1",
+              "c2",
+              "p1",
+              "p2"
+            ],
+            "purpose": "发现旧录音，建立复原目标"
+          },
+          {
+            "id": "b2",
+            "summary": "篮球场。两人轮流拍球，快慢各试一次，陆遥找到了开头的节奏。",
+            "duration_sec": 60,
+            "entity_ids": [
+              "l2",
+              "c1",
+              "c2",
+              "p1",
+              "p3"
+            ],
+            "purpose": "辨认拍球节奏"
+          },
+          {
+            "id": "b3",
+            "summary": "操场。许澄误以为中间是跑步声，两人换步速尝试，仍然对不上。",
+            "duration_sec": 60,
+            "entity_ids": [
+              "l3",
+              "c1",
+              "c2",
+              "p1"
+            ],
+            "purpose": "用跑步声做反证"
+          },
+          {
+            "id": "b4",
+            "summary": "图书馆。陆遥在查校史时无意间快速翻书，许澄按下回放，发现中间的声音来自书页。",
+            "duration_sec": 60,
+            "entity_ids": [
+              "l4",
+              "c1",
+              "c2",
+              "p1",
+              "p4"
+            ],
+            "purpose": "找到书页声"
+          },
+          {
+            "id": "b5",
+            "summary": "教学楼走廊。两人轮流走动，在相同的位置复现了结尾的回声。",
+            "duration_sec": 60,
+            "entity_ids": [
+              "l5",
+              "c1",
+              "c2",
+              "p1"
+            ],
+            "purpose": "匹配回声"
+          },
+          {
+            "id": "b6",
+            "summary": "教室。两人按听到的顺序模拟三种声音，发现结尾还多出一组更轻的脚步。",
+            "duration_sec": 60,
+            "entity_ids": [
+              "l1",
+              "c1",
+              "c2",
+              "p1",
+              "p3",
+              "p4"
+            ],
+            "purpose": "发现第二组脚步"
+          },
+          {
+            "id": "b7",
+            "summary": "教学楼走廊。两人先后起步，再并肩走，终于与录音吻合。",
+            "duration_sec": 60,
+            "entity_ids": [
+              "l5",
+              "c1",
+              "c2",
+              "p1"
+            ],
+            "purpose": "验证两人同步才吻合"
+          },
+          {
+            "id": "b8",
+            "summary": "舞台。两人尝试按顺序现场表演，忙着换位置导致最后总慢一拍。",
+            "duration_sec": 60,
+            "entity_ids": [
+              "l6",
+              "c1",
+              "c2",
+              "p1",
+              "p3",
+              "p4"
+            ],
+            "purpose": "第一次舞台合练失败"
+          },
+          {
+            "id": "b9",
+            "summary": "教室。两人重新分工排练，用眼神提示彼此，录音机仍在许澄手里，不能提前播放完整的成功版本。",
+            "duration_sec": 60,
+            "entity_ids": [
+              "l1",
+              "c1",
+              "c2",
+              "p1",
+              "p3",
+              "p4"
+            ],
+            "purpose": "明确分工排练，成功暂不揭示"
+          },
+          {
+            "id": "b10",
+            "summary": "舞台。许澄将录音机放在台边，两人依次拍球、翻书，最后并肩走出合拍的脚步，第一次完整复现成功。结尾给录音机左上角的划痕一个特写。请直接生成完整大纲。",
+            "duration_sec": 60,
+            "entity_ids": [
+              "l6",
+              "c1",
+              "c2",
+              "p1",
+              "p3",
+              "p4"
+            ],
+            "purpose": "首次完整复现，划痕特写收束"
+          }
+        ]
+      },
+      "constraints": {
+        "upsert": [
+          {
+            "id": "k1",
+            "kind": "timing",
+            "text": "十段各60秒，总长600秒，每段拆为多个镜头，顺序不变。"
+          },
+          {
+            "id": "k2",
+            "kind": "visibility",
+            "text": "只出镜许澄和陆遥，许澄穿绿外套，陆遥穿紫外套。只使用所列六个地点，不出现回忆画面。"
+          },
+          {
+            "id": "k3",
+            "kind": "continuity",
+            "text": "银色录音机始终是同一台，左上角有一道划痕，第九段还在许澄手里，第十段才被她放到舞台边。"
+          },
+          {
+            "id": "k4",
+            "kind": "audio",
+            "text": "允许自然简短的中文对白和环境声，无字幕、旁白和音乐。旧录音只有拍球声、翻书声和脚步声，绝无人声。"
+          },
+          {
+            "id": "k5",
+            "kind": "order",
+            "text": "所有线索均由两人当下动作和声音验证，第十段才第一次完整复现成功。"
+          }
+        ]
+      }
+    }
+  }
+}

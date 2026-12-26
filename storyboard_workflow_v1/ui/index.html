@@ -183,6 +183,7 @@ table.sb-table tr:last-child td{border-bottom:none}
 @media(max-width:1024px){.view.active{grid-template-columns:1fr;overflow-y:auto}body{height:auto;overflow:auto}.kpi-grid,.kv-grid-2{grid-template-columns:1fr}}
 </style>
   <link rel="stylesheet" href="/workbench.css">
+  <link rel="stylesheet" href="/usage.css">
   <link rel="stylesheet" href="/creative.css">
   <link rel="stylesheet" href="/execution.css">
   <link rel="stylesheet" href="/director.css">
@@ -330,14 +331,20 @@ table.sb-table tr:last-child td{border-bottom:none}
       <div class="pane pane-left">
         <div class="pane-header">
           <div class="pane-title">
-            <span>创作对话</span>
+            <span id="chatTitle">创作对话</span>
             <span id="turnBadge" class="badge badge-muted">未开始</span>
           </div>
-          <span id="stageBadge" class="badge badge-stage">等待创意</span>
+          <div class="chat-tools">
+            <span id="stageBadge" class="badge badge-stage">等待创意</span>
+            <button id="chatHistoryButton" type="button" aria-haspopup="dialog" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>聊天记录
+            </button>
+          </div>
         </div>
         <div class="pane-body" id="leftBody">
-          <div id="errorBanner" class="error-banner"></div>
-          <button id="btnResumeOutline" type="button" hidden>继续本轮大纲</button>
+          <div id="chatWelcome" hidden>
+            <p>你好，我是灵稿。你想拍一个什么故事？<br>先说说你的想法，我们一起把它聊成大纲。</p>
+          </div>
           <div id="startCard" class="start-card">
             <h2>你想拍一个什么故事？</h2>
             <p>从一个想法开始。可以先讨论方向，也可以明确要求直接起草。</p>
@@ -368,7 +375,8 @@ table.sb-table tr:last-child td{border-bottom:none}
               </div>
             </div>
           </div>
-          <div id="chatStream" class="chat-list" style="display:none;"></div>
+          <div id="chatStream" class="chat-list" role="log" aria-label="项目对话" style="display:none;"></div>
+          <div id="chatPending" hidden></div>
           <div id="turnLoadingCard" class="loading-card" style="margin-top:12px;">
             <div class="spinner"></div>
             <div>
@@ -378,6 +386,9 @@ table.sb-table tr:last-child td{border-bottom:none}
           </div>
           <div id="optionsPanel" class="options-panel" style="display:none;"></div>
         </div>
+        <div class="chat-jump"><button id="chatLatest" type="button" hidden>↓ 回到最新消息</button></div>
+        <div id="errorBanner" class="error-banner" role="alert"></div>
+        <button id="btnResumeOutline" type="button" hidden>继续本轮大纲</button>
         <div class="composer" id="composer" style="display:none;">
           <div class="status-line">
             <span id="selectionHint">点选上方快捷按钮，或直接输入想法</span>
@@ -388,13 +399,22 @@ table.sb-table tr:last-child td{border-bottom:none}
               <select id="creativeScope" aria-label="修改范围" hidden></select>
             </div>
             <div class="composer-row">
-            <textarea id="userInput" aria-label="对话消息" rows="2" placeholder="告诉我你的想法…"></textarea>
+            <textarea id="userInput" aria-label="对话消息" rows="2" placeholder="告诉我你的想法…" aria-keyshortcuts="Enter"></textarea>
             <button id="btnSend" class="btn-primary" type="button">发送</button>
           </div>
           <div class="composer-actions">
             <button data-view="outline" type="button">查看大纲 →</button>
           </div>
         </div>
+        <dialog id="chatHistory" aria-labelledby="chatHistoryTitle">
+          <div class="history-header">
+            <strong id="chatHistoryTitle">聊天记录</strong>
+            <button type="button" id="closeChatHistory" aria-label="关闭聊天记录">×</button>
+          </div>
+          <input id="chatQuery" type="search" placeholder="搜索消息或输入第几轮" aria-label="搜索聊天记录" autocomplete="off">
+          <div id="chatMatchCount" role="status"></div>
+          <div id="chatMatches"></div>
+        </dialog>
       </div>
       <div class="pane pane-right"></div>
     </section>
@@ -745,9 +765,11 @@ table.sb-table tr:last-child td{border-bottom:none}
     </footer>
   </dialog>
   <script src="/incremental.js" defer></script>
+  <script src="/usage.js" defer></script>
   <script src="/dashboard.js" defer></script>
   <script src="/frame-review.js"></script>
   <script src="/creative.js"></script>
+  <script src="/scene-images.js"></script>
   <script src="/workbench.js"></script>
   <script src="/execution.js"></script>
   <script src="/director.js"></script>
@@ -756,7 +778,6 @@ const state = {
   activeView: 'overview',
   session: null,
   latestTurn: null,
-  messages: [],
   selectedMap: new Map(),
   busy: false,
   busyTimer: null,
@@ -813,6 +834,7 @@ function switchView(view,{ historyMode = 'replace', focus = false } = {}) {
     if (url.href !== location.href) history[historyMode + 'State'](null,'',url.href);
   }
   workbench.open(view);
+  if(view==='interaction' && changed) outlineChat.open();
   if(view==='overview')execution.render(state.chainRunning || state.busy || Boolean(state.artJob) || Boolean(state.workflowDisconnected));
   if (changed) {
     window.scrollTo(0,0);
@@ -837,7 +859,7 @@ function setBusy(busy,label=''){
   if(state.busyTimer){clearInterval(state.busyTimer);state.busyTimer=null}
   const isStart=$('startCard').style.display!=='none';
   $('startLoadingCard').classList.toggle('show',busy&&isStart);
-  $('turnLoadingCard').classList.toggle('show',busy&&!isStart);
+  $('turnLoadingCard').classList.toggle('show',busy&&!isStart && $('chatPending').hidden);
   if(busy){
     state.busyStartMs=Date.now();
     const title=label||'正在处理本轮对话';
@@ -935,20 +957,6 @@ $('btnCloseConfig').addEventListener('click',()=>{
 $('btnSaveConfig').addEventListener('click',saveConfig);
 
 // ---------- 大纲 Node：对话与字段渲染 ----------
-function renderChat(){
-  $('chatStream').innerHTML=state.messages.map(m=>{
-    if(m.role==='user'){
-      const chips=(m.selected_options||[]).map(o=>`<span class="selected-chip">${escapeHtml(o.label)}</span>`).join('');
-      return `<div class="msg msg-user"><div class="msg-meta">你 · 第 ${m.turn} 轮</div><div class="bubble">${chips?`<div class="selected-chips">${chips}</div>`:''}${escapeHtml(m.text||'')}</div></div>`;
-    }
-    const summary=creative.enabled() && m.change_summary && !m.change_summary.startsWith('恢复第 ')
-      ? creative.changeLabel(m.change_summary.split('、'),state.latestTurn?.draft_outline) : m.change_summary;
-    const chg=summary?`<div class="change-box">已更新　${escapeHtml(summary)}</div>`:'';
-    const gd=(m.guardrail_notes||[]).length?`<div class="notice-box">提示：${m.guardrail_notes.map(escapeHtml).join('；')}</div>`:'';
-    return `<div class="msg msg-assistant"><div class="msg-meta">${creative.enabled()?'灵稿':'导演搭档'} · 第 ${m.turn} 轮</div><div class="bubble">${escapeHtml(m.reply)}</div>${chg}${gd}</div>`;
-  }).join('');
-  $('leftBody').scrollTop=$('leftBody').scrollHeight;
-}
 function renderOptionGroups(){
   if(creative.enabled())return creative.guide();
   const panel=$('optionsPanel');const groups=state.latestTurn?.option_groups||[];
@@ -989,8 +997,8 @@ function renderOutlineInspector() {
 async function loadExample(){
   showError('');
   if(creative.enabled()){
-    $('sourceTextInput').value='我想拍一部关于修伞匠的无声悬疑短片。观众一开始以为她在破坏一把好伞。';
-    $('sourceTextInput').focus();
+    $('userInput').value='我想拍一部关于修伞匠的无声悬疑短片。观众一开始以为她在破坏一把好伞。';
+    $('userInput').focus();
     return;
   }
   try{const r=await fetch('/api/example');const d=await r.json();$('sourceTextInput').value=d.source_text||'';$('initialNoteInput').value=d.initial_user_text||''}catch(e){showError(e.message)}
@@ -1022,14 +1030,12 @@ function showSession(session,latestTurn){
   state.latestTurn=latestTurn;
   creative.setup();
   if(!taskFrame) document.dispatchEvent(new CustomEvent('project-stage',{detail:session.stage}));
-  if(!latestTurn || taskFrame)return;
-  state.messages=(session.history??[]).map(m=>m.role==='user'
-    ? {turn:m.turn,role:m.role,text:[m.source_text,m.user_text].filter(Boolean).join('\n'),selected_options:m.selected_options}
-    : {turn:m.turn,role:m.role,reply:m.assistant_reply,change_summary:m.change_summary,
-      guardrail_notes:m.turn===latestTurn.turn_number ? latestTurn.guardrail_notes : []});
+  if(taskFrame || (!latestTurn && !creative.enabled()))return;
   $('startCard').style.display='none';$('chatStream').style.display='flex';$('composer').style.display='flex';
-  $('userInput').placeholder=latestTurn.ui_hints?.input_placeholder||'补充需求，或告诉我想改哪一段…';
-  renderChat();renderOptionGroups();renderOutlineInspector();updateSelectionHint();
+  $('userInput').placeholder=latestTurn?.ui_hints?.input_placeholder || (latestTurn?'补充需求，或告诉我想改哪一段…':'输入你的创作想法…');
+  if(latestTurn) {renderOptionGroups();renderOutlineInspector();}
+  updateSelectionHint();
+  outlineChat.render(session,latestTurn);
 }
 async function submitOutline(payload){
   const sid=payload.session_id;
@@ -1038,6 +1044,7 @@ async function submitOutline(payload){
   sessionStorage.setItem('workflow-outline:'+sid,JSON.stringify(payload));
   $('btnResumeOutline').hidden=true;
   showError('');
+  if(!taskFrame) outlineChat.sending(payload);
   setBusy(true);
   try{
     const d=await requestJson('/api/session/'+(first?'start':'turn'),{method:'POST',headers:{'content-type':'application/json'},
@@ -1045,9 +1052,14 @@ async function submitOutline(payload){
     sessionStorage.removeItem('workflow-outline:'+sid);
     state.pendingOutline=null;
     state.selectedMap.clear();
-    $('userInput').value='';
     if(d.session.node_state){
-      restoreResults(await requestJson('/api/session/state?session_id='+encodeURIComponent(sid)));
+      const ws=await requestJson('/api/session/state?session_id='+encodeURIComponent(sid)).catch(()=>null);
+      if(!ws){
+        showSession(d.session,d);
+        showError('本轮对话已保存，其他工作区状态未能同步。请刷新页面，无需重复发送。');
+        return d;
+      }
+      restoreResults(ws);
       state.nodeErrors={};
       state.interruptedStage=null;
       renderStages();
@@ -1063,7 +1075,10 @@ async function submitOutline(payload){
     if(rejected){sessionStorage.removeItem('workflow-outline:'+sid);state.pendingOutline=null}
     $('btnResumeOutline').hidden=rejected;
     showError(e.message);
-  }finally{setBusy(false)}
+  }finally{
+    setBusy(false);
+    if(!taskFrame) outlineChat.finish(Boolean(state.pendingOutline || state.session?.turn_count<payload.turn_number));
+  }
 }
 $('closeOutlineHistory').onclick=()=>$('outlineHistory').close();
 $('btnOutlineHistory').onclick=async()=>{
@@ -1289,6 +1304,8 @@ async function runStage(key,pending){
         key==='art' && pending.asset ? {...pending.asset,adoption:'manual'} :
         key==='camera_fallback' && shotId ? (shotIds.length>1 ? {shot_ids:shotIds} : {shot_id:shotId,adoption:'manual'}) :
         key==='keyframe' ? {camera_source:input.camera_source,
+          ...(shotIds.some(id=>Object.keys(state.keyframeResult?.pending_reviews??{}).some(key=>key.endsWith('/'+id))) &&
+            {new_candidates:true}),
           ...(shotIds.length===1 && {adoption:'manual'}),
           ...(shotIds.length && {shot_id:shotId}), ...(shotIds.length>1 && {shot_ids:shotIds})} : {};
     const route='/api/node/'+key+(pending.sceneId?'/scene':shotIds.length?'/shot':'');
@@ -1684,6 +1701,7 @@ const creative=typeof createCreativePanel==='function'
       $('startCard').querySelector('p').textContent='如需使用灵稿，请在当前任务完成后重启工作台。';
       $('sourceTextInput').placeholder='粘贴英语课文…';
     }};
+const outlineChat=createOutlineChat({$,creative,escapeHtml});
 const workbench=createWorkbench({state, creative, stages, stageInput, requestJson, mediaUrl, escapeHtml, onFrameChange:renderReview,
   onVideoReview:renderWaiting,
   onTaskState:taskFrame ? ({stage,running})=>taskFrame.dispatchEvent(new CustomEvent('task-state',{

@@ -4,13 +4,14 @@ import {once} from 'node:events';
 import {isDeepStrictEqual} from 'node:util';
 import {appendFile,readFile} from 'node:fs/promises';
 import {join} from 'node:path';
-import {snapshot} from '../interaction_agent_node_v1/integration/regression/replay.mjs';
+import {snapshot,expectedDelivery} from '../interaction_agent_node_v1/integration/regression/replay.mjs';
 
 const root=process.env.WORKFLOW_RUN_DIR;
 if (!root || !process.env.WTV_TEST_SAMPLE) throw Error('测试工作台需要独立目录和录制样本');
 const {samples}=await snapshot();
 const row=samples[process.env.WTV_TEST_SAMPLE];
 if(!row)throw Error('未知样本');
+const {packet}=expectedDelivery(process.env.WTV_TEST_SAMPLE,row);
 const log=join(root,'model-calls.txt');
 const api='https://workflow-offline.invalid/v1/chat/completions';
 for(const k of ['WORKFLOW','INTERACTION','OUTLINE','SCRIPT','ACTION','STORYBOARD','DIRECTOR']) {
@@ -34,7 +35,7 @@ globalThis.fetch=async(url,init)=>{
   const script=['write','review_script','repair_script'].includes(task);
   if(task!==expected?.kind || body.response_format?.type!=='json_object' ||
      body.model!==(script?'offline-SCRIPT':'offline-INTERACTION') ||
-     (script && !isDeepStrictEqual(input.outline??input,row.packet))) {
+     (script && !isDeepStrictEqual(input.outline??input,packet))) {
     return Response.json({error:{message:'录制数据与请求不符 '+task+' / '+expected?.kind}},{status:400});
   }
   await appendFile(log,task+'\n');

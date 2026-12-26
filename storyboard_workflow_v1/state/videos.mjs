@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { buildRequest as buildV1 } from '../../seedance生成节点/seedance-node-v1/core.mjs';
 import { buildRequest as buildV2 } from '../../seedance生成节点/seedance-node-v2/node.mjs';
 import { currentVideoPlan } from '../seedance-plan.mjs';
+import { productionVideoConfig } from '../production-review.mjs';
 import { StateManager, conflict, hash } from './manager.mjs';
 import { checkedVideo, storeVideo } from './video-files.mjs';
 import {reviewedClips} from './video-reviews.mjs';
@@ -15,7 +16,7 @@ const digest = value => hash(JSON.stringify(value));
 
 export function bindVideoSettings(ws, options) {
   // 不把运行时配置、网关地址、凭据附加到可序列化的工作台状态。
-  settings.set(ws,options);
+  settings.set(ws,options && {...options,config:productionVideoConfig(options.config,ws.script_stage?.script_input)});
 }
 
 function using(ws, fn) {

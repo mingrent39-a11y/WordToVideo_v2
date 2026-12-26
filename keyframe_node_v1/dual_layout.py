@@ -1,4 +1,4 @@
-"""Draw normalized visible bounds on a neutral 16:9 plate."""
+"""Draw normalized visible bounds at the target shot's aspect ratio."""
 import json
 import sys
 
@@ -6,11 +6,14 @@ import cv2
 import numpy as np
 
 
+width, height = map(int, sys.argv[3:5]) if len(sys.argv) >= 5 else (1280, 720)
+
+
 def point(x, y):
-    return round(x * 1.279), round(y * .719)
+    return round(x * (width - 1) / 1000), round(y * (height - 1) / 1000)
 
 
-canvas = np.full((720, 1280, 3), 245, dtype=np.uint8)
+canvas = np.full((height, width, 3), 245, dtype=np.uint8)
 colors = [(159, 97, 24), (45, 104, 204), (82, 136, 30), (177, 78, 133)]
 for i, (box, head) in enumerate(json.loads(sys.argv[2])):
     left, top = point(*box[:2])

@@ -87,6 +87,7 @@ export function frameFields(path) {
 export function deliveredFrame(result, shotId) {
   if (!object(result) || (result.status !== undefined && result.status !== 'succeeded')
       || (result.shot_id != null && result.shot_id !== shotId)) return null;
+  if(result.quality_review && !['pass','manual_pass'].includes(result.quality_review.status))return null;
   const path = Object.hasOwn(result, 'reference_frames')
     ? result.reference_frames?.first_frame
     : result.first_frame?.file_path || result.first_frame_image;

@@ -1,9 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
 import {checkStart,checkPerformance,runSkillStoryboard} from './skills.mjs';
 
-const load=(id,name)=>JSON.parse(readFileSync(new URL('./stress/skills-1797230560693/'+id+'-scene_001/'+name+'.json',import.meta.url)));
+const load=(id,name)=>JSON.parse(readFileSync(new URL('./stress/skills-1797230560693/'+id+'-scene_001/'+name+'.json',import.meta.url)),
+  (key,value)=>key==='image' && typeof value==='string' && value.includes('/scene_atlas_v1/images/') ?
+    fileURLToPath(new URL('../scene_atlas_node_v2/library/images/'+value.split('/scene_atlas_v1/images/').at(-1),import.meta.url)):value);
 for(const [id,n] of [['01',4],['01',7],['06',1],['06',2],['supplement/05',7]]){
   test(id+' 第 '+n+' 镜提前执行',()=>{
     const shots=load(id,'plan').shots,s=shots[n-1];
@@ -82,6 +85,101 @@ function fixture(n=3){
   for(const shot of plan.shots)shot.beats=shot.beats.map(({action_id,change})=>({action_id,change}));
   return {input,plan,frames,video,ids:plan.shots.map(s=>s.shot_id)};
 }
+
+test('完整场次从镜序确定末镜，不因末镜 cut、continuous 或漏标重发模型',async()=>{
+  for(const marker of ['cut','continuous',null,undefined]){
+    const {input,plan,frames,video,ids:[id]}=fixture(1);
+    if(marker===undefined)delete plan.shots[0].transition_to_next;
+    else plan.shots[0].transition_to_next=marker;
+    const calls=[];
+    const result=await runSkillStoryboard(input,{complete:({stage})=>{
+      calls.push(stage);
+      return [plan,{[id]:frames[id]},{[id]:video[id]}][stage];
+    }},{maxExtraCalls:0});
+    assert.deepEqual(calls,[0,1,2]);
+    assert.equal(result.storyboard.shots[0].transition_to_next,'scene_end');
+    assert.equal(plan.shots[0].transition_to_next,marker);
+  }
+});
+test('模型把整组镜头内容嵌入机位时无损恢复，字段冲突、残缺和陌生字段仍拦截',async()=>{
+  const {input,plan,frames,video,ids:[id]}=fixture(1);
+  const shot=plan.shots[0];
+  for (const k of ['start_state','end_state','camera_intent','transition_to_next','beats']) {
+    shot.opening_camera[k]=shot[k];
+    delete shot[k];
+  }
+  shot.opening_camera.transition_to_next='continuous';
+  const untouched=structuredClone(plan);
+  const calls=[];
+  const result=await runSkillStoryboard(input,{complete:({stage})=>{
+    calls.push(stage);
+    return [plan,{[id]:frames[id]},{[id]:video[id]}][stage];
+  }},{maxExtraCalls:0});
+  assert.deepEqual(calls,[0,1,2]);
+  assert.equal(result.storyboard.shots[0].transition_to_next,'scene_end');
+  assert.deepEqual(plan,untouched);
+  for(const edit of [s=>s.beats=[],s=>delete s.opening_camera.camera_intent,
+    s=>s.opening_camera.extra=true,s=>s.opening_camera.beats[0].action_id='unknown']){
+    const bad=structuredClone(plan);
+    edit(bad.shots[0]);
+    await assert.rejects(runSkillStoryboard(input,{complete:()=>bad},{maxExtraCalls:0}),/规划校验失败/);
+  }
+});
+test('长场次重复嵌入镜号时按原串恢复整组，缺失和重复镜号均不准通过',async()=>{
+  const {input,plan,frames,video,ids}=fixture(3);
+  const strings=plan.shots.map(({shot_id,opening_camera,...fields})=>
+    JSON.stringify({shot_id,opening_camera:{...opening_camera,...fields}}).slice(1,-1));
+  const packed=rows=>'{"status":"ready","issues":[],"shots":[{'+rows.join(',\n')+'}]}';
+  assert.equal(JSON.parse(packed(strings)).shots.length,1);
+  const select=batch=>Object.fromEntries(ids.map(id=>[id,batch[id]]));
+  const seen=[];
+  const result=await runSkillStoryboard(input,{complete:({stage})=>{
+    seen.push(stage);
+    return [packed(strings),select(frames),select(video)][stage];
+  }},{maxExtraCalls:0});
+  assert.deepEqual(seen,[0,1,2]);
+  assert.deepEqual(result.storyboard.shots.map(s=>s.shot_id),ids);
+  for(const rows of [[strings[0],strings[2]],[strings[0],strings[0],strings[2]],
+    [strings[0],'"shot_id":"bad"',strings[2]]])
+    await assert.rejects(runSkillStoryboard(input,{complete:()=>packed(rows)},{maxExtraCalls:0}),/规划校验失败/);
+});
+test('长场次按当前动作给出分组，过长的旧合镜在首帧前拦截，只纠正规划',async()=>{
+  const {input,plan,frames,video,ids}=fixture(2);
+  const actions=input.action_output.scene_001.action_sequence;
+  actions[0].duration_sec=10;
+  actions[1].duration_sec=7;
+  const before=structuredClone(input);
+  const bad=structuredClone(plan);
+  bad.shots[0].beats.push(...bad.shots.pop().beats);
+  bad.shots[0].transition_to_next='scene_end';
+  const select=batch=>Object.fromEntries(ids.map(id=>[id,batch[id]]));
+  const calls=[];
+  const result=await runSkillStoryboard(input,{complete:({stage,content,feedback})=>{
+    calls.push(stage);
+    const data=JSON.parse(content[0].text);
+    if(stage===0){
+      assert.deepEqual(data.timing_reference,{total_sec:17,groups:actions.map(({action_id,duration_sec})=>({action_ids:[action_id],duration_sec}))});
+      if(!feedback)return bad;
+      assert.match(feedback,/17 秒，超过 15 秒.*timing_reference/);
+      return plan;
+    }
+    assert.equal(data.timing_reference,undefined);
+    return select(stage===1?frames:video);
+  }},{maxExtraCalls:1});
+  assert.deepEqual(calls,[0,0,1,2]);
+  assert.deepEqual(result.storyboard.shots.map(s=>s.shot_spec.duration_sec),[10,7]);
+  assert.deepEqual(input,before);
+});
+
+test('场尾修正不放宽中途结束、未知转场或动作缺失',async()=>{
+  const {input,plan}=fixture(2);
+  for(const edit of [p=>p.shots[0].transition_to_next='scene_end',
+      p=>p.shots.at(-1).transition_to_next='fade',p=>p.shots.pop()]){
+    const bad=structuredClone(plan);
+    edit(bad);
+    await assert.rejects(runSkillStoryboard(input,{complete:async()=>bad},{maxExtraCalls:0}),/规划校验失败/);
+  }
+});
 
 test('规划拒绝错误类型、额外字段与互斥构图，错误留在规划阶段',async()=>{
   const {input,plan}=fixture();

@@ -100,6 +100,9 @@ async function harness(prompts = {}, stages = [], history) {
       if (path==='/api/art-assets/publish') return {art_stage:{characters:[{id:body.asset_id,revision_id:body.revision_id}]},
         keyframe_stage:{publication_id:'p5',results:[]},seedance_stage:{publication_id:'p5',results:[]}};
       if (path.startsWith('/api/cameras/history?')) return history;
+      if (path.startsWith('/api/keyframes/history?')) return history;
+      if (path==='/api/keyframes/impact') return {frames:[],videos:['S01-02']};
+      if (path==='/api/keyframes/publish') return {keyframe_stage:{publication_id:'approved',results:[]}};
       if (path==='/api/cameras/impact') return {frames:[],videos:[],restored_frames:['S01-01'],restored_videos:['S01-02']};
       if (path==='/api/cameras/publish') return {camera_fallback_stage:{results:[{shot_id:'S01-01',revision_id:body.revision_id}]},
         keyframe_stage:{publication_id:'p4',results:[]},seedance_stage:{publication_id:'p4',results:[]}};
@@ -442,6 +445,44 @@ test('首帧面板按镜选路由，切镜保留，保存失败保持原值',asy
   await click('frameRoute','A',{routeShot:'S01-01'});
   assert.match(html(),/路由保存失败/);
   assert.match(html(),/data-frame-route="auto"[^>]*aria-pressed="true"/);
+});
+
+test('成图审核面板展示选中候选、预算和经转义的证据，通过确认后人工发布',async()=>{
+  const id='S01-01';
+  const ui=await harness({},[{key:'keyframe'}],{base_id:'p1',selected:null,revisions:[
+    {version:1,id:'pending',path:'red.png',requires_review:true,issue:'主角服装不符',
+      comparisons:[{index:1,route:'A',score:40,path:'blue.png',status:'fail'}]}]});
+  ui.state.configStatus={models:{keyframe_quality:{enabled:true,maxImages:2,targetPasses:1}}};
+  ui.state.activeView='keyframe';
+  ui.state.keyframeResult={publication_id:'p1',pending_reviews:{['keyframe/room/'+id]:'pending'},results:[
+    {status:'needs_review',shot_id:id,candidate_image:'red.png',quality_review:{
+      status:'needs_review',selected:2,max_images:2,attempts:[
+        {index:1,image:'blue.png',status:'fail',score:40,route:'A',issues:[{check:'identity',evidence:'<b>衣服</b>',fix:'颜色'}]},
+        {index:2,image:'red.png',status:'fail',score:65,route:'repair',issues:[{check:'pose',evidence:'举起了手',fix:'放下手'}]},
+      ],
+    }},
+  ]};
+  const dialog=ui.node('dialog'),create=ui.document.createElement;
+  dialog.showModal=()=>{dialog.open=true;};
+  dialog.close=()=>{dialog.open=false;};
+  ui.document.createElement=tag=>tag==='dialog'?dialog:create(tag);
+  ui.document.body=ui.node('body');
+  ui.wb.open('keyframe');
+  const html=ui.node('keyframeWorkspace').innerHTML;
+  assert.match(html,/复核候选与版本历史/);
+  assert.match(html,/每镜最多生成 2 张/);
+  assert.match(html,/局部修图 · 未通过 · 65 分 · 保留候选/);
+  assert.match(html,/&lt;b&gt;衣服&lt;\/b&gt;/);
+  assert.doesNotMatch(html,/<b>衣服/);
+  await ui.click('frameHistory',id);
+  assert.match(dialog.querySelector('.frame-version-grid').innerHTML,/人工复核并采用/);
+  assert.match(dialog.querySelector('.frame-version-grid').innerHTML,/第 1 张 · A · 未通过 · 40 分/);
+  await dialog.onclick({target:{closest:()=>({dataset:{adopt:'pending'}})}});
+  assert.equal(ui.calls.at(-3).path,'/api/keyframes/impact');
+  assert.match(ui.calls.at(-2).message,/确认人工采用/);
+  assert.equal(ui.calls.at(-1).path,'/api/keyframes/publish');
+  assert.equal(ui.calls.at(-1).body.confirm_review,true);
+  assert.equal(ui.state.keyframeResult.publication_id,'approved');
 });
 
 test('视频历史弹窗允许回看过期片段，只能切换到输入匹配的版本',async()=>{

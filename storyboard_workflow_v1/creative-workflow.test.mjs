@@ -1,4 +1,5 @@
 import {test} from 'node:test';
+import {childReady} from './test-support/child-ready.mjs';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
@@ -25,7 +26,7 @@ async function service(t,id) {
     await stop();
     child=spawn(process.execPath,['creative-test-server.mjs'],{cwd:import.meta.dirname,stdio:['ignore','ignore','inherit','ipc'],
       env:{...process.env,WORKFLOW_RUN_DIR:root,WTV_TEST_SAMPLE:id,WTV_TEST_REJECT:reject}});
-    const [port]=await once(child,'message',{signal:AbortSignal.timeout(12000)});
+    const port=await childReady(child);
     base='http://127.0.0.1:'+port+'/api/';
   }
   await restart();
@@ -50,8 +51,21 @@ async function service(t,id) {
   const play=(i,code)=>send(i+1,{base_turn:i,...(typeof cases[id].turns[i]==='string'?{user_text:cases[id].turns[i]}:cases[id].turns[i])},code);
   const history=()=>api('outlines/history?session_id='+sid);
   const calls=async()=>(await readFile(join(root,'model-calls.txt'),'utf8')).trim().split('\n');
-  return {api,restart,current,play,poll,sid,send,history,calls,root:join(root,sid)};
+  return {api,restart,current,play,poll,sid,send,history,calls,root:join(root,sid),base};
 }
+
+test('正式服务只读制作现场，拒绝旧演示向导的写请求',async t=>{
+  const {base,api}=await service(t,'ad');
+  assert.equal((await api('health')).replay,false);
+  assert.equal((await fetch(new URL('/studio',base))).status,200);
+  assert.equal((await fetch(new URL('/demo/poster.png',base))).status,404);
+  const projects=await api('projects');
+  const stale=await fetch(base+'projects',{method:'POST',
+    headers:{'content-type':'application/json','X-WTV-Replay':'1'},body:JSON.stringify({name:'不应创建'})});
+  assert.equal(stale.status,409);
+  assert.match((await stale.json()).error,/演示/);
+  assert.deepEqual(await api('projects'),projects);
+});
 
 test('HTTP 新建项目 → 多轮交互 → 手动确认 → V3 剧本 → 历史分支与重启',async t=>{
   const {api,current,play,poll,root,send,restart,calls,history,sid}=await service(t,'ad');
@@ -135,6 +149,8 @@ test('HTTP 新建项目 → 多轮交互 → 手动确认 → V3 剧本 → 历�
   await restart();
   const branch=await send(8,{base_turn:7,patch:{outline:{title:'恢复后继续创作'}}});
   assert.equal(branch.session.node_state.turn_number,3);
+  assert.deepEqual(branch.session.history.filter(m=>m.role==='system').map(m=>m.turn),[6,7]);
+  assert.deepEqual(branch.session.history.filter(m=>m.role==='user').map(m=>m.turn),[1,2,3,4,5,8]);
   assert.equal(branch.outline_graph.next_turn,9);
   assert.equal((await history()).revisions.length,8);
   assert.deepEqual(await calls(),['chat','chat','chat','review','write','review_script']);

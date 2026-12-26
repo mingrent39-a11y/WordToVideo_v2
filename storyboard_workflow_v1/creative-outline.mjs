@@ -132,7 +132,9 @@ export async function creativeTurn(session,input,models,hooks={}) {
     guidance,readiness,script_preflight,
     ...(approved && {script_input,script_handoff,direction_spec:creativeDirection(script_input)})};
   const history=[...session.history,{role:'user',turn:turn_number,user_text:message.user,selected_options:[]},
-    {role:'assistant',turn:turn_number,assistant_reply:reply,change_summary:view.change_summary}];
+    {role:'assistant',turn:turn_number,assistant_reply:reply,change_summary:view.change_summary,
+      ...(message.follow_up && {follow_up:message.follow_up}),
+      ...(message.offered?.length && {offered:message.offered})}];
   const next={...session,outline_engine:creativeNode,node_state:node,stage,history,turn_count:turn_number,
     draft_outline,last_result:view};
   if(approved) creativeBundle(next);

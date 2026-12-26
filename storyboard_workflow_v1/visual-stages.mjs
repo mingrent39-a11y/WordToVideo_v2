@@ -1,16 +1,18 @@
 import {executeFrameBatch, executeFrameRoute} from './keyframe-graph.mjs';
+import {frameQualityPolicy,frameQualityLoop,renderCandidate} from './keyframe-quality.mjs';
 import {scheduleCameraShots} from './unit-graph.mjs';
 import {artScheduler} from './art-graph.mjs';
 import {guardedArtPlanner} from './state/model-calls.mjs';
 import {atlasImageHashes} from './state/atlas.mjs';
 import { nodeIssue } from '../shared/node-issue.mjs';
+import {renderFrameConstraints} from '../shared/scene-guards.mjs';
 import {dualContext} from '../keyframe_node_v1/dual-reference.mjs';
 import {routeCCrop, motionContext} from '../keyframe_node_v1/route-c.mjs';
 import {randomUUID} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import {runSceneAtlas} from '../scene_atlas_node_v2/node.mjs';
 import {ADJACENT_DIRECTIONS} from '../scene_atlas_node_v2/library/types.mjs';
-import {runCameraSetup} from '../camera_setup_node_v2/node.mjs';
+import {runCameraSetup,widenCameraCrop} from '../camera_setup_node_v2/node.mjs';
 import {recoverInference} from './graph-recovery.mjs';
 import {cleanIssueMessage} from '../shared/agent-error-log.mjs';
 import { createHash } from 'node:crypto';
@@ -26,6 +28,7 @@ import { resolveSceneAtlas } from '../scene_atlas_node_v2/library/node.mjs';
 import { atlasSceneType } from '../scene_atlas_node_v2/library/types.mjs';
 import { resolveSceneFrameState } from './scene-frame-state.mjs';
 import { imageRequestSize, isGptImage2Model } from '../shared/seedream.mjs';
+import { createImageRateGate } from '../shared/image-rate.mjs';
 import { recordWorkflowNodeIssues } from '../shared/agent-error-log.mjs';
 
 async function record(dir, name, value) {
@@ -71,13 +74,13 @@ export async function runSceneAtlasStage(locations, {
 }
 
 export async function matchSceneAtlas({ sceneInput, outline, locations: artLocations, scenes }, {
-  style, allowAnyStyle, variant, atlasByLocation, runDir, logContext, onEvent = () => {},
+  style, allowAnyStyle, variant, atlasByLocation, atlasDir, runDir, logContext, onEvent = () => {},
 } = {}) {
   if (sceneInput) {
     const input = structuredClone(sceneInput);
     if (style && style !== 'auto') input.visual_style.style_id = style;
     const outputDir = join(runDir || tmpdir(),'01_scene_atlas',randomUUID());
-    const result = await runSceneAtlas(input,{overrides:atlasByLocation ?? {},outputDir});
+    const result = await runSceneAtlas(input,{overrides:atlasByLocation ?? {},outputDir,atlasDir});
     const matched = [], unmatched = [], bindings = {};
     for (const selection of result.selections) {
       (selection.atlas_id ? matched : unmatched).push({...selection,location_id:selection.id});
@@ -90,7 +93,7 @@ export async function matchSceneAtlas({ sceneInput, outline, locations: artLocat
     }
     const status = unmatched.length ? 'needs_input' : 'ready';
     await onEvent({type:'scene_atlas_done',stage:'scene_atlas',status,matched_locations:matched,unmatched_locations:unmatched});
-    const issues = unmatched.map(place => nodeIssue('请为「'+place.name+'」补选场景图集',
+    const issues = unmatched.map(place => nodeIssue(place.message??'请为「'+place.name+'」补选场景图集',
       {code:'USER_INPUT_REQUIRED', location_id:place.location_id}));
     return {node_id:'scene_atlas_node_v2',input:{...input,style,atlasByLocation},bindings,matched,unmatched,
       all_ready:!unmatched.length,status,styles_used:[input.visual_style.style_id],
@@ -180,6 +183,7 @@ async function runShotStage(stage, shots, runShot, {
       if (stage === 'keyframe' && (candidate.requested_route ?? 'auto') !== (keyframeRoutes[shot.shot_id] ?? 'auto')) return false;
       if (managedFrames && !rerun && stage === 'keyframe' && (candidate.placement_revision !== placementRevisions?.[shot.shot_id] ||
           repairRevisions?.[shot.shot_id] && candidate.repair_revision !== repairRevisions[shot.shot_id])) return false;
+      if (candidate.quality_review?.previous_shot_id && !continuousRefs?.has(shot.shot_id)) return false;
       if (continuousRefs?.has(shot.shot_id)) {
         const previousImage = deliveredFrame(predecessor, continuousRefs.get(shot.shot_id));
         if (Boolean(candidate.route_c_enabled) !== cropRequested(keyframeRoutes[shot.shot_id], routeC)) return false;
@@ -274,9 +278,12 @@ function summarizeShots(results, expected = results.length) {
 }
 
 export async function restoreSavedKeyframes(stage, sheet, camera) {
-  if (!stage?.results?.some(result => result?.status === 'needs_review' && result.candidate_image)) return stage;
+  const legacy=result=>result?.status==='needs_review' && !result.quality_review &&
+    result.stage!=='quality_review' && typeof result.candidate_image==='string';
+  if (!stage?.results?.some(legacy)) return stage;
   const results = await Promise.all(stage.results.map(async result => {
-    if (result?.status !== 'needs_review' || typeof result.candidate_image !== 'string') return result;
+    // Only migrate the legacy delivery record. A new rejected or unverified candidate stays private.
+    if (!legacy(result)) return result;
     const image = await stat(result.candidate_image).catch(() => null);
     if (!image?.isFile() || !image.size) return result;
     const { candidate_image, stage: _stage, issue: _issue, ...saved } = result;
@@ -288,8 +295,8 @@ export async function restoreSavedKeyframes(stage, sheet, camera) {
 }
 
 export function cameraFramingRevision(shots) {
-  const storyboard = shots.map(({ shot_id, opening_camera, first_frame, shot_spec }) =>
-    [shot_id, opening_camera, first_frame, shot_spec]);
+  const storyboard = shots.map(({ shot_id, opening_camera, first_frame, shot_spec,aspect_ratio }) =>
+    [shot_id, opening_camera, first_frame, shot_spec,...(aspect_ratio?[aspect_ratio]:[])]);
   return createHash('sha256').update(JSON.stringify(storyboard)).digest('hex');
 }
 
@@ -327,8 +334,35 @@ export function framingActions(sequence) {
   }));
 }
 
+// Preserve already adopted framing when rerunning just one shot. Never
+// silently override conflicting manual boxes, stale cameras or other views.
+function lockedCrop(shots,{onlyShotIds,previous},aspectRatio) {
+  if (shots.length<2 || !shots.every(s=>s.fixed_framing)) return {};
+  const {location_id,reference_view_id,shot_size}=shots[0].opening_camera;
+  let box;
+  for (const shot of shots) {
+    const camera=shot.opening_camera;
+    if (camera.location_id!==location_id || camera.reference_view_id!==reference_view_id || camera.shot_size!==shot_size)
+      throw Error('定稿要求全程固定机位，分镜的地点、参考视图和景别必须一致，请核对 '+shot.shot_id);
+    const saved=onlyShotIds && !onlyShotIds.has(shot.shot_id) &&
+      previous?.results?.find(r=>r.shot_id===shot.shot_id && r.status==='succeeded');
+    const adopted=saved && saved.meta?.reference_view_id===reference_view_id &&
+      (saved.meta?.target_aspect_ratio??'16:9')===(aspectRatio??'16:9') ? saved.meta.crop_box : null;
+    for (const current of [camera.crop_box,adopted]) {
+      if (!current)continue;
+      if (box && ['x','y','width','height'].some(k=>box[k]!==current[k]))
+        throw Error('全程固定机位的裁剪框不一致，请先核对已采用的机位或整组重新取景');
+      box=current;
+    }
+  }
+  return {fixedFraming:true,...(box && {boxes:Object.fromEntries(shots.filter(s=>!onlyShotIds||onlyShotIds.has(s.shot_id)).map(s=>[s.shot_id,box]))})};
+}
+
 export async function runCameraFallbackStage(shots, atlas, { framingPlan, ...options } = {}) {
+  const aspectRatio=shots[0]?.aspect_ratio;
+  if(shots.some(s=>s.aspect_ratio!==aspectRatio))throw Error('同一作品的镜头画幅必须一致');
   if (atlas.sceneFile || atlas.scene) {
+    const framing=lockedCrop(shots,options,aspectRatio);
     if (options.onlyShotIds) shots=shots.filter(shot=>options.onlyShotIds.has(shot.shot_id));
     const start = Date.now();
     const dir = join(options.runDir || tmpdir(),'05_media','camera_setup',randomUUID());
@@ -350,7 +384,7 @@ export async function runCameraFallbackStage(shots, atlas, { framingPlan, ...opt
       location.views[view.direction].image=relative(sceneRoot,view.image);
     }
     const results = await runCameraSetup({
-      scene,sceneRoot,scheduleShots:scheduleCameraShots,
+      scene,sceneRoot,scheduleShots:scheduleCameraShots,aspectRatio,...framing,
       retryCall:(execute,shot_id)=>recoverInference({node:'camera',shot_id,execute,onEvent:options.onEvent}),
       onCorrection:(shot_id,reason)=>options.onEvent?.({type:'graph_correction',node:'camera',stage:'camera_fallback',
         timestamp:new Date().toISOString(),shot_id,reason:cleanIssueMessage(reason)}),
@@ -361,6 +395,7 @@ export async function runCameraFallbackStage(shots, atlas, { framingPlan, ...opt
       ...(options.onlyShotIds && {shot_attempts:results,...(results.length===1 && {shot_attempt:results[0]})}),
       node_id:'camera_setup_node_v2',duration_ms:Date.now()-start};
   }
+  if(aspectRatio && aspectRatio!=='16:9')throw Error('竖屏或方形画幅需要使用新版场景四视图');
   const profiles = await loadCameraFraming();
   for(const view of atlas.view_versions??[]) if(view.profile) profiles.set(resolve(view.image),view.profile);
   const sceneViews = atlas.bindings ?? atlas.downstream_bindings?.scene_views_by_location;
@@ -439,7 +474,9 @@ export function keyframePlacementContext(shot, camera, profile, placement = {}, 
     if (state) characters.set(id, { id, state, anchor_id, required: seat.visible === true });
   }
   const props = frameState?.props.filter(prop => prop.scope === 'if_visible');
-  return { characters: [...characters.values()], anchors, ...(props?.length && { props }) };
+  const reserved_space=shot.opening_camera?.composition?.reserved_space;
+  return { characters: [...characters.values()], anchors, ...(props?.length && { props }),
+    ...(reserved_space && {reserved_space}) };
 }
 
 function cameraRelationship(previous, current) {
@@ -520,8 +557,12 @@ export async function runKeyframeStage(shots, art, camera, models, options = {})
   const stalePlacement = placement?.storyboard_revision && placement.storyboard_revision !== revision;
   const currentPlacement = stalePlacement ? undefined : placement;
   const keyframeModel = models.keyframeConfig?.model;
-  const fixedWideFrame = isGptImage2Model(keyframeModel);
-  const configuredSize = imageRequestSize(keyframeModel, currentPlacement?.image_size ?? models.keyframeConfig?.size);
+  const qualityPolicy = frameQualityPolicy(models,{...options,concurrency:options.concurrency??DEFAULT_KEYFRAME_CONCURRENCY});
+  const imageRateGate = models.keyframeConfig?.imageRateGate ?? createImageRateGate();
+  const aspectRatio=shots[0]?.aspect_ratio;
+  if(shots.some(s=>s.aspect_ratio!==aspectRatio))throw Error('同一作品的镜头画幅必须一致');
+  const fixedWideFrame = isGptImage2Model(keyframeModel) || !!aspectRatio;
+  const configuredSize = imageRequestSize(keyframeModel, currentPlacement?.image_size ?? models.keyframeConfig?.size,aspectRatio);
   const byId = new Map(shots.map(shot => [shot.shot_id, shot]));
   const repairs = options.repairRevisions ? currentPlacement?.shot_repairs : null;
   const scenes = new Map((options.scenes || []).map(scene => [scene.scene_id, scene]));
@@ -588,6 +629,11 @@ export async function runKeyframeStage(shots, art, camera, models, options = {})
     const previousCamera = predecessor?.camera_override || cameras.get(predecessor?.shot_id);
     const previousImage = predecessor?.status === 'succeeded' && deliveredFrame(predecessor, predecessor.shot_id);
     const previousSize = predecessor?.image_size || currentPlacement?.existing_frame_size;
+    const quality=qualityPolicy && frameQualityLoop({
+      policy:qualityPolicy,shot,repair:repair?.instructions,onEvent:options.onEvent,
+      previous:continuityId && previousImage ? {shot:previousShot,image:previousImage} : null,
+    });
+    const candidateInputs=new Map();
     const savedImage = async path => typeof path === 'string' && await stat(path).then(file => file.isFile() && file.size > 0, () => false);
     let cameraResult = cameras.get(id), cameraOverride, frameState, hasPreviousImage, targetSize, routeResult;
 
@@ -624,7 +670,7 @@ export async function runKeyframeStage(shots, art, camera, models, options = {})
       const keepReferenceSize = !fixedWideFrame && mode === 'edit' && repair?.reference_shot_id && previousSize;
       targetSize = keepReferenceSize || configuredSize;
       const compatibleSize = !targetSize || !previousSize || targetSize === previousSize
-        || (fixedWideFrame && imageRequestSize(keyframeModel, previousSize) === previousSize);
+        || (fixedWideFrame && imageRequestSize(keyframeModel, previousSize,aspectRatio) === previousSize);
       return {
         original:await savedImage(original), reference:Boolean(mode), editable:mode === 'edit' && compatibleSize,
         repair:Boolean(repair), crop:Boolean(cropEnabled && continuityId),
@@ -634,7 +680,7 @@ export async function runKeyframeStage(shots, art, camera, models, options = {})
       routeResult = await routeCCrop(previousCamera, cameraResult, previousImage, dir);
       return Boolean(routeResult.path);
     };
-    const render = async used => {
+    const render = async (used,adjustment) => {
       const framedShot = applyCameraFraming(shot, cameraResult.framing);
       const { shot_id, first_frame, shot_spec } = framedShot;
       const profile = profileFor(cameraResult);
@@ -653,7 +699,7 @@ export async function runKeyframeStage(shots, art, camera, models, options = {})
       let editReference;
       let continuityReference;
       if (used === 'repair') {
-        editReference = { shot_id, image: original, mode: 'repair', instructions: repair.instructions };
+        editReference = { shot_id, image: adjustment?.original || original, mode: 'repair', instructions: repair?.instructions };
         if (continuityId) continuityReference = { shot_id: continuityId, image: previousImage };
       } else if (used !== 'A') {
         editReference = {
@@ -672,12 +718,14 @@ export async function runKeyframeStage(shots, art, camera, models, options = {})
         };
       }
       let fallback;
-      if (requested !== 'auto' && used !== requested) {
+      if (adjustment?.feedback && adjustment.route) fallback='按成图审核意见修正';
+      else if (requested !== 'auto' && used !== requested) {
         if (repair) fallback = '优先执行本镜修图要求';
         else if (routeResult?.reason) fallback = routeResult.reason;
         else if (used === 'B') fallback = '机位相同，无需裁切';
         else fallback = '机位或画幅不同，无法沿用前镜原图';
       }
+      const guard=renderFrameConstraints(shot);
       const input = {
         ...(shot.video_spec ? {
           camera_setup:cameraResult, art_assets:art,
@@ -690,30 +738,46 @@ export async function runKeyframeStage(shots, art, camera, models, options = {})
         storyboard_shot: { shot_id, first_frame: first_frame && { ...first_frame, props }, shot_spec },
         }),
         placement_context: context,
+        ...(adjustment?.feedback && {quality_feedback:adjustment.feedback}),
+        ...(guard && {frame_constraints:guard}),
         ...(editReference && { edit_reference: editReference }),
         ...(continuityReference && { continuity_reference: continuityReference }),
         ...(repair?.instructions && !editReference && { edit_instructions: repair.instructions }),
         ...(repair?.placement_on_timeout && { placement_on_timeout: repair.placement_on_timeout }),
       };
       const preserveInput = onlyShotIds?.has(shot_id) && prior?.status === 'succeeded';
-      await record(dir, shot_id + (preserveInput ? '_attempt_input' : '_input'), input);
+      await record(dir, shot_id + (preserveInput || quality ? '_attempt_input' : '_input'), input);
       const size = !fixedWideFrame && editReference?.mode === 'repair'
         ? prior?.image_size || currentPlacement?.existing_frame_size || targetSize
         : targetSize;
       let references, artFields;
-      const frame = await (models.keyframeFn || createKeyframe)(input, {
-        ...models.keyframeConfig, shotId:shot_id,
-        onFrameReferences: (roles,fields) => { references = roles; artFields=fields; },
-        ...(size && { size }),
-        outputDir: dir || models.keyframeConfig?.outputDir,
-      });
-      if (preserveInput && frame.status === 'succeeded') await record(dir, shot_id + '_input', input);
+      const slot=quality?.slot??1;
+      const generate=async()=>{
+        const guard=models.keyframeConfig?.imageGuard;
+        const frame=await (models.keyframeFn || createKeyframe)(input, {
+          ...models.keyframeConfig, shotId:shot_id, imageRateGate,
+          // Keep one unresolved payment lock per shot, including across job restarts.
+          // A second sample with the same prompt still needs a distinct request fingerprint.
+          ...(guard && slot>1 && {imageGuard:(target,payload)=>guard(target,[slot,payload])}),
+          ...(aspectRatio && {aspectRatio}),
+          onFrameReferences: (roles,fields) => { references = roles; artFields=fields; },
+          ...(size && { size }),
+          outputDir: dir || models.keyframeConfig?.outputDir,
+        });
+        return {...frame,...(artFields?.length && { art_fields:artFields }),
+          ...(references && { frame_references:references.filter(r=>r.role==='character' || r.role==='prop') })};
+      };
+      const frame=quality ? await renderCandidate({checkpoint:options.checkpoint,slot,generate,
+        identity:{id,used,shot,model:keyframeModel,size,repair,previousImage,adjustment,crop:cameraResult.meta?.crop_box},
+      }) : await generate();
+      if (quality && frame.status==='succeeded')candidateInputs.set(slot,input);
+      if (!quality && preserveInput && frame.status === 'succeeded') await record(dir, shot_id + '_input', input);
       return {
         ...frame,
-        ...(artFields?.length && { art_fields:artFields }),
-        ...(references && { frame_references: references.filter(r=>r.role==='character' || r.role==='prop') }),
         ...(options.cameraSource && { camera_source: options.cameraSource }),
-        ...(requested !== 'auto' && { requested_route: requested, used_route: used }),
+        ...(requested !== 'auto' && { requested_route: requested }),
+        ...((quality || requested !== 'auto') && { used_route:used }),
+        ...(adjustment?.original && { repair_source:'candidate' }),
         ...(fallback && { route_fallback: fallback }),
         ...(cropEnabled && continuityId && { route_c_enabled: true }),
         ...(routeResult && { route_c: routeResult }),
@@ -724,14 +788,22 @@ export async function runKeyframeStage(shots, art, camera, models, options = {})
         ...(continuityId && { continuity_reference_shot_id: continuityId, continuity_reference_image: previousImage }),
       };
     };
-    const canWiden = result => {
+    const canWiden = (result,reviewed=false) => {
+      if(original || options.autoRepair===false)return false;
       const profile = profileFor(cameraResult);
+      const modern=shot.video_spec && dir && cameraResult.meta?.source_image && cameraResult.meta?.crop_box;
       const missing = [...(result.placement_plan?.missing || []), ...(result.placement_plan?.missing_props || [])];
-      return cameraResult.meta?.method === 'crop' && profile && missing.some(person =>
+      return cameraResult.meta?.method === 'crop' && (modern || profile) && (reviewed || missing.some(person =>
         person.reason_code === 'out_of_frame' ||
-        (person.anchor_id && profile.anchors[profile.seats?.[person.anchor_id]?.upper_anchor || person.anchor_id]));
+        (person.anchor_id && profile?.anchors?.[profile.seats?.[person.anchor_id]?.upper_anchor || person.anchor_id])));
     };
     const widen = async () => {
+      if(shot.video_spec){
+        const widened=await widenCameraCrop(cameraResult,join(dir,'reframed',randomUUID()+'.png'));
+        if(!widened)return false;
+        cameraResult=cameraOverride=widened;
+        return true;
+      }
       const { reference_view_id, required_anchors } = cameraResult.meta;
       const effective = applyCameraFraming(shot, cameraResult.framing);
       const widened = await frameFallbackShot(shot, art.downstream_bindings.scene_views_by_location, profiles,
@@ -745,7 +817,16 @@ export async function runKeyframeStage(shots, art, camera, models, options = {})
       cameraResult = cameraOverride = widened;
       return true;
     };
-    return executeFrameRoute({requested,prepare,inspect,crop,render,canWiden,widen});
+    const frame=await executeFrameRoute({requested,prepare,inspect,crop,render,canWiden,widen,
+      review:quality && ((result,route)=>quality.assess(result,route,cameraResult.camera_base_image,
+        candidateInputs.get(quality.slot)?.storyboard_shot.first_frame)),
+    });
+    if(!quality)return frame;
+    const selected=quality.finish(frame);
+    if(selected.status==='succeeded'){
+      await record(dir,id+'_input',candidateInputs.get(selected.quality_review.selected));
+    }
+    return selected;
   }, { ...options, dependencies, continuousRefs, placementRevisions:keyframePlacementRevisions(currentPlacement,shots) });
   return stalePlacement ? { ...result, placement_note: '项目座位和逐镜摆位要求对应旧分镜，本次按当前分镜安排。' } : result;
 }

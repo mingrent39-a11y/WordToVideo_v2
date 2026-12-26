@@ -88,7 +88,7 @@ export function guardedCameraVision({cameraVision,cameraModel},checkpoint,{check
   };
 }
 
-export function imageGuard(checkpoint,label,checkBase) {
+export function imageGuard(checkpoint,label,checkBase,{restart=false}={}) {
   return async (target,payload)=>{
     const key='image/'+label+'/'+digest(target);
     const input=digest(payload);
@@ -99,7 +99,7 @@ export function imageGuard(checkpoint,label,checkBase) {
     }
     if(old?.status==='sending') throw uncertain();
     checkBase?.();
-    if(!checkpoint.claim(key,old,{status:'sending',input})) throw uncertain();
+    if(!checkpoint.claim(key,old,{status:'sending',input},{blockPending:restart!==true})) throw uncertain();
     return {
       reject:()=>checkpoint.write(key,{status:'rejected',input}),
       complete:result=>checkpoint.write(key,{status:'received',input,result,sha:hash(readFileSync(result.file_path))}),

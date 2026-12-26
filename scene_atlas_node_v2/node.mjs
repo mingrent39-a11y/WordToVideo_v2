@@ -3,7 +3,9 @@ import {readFile, writeFile, mkdir, mkdtemp, lstat, rename, rm} from 'node:fs/pr
 import {readFileSync} from 'node:fs';
 import {dirname, resolve, join, basename} from 'node:path';
 import {check} from '../outline_node_v2/contracts.mjs';
-import {ATLAS_DIR, loadAtlasIndex, SCENE_TYPES} from './library/node.mjs';
+import {ATLAS_DIR, loadAtlasIndex, SCENE_TYPES,ATLAS_STYLES} from './library/node.mjs';
+import {normalizePlace} from './library/local-atlas.mjs';
+import {atlasSceneType} from './library/types.mjs';
 
 const local = file => JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'));
 const inputSchema = local('schemas/scene_input.schema.json');
@@ -11,7 +13,9 @@ const outputSchema = local('schemas/scene_output.schema.json');
 const directions = outputSchema.properties.locations.items.properties.views.required;
 const aliases = new Map();
 for (const [type, names] of Object.entries(local('location_aliases.json'))) {
-  for (const name of names) aliases.set(name, type);
+  for (const name of names) aliases.set(normalizePlace(name), type);
+  aliases.set(type.replaceAll('_',' '),type);
+  aliases.set(type,type);
 }
 
 export function validateInput(input) {
@@ -46,15 +50,56 @@ async function select(input, atlasDir, overrides) {
   const ready = entries.filter(e => e.status === 'ready');
   const style = input.visual_style.style_id;
   const selections = input.locations.map(({id,name}) => {
-    const type = Object.hasOwn(SCENE_TYPES,id) ? id : aliases.get(name.trim());
-    const matches = ready.filter(e => e.scene_type === type && e.style === style);
+    const token=normalizePlace(name);
+    // A script ID is stable across renames. It is not evidence that the new
+    // place still looks like the old place. Use it as a suggestion only.
+    const type=aliases.get(token);
+    const samePlace=ready.filter(e=>e.custom_name?normalizePlace(e.custom_name)===token:e.scene_type===type);
+    const matches=samePlace.filter(e=>e.style===style);
     const manual = Object.hasOwn(overrides,id);
     const entry = manual ? ready.find(e => e.atlas_id === overrides[id])
-      : matches.find(e => e.default) ?? matches[0];
+      : matches.find(e => e.default) ?? matches.find(e=>!e.custom_name) ?? (matches.length===1?matches[0]:null);
     if (manual && !entry) throw new NodeFailure('USER_INPUT_REQUIRED', '补选图集不存在或未验收 ' + id, {location_id:id});
-    return {id,name,entry,manual,candidates:matches.map(e => e.atlas_id)};
+    const selection={id,name,entry,manual,candidates:matches.map(e => e.atlas_id),requested_style:style};
+    if(entry)return selection;
+    const reason=matches.length>1?'ambiguous':samePlace.length?'style_unavailable':type?'missing_views':'unknown_location';
+    const why={ambiguous:'有多套同名四视图',style_unavailable:'缺少「'+(ATLAS_STYLES[style]?.short??style)+'」画风',
+      missing_views:'尚无已验收的四视图',unknown_location:'没有同名地点或已登记的别名'}[reason];
+    // A partial textual match can suggest a substitute. It never changes the binding.
+    const hint=type??atlasSceneType({name})??(Object.hasOwn(SCENE_TYPES,id)?id:undefined);
+    const alternatives=[...new Set([...samePlace,...ready.filter(e=>hint && e.scene_type===hint)])]
+      .sort((a,b)=>Number(b.style===style)-Number(a.style===style)||Number(b.default)-Number(a.default))
+      .slice(0,5).map(e=>({atlas_id:e.atlas_id,name:e.name??e.label??e.variant,style:e.style,
+        difference:samePlace.includes(e)?(e.style===style?'variant':'style'):'location'}));
+    return {...selection,reason,message:'「'+name+'」'+why+'，请补选场景图集、手动生成或导入四视图。',alternatives};
   });
   return {selections,ready};
+}
+
+// A lightweight check before approval. The actual export still validates the
+// manifest, PNGs and descriptions, and never silently substitutes an asset.
+export async function previewAtlas(packet,{atlasDir=ATLAS_DIR}={}) {
+  const locations=packet.locations.filter(loc=>loc.visibility!=='mentioned_only').map(({id,name})=>({id,name}));
+  if(!locations.length)return {status:'pending_script',selections:[]};
+  const {selections}=await select({visual_style:packet.visual_style,locations},atlasDir,{});
+  const available=new Map();
+  const check=async entry=>{
+    const paths=[entry.scene_json,...directions.map(d=>entry.views?.[d]?.image)];
+    for(const file of paths) {
+      if(!file)return false;
+      const info=await lstat(resolve(atlasDir,file)).catch(()=>null);
+      if(!info?.isFile() || info.size<(file===entry.scene_json?2:45))return false;
+    }
+    return true;
+  };
+  const report=await Promise.all(selections.map(async({entry,...rest})=>{
+    if(!entry)return {...rest,atlas_id:null};
+    if(!available.has(entry.atlas_id))available.set(entry.atlas_id,check(entry));
+    if(await available.get(entry.atlas_id))return {...rest,atlas_id:entry.atlas_id};
+    return {...rest,atlas_id:null,reason:'missing_views',
+      message:'「'+rest.name+'」的场景文件或四视图不完整，请补齐文件或另选图集。'};
+  }));
+  return {status:report.every(s=>s.atlas_id)?'ready':'needs_input',selections:report};
 }
 
 async function assemble({id,name,entry}, atlasDir, stage) {

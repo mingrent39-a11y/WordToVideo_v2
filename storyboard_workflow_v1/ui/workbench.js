@@ -7,7 +7,7 @@ const workflowNodes = {
   outline: { name: '大纲', title: '大纲节点', summary: '审阅并确认定稿', icon: '≡', position: [50, 94], pane: '大纲审阅' },
   script: { name: '剧本', title: '剧本节点', summary: '规划场次 · 扩写正文', icon: '▤', position: [50, 187], pane: '拆场与正文' },
   action: { name: '动作序列', title: '动作序列节点', summary: '动作、时间和台词', icon: '⌁', position: [20, 283], pane: '动作时间轴' },
-  atlas: { name: '场景图集', title: '场景图集节点', summary: '按出镜地点选图集 · 预览四视图', icon: '▧', position: [50, 283], pane: '场景图集' },
+  atlas: { name: '场景图集', title: '场景图集节点', summary: '按地点选图或生成四视图', icon: '▧', position: [50, 283], pane: '场景图集' },
   art: { name: '美术资产', title: '美术资产节点', summary: '人物三视图 · 道具参考图', icon: '◫', position: [80, 283], pane: '资产预览' },
   storyboard: { name: '分镜', title: '分镜节点', summary: '合镜 · 规划机位和首帧', icon: '▥', position: [50, 399], pane: '场次与镜头' },
   camera_fallback: { name: '架设机位', title: '架设机位', summary: '已有四视图 · 选图裁剪', icon: '⌗', position: [50, 512], pane: '选图与裁剪' },
@@ -203,6 +203,8 @@ function createWorkbench({ state, creative, stages, onFrameChange, onTaskState, 
     if (state.keyframeRunningShot === 'batch' && keyframeSelected.has(shotId)) return { label: '生成中', tone: 'running' };
     const frame = state.keyframeResult?.results?.find(item => item.shot_id === shotId);
     if (!frame) return { label: '未生成', tone: 'missing' };
+    if (frame.status==='needs_review') return {label:'待复核',tone:'failed'};
+    if (frame.status==='unknown') return {label:'回执待核对',tone:'failed'};
     if (frame.status === 'succeeded') return { label: '已生成', tone: 'ok' };
     if (frame.freshness && frame.freshness !== 'fresh') return { label: frame.freshness==='missing'?'缺少文件':'需更新', tone: 'failed' };
     if (frame.status === 'needs_reframe') return { label: '需重取景', tone: 'failed' };
@@ -288,6 +290,12 @@ function createWorkbench({ state, creative, stages, onFrameChange, onTaskState, 
     if (!shotList?.length) return '';
     const running = Boolean(state.chainRunning || state.busy || state.keyframeJob || state.artJob || state.keyframeRouteSave);
     const selected = shotList.filter(item => keyframeSelected.has(item.shot_id));
+    const quality=state.configStatus?.models?.keyframe_quality;
+    const cap=Number(quality?.maxImages);
+    const budget=quality?.enabled && Number.isInteger(cap) && cap>0 && cap<=4
+      ? '每镜最多生成 '+cap+' 张，合格 '+Number(quality.targetPasses)+' 张后停止。每张会调用一次视觉审核。'
+        +(selected.length?' 选中 '+selected.length+' 镜，最多生成 '+selected.length*cap+' 张。':'')
+      : quality?.enabled===false?'已关闭成图审核。每镜生成一张，需自行检查。':'';
     const blocked = selected.filter(item => !stageInput('keyframe', item.shot_id));
     const blockedReason = !state.artResult?.all_ready || state.artJob ? '请先完成美术资产，再生成首帧。'
       : '请先完成所选镜头的机位底图。';
@@ -296,6 +304,7 @@ function createWorkbench({ state, creative, stages, onFrameChange, onTaskState, 
         <strong>批量重生成</strong>
         <span>按各镜路由生成，依赖前镜时会等待前镜完成。</span>
       </div>
+      ${budget?`<p class="pane-note">${h(budget)}</p>`:''}
       <div class="batch-shot-list">
         ${shotList.map((item, index) => {
           const status = keyframeFrameStatus(item.shot_id);
@@ -331,6 +340,29 @@ function createWorkbench({ state, creative, stages, onFrameChange, onTaskState, 
     });
     return figures.length ? `<div class="node-gallery${single ? ' single' : ''}">${figures.join('')}</div>` : '';
   };
+
+  function frameQualityPanel(frame) {
+    const report=frame?.quality_review;
+    if(!report?.attempts?.length)return '';
+    const labels={pass:'通过',fail:'未通过',uncertain:'无法判断',error:'审核未完成',manual_pass:'人工已采用',needs_review:'待人工复核'};
+    const checks={identity:'人物身份',pose:'起始姿态',props:'道具',layout:'人物站位',background:'布景',
+      framing:'取景空间',concealment:'提前揭示',continuity:'跨镜连续性'};
+    const heading=frame.status==='unknown'?'请先核对请求回执':labels[report.status]??'待核对';
+    const rows=report.attempts.map(a=>{
+      const title=['第 '+a.index+' 张',a.route==='repair'?'局部修图':a.route,labels[a.status],a.score==null?'':a.score+' 分',
+        a.index===report.selected?(['needs_review','unknown'].includes(report.status)?'保留候选':'选中'):''].filter(Boolean).join(' · ');
+      const details=(a.issues??[]).map(d=>checks[d.check]+' · '+d.evidence+'。'+d.fix).join('\n');
+      return {label:title,path:a.image,details:details||a.error?.message};
+    });
+    const summary=[heading,report.attempts.length+'/'+report.max_images+' 张',
+      report.previous_shot_id && '对照前镜 '+report.previous_shot_id,report.model].filter(Boolean).join(' · ');
+    return `<section class="node-review frame-quality" aria-label="成图审核">
+      <h3>成图审核 · ${h(summary)}</h3>
+      ${rows.length>1 || frame.status!=='succeeded'?gallery(rows,false,row=>row.details?`<p>${h(row.details)}</p>`:''):block('审核结果',rows[0].label)}
+      ${report.render_error?.message?block('后续尝试未完成',report.render_error.message):''}
+      ${frame.status==='needs_review'?'<p class="pane-note">候选未交付。请核对画面后从版本历史人工采用，或调整本镜后重画。</p>':''}
+    </section>`;
+  }
 
   function sceneContext() {
     const atlas = state.atlasResult;
@@ -373,10 +405,13 @@ function createWorkbench({ state, creative, stages, onFrameChange, onTaskState, 
     const opts = [...sceneStyles].map(([key,label]) => `<option value="${h(key)}" ${key === (sceneConfig.scene_atlas_style || 'auto') ? 'selected' : ''}>${h(label)}</option>`);
     const selections = sceneConfig.scene_atlas_by_location || {};
     const selectedId = id && Object.hasOwn(selections,id) ? selections[id] : '';
-    const variants = atlasCatalog || [];
+    const missing=context.atlas?.unmatched?.find(p=>p.location_id===id) ??
+      (!context.atlas && state.scriptResult?.atlas_preview?.selections?.find(p=>p.id===id && !p.atlas_id));
+    const suggestions=new Set(missing?.alternatives?.map(e=>e.atlas_id)??[]);
+    const variants = [...(atlasCatalog || [])].sort((a,b)=>Number(suggestions.has(b.atlas_id))-Number(suggestions.has(a.atlas_id)));
     const unavailable = selectedId && !variants.some(entry => entry.atlas_id === selectedId)
       ? `<option value="${h(selectedId)}" selected disabled>${h(selectedId)}</option>` : '';
-    const variantOptions = variants.map(entry => `<option value="${h(entry.atlas_id)}" ${entry.atlas_id === selectedId ? 'selected' : ''}>${h(entry.name)}</option>`).join('');
+    const variantOptions = variants.map(entry => `<option value="${h(entry.atlas_id)}" ${entry.atlas_id === selectedId ? 'selected' : ''}>${suggestions.has(entry.atlas_id)?'候选 · ':''}${h(entry.name)}</option>`).join('');
     const atlasDisabled = !confirmed() || !all.length || pending || state.chainRunning;
     const fields = `<label>自动匹配风格<select id="sceneAtlasStyle" ${atlasDisabled ? 'disabled' : ''}>${opts}</select></label>
         <label class="atlas-choice">使用的场景图集<select id="sceneAtlasChoice" ${atlasDisabled || (!variantOptions && !selectedId) ? 'disabled' : ''}>
@@ -391,20 +426,117 @@ function createWorkbench({ state, creative, stages, onFrameChange, onTaskState, 
     const actions=v=>v.revision_id?`<button type="button" data-atlas-history="${h(v.view_id)}"
       ${atlasDisabled || state.artJob || state.seedanceJob?'disabled':''}>更换底图 / 版本历史 · v${v.version}</button>`:'';
     const overview = gallery(shownViews,false,actions) + block('空间说明来源', matchedAtlas?.name || currentMatch?.atlas_id ||
-          (context.atlas && id ? '此地点尚未绑定四视图，请选择已入库的场景图集。' : ''));
+          (context.atlas && id ? '此地点尚未绑定四视图，可从图集选择、手动生成或导入。' : ''));
     const errors = context.atlas?.errors || [];
     const controls = `<div class="scene-controls">${selector('地点','place',all,'location_id',locationLabel)}${fields}</div>
       <div class="action-row"><button type="button" class="btn-primary" data-preview="${view}" ${atlasDisabled ? 'disabled' : ''}>${pending ? '正在读取…' : '重新匹配四视图'}</button>
+      ${state.scriptResult?.script?.packages?.scene_input?`<button type="button" class="si-open" data-generate-atlas="${h(id??'')}" ${atlasDisabled || !id?'disabled':''}>生成场景图 / 查看候选</button>`:''}
+      <button type="button" data-import-atlas="${h(id??'')}" ${atlasDisabled || !id?'disabled':''}>导入本地四视图</button>
       <button type="button" data-view="storyboard">查看分镜</button></div>
+      ${suggestions.size?block('可选替代 · 选择前请核对地点和画风',missing.alternatives.map(a=>a.name).join('、')):''}
       <div class="scene-review node-review"><p class="pane-note">${!all.length ? '完成剧本后可按出镜地点选择图集。' :
         '单张换图保留原空间说明。整套重新匹配会替换所有视角，空间说明改变时需重跑分镜。'}</p>
       ${previewError ? block('匹配异常',previewError) : ''}${errors.length ? block('待匹配地点',errors.join('\n')) : ''}${overview}</div>`;
     return controls + showAtlasCatalog();
   }
 
-  async function loadScene(update = false) {
+  function sceneOptionsFromAtlas(saved) {
+    return {scene_atlas_style:saved.style||'auto',scene_atlas_by_location:saved.atlasByLocation||{},
+      scene_atlas_variant:saved.variant,scene_atlas_allow_any_style:saved.allowAnyStyle};
+  }
+
+  function generateAtlas(locationId) {
+    if(!locationId || pending || state.chainRunning)return;
+    const project=state.session.session_id;
+    openSceneImageDialog({project,locationId,style:$('sceneAtlasStyle')?.value||'auto',requestJson,mediaUrl,
+      async onAdopt(result){
+        if(project!==state.session?.session_id)return;
+        sceneConfig=sceneOptionsFromAtlas(result.atlas_stage.input);
+        try {localStorage.setItem('workflow-scene-options:'+revision,JSON.stringify(sceneConfig));} catch {}
+        for(const key of ['atlas','storyboard','camera_fallback','keyframe','seedance'])
+          state[key+'Result']=result[key+'_stage']??null;
+        previewError='';
+        if(result.storyboard_stage)onStoryboardChange();
+        else onAtlasChange(result.invalidated);
+        await loadAtlasCatalog();
+      },
+    });
+  }
+
+  function importAtlas(id) {
+    const place=state.scriptResult?.script?.scenes?.find(s=>s.location?.id===id)?.location;
+    const selectedStyle=$('sceneAtlasStyle')?.value || sceneConfig.scene_atlas_style || 'auto';
+    const style=selectedStyle!=='auto' ? selectedStyle:state.scriptResult?.script?.visual_style?.style_id;
+    if(!place || !style || pending || state.chainRunning)return;
+    const project=state.session.session_id;
+    const dialog=document.createElement('dialog');
+    dialog.className='frame-versions atlas-import';
+    dialog.innerHTML=`<form method="dialog"><strong>导入 · ${h(place.name)} · ${h(sceneStyles.get(style)??style)}</strong><button>取消</button></form>
+      <p>选择同一空间的四张无人 PNG 底图，每张不超过 10 MB。导入后会保存在本机图集库，其他本地项目也可以使用。</p>
+      <div class="atlas-import-grid">${Object.entries(atlasViewLabels).map(([d,title])=>`<label>${title}
+        <input type="file" accept="image/png" data-file="${d}"><img hidden alt="${title}预览">
+        <input type="text" maxlength="500" placeholder="可选，描述这一面的地标和位置" data-description="${d}"></label>`).join('')}</div>
+      <p role="status"></p><button type="button" class="btn-primary" data-save>保存四视图并选用</button>`;
+    document.body.append(dialog);
+    const status=dialog.querySelector('[role=status]'),save=dialog.querySelector('[data-save]');
+    const inputs=[...dialog.querySelectorAll('[data-file]')];
+    const urls=new Map();
+    for(const file of inputs)file.onchange=()=>{
+      const image=file.nextElementSibling,selected=file.files[0];
+      if(urls.has(file))URL.revokeObjectURL(urls.get(file));
+      image.hidden=true;
+      if(!selected)return;
+      if(selected.size>10*1024*1024 || selected.type!=='image/png') {
+        status.textContent='请选择 10 MB 以内的 PNG 图片。';
+        file.value='';
+        return;
+      }
+      status.textContent='';
+      const url=URL.createObjectURL(selected);
+      urls.set(file,url);
+      image.src=url;
+      image.hidden=false;
+    };
+    dialog.addEventListener('close',()=>{for(const url of urls.values())URL.revokeObjectURL(url);dialog.remove();},{once:true});
+    dialog.addEventListener('cancel',event=>{if(save.disabled)event.preventDefault();});
+    dialog.showModal();
+    save.onclick=async()=>{
+      if(inputs.some(file=>!file.files[0])) {status.textContent='请先选齐四个视角。';return;}
+      const controls=dialog.querySelectorAll('input,button');
+      controls.forEach(c=>c.disabled=true);
+      status.textContent='正在校验四张底图…';
+      try {
+        const views={};
+        for(const file of inputs) {
+          const direction=file.dataset.file;
+          const image=await new Promise((resolve,reject)=>{
+            const reader=new FileReader();
+            reader.onload=()=>resolve(reader.result);
+            reader.onerror=()=>reject(Error('无法读取所选图片'));
+            reader.readAsDataURL(file.files[0]);
+          });
+          views[direction]={image,description:dialog.querySelector('[data-description="'+direction+'"]').value.trim()};
+        }
+        const result=await requestJson('/api/scene-atlases/import',{method:'POST',headers:{'content-type':'application/json'},
+          body:JSON.stringify({name:place.name,style,views})});
+        dialog.close();
+        if(state.session?.session_id!==project)return;
+        const proposed={...sceneConfig,scene_atlas_style:selectedStyle,
+          scene_atlas_by_location:{...sceneConfig.scene_atlas_by_location,[id]:result.atlas_id}};
+        if(selectedStyle!==(sceneConfig.scene_atlas_style||'auto'))delete proposed.scene_atlas_variant;
+        await loadAtlasCatalog();
+        if(state.session?.session_id===project)await loadScene(false,proposed);
+      } catch(error) {
+        status.textContent=error.message;
+        controls.forEach(c=>c.disabled=false);
+      }
+    };
+  }
+
+  async function loadScene(update = false, proposed = sceneConfig) {
     if (!confirmed() || !state.scriptResult?.script?.scenes?.length || pending || (update && state.chainRunning)) return false;
-    let options = sceneConfig;
+    const project=state.session.session_id;
+    let options = proposed;
     if (update) {
       const id = room('atlas').querySelector('[data-pick="place"]')?.value;
       const style = $('sceneAtlasStyle').value;
@@ -424,7 +556,7 @@ function createWorkbench({ state, creative, stages, onFrameChange, onTaskState, 
     try {
       const result = await requestJson('/api/node/atlas', { method:'POST', headers:{'content-type':'application/json'},
         body:JSON.stringify({ session_id:state.session.session_id, ...options }) });
-      if (pending !== token) return;
+      if (pending !== token || state.session?.session_id!==project) return;
       sceneConfig = options;
       try { localStorage.setItem('workflow-scene-options:' + revision, JSON.stringify(options)); } catch {}
       state.atlasResult = result.atlas_stage;
@@ -499,7 +631,11 @@ function createWorkbench({ state, creative, stages, onFrameChange, onTaskState, 
         dialog.querySelector('.frame-version-grid').innerHTML = data.revisions.map(item=>
         `<figure><a href="${h(mediaUrl(item.path))}" target="_blank" rel="noopener"><img src="${h(mediaUrl(item.path))}" alt="版本 ${item.version}"></a>
           <figcaption>v${item.version} · ${h(item.created_at)} UTC${view?'<br>'+h(catalog.find(e=>e.atlas_id===item.atlas_id)?.name || item.atlas_id):''}${kind && item.fixed_appearance?'<br>'+h(item.fixed_appearance):''}</figcaption>
-          ${item.id===data.selected?'<strong>当前使用</strong>':`<button type="button" data-adopt="${h(item.id)}">采用 v${item.version}</button>`}</figure>`).join('');
+          ${item.requires_review?`<p>${h(item.issue || '请核对首帧')}</p>`:''}
+          ${item.comparisons?.length?`<details><summary>查看同轮其他候选</summary>${item.comparisons.map(row=>
+            `<a target="_blank" rel="noopener" href="${h(mediaUrl(row.path))}">第 ${h(row.index)} 张 · ${h(row.route)} · ${row.status==='pass'?'通过':'未通过'}${row.score==null?'':' · '+h(row.score)+' 分'}</a><br>`
+          ).join('')}</details>`:''}
+          ${item.id===data.selected?'<strong>当前使用</strong>':`<button type="button" data-adopt="${h(item.id)}">${item.requires_review?'人工复核并采用':'采用'} v${item.version}</button>`}</figure>`).join('');
       }
       showHistory();
       notice.textContent = view?'只替换这个方向的图片，保留分镜空间说明。请先核对地标和构图。':'采用后保留全部历史版本。点击图片可查看原图。';
@@ -522,13 +658,15 @@ function createWorkbench({ state, creative, stages, onFrameChange, onTaskState, 
         if (!button || button.disabled || state.session?.session_id!==session_id) return;
         const buttons=dialog.querySelectorAll('[data-adopt]');
         buttons.forEach(b=>b.disabled=true);
+        const pending=data.revisions.find(item=>item.id===button.dataset.adopt)?.requires_review;
         const body=JSON.stringify({session_id,...identity,revision_id:button.dataset.adopt,
+          ...(pending && {confirm_review:true}),
           base_id:data.base_id,request_id:crypto.randomUUID()});
         const send=action=>requestJson(endpoint+action,{method:'POST',headers:{'content-type':'application/json'},body});
         try {
           const impact=await send('impact');
           if (!dialog.open || state.session?.session_id!==session_id) return;
-          const lines=['确认采用这个版本？'];
+          const lines=[pending?'该图未通过自动审核。已核对人物、道具和连续性，确认人工采用并允许后镜引用？':'确认采用这个版本？'];
           if (impact.restored_cameras?.length) lines.push('将自动恢复历史机位：'+impact.restored_cameras.join('、'));
           if (impact.cameras?.length) lines.push('采用后需要重新架设的机位：'+impact.cameras.join('、'));
           if (impact.restored_frames?.length) lines.push('将自动恢复历史首帧：'+impact.restored_frames.join('、'));
@@ -916,19 +1054,22 @@ function createWorkbench({ state, creative, stages, onFrameChange, onTaskState, 
     }
     const path = output?.first_frame_image || output?.first_frame?.file_path || output?.candidate_image;
     const placements = output?.placement_plan?.placements || [];
-    const attempt = result?.shot_attempt?.shot_id === shot?.shot_id ? result?.shot_attempt : null;
+    const attempt = result?.shot_attempts?.find(row=>row.shot_id===shot?.shot_id) ??
+      (result?.shot_attempt?.shot_id === shot?.shot_id ? result?.shot_attempt : null);
+    const pendingReview=Object.keys(result?.pending_reviews??{}).some(key=>key.endsWith('/'+shot?.shot_id));
     const shotAction = key === 'keyframe' && shot ? controls(`<button class="btn-primary" type="button" data-run-keyframe-shot="${h(shot.shot_id)}"
       ${state.chainRunning || state.busy || state.keyframeRouteSave || !stageInput('keyframe',shot.shot_id) ? 'disabled' : ''}>
-      ${state.keyframeRunningShot === shot.shot_id ? '正在生成本镜…' : path ? '重新生成本镜首帧' : '生成本镜首帧'}</button>
-      ${result?.publication_id && output?.revision_id ? `<button type="button" data-frame-history="${h(shot.shot_id)}"
-        ${state.chainRunning || state.busy ? 'disabled' : ''}>${Object.values(result.candidates || {}).length && result.shot_attempt?.shot_id===shot.shot_id ? '比较新候选' : '版本历史'}</button>` : ''}`) : '';
+      ${state.keyframeRunningShot === shot.shot_id ? '正在生成本镜…' : pendingReview ? '重新出图（可能计费）' : path ? '重新生成本镜首帧' : '生成本镜首帧'}</button>
+      ${result?.publication_id && (output?.revision_id || pendingReview) ? `<button type="button" data-frame-history="${h(shot.shot_id)}"
+        ${state.chainRunning || state.busy ? 'disabled' : ''}>${pendingReview?'复核候选与版本历史':Object.values(result.candidates || {}).length && result.shot_attempt?.shot_id===shot.shot_id ? '比较新候选' : '版本历史'}</button>` : ''}`) : '';
     return (key === 'keyframe' ? shotButtons(s,key) + frameRoutePicker(s,output) + shotAction + keyframeBatchPanel(s) : controls(shotPicker)) +
       (output?.route_c && !output.route_fallback ? block('Route C', output.route_c.path ? '已裁切前镜 · ' + output.route_c.inliers + ' 个匹配内点' : '沿用原路由 · ' + output.route_c.reason) : '') +
-      gallery([ { label:'首帧', path },
+      gallery([ { label:'首帧', path:output?.quality_review && output.status!=='succeeded'?null:path },
       ...(output?.placement_plan?.layout_image ? [{label:'D2 · 人物布局图', path:output.placement_plan.layout_image}] : []),
       ...(output?.route_c?.path ? [{label:'Route C · 编辑前底图',path:output.route_c.path}] : []),
       ...(output?.previous_frame_image ? [{ label: '补跑前的首帧', path: output.previous_frame_image }] : []),
     ],true) +
+      (key==='keyframe'?frameQualityPanel(attempt?.quality_review?attempt:output):'')+
       (key === 'keyframe' && shot ? videoPromptEditor(key, shot) : '') +
       (key === 'keyframe' && output ? block('该首帧使用的底图来源',
         (output.camera_source ?? result.camera_source) === 'camera_fallback' ? workflowNodes.camera_fallback.name : '历史首帧') : '') +
@@ -943,7 +1084,7 @@ function createWorkbench({ state, creative, stages, onFrameChange, onTaskState, 
       (key === 'keyframe' ? block('摆位说明', result?.placement_note) : '') +
       (key === 'keyframe' ? block('取景调整原因', output?.reframe_reason) : '') +
       (key === 'keyframe' && attempt?.status !== 'succeeded' ? block('本次生成失败', attempt?.issue) : '') +
-      block('生成结果',path && output?.status === 'needs_review' ? '已生成' : output?.issue || output?.status);
+      block('生成结果',path && output?.status === 'needs_review' && !output?.quality_review ? '已生成' : output?.issue || output?.status);
   }
 
   function videoSpec(s) {
@@ -1159,7 +1300,9 @@ function createWorkbench({ state, creative, stages, onFrameChange, onTaskState, 
     const sid = shot.shot_id;
     const fallback = transitionDefaults[sid] ?? shot.transition_to_next ?? '';
     const override = transitionOverrides[sid] ?? '';
-    const effective = override || fallback;
+    const analysis=fallback==='scene_end'?null:state.camera_fallbackResult?.results?.find(row=>row.shot_id===sid)?.transition_analysis;
+    const defaultTransition = analysis?.transition || fallback;
+    const effective = override || defaultTransition;
     const busy = transitionSaving || Boolean(state.chainRunning || state.busy);
     return `<section class="node-review transition-editor" aria-label="衔接方式">
       <h3>衔接方式 transition_to_next</h3>
@@ -1169,10 +1312,14 @@ function createWorkbench({ state, creative, stages, onFrameChange, onTaskState, 
           aria-pressed="${effective === value}"${busy ? ' disabled' : ''}>${label}</button>`).join('')}
       </div>
       <div class="transition-meta">
-        <button type="button" data-transition-reset="${h(sid)}"${busy || !override ? ' disabled' : ''}>恢复默认${fallback ? '（' + h(fallback) + '）' : ''}</button>
-        <span class="transition-badge">${override ? '已覆盖' : '跟随分镜'}</span>
+        <button type="button" data-transition-reset="${h(sid)}"${busy || !override ? ' disabled' : ''}>恢复默认${defaultTransition ? '（' + h(defaultTransition) + '）' : ''}</button>
+        <span class="transition-badge">${override ? '已覆盖' : analysis?.transition?'跟随机位':'跟随分镜'}</span>
         <span class="pane-note">分镜默认：${h(fallback || '未标注')}${override ? ' · 当前生效：' + h(override) : ''}</span>
       </div>
+      ${analysis?.transition?block('机位判定', [analysis.transition,analysis.reason,
+        Number.isFinite(analysis.center_offset) && '中心偏移 '+(100*analysis.center_offset).toFixed(1)+'%',
+        Number.isFinite(analysis.zoom_ratio) && '取景倍率 '+analysis.zoom_ratio.toFixed(2),
+        Number.isFinite(analysis.overlap_ratio) && '重叠 '+(100*analysis.overlap_ratio).toFixed(1)+'%'].filter(Boolean).join(' · ')):''}
       ${transitionNotice ? `<p class="pane-note" role="status">${h(transitionNotice)}</p>` : ''}
     </section>`;
   }
@@ -1625,6 +1772,12 @@ ${h(draft)}</textarea>
         <button type="button" data-retry-cut>重新检查</button>
       </div>
       ${movie.warning ? `<p role="alert">${h(movie.warning)}</p>` : ''}
+      ${result.production_review ? `<details class="cut-note" ${result.production_review.warnings.length?'open':''}>
+        <summary>制作复核 · ${result.production_review.complete?'片段合计 '+h(result.production_review.duration_sec)+' 秒':'片段未齐'}${result.silent?' · 导出静音':''}</summary>
+        ${result.production_review.warnings.map(text=>`<p>${h(text)}</p>`).join('')}
+        ${result.production_review.beats.map((b,i)=>!b.subtitle && !b.narration?'':`<p>第 ${i+1} 段 · ${b.start_sec==null?'时间待定':h(b.start_sec)+'–'+h(b.end_sec)+' 秒'}
+          ${b.subtitle?'字幕「'+h(b.subtitle)+'」':''}${b.narration?' 旁白「'+h(b.narration)+'」':''}</p>`).join('')}
+      </details>` : ''}
       <p class="cut-note">${result.exportable ? '所有镜头均已审核通过。' : result.complete ? '预览包含待审核或已退回的镜头。请在下方逐镜确认，通过全部镜头后才能正式交付。'
         : '仅预览当前有效的片段。请补齐或更新下列镜头后再导出。'}</p>
       ${issues ? `<ul class="cut-issues">${issues}</ul>` : ''}
@@ -2206,26 +2359,24 @@ ${h(draft)}</textarea>
   }
 
   function render() {
-    if (previewScript !== state.scriptResult?.script) {
+    const next = (state.session?.session_id || '') + ':' + (state.latestTurn?.turn_number || '');
+    if (previewScript !== state.scriptResult?.script || revision !== next) {
       previewScript = state.scriptResult?.script;
       const saved = state.atlasResult?.input;
-      if (saved) sceneConfig = { scene_atlas_style: saved.style || 'auto',
-        scene_atlas_by_location: saved.atlasByLocation || {}, scene_atlas_variant: saved.variant,
-        scene_atlas_allow_any_style: saved.allowAnyStyle };
+      if (saved) sceneConfig = sceneOptionsFromAtlas(saved);
+      else if (revision !== next) {
+        try {
+          const key = 'workflow-scene-options:' + next;
+          const cached = JSON.parse(localStorage.getItem(key) || sessionStorage.getItem(key)) || {};
+          sceneConfig = Object.fromEntries(Object.entries(cached).filter(([name]) => name.startsWith('scene_atlas_')));
+        }
+        catch { sceneConfig = {}; }
+      }
       previewError = '';
       pending = null;
     }
-    const next = (state.session?.session_id || '') + ':' + (state.latestTurn?.turn_number || '');
     if (revision !== next) {
       revision = next;
-      try {
-        const key = 'workflow-scene-options:' + revision;
-        const saved = JSON.parse(localStorage.getItem(key) || sessionStorage.getItem(key)) || {};
-        sceneConfig = Object.fromEntries(Object.entries(saved).filter(([name]) => name.startsWith('scene_atlas_')));
-      }
-      catch { sceneConfig = {}; }
-      previewError = '';
-      pending = null;
       for (const key of Object.keys(picked)) delete picked[key];
       keyframeSelected.clear();
       cameraSelected.clear();
@@ -2402,6 +2553,10 @@ ${h(draft)}</textarea>
       editStoryboard(boardButton.dataset.boardShot,boardButton.dataset.boardOp);
       return;
     }
+    const generate=event.target.closest('[data-generate-atlas]');
+    if(generate && !generate.disabled) {generateAtlas(generate.dataset.generateAtlas);return;}
+    const upload=event.target.closest('[data-import-atlas]');
+    if(upload && !upload.disabled) {importAtlas(upload.dataset.importAtlas);return;}
     const atlasButton=event.target.closest('[data-atlas-history]');
     if(atlasButton && !atlasButton.disabled) {
       const view=state.atlasResult?.view_versions?.find(v=>v.view_id===atlasButton.dataset.atlasHistory);

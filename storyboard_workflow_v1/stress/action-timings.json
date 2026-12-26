@@ -1,0 +1,69 @@
+{
+  "01": [
+    {"target":10,"durations":[7,5,7],"lines":[[],[],["是你写的吗？"]]},
+    {"target":10,"durations":[4,7],"lines":[[],["你拆开看看。"]]},
+    {"target":10,"durations":[7,8,7],"lines":[[],["欢迎新班长！"],[]]}
+  ],
+  "02": [
+    {"target":6,"durations":[6],"lines":[["Is this the one?"]]},
+    {"target":6,"durations":[6],"lines":[["No, it isn't."]]},
+    {"target":6,"durations":[6],"lines":[["What's on the cover?"]]},
+    {"target":6,"durations":[6],"lines":[["There's a blue whale."]]},
+    {"target":6,"durations":[6],"lines":[["Is this the one?"]]},
+    {"target":6,"durations":[7],"lines":[["Yes, that's it!"]]},
+    {"target":6,"durations":[6],"lines":[["Let's read it together."]]},
+    {"target":6,"durations":[11,5],"lines":[["By the window!"],[]]}
+  ],
+  "03": [
+    {"target":4,"durations":[6]},
+    {"target":4,"durations":[2,4]},
+    {"target":4,"durations":[5]}
+  ],
+  "04": [
+    {"target":12,"durations":[8,6,5,4]},
+    {"target":12,"durations":[9,7,5]},
+    {"target":12,"durations":[7,5,4,4,7,3]},
+    {"target":12,"durations":[7,8,6]}
+  ],
+  "05": [
+    {"target":10,"durations":[10,5]},
+    {"target":10,"durations":[4,6]},
+    {"target":10,"durations":[5,5]},
+    {"target":10,"durations":[5,5]}
+  ],
+  "06": [
+    {"target":12,"durations":[7,3,5]},
+    {"target":12,"durations":[5,7]},
+    {"target":12,"durations":[5,9]},
+    {"target":12,"durations":[4,5,4]},
+    {"target":12,"durations":[7,6]},
+    {"target":12,"durations":[6,7]}
+  ],
+  "07": [
+    {"target":12,"durations":[7,7],"lines":[[],["你还差点什么。"]]},
+    {"target":12,"durations":[6,6]},
+    {"target":12,"durations":[7,5],"lines":[[],["这次刚好。"]]}
+  ],
+  "08": [
+    {"target":10,"durations":[7,5],"lines":[[],["各位早上好。"]]},
+    {"target":10,"durations":[6,4]},
+    {"target":10,"durations":[5,6],"lines":[[],["那就再练一天。"]]}
+  ],
+  "09": [
+    {"target":60,"durations":[12,11,12,8,6],"lines":[["校庆箱里居然还留着这个。"],[],["中间那段是什么？"],["听不清，可顺序一直没变。","那就一样一样找回来。"],[]]},
+    {"target":60,"durations":[13,13,12,9],"lines":[["我先试慢的。"],[],["再快一点。"],["就是这里，两快一慢。开头对上了。"]]},
+    {"target":60,"durations":[12,14,11,6,7],"lines":[["中间像是跑步，鞋底擦地。"],["太黏了，录音里是一下一下断开的。"],["也不是。"],["快慢都试过了，中间不是脚步。"],[]]},
+    {"target":60,"durations":[10,9,7,8,4,11],"lines":[[],["十年前校庆的照片应该在这一段。"],["停，手别动。"],["再翻一次刚才那样。"],["中间是书页，不是跑步。"],[]]},
+    {"target":60,"durations":[10,9,13,13,12],"lines":[[],["我先走。"],["回声比你的短，位置不对。","这儿。"],["就是这块砖。","结尾的位置记住了。"],[]]},
+    {"target":60,"durations":[14,7,10,8,10],"lines":[[],[],["结尾还多一组，更轻。","刚才只走了一趟。"],[],["是两个人的脚步。"]]},
+    {"target":60,"durations":[14,12,12,10],"lines":[[],["我先起步，你跟上。","差了半拍。"],["一起。"],["这回一点不差。"]]},
+    {"target":60,"durations":[11,10,5,13,6,12],"lines":[[],[],["慢了一拍。","换位置太费时间。"],[],["位置得改。"],["回去先分工。"]]},
+    {"target":60,"durations":[11,9,7,7,8,6],"lines":[["我不放整段，我们靠眼睛。"],["你看我一眼，我就拍球。","你再看我一眼，我就起步。"],[],[],[],["明天上台就这样。","一次都不许慢。"]]},
+    {"target":60,"durations":[8,6,9,8,10,8,7],"lines":[[],[],[],[],[],["全对上了。","十年前的声音，回来了。"],[]]}
+  ],
+  "10": [
+    {"target":10,"durations":[10],"lines":[["是你画的吗？"]]},
+    {"target":10,"durations":[10],"lines":[["你打开看看。"]]},
+    {"target":10,"durations":[6,7],"lines":[[],["生日快乐！"]]}
+  ]
+}

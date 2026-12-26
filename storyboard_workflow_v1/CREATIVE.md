@@ -10,6 +10,14 @@
 4. 点击「确认定稿」，再到剧本节点运行。用户确认前不会提交剧本。自动生成的剧本会逐段审阅，必要时只修订偏离大纲的场次。未通过的版本不会自动交付。手工修改剧本后，旧的审阅结论不再适用。
 5. 继续讨论可以保留定稿。修改大纲会撤销之前的确认，旧剧本保留在历史中。确认新稿后，工作流按实际交付内容判断能否复用旧成果。恢复旧稿会建立新的项目轮次，记忆从所选版本继续。
 
+## 从用户要求到镜头
+
+在「审阅大纲」展开「用户要求」，可查看原话、来源轮次和对应的段落或字段。没有对应项时点「核对这条」，编辑输入框里的意见并发送。明确标记为必须落实的要求缺失或冲突时，先修订再确认。讨论、假设和未采纳的方案不会改动批准稿。
+
+可以直接在创作需求中写「竖屏 9:16、全片静音、第三段翻面后才露出月牙」。大纲使用 `brief.aspect_ratio`、`brief.audio_mode`、`story_beats[].purpose` 和可指定段落与对象的 `constraints`。无对白可以保留旁白和环境声。详见[字段、提示词和验收样例](../docs/outline-and-node-prompts.md)。
+
+图集缺项时可以先写剧本。拆场后到「场景图集」为相应地点选择已有素材，或[导入四视图](../scene_atlas_node_v2/README.md#导入本地四视图)。导入仅保存到本机。正式交付仍须逐镜审核。
+
 ## 工作流 HTTP 接口
 
 下面的请求按顺序提交到本机工作台，使用 JSON。首个请求返回的 `session_id` 供后续调用。轮次和版本从本次响应读取，不要假定每轮都修改了大纲。
@@ -50,7 +58,9 @@ const body = {
 | `01_outline_bundle.json` | 当前定稿和镜头要求，撤回定稿后失效 |
 | `01_script_input.json` | 生成已发布剧本所用的输入 |
 | `02_script/outline_review.json` | 段落与场次的对应关系、时间、旁白和字幕 |
+| `02_script/scene_contexts.json` | V3 每场的段落目的、适用限制、动作顺序和揭示条件 |
 | `02_script/fidelity_review.json` | 逐段忠实度结论和修订记录 |
+| `07_final/preview-*.json`、`07_final/final-*.json` | 随预览或正式成片生成的清单，V3 的 `production_review` 包含实测时长、分段文案和偏差 |
 
 原有课文会话沿用原节点。旧客户端可在新建项目时指定 `outline_engine: "outline_node_v2"`，原先直接用 `source_text` 启动的课文导入入口保留。不要在进行中的项目切换引擎。命令行运行 `zsh connect.sh --cli` 可直接描述创意，传入 `input.example.json` 则沿用课文流程。
 
@@ -59,6 +69,8 @@ const body = {
 旁白和字幕随稿件交接，成片拼接不会自动配音或压制字幕。剧本忠实度审阅通过后，视频仍须由用户逐镜审核。
 
 ## 模型和回归
+
+在本目录执行 `npm run audit:creative` 查看八个题材的场次、图集命中、模拟镜数与时长。执行 `node --test generalization.test.mjs` 可额外验证竖屏书签片的裁剪、请求、静音拼接和字幕时间，需本机提供 `ffmpeg` 和 `ffprobe`。两者均使用临时目录，测试图集只在测试中显式指定。
 
 工作台复用现有模型配置。也可在根目录的 `.env` 单独指定 `INTERACTION_MODEL`、`INTERACTION_API_URL`、`INTERACTION_API_KEY` 和 `SCRIPT_MODEL`。网关不支持 JSON 模式时可设置 `INTERACTION_JSON_MODE=off` 或 `SCRIPT_JSON_MODE=off`。更改环境变量后重启工作台。
 

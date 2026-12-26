@@ -1,4 +1,5 @@
 import {executeDelivery} from './delivery-graph.mjs';
+import {withCostTracking} from './state/usage.mjs';
 import {runProjectGraph} from './project-runtime.mjs';
 import {randomUUID} from 'node:crypto';
 import {stageDecision} from './incremental-dependencies.mjs';
@@ -7,7 +8,8 @@ import {checkIncrementalBase,projectPlan,adoptIncrement,remainingPlan} from './i
 import {outlineInteraction,previewReview,resumeReview,receiptInteraction} from './interaction-graph.mjs';
 export {interactionState} from './interaction-graph.mjs';
 import { executeDownstreamGraph, executeLocalGraph, executeIncrement } from './downstream-graph.mjs';
-import { prepareBatchWorkflow, renderStoryboardMarkdown } from './pipeline.mjs';
+import {prepareBatchWorkflow} from './batch-pipeline.mjs';
+import {renderStoryboardMarkdown} from './storyboard-sheet.mjs';
 import { needsScript } from './state/outlines.mjs';
 import { nodeIssue } from '../shared/node-issue.mjs';
 import { failureStatus, jobFailureStatus } from './node-result.mjs';
@@ -15,6 +17,14 @@ import { failureStatus, jobFailureStatus } from './node-result.mjs';
 // CLI 和批量请求在隔离目录生成整批结果。工作台使用已采用的版本，逐步提交。
 // 两种适配器采用同一份 downstream-graph 拓扑。只有服务端能传入 project。
 export async function runWorkflow(input, models, options = {}) {
+  const context = options.batch ?? options.project;
+  const root = options.outline?.root ?? context?.workspace?.run_dir ?? options.checkpointRoot ?? options.runDir;
+  const job = options.outline ? 'outline/'+(options.outline.session.turn_count+1)
+    : context?.job?.job_id ?? options.logContext?.job_id ?? options.threadId;
+  return withCostTracking(root,{job},()=>executeWorkflow(input,models,options));
+}
+
+async function executeWorkflow(input, models, options) {
   if (options.receipt) return receiptInteraction(options.receipt);
   if (options.delivery) return executeDelivery(input,options.delivery);
   if (options.preview) return projectPlan(input,options.preview);
@@ -210,7 +220,7 @@ export function startLocalWorkflow(target, adapters, finish, review) {
       return {data,status:response.replayed?'skipped':'succeeded'};
     }
     accepted.resolve({...response,engine:'langgraph',target:scope});
-    await run();
+    await withCostTracking(task.workspace?.run_dir,{job:job.job_id,node:name},run);
     if(!job.error)return {data};
     const errors=job.errors?.length ? job.errors : [nodeIssue(job.error)];
     return {data,status:jobFailureStatus(job,errors),errors};

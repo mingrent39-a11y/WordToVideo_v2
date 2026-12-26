@@ -26,6 +26,18 @@ test('输入协议和剧本交付包一致，自动选默认版',async()=>{
   assert.deepEqual(result.scene,await local('examples/scene_package/scene.json'));
 });
 
+test('同一片海的五个地点按剧本名称自动命中，旧炮位和今日遗址分开绑定',async()=>{
+  const names=['虎门销烟池与海滩','虎门炮台炮位','南京江面英舰舱内','虎门外的海面','今日虎门炮台遗址'];
+  const locations=names.map((name,i)=>({id:'l'+(i+1),name}));
+  const result=await runSceneAtlas({visual_style:input.visual_style,locations});
+  assert.equal(result.status,'ready');
+  assert.deepEqual(result.selections.map(s=>s.atlas_id.split('@')[0]),[
+    'humen_destruction_pool','humen_battery','nanjing_treaty_cabin','humen_estuary','humen_battery_site'
+  ]);
+  assert.ok(result.selections.every(s=>!s.manual && s.candidates.length===1));
+  assert.deepEqual(result.scene.locations.map(({id,name})=>({id,name})),locations);
+});
+
 test('逐组导出全部 ready 图集，校验原图字节及描述',async t=>{
   const root = await temp(t);
   for (const [i,e] of ready.entries()) {

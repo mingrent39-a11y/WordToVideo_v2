@@ -1,0 +1,274 @@
+{
+  "intent": "edit",
+  "reply": "按你的设定出稿了：三段各10秒，信封在两人之间一来一回，银色月牙卡片留到第三段拆开时才第一次露面，前两段只给封好的蓝信封外观。三句台词逐字绑定在对应段落，全片无旁白无字幕。",
+  "patch": {
+    "brief": {
+      "theme": "校园生日惊喜",
+      "goal": "让观众看懂一封被误认的信其实是留给陈越的生日祝福",
+      "audience": "小学生",
+      "format": "竖屏校园短片，三段各10秒",
+      "tone": "温暖轻快",
+      "language": "中文",
+      "aspect_ratio": "9:16",
+      "target_duration_sec": 30,
+      "dialogue_mode": "allowed",
+      "dialogue_count": 3,
+      "max_narration_hanzi": 0,
+      "max_subtitle_hanzi": 0
+    },
+    "outline": {
+      "title": "留给谁的信",
+      "logline": "教室里，陈越把桌下捡到的蓝信封交给林乔，林乔点头后推回让他打开，信封中唯一的银色月牙卡片和一句生日快乐，把误认变成生日惊喜。",
+      "visual_style": "3D动漫风",
+      "camera_feel": "教室内近距离平视，视线跟着信封在两张课桌之间移动",
+      "story_beats": {
+        "upsert": [
+          {
+            "id": "b1",
+            "summary": "空教室里只有林乔和陈越。陈越从桌下捡起一个封好的蓝信封，放到林乔面前的桌上，问林乔这是不是他画的。信封保持封口，只见蓝色封面。",
+            "duration_sec": 10,
+            "entity_ids": [
+              "c1",
+              "c2",
+              "p1"
+            ],
+            "dialogue_slots": [
+              {
+                "speaker_id": "c2",
+                "text": "是你画的吗？",
+                "after_action": "放到林乔面前的桌上"
+              }
+            ],
+            "action_order": [
+              "从桌下捡起",
+              "放到林乔面前的桌上"
+            ],
+            "purpose": "让观众以为这是一封被捡到、需要认领的信",
+            "forbidden_terms": [
+              "银色月牙卡片",
+              "生日快乐"
+            ]
+          },
+          {
+            "id": "b2",
+            "summary": "林乔点头，把信封轻轻推回陈越面前，让他自己打开看看。陈越低头看着推回来的封好的蓝信封，手指停在封口上。",
+            "duration_sec": 10,
+            "entity_ids": [
+              "c1",
+              "c2",
+              "p1"
+            ],
+            "dialogue_slots": [
+              {
+                "speaker_id": "c1",
+                "text": "你打开看看。",
+                "after_action": "推回陈越面前"
+              }
+            ],
+            "action_order": [
+              "点头",
+              "推回陈越面前"
+            ],
+            "purpose": "把信的所有权交回陈越，观众开始怀疑收件人其实是他",
+            "forbidden_terms": [
+              "银色月牙卡片",
+              "生日快乐"
+            ]
+          },
+          {
+            "id": "b3",
+            "summary": "陈越拆开信封，第一次露出里面唯一的一张银色月牙卡片，银色月牙在教室光线里发亮。林乔笑着对他说出生日祝福，陈越抬头看林乔，明白这封信是留给自己的。",
+            "duration_sec": 10,
+            "entity_ids": [
+              "c1",
+              "c2",
+              "p1",
+              "p2"
+            ],
+            "dialogue_slots": [
+              {
+                "speaker_id": "c2",
+                "text": "生日快乐！",
+                "after_action": "露出银色月牙卡片"
+              }
+            ],
+            "action_order": [
+              "拆开信封",
+              "露出银色月牙卡片"
+            ],
+            "reveal_terms": [
+              "银色月牙卡片"
+            ],
+            "reveal_after": "拆开信封",
+            "purpose": "揭示信的收件人是陈越，误认转为生日惊喜"
+          }
+        ]
+      },
+      "characters": {
+        "upsert": [
+          {
+            "id": "c1",
+            "name": "林乔",
+            "description": "穿白衬衫的小学生，信的真正作者，全程坐在自己课桌前",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "c2",
+            "name": "陈越",
+            "description": "穿灰色卫衣的小学生，今天的生日主角，捡到信封的人",
+            "visibility": "on_screen"
+          }
+        ]
+      },
+      "locations": {
+        "upsert": [
+          {
+            "id": "l1",
+            "name": "教室",
+            "description": "全片唯一场景，两张相邻课桌与桌下地面",
+            "visibility": "on_screen"
+          }
+        ]
+      },
+      "props": {
+        "upsert": [
+          {
+            "id": "p1",
+            "name": "蓝信封",
+            "description": "封好的蓝色信封，从桌下被捡起，在两人桌面之间往返一次后被拆开",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "p2",
+            "name": "银色月牙卡片",
+            "description": "信封内唯一的一张卡片，银色月牙图案，第三段拆开时才首次可见",
+            "visibility": "on_screen"
+          }
+        ]
+      },
+      "constraints": {
+        "upsert": [
+          {
+            "id": "k1",
+            "text": "全片只有三句中文对白，按「是你画的吗？」「你打开看看。」「生日快乐！」的顺序逐字保留，不新增其他对白、旁白或字幕。",
+            "kind": "text",
+            "beat_id": null
+          },
+          {
+            "id": "k2",
+            "text": "全片只在教室内发生，出镜人物只有穿白衬衫的林乔和穿灰色卫衣的陈越，不出现第三人。",
+            "kind": "content"
+          },
+          {
+            "id": "k3",
+            "text": "第一段只可见封好的蓝信封外观，不得露出银色月牙卡片的任何部分、边缘或轮廓。",
+            "kind": "visibility",
+            "beat_id": "b1",
+            "entity_ids": [
+              "p1",
+              "p2"
+            ]
+          },
+          {
+            "id": "k4",
+            "text": "第二段信封仍保持封口，银色月牙卡片不得出现或被透光暗示。",
+            "kind": "visibility",
+            "beat_id": "b2",
+            "entity_ids": [
+              "p1",
+              "p2"
+            ]
+          },
+          {
+            "id": "k5",
+            "text": "银色月牙卡片只在第三段陈越拆开信封后首次露出，且信封内只有这一张卡片。",
+            "kind": "order",
+            "beat_id": "b3",
+            "entity_ids": [
+              "p1",
+              "p2"
+            ]
+          },
+          {
+            "id": "k6",
+            "text": "三段各10秒，合计30秒，画面为竖屏9:16。",
+            "kind": "timing"
+          }
+        ]
+      }
+    }
+  },
+  "notes": [
+    {
+      "topic": "形式",
+      "kind": "preference",
+      "summary": "30秒竖屏9:16校园短片，分三段每段10秒，全片只在教室",
+      "quote": "30 秒，竖屏 9:16",
+      "strength": "must",
+      "targets": [
+        "brief.target_duration_sec",
+        "brief.aspect_ratio",
+        "outline.constraints[k6]",
+        "outline.constraints[k2]"
+      ]
+    },
+    {
+      "topic": "对白",
+      "kind": "preference",
+      "summary": "三句中文对白按顺序逐字保留，不加旁白、字幕或其他对白",
+      "quote": "三句中文对白按上述顺序逐字保留，不加旁白、字幕或其他对白",
+      "strength": "must",
+      "targets": [
+        "brief.dialogue_count",
+        "brief.max_narration_hanzi",
+        "brief.max_subtitle_hanzi",
+        "outline.constraints[k1]"
+      ]
+    },
+    {
+      "topic": "人物",
+      "kind": "preference",
+      "summary": "只有穿白衬衫的林乔和穿灰色卫衣的陈越两人出镜",
+      "quote": "只有穿白衬衫的林乔和穿灰色卫衣的陈越",
+      "strength": "must",
+      "targets": [
+        "outline.characters[c1]",
+        "outline.characters[c2]",
+        "outline.constraints[k2]"
+      ]
+    },
+    {
+      "topic": "画风",
+      "kind": "preference",
+      "summary": "3D动漫风",
+      "quote": "3d动漫风",
+      "strength": "must",
+      "targets": [
+        "outline.visual_style"
+      ]
+    },
+    {
+      "topic": "受众",
+      "kind": "preference",
+      "summary": "面向小学生",
+      "quote": "给小学生拍一部校园短片",
+      "strength": "must",
+      "targets": [
+        "brief.audience"
+      ]
+    },
+    {
+      "topic": "揭底时机",
+      "kind": "preference",
+      "summary": "银色月牙卡片是信封内唯一一张，第三段拆开时才第一次露出",
+      "quote": "第一次露出里面唯一的一张银色月牙卡片",
+      "strength": "must",
+      "targets": [
+        "outline.story_beats[b3]",
+        "outline.constraints[k3]",
+        "outline.constraints[k4]",
+        "outline.constraints[k5]"
+      ]
+    }
+  ]
+}

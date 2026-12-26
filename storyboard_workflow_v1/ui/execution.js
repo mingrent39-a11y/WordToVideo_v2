@@ -52,11 +52,36 @@ function recoveryPlan(job,atlasReady=false) {
   else if(issues.some(e=>e.retryable))advice='可稍后继续，已就绪的节点会自动复用。';
   if(failed==='atlas')advice='为缺图地点补选图集，应用后回到总览继续生成。';
   if(waiting.some(i=>i.kind==='adjust_frame'))advice='请检查对应镜头的机位和首帧摆位，调整取景后再继续。';
+  if(waiting.some(i=>i.kind==='review_frame'))advice='请在首帧面板查看审核意见，人工采用候选或调整后重画，再继续。';
   if(failed==='storyboard' && job.events?.some(e=>e.type==='scene_repair_done' && e.status==='needs_input'))
     advice='请按修复记录检查对应场次的剧本、动作和底图，修改后再继续。';
   if(configure)advice='检查模型配置和访问权限，保存后再继续。';
   if(unknown)advice='回执不明，已暂停续跑。请核对供应商记录和付费请求，避免重复扣费。';
   return {failed,configure,unknown,advice};
+}
+
+// A stopped run remains an immutable history entry. Only retire its recovery
+// prompt after a later local job has actually filled the whole requested scope.
+function goalFilledAfterRun(job,state,localJobs){
+  if(!['failed','interrupted'].includes(job?.status) || job.turn_number!==state.session?.turn_count ||
+     state.workflowRunning || state.workflowDisconnected || state.scriptPending ||
+     state.latestTurn?.stage!=='confirmed' || !state.scriptResult?.script || !state.actionResult?.all_ready)return false;
+  const {failed,unknown}=recoveryPlan(job);
+  if(unknown || !failed || failed==='publish' || !Object.hasOwn(executionLabels,failed))return false;
+  const finished=Date.parse(job.finished_at);
+  const later=[...localJobs].some(item=>item.turn===job.turn_number && item.status==='completed' &&
+    Object.hasOwn(executionLabels,item.target.node) && Date.parse(item.started)>=finished);
+  const board=state.storyboardResult,shots=board?.storyboard_sheet?.shots;
+  if(!later || !board?.all_ready || !shots?.length ||
+     ((job.include_visual || board.uses_atlas) && !state.atlasResult?.all_ready))return false;
+  if(!job.include_visual)return true;
+  if(!board.uses_atlas || !state.artResult?.all_ready)return false;
+  return [state.camera_fallbackResult,state.keyframeResult].every(stage=>{
+    if(!stage?.all_ready || stage.results?.length!==shots.length)return false;
+    const ids=new Set(stage.results.filter(r=>r.status==='succeeded' &&
+      (r.freshness==null || r.freshness==='fresh')).map(r=>r.shot_id));
+    return shots.every(s=>ids.has(s.shot_id));
+  });
 }
 
 function createExecutionPanel({state,$,switchView,runWorkflow,workflowKey,workbench}){
@@ -171,6 +196,7 @@ function createExecutionPanel({state,$,switchView,runWorkflow,workflowKey,workbe
   function render(locked){
     const job=current(), visual=job?.include_visual ?? $('includeVisual').checked;
     const stopped=['interrupted','failed'].includes(job?.status);
+    const filled=goalFilledAfterRun(job,state,localJobs.values());
     const goal=$('includeVisual').checked?'首帧':'分镜';
     const matching=Boolean(workbench.matchingAtlas());
     const sameGoal=visual===$('includeVisual').checked;
@@ -183,7 +209,7 @@ function createExecutionPanel({state,$,switchView,runWorkflow,workflowKey,workbe
     progress.hidden=!job;
     if(job){
       const time=new Date(job.started_at);
-      progress.textContent=[job.resume_from?'续跑':'最近一次连续执行',job.job_id.slice(9,17),
+      progress.textContent=[filled?'上次连续执行已停止':job.resume_from?'续跑':'最近一次连续执行',job.job_id.slice(9,17),
         !job.topology && '旧记录，连线按当前流程显示',
         '至'+(visual?'首帧':'分镜'),time.toLocaleString('zh-CN',{hour12:false}),
         executionTime((job.finished_at?Date.parse(job.finished_at):job.status==='running'?Date.now():NaN)-time)]
@@ -191,9 +217,10 @@ function createExecutionPanel({state,$,switchView,runWorkflow,workflowKey,workbe
       progress.title=job.job_id;
     }
     const status=$('runState');
-    const label=state.workflowDisconnected?'连接中断':({running:'执行中',completed:'已完成',failed:'待处理',interrupted:'已中断'})[job?.status] || (ready()?'可执行':'待定稿');
+    const label=filled?'当前已就绪':state.workflowDisconnected?'连接中断':({running:'执行中',completed:'已完成',failed:'待处理',interrupted:'已中断'})[job?.status] || (ready()?'可执行':'待定稿');
     if(status.textContent!==label)status.textContent=label;
-    status.dataset.status=state.workflowDisconnected?'failed':job?.status || 'idle';
+    status.dataset.status=filled?'completed':state.workflowDisconnected?'failed':job?.status || 'idle';
+    graph.hidden=filled;
     graph.dataset.visual=String(visual);
     path=executionPath(job,visual);
     const counts={};
@@ -217,14 +244,16 @@ function createExecutionPanel({state,$,switchView,runWorkflow,workflowKey,workbe
       visual?'分镜和机位无需等待美术。缺图时美术仍会生成，可能产生费用。':'仅生成分镜表，不生成画面。';
     const retries=job?.events.filter(e=>e.type==='graph_retry').length;
     const corrections=job?.events.filter(e=>['graph_correction','scene_repair','art_plan_retry'].includes(e.type)).length;
-    $('runSummary').textContent=job ? [
+    $('runSummary').textContent=filled
+      ? '已通过单节点补齐至'+(visual?'首帧':'分镜')+'，共 '+state.storyboardResult.storyboard_sheet.shots.length+' 镜。上次中断详情保留在执行记录中。'
+      : job ? [
       ...['done','reused','running','skipped','blocked','failed','interrupted','needs_input','partial']
         .filter(k=>counts[k]).map(k=>executionStates[k]+' '+counts[k]),
       retries && '自动重试 '+retries+' 次',corrections && '纠错 '+corrections+' 次',
       !visual && '不含美术、机位和首帧', job.result?.shots && job.result.shots+' 镜',
     ].filter(Boolean).join('　·　') : emptyHint;
     $('runResult').hidden=!job || !state.storyboardResult?.storyboard_sheet;
-    $('runRecovery').hidden=!stopped || resolved;
+    $('runRecovery').hidden=!stopped || resolved || filled;
     if(stopped){
       const {failed,configure,unknown,advice}=recoveryPlan(job,state.atlasResult?.all_ready);
       const title=job.status==='interrupted'?'执行中断':failed==='atlas'?'等待补选图集':job.waiting?'等待人工处理':'生成未完成';

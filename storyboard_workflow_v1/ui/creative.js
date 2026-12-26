@@ -1,5 +1,7 @@
 'use strict';
 
+const firstDraftRequest='生成第一版大纲';
+
 function createCreativePanel({state,$,escapeHtml:h,submitOutline,showError,switchView,taskFrame}) {
   const engine='interaction_agent_node_v1';
   const enabled=()=>state.session?.outline_engine===engine ||
@@ -37,8 +39,11 @@ function createCreativePanel({state,$,escapeHtml:h,submitOutline,showError,switc
       styleRevision=node()?.revision;
       style=null;
     }
-    if(!turn()) return;
     $('composer').insertBefore(source,$('creativeTools'));
+    if(!turn()) {
+      if(!taskFrame) $('chatWelcome').append($('btnLoadExample'));
+      return;
+    }
     const scope=$('creativeScope'), beats=node().draft.outline.story_beats;
     const previous=scope.value;
     scope.replaceChildren(new Option('整份大纲',''),...beats.map((b,i)=>new Option('仅第 '+(i+1)+' 段',b.id)));
@@ -58,22 +63,23 @@ function createCreativePanel({state,$,escapeHtml:h,submitOutline,showError,switc
     const actions=[];
     const drafted=turn()?.phase==='drafted';
     const approved=turn()?.stage==='confirmed';
+    const compact=drafted && node().messages.at(-1)?.user===firstDraftRequest &&
+      turn().change_summary?.includes('story_beats') && g?.kind!=='resolve';
     const proposals=node()?.proposals??[];
-    if(g?.kind==='choose') proposals.forEach((p,i)=>actions.push(button('choose',p.label,'data-index="'+i+'"')));
-    else if(!approved) (g?.options??[]).forEach((label,i)=>actions.push(button('suggest',label,'data-index="'+i+'"')));
-    if(!drafted && !approved) actions.push(button('compose','生成第一版大纲'));
+    if(!compact && g?.kind==='choose') proposals.forEach((p,i)=>actions.push(button('choose',p.label,'data-index="'+i+'"')));
+    else if(!compact && !approved) (g?.options??[]).forEach((label,i)=>actions.push(button('suggest',label,'data-index="'+i+'"')));
+    if(!drafted && !approved) actions.push(button('compose',firstDraftRequest));
     if(drafted && !approved) actions.push(button('review','审阅全稿'));
     if(approved) actions.push('<button type="button" data-view="script">前往剧本节点 →</button>');
     const question=approved?'大纲已确认，可以生成剧本。修改大纲后需要重新确认。':
-      g?.question || (drafted?'可以继续调整段落，或到大纲页核对交付内容。':'');
+      !g?.question && drafted?'可以继续调整段落，或到大纲页核对交付内容。':'';
     const panel=$('optionsPanel');
     panel.innerHTML=`<div class="creative-guide">
-      ${question && !turn()?.assistant_reply?.includes(question)?`<strong>${h(question)}</strong>`:''}
-      ${!approved && g?.summary?`<p>${h(g.summary)}</p>`:''}
-      ${!approved && g?.why?`<p>${h(g.why)}</p>`:''}
+      ${!compact && question && !turn()?.assistant_reply?.includes(question)?`<strong>${h(question)}</strong>`:''}
+      ${!compact && !approved && g?.summary?`<p>${h(g.summary)}</p>`:''}
+      ${!compact && !approved && g?.why?`<p>${h(g.why)}</p>`:''}
       <div class="creative-buttons">${actions.join('')}</div></div>`;
     panel.style.display='flex';
-    $('leftBody').scrollTop=$('leftBody').scrollHeight;
   }
   function briefHtml(d,g) {
     const b=d?.brief??{};
@@ -81,6 +87,7 @@ function createCreativePanel({state,$,escapeHtml:h,submitOutline,showError,switc
     for(const [k,v] of Object.entries({主题:b.theme,形式:b.format,创作目标:b.goal,受众:b.audience,
       时长:b.target_duration_sec?b.target_duration_sec+' 秒':null,基调:b.tone,语言:b.language,
       画风:d?.visual_style,镜头:d?.camera_feel,对白:textMode[b.dialogue_mode],对白句数:b.dialogue_count,
+      画幅:b.aspect_ratio,声音:b.audio_mode==='silent'?'全片静音':b.audio_mode==='auto'?'按内容安排':null,
       每行字幕字数上限:b.max_subtitle_hanzi,旁白字数上限:b.max_narration_hanzi})) if(v!=null)known.set(k,v);
     return known.size?`<dl class="creative-facts">${[...known].map(([k,v])=>row(k,v)).join('')}</dl>`:'';
   }
@@ -92,7 +99,7 @@ function createCreativePanel({state,$,escapeHtml:h,submitOutline,showError,switc
       <div class="creative-meta">第 ${i+1} 段${b.duration_sec?' · '+h(b.duration_sec)+' 秒':''}
         ${button('edit','修改此段','data-index="'+i+'"')}</div>
       <p>${h(b.summary)}</p>
-      <dl>${row('旁白',b.narration)}${row('字幕',b.subtitle)}
+      <dl>${row('段落目的',b.purpose)}${row('旁白',b.narration)}${row('字幕',b.subtitle)}
         ${row('原句',lines.map(l=>l.speaker+'　'+l.text).join('\n'))}
         ${row('出场要素',b.entity_ids?.map(name).join('、'))}
         ${row('对白安排',b.dialogue_slots?.map(l=>[name(l.speaker_id),l.language,l.text,l.after_action && '在「'+l.after_action+'」之后'].filter(Boolean).join(' · ')).join('\n'))}
@@ -119,6 +126,33 @@ function createCreativePanel({state,$,escapeHtml:h,submitOutline,showError,switc
     return '<li>'+label+' · '+h(issue.slice(beat.id.length+1))+' '+
       button(canSync?'syncLines':'edit',canSync?'将'+label+'对白同步为锁定原句':'修改'+label,'data-index="'+i+'"')+'</li>';
   }
+  function coverage(report) {
+    const checks=report?.preview?.requirement_checks??node()?.versions?.at(-1)?.requirement_checks??[];
+    const status={mapped:'已对应',unmapped:'待核对',conflict:'冲突'};
+    const labels={story_beats:'段落',characters:'角色',props:'道具',locations:'地点',constraints:'限制'};
+    const draft=turn()?.draft_outline;
+    function field(path) {
+      const match=/^outline\.(\w+)\[(\w+)\]$/.exec(path);
+      if(!match)return changeLabel([path.replace(/^outline\./,'')],draft);
+      const [,key,id]=match;
+      const index=draft?.[key]?.findIndex(x=>x.id===id);
+      return (labels[key]??key)+(index>=0?' '+(index+1):'');
+    }
+    const rows=checks.filter(c=>c.strength==='must' && c.status!=='superseded');
+    if(!rows.length)return '';
+    const missing=rows.filter(c=>c.status!=='mapped').length;
+    return `<details class="creative-coverage" ${missing?'open':''}><summary>用户要求 · ${rows.length-missing} / ${rows.length} 已对应</summary>
+      <ul>${rows.map(c=>`<li>第 ${h(c.source_turn)} 轮 · ${h(c.quote)}<br><small>${h(status[c.status])}　${h(c.targets.map(field).join('、'))}</small>
+        ${c.status==='mapped'?'':button('checkRequirement','核对这条',`data-requirement="${h(c.id)}"`)}</li>`).join('')}</ul></details>`;
+  }
+  function atlasNotice(preview,afterScript=false) {
+    if(!preview)return '';
+    if(preview.status==='pending_script')return '<p>大纲未指定出镜地点，拆场后核对场景图集。</p>';
+    if(preview.status==='unavailable')return '<p>场景图集暂时无法预检。</p>';
+    const missing=preview.selections.filter(s=>!s.atlas_id);
+    if(!missing.length)return `<p>场景图集 · ${preview.selections.length} 个地点已找到同风格资源。</p>`;
+    return `<p>场景图集 · ${missing.length} 个地点在分镜前需补选。${afterScript?'请在场景图集中选择或导入四视图。':'可继续制作剧本。'}</p><ul>${list(missing.map(s=>s.message))}</ul>`;
+  }
   function checks(full) {
     const pre=report(),r=turn()?.readiness,review=node()?.review;
     if(!pre && !r)return '';
@@ -133,11 +167,14 @@ function createCreativePanel({state,$,escapeHtml:h,submitOutline,showError,switc
       ${currentReview?`<h3>全稿审阅</h3><p>${h(review.summary)}</p>
       ${review.findings.map(f=>`<p><b>${f.kind==='conflict'?'冲突':'建议'}</b>　${h(f.issue)} ${h(f.fix)}</p>`).join('')}`:''}
       ${conflict?button('ack','我已核对，保留当前表达'):''}
+      ${coverage(pre)}
       <h3>${pre?.ready?'已确认 · 剧本输入 V3':pre?.preflight_ok?'交付预检通过':'定稿前需核对'}</h3>
       ${issues.length?`<ul class="creative-issues">${issues.map(issueHtml).join('')}</ul>`:''}
       ${sync?button('sync','同步标题和梗概中的旧文案'):''}
       ${pre?.preview?`<p>${pre.preview.beat_count} 段 · ${pre.preview.locked_count} 句原文 · ${pre.preview.narration_count} 段旁白 · ${pre.preview.subtitle_count} 段字幕</p>`:''}
       ${pre?.preview?.visual_style?`<p>制作画风　${h(pre.preview.visual_style.label)}</p>`:''}
+      ${atlasNotice(pre?.preview?.atlas)}
+      ${pre?.preview?.narration_count || pre?.preview?.subtitle_count?'<p>旁白与字幕文案单独保存。视频生成不会自动配音或压制字幕。</p>':''}
       ${pre?.needs_style && full?`<label class="creative-label">制作画风<select id="creativeStyle"><option value="">请选择画风</option>${options}</select></label>`:''}
       ${warnings?.length?`<ul>${list(warnings)}</ul>`:''}
       ${state.scriptPending?'<p>旧剧本已保留。确认大纲后，将按交付内容检查是否需要重新生成。</p>':''}
@@ -160,7 +197,8 @@ function createCreativePanel({state,$,escapeHtml:h,submitOutline,showError,switc
       ${facts}<h3>内容安排 · ${d.story_beats.length} 段</h3>
       <ol class="creative-beats">${d.story_beats.map((b,i)=>beatHtml(d,b,i)).join('')}</ol>
       ${assets}${['constraints','open_questions','suggestions'].map((k,i)=>d[k]?.length?
-        `<h3>${['创作限制','待确认','建议'][i]}</h3><ul>${list(d[k].map(a=>a.text))}</ul>`:'').join('')}
+        `<h3>${['创作限制','待确认','建议'][i]}</h3><ul>${list(d[k].map(a=>a.beat_id?
+          '第 '+(d.story_beats.findIndex(b=>b.id===a.beat_id)+1)+' 段 · '+a.text:a.text))}</ul>`:'').join('')}
       ${material}${checks(full)}`:
       `<h2>创作需求</h2>${facts || '<p>把想法发给我，我们先聊清楚想拍什么、给谁看、希望观众记住什么。</p>'}
       ${material}${g?.missing?.length?`<h3>还可以聊聊</h3><p>${g.missing.map(m=>h(m.label)).join(' · ')}</p>`:''}
@@ -183,10 +221,12 @@ function createCreativePanel({state,$,escapeHtml:h,submitOutline,showError,switc
     return `<section class="creative-audit">
       <b>${audit?.passed?'忠实度审阅通过 · '+beats.length+' 段 · '+audit.repairs.length+' 次修订':'本版剧本未经自动复核'}</b>
       ${beat?`<p>第 ${index+1} 段 · ${h(beat.start_sec)}–${h(beat.end_sec)} 秒</p>
-        <p>${h(beat.summary)}</p><dl>${row('段落旁白',beat.narration)}${row('段落字幕',beat.subtitle)}</dl>`:''}
+        <p>${h(beat.summary)}</p><dl>${row('段落目的',beat.purpose)}${row('段落旁白',beat.narration)}${row('段落字幕',beat.subtitle)}</dl>`:''}
+      ${result.scene_contexts?.[sceneId]?.constraints?.length?`<details><summary>本场制作要求</summary><ul>${list(result.scene_contexts[sceneId].constraints.map(c=>c.text))}</ul></details>`:''}
+      ${!state.atlasResult?atlasNotice(result.atlas_preview,true):''}
       ${result.warnings?.length?`<ul>${list(result.warnings)}</ul>`:''}</section>`;
   }
-  const editor=()=>$(turn()?'userInput':'sourceTextInput');
+  const editor=()=>$(taskFrame && !turn()?'sourceTextInput':'userInput');
   function unsent(){
     if(!editor().value.trim() && !sourceText.value.trim())return false;
     showError('你还有未发送的内容，请先发送或清空，再进行这项操作。');
@@ -289,6 +329,16 @@ function createCreativePanel({state,$,escapeHtml:h,submitOutline,showError,switc
     const el=event.target.closest('[data-creative]');
     if(!el || blocked() || !enabled())return;
     const action=el.dataset.creative,i=Number(el.dataset.index);
+    if(action==='checkRequirement'){
+      const row=node()?.versions?.at(-1)?.requirement_checks?.find(c=>c.id===el.dataset.requirement);
+      if(!row || unsent())return;
+      switchView('interaction',{historyMode:'push'});
+      $('creativeScope').value=row.scope_beat??'';
+      $('creativeDiscuss').checked=false;
+      editor().value='请按第 '+row.source_turn+' 轮的要求「'+row.quote+'」核对并修订大纲，保留其他已确认内容。';
+      editor().focus();
+      return;
+    }
     if(action==='edit') {
       switchView('interaction',{historyMode:'push'});
       $('creativeScope').value=node().draft.outline.story_beats[i].id;
@@ -311,11 +361,197 @@ function createCreativePanel({state,$,escapeHtml:h,submitOutline,showError,switc
     }
     if(action==='compose') {
       $('creativeDiscuss').checked=false;
-      return post({user_text:'请根据我们讨论的需求直接生成第一版完整大纲。'});
+      return post({user_text:firstDraftRequest});
     }
     if(action==='review')return post({review:true});
     if(action==='ack')return post({acknowledge_review:node().review.turn});
     if(action==='sync')return post({sync_copies:node().revision});
   });
   return {enabled,setup,lock,preview,script,send,guide,confirm,resume,openReview,changeLabel};
+}
+
+// The UI shows the full project transcript, independently of the model's context window.
+function outlineChatRounds(session, latest) {
+  const rounds=new Map();
+  function addChoices(r,m) {
+    r.question=m.follow_up?.question;
+    r.options=m.follow_up?.options;
+    if(m.offered?.length) r.options=m.offered.map(p=>[p.label,p.description].filter(Boolean).join(' · '));
+  }
+  const get=turn=>{
+    if(!rounds.has(turn)) rounds.set(turn,{turn,user:'',reply:''});
+    return rounds.get(turn);
+  };
+  for(const entry of session.history??[]) {
+    const r=get(entry.turn);
+    if(entry.role==='user') {
+      const labels=(entry.selected_options??[]).map(o=>o.label).filter(Boolean);
+      r.user=[entry.source_text,...labels,entry.user_text].filter(Boolean).join('\n');
+    } else if(entry.role==='system') {
+      r.event=entry.event;
+    } else {
+      r.reply=entry.assistant_reply || '';
+      r.changes=entry.change_summary;
+      addChoices(r,entry);
+    }
+  }
+  const messages=session.node_state?.messages??[];
+  const saved=[...rounds.values()];
+  for(const [i,m] of messages.entries()) {
+    // After restoring a version the project clock may be ahead of the agent clock.
+    const r=saved.length ? saved[i] : get(m.turn);
+    if(!r || r.event || (r.reply && r.reply!==m.reply)) continue;
+    r.user ||= m.user || '';
+    r.reply ||= m.reply || '';
+    if(!r.question && !r.options) addChoices(r,m);
+  }
+  if(latest && !rounds.has(latest.turn_number) && latest.change_summary?.startsWith('恢复第 ')) {
+    get(latest.turn_number).event=latest.change_summary;
+  }
+  for(const r of rounds.values()) {
+    if(r.event) continue;
+    if(r.turn===latest?.turn_number){
+      r.question=latest.guidance?.question || r.question;
+      r.notes=latest.guardrail_notes;
+      r.draft=latest.draft_outline;
+    }
+    // Only acknowledge an actual draft. Keep validation issues and the original reply in storage.
+    if(r.user===firstDraftRequest && r.changes?.includes('story_beats') &&
+        (r.turn!==latest?.turn_number || latest.phase==='drafted')){
+      r.reply='第一版大纲已生成，可以查看或继续修改。';
+      r.changes='';
+      r.options=[];
+      if(r.turn!==latest?.turn_number || latest.guidance?.kind!=='resolve')r.question='';
+    }
+    if(r.question && !r.reply.includes(r.question))r.reply=[r.reply,r.question].filter(Boolean).join('\n\n');
+    if(r.turn!==latest?.turn_number && r.options?.length){
+      const choices=r.options.filter(x=>!r.reply.includes(x));
+      if(choices.length)r.reply+='\n\n'+choices.join('  /  ');
+    }
+  }
+  return [...rounds.values()];
+}
+
+function createOutlineChat({$,creative,escapeHtml:h}) {
+  const body=$('leftBody'),stream=$('chatStream'),input=$('userInput'),pending=$('chatPending');
+  const history=$('chatHistory'),query=$('chatQuery'),matches=$('chatMatches'),jump=$('chatLatest');
+  let rounds=[],draft='',follow=true,assistant='灵稿',selection;
+  function bubble(user,text,extra='') {
+    const role=user?'user':'assistant',name=user?'我':assistant;
+    const icon=user?'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>':
+      '<path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4M4 16l4 4M12 21h9"/>';
+    return `<div class="chat-line chat-${role}" aria-label="${name}">
+      <span class="chat-avatar" title="${name}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg></span>
+      <div class="chat-content"><div class="chat-bubble">${h(text)}</div>${extra}</div></div>`;
+  }
+  function renderRound(r) {
+    const summary=creative.enabled() && r.changes ? creative.changeLabel(r.changes.split('、'),r.draft) : r.changes;
+    const notes=(summary?`<div class="chat-note">已更新 · ${h(summary)}</div>`:'')+
+      (r.notes?.length?`<div class="notice-box">${r.notes.map(h).join('；')}</div>`:'');
+    return `<section class="chat-round" data-round="${h(r.turn)}">
+      <div class="chat-divider">第 ${h(r.turn)} 轮${r.event?' · '+h(r.event):''}</div>
+      ${r.user?bubble(true,r.user):''}${r.reply?bubble(false,r.reply,notes):''}</section>`;
+  }
+  function bottom() {
+    follow=true;
+    body.scrollTop=body.scrollHeight;
+    jump.hidden=true;
+  }
+  function open() {
+    requestAnimationFrame(()=>{if(follow) bottom(); else updateJump();});
+  }
+  function updateJump() {
+    if(!body.clientHeight)return;
+    follow=body.scrollHeight-body.scrollTop-body.clientHeight<56;
+    jump.hidden=follow;
+  }
+  function render(session,latest) {
+    assistant=creative.enabled()?'灵稿':'导演搭档';
+    $('chatTitle').textContent=assistant;
+    rounds=outlineChatRounds(session,latest);
+    $('chatWelcome').hidden=rounds.length>0 || !creative.enabled();
+    $('chatHistoryButton').hidden=!rounds.length;
+    stream.innerHTML=rounds.map(renderRound).join('');
+    if(history.open)search();
+    open();
+  }
+  function sending(payload) {
+    if($('composer').style.display==='none')return;
+    const t=payload.turn_input??{};
+    const text=[...(t.selected_options??[]).map(o=>o.label),t.user_text,
+      ...(t.sources??[]).map(s=>'［'+s.name+'］')].filter(Boolean).join('\n');
+    draft=input.value;
+    input.value='';
+    input.readOnly=true;
+    $('chatWelcome').hidden=true;
+    $('optionsPanel').hidden=true;
+    pending.innerHTML=(text?bubble(true,text):'')+`<div class="chat-typing" role="status">${assistant}正在输入<span aria-hidden="true">•••</span></div>`;
+    pending.hidden=false;
+    bottom();
+  }
+  function finish(failed) {
+    if(pending.hidden)return;
+    pending.hidden=true;
+    pending.replaceChildren();
+    $('optionsPanel').hidden=false;
+    $('chatWelcome').hidden=rounds.length>0 || !creative.enabled();
+    if(failed)input.value=draft;
+    draft='';
+    if(!creative.enabled())input.readOnly=false;
+    if(history.open || !body.clientHeight)return;
+    if(follow) {
+      bottom();
+      if(!failed && window.matchMedia('(pointer:fine)').matches) input.focus({preventScroll:true});
+    } else updateJump();
+  }
+  function search() {
+    const term=query.value.trim().toLowerCase();
+    const number=term.match(/^(?:第\s*)?(\d+)\s*轮?$/)?.[1];
+    const rows=[];
+    for(const r of rounds.slice().reverse()) {
+      const all=!term || Number(number)===r.turn;
+      const parts=[['我',r.user],[assistant,r.reply],['大纲',r.event]].flatMap(([name,value])=>{
+        if(!value)return [];
+        const index=all?0:value.toLowerCase().indexOf(term);
+        if(index<0)return [];
+        const start=Math.max(0,index-25),end=index+Math.max(70,term.length);
+        const hit=all?'':'<mark>'+h(value.slice(index,index+term.length))+'</mark>';
+        const part=h(value.slice(start,index))+hit+h(value.slice(all?0:index+term.length,end));
+        return [`<span>${name}　${start?'…':''}${part}${value.length>end?'…':''}</span>`];
+      });
+      if(parts.length) rows.push(`<button type="button" data-jump="${h(r.turn)}"><b>第 ${h(r.turn)} 轮</b>${parts.join('')}</button>`);
+    }
+    $('chatMatchCount').textContent=rows.length?'共 '+rows.length+' 轮 · 点击定位原文':'没有找到相关对话';
+    matches.innerHTML=rows.join('');
+    matches.scrollTop=0;
+  }
+  $('chatHistoryButton').onclick=()=>{
+    query.value='';
+    search();
+    history.showModal();
+    query.focus();
+  };
+  $('closeChatHistory').onclick=()=>history.close();
+  query.oninput=search;
+  query.onkeydown=e=>{
+    if(e.key!=='Enter' || e.isComposing)return;
+    e.preventDefault();
+    matches.querySelector('button')?.click();
+  };
+  matches.onclick=e=>{
+    const n=e.target.closest('button')?.dataset.jump;
+    if(!n)return;
+    history.close();
+    const target=stream.querySelector('[data-round="'+Number(n)+'"]');
+    if(!target)return;
+    body.scrollTop+=target.getBoundingClientRect().top-body.getBoundingClientRect().top-14;
+    selection?.classList.remove('chat-found');
+    selection=target;
+    target.classList.add('chat-found');
+    setTimeout(()=>target.classList.remove('chat-found'),2400);
+    updateJump();
+  };
+  jump.onclick=bottom;
+  body.addEventListener('scroll',updateJump,{passive:true});
+  return {render,sending,finish,open};
 }

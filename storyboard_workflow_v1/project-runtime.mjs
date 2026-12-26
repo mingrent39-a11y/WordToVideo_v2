@@ -16,7 +16,7 @@ export function intervention(node,issue){
   const kind=code==='SUBMISSION_UNKNOWN'?'verify_receipt':
     ['CONFIG_INVALID','AUTH_FAILED'].includes(code)?'configure_model':
     code==='REFRAME_REQUIRED'?'adjust_frame':
-    code==='USER_INPUT_REQUIRED'?({atlas:'select_atlas',storyboard:'revise_scene'}[node]??'provide_input'):null;
+    code==='USER_INPUT_REQUIRED'?({atlas:'select_atlas',storyboard:'revise_scene',keyframe:'review_frame'}[node]??'provide_input'):null;
   if(kind)return {kind,node,code,scene_id,shot_id,location_id,asset_id};
 }
 

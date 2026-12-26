@@ -123,7 +123,7 @@ test('非法补丁一律原子拒绝，不能改场号、时长、地点或重�
   assert.equal(model.calls.length,1);
 });
 
-test('修订后再次校验硬限制，最多两轮修订，仍有问题时无交付结果',async()=>{
+test('修订后再次校验硬限制，同场最多两轮修订，仍有问题时无交付结果',async()=>{
   const bad={edits:[{scene_id:key,script:'旁白：我来解释。'}]};
   const model=mock(altered,fail(),bad,corrected,fail());
   await assert.rejects(runScript(input,model),e=>{
@@ -136,6 +136,74 @@ test('修订后再次校验硬限制，最多两轮修订，仍有问题时无�
   const alwaysWrong=mock(altered,fail(),corrected,fail(),{edits:[{scene_id:key,script:altered[key].script}]},fail());
   await assert.rejects(runScript(input,alwaysWrong),/两轮/);
   assert.equal(alwaysWrong.calls.length,6);
+});
+
+function issueAt(scene_id) {
+  const review=pass();
+  review.beats.find(b=>b.beat_id===original[scene_id].beat_id).issues.push({
+    scene_ids:[scene_id],problem:'场尾多出无关动作',fix:'去掉场尾的无关动作'
+  });
+  return review;
+}
+const editAt=(scene_id,suffix='')=>({edits:[{scene_id,script:original[scene_id].script+suffix}]});
+
+test('不同场次的晚报问题仍能修复，漏改场次不会因复审漏报而消失',async()=>{
+  const draft=structuredClone(original);
+  for(const k of ['scene_001','scene_002','scene_004']) draft[k].script+='\n又起风了。';
+  const first=issueAt('scene_001');
+  first.beats[2]=issueAt('scene_004').beats[2];
+  const model=mock(draft,first,editAt('scene_001'),issueAt('scene_002'),editAt('scene_002'),pass(),args=>{
+    assert.deepEqual(args.editable_scene_ids,['scene_004']);
+    return editAt('scene_004');
+  },pass());
+  const out=await runScript(input,model);
+  assert.deepEqual(out.fidelity_review.repairs.map(r=>r.scene_ids),[['scene_001'],['scene_002'],['scene_004']]);
+  assert.equal(model.calls[5].pending_issues[0].scene_ids[0],'scene_004');
+  assert.deepEqual(model.calls.at(-1).candidate,original);
+  assert.equal(out.fidelity_review.rounds.length,4);
+});
+
+test('全片模型修订有上限，轮换场号也不能无限修订或跳过最终审核',async()=>{
+  const responses=[original];
+  for(const k of ['scene_001','scene_002','scene_003','scene_004'])
+    responses.push(issueAt(k),editAt(k,'\n风掠过水面。'));
+  const model=mock(...responses,issueAt('scene_001'));
+  await assert.rejects(runScript(input,model),e=>{
+    assert.equal(e.fidelity_review.repairs.length,4);
+    return !e.fidelity_review.passed && /全片模型修订达到上限.*scene_001/.test(e.message);
+  });
+  assert.equal(model.calls.length,10);
+});
+
+test('只露局部不能擅自指派跨段角色，首次审核即合并；合法提及、明确点名和旧包台词不误拦',async()=>{
+  const p=structuredClone(input);
+  p.constraints=p.constraints.filter(c=>c.id!=='k1');
+  p.characters.push({...p.characters[0],id:'captain',name:'船长'});
+  p.story_beats[0].entity_ids.push('captain');
+  p.story_beats[1].summary+='一双靴子踩过湿沙。';
+  const draft=structuredClone(original);
+  draft.characters.push({...draft.characters[0],id:'captain',age:46});
+  draft.scene_001.script+='\n船长挥手。';
+  draft[key].script+='船长登上礁石，靴子踩过湿沙。';
+  assert.throws(()=>assemble(p,draft),e=>e.scene_ids?.join()===key && /船长/.test(e.message));
+  const model=mock(draft,pass(),args=>{
+    assert.deepEqual(args.editable_scene_ids,[key]);
+    assert.match(args.issues[0].problem,/船长/);
+    return editAt(key,'一双靴子踩过湿沙。');
+  },pass());
+  const result=await runScript(p,model);
+  assert.equal(result.fidelity_review.passed,true);
+  assert.deepEqual(model.calls[1].pending_issues[0].scene_ids,[key]);
+  assert.equal(model.calls.at(-1).pending_issues,undefined);
+  assert.equal(result.script.scene_001.script,draft.scene_001.script);
+  assert.doesNotMatch(result.script[key].script,/船长/);
+  const mention=structuredClone(draft);
+  mention[key].script=original[key].script+'小满提起船长的名字。';
+  assemble(p,mention);
+  p.story_beats[1].summary+='船长登上礁石。';
+  p.story_beats[0].entity_ids=['beach','captain'];
+  p.story_beats[0].summary='退潮，女孩发问。';
+  assemble(p,draft);
 });
 
 test('硬性原句错位只修提前发言的场，不改本来正确的场次',async()=>{

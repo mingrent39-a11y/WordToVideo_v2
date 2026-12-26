@@ -1,4 +1,5 @@
 // Deterministic checks are recomputed from the current draft, including older saved versions.
+import {hasMuteRule,isSilent} from '../shared/creative-fields.mjs';
 // Text parsing is a compatibility path for V1 drafts. New turns use explicit beat fields.
 const range = /(?:^|[（(：:，,|｜·【\[\s])(\d+(?:\.\d+)?)\s*(?:秒|s)?\s*(?:[-—–~～至到]|->)+\s*(\d+(?:\.\d+)?)\s*(?:秒|s\b)/iu;
 const single = /^(?:(?:第[一二三四五六七八九十\d]+段|开头|结尾|开场|收尾)\s*)?[（(【\[]?\s*(\d+(?:\.\d+)?)\s*(?:秒|s\b)(?!\s*(?:后|前|内|钟后|[-—至到]))/iu;
@@ -110,6 +111,11 @@ export function auditDraft(draft) {
   const findings = [];
   const report = (code,field,message,severity='error',details={})=>findings.push({code,field,message,severity,...details});
   const beats=o.story_beats;
+  if(brief.audio_mode==='auto' && hasMuteRule(draft))
+    report('audio_conflict','brief.audio_mode','声音设为自动，但仍有全片静音限制，请同步修改。');
+  if(isSilent(draft) && (locked_dialogue.length || (brief.dialogue_mode && brief.dialogue_mode!=='none') ||
+      beats.some(b=>beatText(b,'narration') || b.dialogue_slots?.length) || brief.dialogue_count>0))
+    report('audio_conflict','brief.audio_mode','全片静音与对白或旁白安排冲突，请核对声音设置。');
   if (!o.logline) report('missing_logline','logline','补充核心梗概');
   if (!beats.length) report('missing_beats','story_beats','补充内容段落');
   for (const row of o.open_questions) report('question','open_questions['+row.id+']',row.text);

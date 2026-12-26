@@ -843,6 +843,10 @@ function scriptPreview(report) {
   const {outline:o,locked_dialogue:lines}=state.draft;
   const p=report.preview;
   const panel=node('section','handoff-preview');
+  for(const c of p?.requirement_checks??[]) if(c.strength==='must')
+    panel.append(node('p','small','第 '+c.source_turn+' 轮 · '+c.quote+' · '+(c.status==='mapped'?'已对应':'待核对')));
+  for(const place of p?.atlas?.selections??[]) if(!place.atlas_id)
+    panel.append(node('p','small',place.message));
   const seconds=p?.timing.target_duration_sec??state.draft.brief.target_duration_sec??state.readiness.metrics.total_sec;
   const meta=[o.story_beats.length+' 段',seconds?seconds+' 秒':'时长待分配',lines.length+' 句锁定台词'];
   if (p?.narration_count) meta.push(p.narration_count+' 段旁白');
@@ -864,6 +868,7 @@ function scriptPreview(report) {
     const row=node('div','script-beat');
     const duration=state.readiness.metrics.segments[i]?.duration_sec;
     row.append(node('strong','','第 '+(i+1)+' 段'+(duration?' · '+duration+' 秒':'')),node('p','',b.summary));
+    if(b.purpose)row.append(node('p','small','段落目的　'+b.purpose));
     for (const id of b.line_ids??[]) {
       const l=byId.get(id);
       if (l) row.append(node('blockquote','',l.speaker+'　'+l.text));

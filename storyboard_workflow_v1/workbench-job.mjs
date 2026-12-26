@@ -103,9 +103,11 @@ export async function startWorkbenchJob(ws, body, {conflict, save, execute, desc
       job.error = error.message;
       if (!job.errors.length) job.errors.push(nodeIssue(error));
     }
-    job.finished_at = new Date().toISOString();
-    job.status = job.error ? 'failed' : 'completed';
-    await save(ws);
+    // A polling client can restart the process immediately on a terminal
+    // response. Commit the waiting point and the terminal status together first.
+    const finished={...job,finished_at:new Date().toISOString(),status:job.error?'failed':'completed'};
+    await save(ws,false,finished);
+    Object.assign(job,finished);
   };
   // HTTP 客户端断开不会取消此任务。状态页只读同一条记录。
   void withPublicationBase(ws.run_dir,plan.base_id,run).catch(error => {

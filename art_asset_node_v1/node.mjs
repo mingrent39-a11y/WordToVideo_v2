@@ -1,4 +1,5 @@
 import { nodeIssue, NodeFailure } from '../shared/node-issue.mjs';
+import {trackRequest,readModelJson} from '../shared/model-usage.mjs';
 import { recordNodeIssues, withNodeErrorLog } from '../shared/agent-error-log.mjs';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, realpath, rename, stat, writeFile } from 'node:fs/promises';
@@ -115,7 +116,7 @@ function createTextGateway(config) {
       const maxTokens = Number.isInteger(config.textMaxTokens) && config.textMaxTokens > 0
         ? config.textMaxTokens
         : 16384;
-      const response = await fetchImpl(endpoint.href, {
+      const response = await trackRequest({kind:'text',model:textModel.trim()},()=>fetchImpl(endpoint.href, {
         method: 'POST',
         redirect: 'error',
         signal: AbortSignal.timeout(240_000),
@@ -124,12 +125,12 @@ function createTextGateway(config) {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({ model: textModel.trim(), messages, max_tokens: maxTokens }),
-      });
+      }));
       if (!response.ok) {
         await response.body?.cancel().catch(() => {});
         throw Object.assign(new Error(`规划模型 HTTP ${response.status}`),{http_status:response.status});
       }
-      const data = await response.json();
+      const data = await readModelJson(response);
       const choice = data?.choices?.[0];
       if (choice?.finish_reason === 'length') {
         const requestId = response.headers.get('x-request-id');

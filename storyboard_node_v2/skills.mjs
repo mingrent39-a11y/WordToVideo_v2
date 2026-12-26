@@ -1,4 +1,5 @@
 import {reviewSpace,reviseSpace} from './recovery.mjs';
+import {verifyFirstFrame,verifyPerformance} from '../shared/scene-guards.mjs';
 import {createRecovery} from '../shared/recovery.mjs';
 import {readFileSync} from 'node:fs';
 import {stageSchema,planSchema,checkCamera,checkCast} from './contracts.mjs';
@@ -16,10 +17,28 @@ export function stagePrompt(i,strict=false){
   ];
   const schema=stageSchema(i,['镜号'],strict);
   return text.replace(/^---[\s\S]*?---\n/,'')+'\n'+continuity+'\n仅输出合法 JSON。'+(i?cameraScope:'')+instructions[i]+
-    (i?'只返回本次输入 shots 的全部镜号，以实际 shot_id 替换示意键“镜号”。无法解决的冲突放入对应镜号的 needs_input 对象。':'')+
+    (i?'只返回本次输入 shots 的全部镜号，以实际 shot_id 替换示意键“镜号”。无法解决的冲突放入对应镜号的 needs_input 对象。':
+      '本次规划一整场。shots 数组每项仅有一个 shot_id。start_state、end_state、camera_intent、transition_to_next 和 beats 与 opening_camera 同级。仅最后一个镜头（包括单镜场次）的 transition_to_next 为 scene_end。'+
+      '按 action_sequence 原序分组，每镜动作时长相加最多 15 秒。timing_reference 如有提供，仅为满足时长的可行分组，仍按导演约束和画面衔接决定实际分镜。')+
     '\n本次输出以此 JSON Schema 为准：'+JSON.stringify(schema);
 }
 export const prompts=[0,1,2].map(i=>stagePrompt(i));
+
+// Inputs have already passed validateInput. Give planning one legal packing
+// of the current action durations, without changing any shot or dialogue.
+export function shotTimingReference(actions){
+  const groups=[];
+  let total_sec=0;
+  for(const {action_id,duration_sec} of actions){
+    total_sec+=duration_sec;
+    if(!groups.length || groups.at(-1).duration_sec+duration_sec>15)
+      groups.push({action_ids:[],duration_sec:0});
+    const group=groups.at(-1);
+    group.action_ids.push(action_id);
+    group.duration_sec+=duration_sec;
+  }
+  return {total_sec,groups};
+}
 
 function requireField(ok,message){
   if(!ok) throw Error(message);
@@ -60,7 +79,7 @@ function validatePlan(req,p){
       seconds+=a.duration_sec;
       return {...a,change:b.change};
     });
-    if(seconds>15)fail('超过15秒');
+    if(seconds>15)fail('合镜后 '+seconds+' 秒，超过 15 秒，请按原序在动作间分镜，可参考 timing_reference.groups');
   }
   if(k<req.action_sequence.length)errors.push('遗漏动作 '+req.action_sequence.slice(k).map(a=>a.action_id).join('、'));
   if(errors.length)throw Error(errors.join('；'));
@@ -130,6 +149,8 @@ export function checkMotion(frame,spec,cast,id){
 
 export async function runStages(input,call){
   const req=modelInput(input),views=input.atlas.bindings[input.location_id];
+  const timing=shotTimingReference(req.action_sequence);
+  if(timing.total_sec>15)req.timing_reference=timing;
   const plan=await call(0,req,views,x=>validatePlan(req,x));
   if(plan.status==='needs_input')return assemble(input,plan);
   const {shots}=plan;
@@ -137,8 +158,9 @@ export async function runStages(input,call){
   const ids=[...byId.keys()];
   const originals=s=>s.beats.map(({change,...a})=>a);
   const staging=s=>Object.fromEntries(s.beats.map(b=>[b.action_id,b.change]));
-  const context={characters:req.characters,direction_spec:req.direction_spec};
-  const frameInput={...context,props:req.props,shots:shots.map((s,i)=>({
+  const context={characters:req.characters,props:req.props,direction_spec:req.direction_spec,
+    ...(req.scene_context && {scene_context:req.scene_context})};
+  const frameInput={...context,shots:shots.map((s,i)=>({
     shot_id:s.shot_id,opening_camera:s.opening_camera,start_state:s.start_state,
     original_actions:originals(s),staging:staging(s),previous_end_state:shots[i-1]?.end_state??null,
     previous_transition:shots[i-1]?.transition_to_next??null
@@ -147,6 +169,7 @@ export async function runStages(input,call){
   const rawFrames=await call(1,frameInput,selected,(x,keys=ids,strict=false)=>
     checkBatch(1,x,keys,(id,f)=>{
       const {s,i}=byId.get(id);
+      verifyFirstFrame(req.scene_context,f,shots.slice(0,i).flatMap(prev=>prev.beats));
       const visible=f.characters.map(c=>c.name);
       requireField(new Set(visible).size===visible.length && visible.every(key=>req.characters.some(c=>c.id===key)),'重复或未知角色');
       requireField(new Set(f.props.map(p=>p.item.trim())).size===f.props.length,'重复道具');
@@ -190,6 +213,8 @@ export async function runStages(input,call){
     parts.forEach((part,i)=>{
       const beat=s.beats[i];
       requireField(part.action_id===beat.action_id,'动作应为 '+beat.action_id);
+      verifyPerformance(req.scene_context,part.performance_direction,beat,
+        req.action_sequence.slice(0,req.action_sequence.findIndex(a=>a.action_id===beat.action_id)));
       for(const [,ref] of part.performance_direction.matchAll(/\[(D\d+)\]/g))
         requireField(beat.dialogues.some(d=>d.id===ref),'引用了其他台词 '+ref);
       checkPerformance(beat,part.performance_direction,req.characters);

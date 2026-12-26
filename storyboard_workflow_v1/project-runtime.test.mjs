@@ -98,6 +98,7 @@ test('待人工处理只传问题类型与范围，普通限流仍由重试图�
   const {errors}=visualResult({all_ready:false,results:[row]});
   const item=intervention('keyframe',errors[0]);
   assert.equal(item.kind,'adjust_frame');
+  assert.equal(intervention('keyframe',{code:'USER_INPUT_REQUIRED'}).kind,'review_frame');
   assert.equal(item.shot_id,'s1');
   assert.equal(intervention('script',{code:'RATE_LIMITED'}),undefined);
   assert.equal(intervention('action',{code:'AUTH_FAILED'}).kind,'configure_model');

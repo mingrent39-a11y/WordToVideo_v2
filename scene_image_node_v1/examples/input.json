@@ -1,0 +1,8 @@
+{
+  "location": {"id":"tide_station","name":"潮汐观测站"},
+  "visual_style": {"style_id":"3d_animation","label":"3D 动漫风","details":"清透的青蓝海光和一点橘红色"},
+  "aspect_ratio": "16:9",
+  "requirements": ["小型海边观测室，清晨，四面都在同一室内。","正面有一扇圆形大舷窗，能看见海面。"],
+  "excluded_props": ["望远镜","观测日记"],
+  "brief": "左墙有一扇珊瑚橘色防水门，右墙是嵌入式仪表柜，后墙有一架通向顶舱的短梯。中央留出表演空间。"
+}

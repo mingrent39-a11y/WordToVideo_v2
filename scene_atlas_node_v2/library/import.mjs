@@ -15,7 +15,9 @@
  */
 import { copyFile, mkdir, readdir, readFile, stat } from 'node:fs/promises';
 import { basename, extname, join, resolve } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { pathToFileURL } from 'node:url';
+import {importLocalAtlas} from './local-atlas.mjs';
+import {saveJson} from '../../shared/atomic-json.mjs';
 import { ATLAS_DIR, atlasName, registerEntry } from './node.mjs';
 import { BASELINE_ANGLES, VIEW_DIRECTIONS, isSceneType } from './types.mjs';
 import { getStyle } from './styles.mjs';
@@ -34,6 +36,7 @@ function parseArgs(argv) {
     if (argv[i] === '--config') args.config = argv[++i];
     else if (argv[i] === '--source') args.source = argv[++i];
     else if (argv[i] === '--dry-run') args.dryRun = true;
+    else if (argv[i] === '--local') args.local = true;
     else throw new Error(`未知参数：${argv[i]}`);
   }
   if (!args.config || !args.source) throw new Error('需要 --config <json> 和 --source <目录>');
@@ -92,14 +95,26 @@ async function main() {
     const match = folder.match(/^(\d+)\s*[-_]\s*(.+)$/);
     const locationName = (match ? match[2] : folder).trim();
     const sceneType = config.locations?.[locationName];
-    if (!sceneType) {
+    if (!sceneType && !args.local) {
       throw new Error(`地点「${locationName}」未在配置 locations 中映射 scene_type`);
     }
-    if (!isSceneType(sceneType)) throw new Error(`地点「${locationName}」映射的 scene_type 无效：${sceneType}`);
+    if (!args.local && !isSceneType(sceneType)) throw new Error(`地点「${locationName}」映射的 scene_type 无效：${sceneType}`);
 
     const sourceDir = join(sourceRoot, folder);
     const files = await listImages(sourceDir);
     const picked = pickViewFiles(files, locationName, config.scenes?.[locationName]);
+    if(new Set(Object.values(picked)).size!==4 || Object.values(picked).some(file=>!file.toLowerCase().endsWith('.png')))
+      throw Error(locationName+' 需要四张不同的 PNG 图才能交付场景包');
+    if(args.local) {
+      const views={};
+      for(const d of VIEW_DIRECTIONS)views[d]={image:await readFile(join(sourceDir,picked[d])),
+        description:config.angles?.[locationName]?.[d]};
+      const entry=await importLocalAtlas({name:locationName,style:config.style,description:config.descriptions?.[locationName],views},
+        {atlasDir:ATLAS_DIR,dryRun:args.dryRun});
+      results.push(entry);
+      console.log((args.dryRun?'预演 ':'导入 ')+entry.name);
+      continue;
+    }
 
     const groupName = `${locationName}+${styleName}`;
     const targetDir = join(ATLAS_DIR, 'images', groupName);
@@ -123,6 +138,7 @@ async function main() {
       scene_type: sceneType,
       style: config.style,
       variant: groupName,
+      scene_json: 'images/'+groupName+'/scene.json',
       name: groupName,
       label: groupName,
       default: true,
@@ -132,7 +148,12 @@ async function main() {
       generated_at: new Date().toISOString().slice(0, 10),
     };
     if (config.style_name) entry.style_name = config.style_name;
-    if (!args.dryRun) await registerEntry(entry);
+    if (!args.dryRun) {
+      const manifestViews=Object.fromEntries(VIEW_DIRECTIONS.map(d=>[d,{image:basename(views[d].image),description:views[d].angle}]));
+      await saveJson(join(targetDir,'scene.json'),{locations:[{id:sceneType,name:locationName,
+        description:config.descriptions?.[locationName]||locationName,views:manifestViews}]});
+      await registerEntry(entry);
+    }
     results.push(entry);
     console.log(`${args.dryRun ? '· 预演' : '✔ 导入'} ${atlasName(sceneType, config.style)} → ${targetDir}`);
   }

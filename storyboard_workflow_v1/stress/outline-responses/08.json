@@ -1,0 +1,303 @@
+{
+  "intent": "edit",
+  "reply": "按你的设定成稿了：三段各10秒，反转的落点放在第三段翻纸的那一下——前两段只让讲义露出侧面和背面，观众和向晴一起误以为「没人来」，直到看见明天的课表才明白错的是日期。两句台词分别锁在第一、三段，全片无字幕无旁白，只留现场环境声；地点名严格用「办公室」和「临时培训室」。结尾她抬头看空座的那一眼，与开场对空椅子练习形成呼应。",
+  "notes": [
+    {
+      "topic": "片名",
+      "kind": "preference",
+      "summary": "片名沿用《第一堂课》",
+      "quote": "《第一堂课》",
+      "strength": "must",
+      "targets": [
+        "outline.title"
+      ]
+    },
+    {
+      "topic": "时长",
+      "kind": "preference",
+      "summary": "全片30秒，三段各10秒",
+      "quote": "30 秒，三段各 10 秒",
+      "strength": "must",
+      "targets": [
+        "brief.target_duration_sec",
+        "outline.story_beats[b1]",
+        "outline.story_beats[b2]",
+        "outline.story_beats[b3]"
+      ]
+    },
+    {
+      "topic": "画幅",
+      "kind": "preference",
+      "summary": "横屏16:9",
+      "quote": "横屏 16:9",
+      "strength": "must",
+      "targets": [
+        "brief.aspect_ratio"
+      ]
+    },
+    {
+      "topic": "画风",
+      "kind": "preference",
+      "summary": "极简自然光画风",
+      "quote": "极简自然光画风",
+      "strength": "must",
+      "targets": [
+        "outline.visual_style",
+        "outline.constraints[k10]"
+      ]
+    },
+    {
+      "topic": "人物",
+      "kind": "preference",
+      "summary": "全片只让讲师向晴出镜",
+      "quote": "只出镜讲师向晴",
+      "strength": "must",
+      "targets": [
+        "outline.characters[c1]",
+        "outline.constraints[k1]"
+      ]
+    },
+    {
+      "topic": "地点",
+      "kind": "preference",
+      "summary": "地点名称严格保留「办公室」和「临时培训室」，后者是借用空间，有黑板、讲台和课桌",
+      "quote": "地点名称严格保留「办公室」和「临时培训室」，后者是借用的空间，有黑板、讲台和课桌",
+      "strength": "must",
+      "targets": [
+        "outline.locations[l1]",
+        "outline.locations[l2]",
+        "outline.constraints[k2]"
+      ]
+    },
+    {
+      "topic": "对白",
+      "kind": "preference",
+      "summary": "只保留指定两句中文，不加字幕或旁白",
+      "quote": "只保留以上两句中文，不加字幕或旁白",
+      "strength": "must",
+      "targets": [
+        "brief.dialogue_count",
+        "brief.max_subtitle_hanzi",
+        "brief.max_narration_hanzi",
+        "outline.constraints[k3]",
+        "outline.constraints[k6]",
+        "outline.constraints[k7]"
+      ]
+    }
+  ],
+  "patch": {
+    "brief": {
+      "theme": "新员工入职培训前的一场乌龙：讲师练好开场，却发现今天根本没有她的课",
+      "goal": "让新员工看到紧张和出错都被允许，准备可以再来一天",
+      "audience": "新入职员工",
+      "format": "三段式反转短片",
+      "tone": "克制、温和，带一点自嘲的轻喜感",
+      "language": "中文",
+      "target_duration_sec": 30,
+      "aspect_ratio": "16:9",
+      "dialogue_mode": "allowed",
+      "dialogue_count": 2,
+      "max_subtitle_hanzi": 0,
+      "max_narration_hanzi": 0
+    },
+    "outline": {
+      "title": "第一堂课",
+      "logline": "讲师向晴在办公室对着空椅子练好开场，抱讲义走进借用的临时培训室却撞见一排空座，翻开才发现拿的是明天的课表，她笑着决定再练一天。",
+      "visual_style": "极简自然光画风：窗光为主，画面留白，陈设精简，无花字与装饰",
+      "camera_feel": "以固定机位平视为主，轻微呼吸感，不炫技，让停顿自己说话",
+      "story_beats": {
+        "upsert": [
+          {
+            "id": "b1",
+            "summary": "自然光斜照的办公室里，向晴把一摞讲义在桌面上墩齐，转向面前几把空椅子，清了清嗓子，练习开场问候。",
+            "purpose": "让观众相信培训马上开始，她只是紧张地预演",
+            "duration_sec": 10,
+            "entity_ids": [
+              "c1",
+              "l1",
+              "p1"
+            ],
+            "dialogue_slots": [
+              {
+                "speaker_id": "c1",
+                "text": "各位早上好。"
+              }
+            ],
+            "forbidden_terms": [
+              "课表"
+            ]
+          },
+          {
+            "id": "b2",
+            "summary": "向晴抱着那摞讲义走进临时培训室，借用的空间里黑板、讲台和课桌都在；她在讲台前站定，看清一排空座后呆住，手指无意识地收紧。",
+            "purpose": "打断预期：场地齐备却空无一人，观众和她一起以为出了大问题",
+            "duration_sec": 10,
+            "entity_ids": [
+              "c1",
+              "l2",
+              "p1"
+            ],
+            "dialogue_slots": [],
+            "forbidden_terms": [
+              "课表"
+            ]
+          },
+          {
+            "id": "b3",
+            "summary": "向晴仍在临时培训室的讲台边，低头翻开讲义，最上面一页写着明天的课表，今天这间借用的教室并没有她的课；她抬头看向那排空座，无奈又释然地笑着说出自己的决定。",
+            "purpose": "揭示乌龙的原因在纸上而不在人，紧张转为释然",
+            "duration_sec": 10,
+            "entity_ids": [
+              "c1",
+              "l2",
+              "p1",
+              "p2"
+            ],
+            "dialogue_slots": [
+              {
+                "speaker_id": "c1",
+                "text": "那就再练一天。",
+                "after_action": "低头翻开讲义"
+              }
+            ],
+            "action_order": [
+              "低头翻开讲义",
+              "抬头看向那排空座"
+            ],
+            "reveal_terms": [
+              "明天的课表"
+            ],
+            "reveal_after": "低头翻开讲义"
+          }
+        ]
+      },
+      "characters": {
+        "upsert": [
+          {
+            "id": "c1",
+            "name": "向晴",
+            "description": "新员工培训讲师，全片唯一出镜者，visibility 为 on_screen",
+            "visibility": "on_screen"
+          }
+        ]
+      },
+      "locations": {
+        "upsert": [
+          {
+            "id": "l1",
+            "name": "办公室",
+            "description": "向晴日常办公的房间，窗光、桌面、几把空椅子",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "l2",
+            "name": "临时培训室",
+            "description": "临时借用的空间，保留原有的黑板、讲台和一排课桌",
+            "visibility": "on_screen"
+          }
+        ]
+      },
+      "props": {
+        "upsert": [
+          {
+            "id": "p1",
+            "name": "一摞讲义",
+            "description": "向晴整理并抱走的一摞纸，前两段只可见侧面与背面，第三段才被翻开",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "p2",
+            "name": "明天的课表",
+            "description": "夹在讲义最上面的一页，写着明天的日期，只在第三段翻开后可见",
+            "visibility": "on_screen"
+          }
+        ]
+      },
+      "constraints": {
+        "upsert": [
+          {
+            "id": "k1",
+            "text": "全片只有讲师向晴出镜，不得出现其他人物、倒影、回忆影像或画外手；办公室的椅子与培训室的课桌始终空着。",
+            "kind": "visibility",
+            "entity_ids": [
+              "c1"
+            ]
+          },
+          {
+            "id": "k2",
+            "text": "地点名称严格使用「办公室」与「临时培训室」，不得改名或另起别名；临时培训室须呈现为借用空间，可见黑板、讲台和课桌。",
+            "kind": "continuity",
+            "entity_ids": [
+              "l1",
+              "l2"
+            ]
+          },
+          {
+            "id": "k3",
+            "text": "全片只有两句中文对白，按顺序为第一段「各位早上好。」与第三段「那就再练一天。」，逐字保留，不得增删改字或添加第三句。",
+            "kind": "text"
+          },
+          {
+            "id": "k4",
+            "text": "第一段向晴对着空椅子说出的台词必须逐字出现。",
+            "kind": "text",
+            "beat_id": "b1",
+            "required_text": "各位早上好。"
+          },
+          {
+            "id": "k5",
+            "text": "第三段向晴在翻开讲义、看见明天的课表之后说出的台词必须逐字出现。",
+            "kind": "text",
+            "beat_id": "b3",
+            "required_text": "那就再练一天。"
+          },
+          {
+            "id": "k6",
+            "text": "全片不加任何字幕、花字或屏幕文字叠加。",
+            "kind": "text"
+          },
+          {
+            "id": "k7",
+            "text": "全片无旁白与画外解说；这不是静音片，可保留翻纸、脚步等现场环境声。",
+            "kind": "audio"
+          },
+          {
+            "id": "k8",
+            "text": "第一段不得明示或暗示讲义里夹着明天的课表；纸叠只可露出侧面、背面或边缘，不出现翻页动作与可读页面。",
+            "kind": "visibility",
+            "beat_id": "b1",
+            "entity_ids": [
+              "p1"
+            ]
+          },
+          {
+            "id": "k9",
+            "text": "第二段仍不得明示或暗示课表内容；讲义始终抱在胸前，只可见侧面与背面，不翻开。",
+            "kind": "visibility",
+            "beat_id": "b2",
+            "entity_ids": [
+              "p1"
+            ]
+          },
+          {
+            "id": "k10",
+            "text": "极简自然光画风：以窗光等自然光源为主，画面留白、道具精简，横屏16:9，三段各10秒共30秒。",
+            "kind": "style"
+          }
+        ]
+      },
+      "suggestions": {
+        "upsert": [
+          {
+            "id": "s1",
+            "text": "第二段可让黑板上留着上一位借用者未擦净的半行字迹，强化「借用空间」的临时感，但不写出任何课程名或日期。"
+          },
+          {
+            "id": "s2",
+            "text": "第三段收尾可停在她把讲义重新墩齐的小动作上，与第一段的墩齐形成回看呼应。"
+          }
+        ]
+      }
+    }
+  }
+}

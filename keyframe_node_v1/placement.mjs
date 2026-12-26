@@ -1,5 +1,6 @@
 import {dualRules,dualSummary,dualPerson} from './dual-reference.mjs';
 import { systemPrompt, cropPlacementPrompt, dualPlacementPrompt } from './prompt.mjs';
+import { supportRule } from '../shared/storyboard/plate.mjs';
 
 const isObject = value => value && typeof value === 'object' && !Array.isArray(value);
 const isText = value => typeof value === 'string' && value.trim().length > 0;
@@ -58,7 +59,9 @@ export function preparePlacement(input, plan) {
     characters, anchors, missing, trackedProps,
     routeC: plan.context.edit_reference?.route_c,
     dual: plan.context.edit_reference?.dual,
+    quality_feedback:plan.context.quality_feedback,
     frame_layout: plan.context.frame_layout,
+    reserved_space: context.reserved_space ?? input.storyboard_shot?.opening_camera?.composition?.reserved_space,
     props: plan.context.props,
     edit_instructions: plan.context.edit_reference?.instructions || plan.context.edit_instructions,
   };
@@ -73,12 +76,26 @@ export function placementMessages(context, image, previous) {
       ...(context.dual ? [{type:'image_url',image_url:{url:previous}}] : []),
       { type: 'text', text: JSON.stringify({
         ...(context.dual && {previous_shot:context.dual}),
+        ...(context.quality_feedback && {previous_image_issues:context.quality_feedback}),
         characters: [...characters.values()], anchors: [...anchors.values()], frame_layout, props,
+        ...(isText(context.reserved_space) && {reserved_space:context.reserved_space}),
         ...(trackedProps.size && { tracked_props: [...trackedProps.values()] }),
         ...(edit_instructions && { edit_instructions }),
       }) },
     ] },
   ];
+}
+
+// A new vehicle may supply its own floor. Recheck only if both the shot and
+// the refusal mention this support. Never override an explicit missing anchor.
+export function placementFeedback(context, placement) {
+  if (!isText(context.reserved_space) || placement.status !== 'needs_reframe') return;
+  const movable = /车厢|车内|车身|车斗|马车|甲板|舰桥|船|艇|舱|筏/;
+  if (!movable.test(context.frame_layout) || !movable.test(context.reserved_space)) return;
+  const missingSupport = placement.missing.some(({character_id,reason}) =>
+    !context.characters.get(character_id)?.anchor_id && movable.test(reason)
+    && /缺少|没有|不存在|未见|不具备|新增|空景|空无/.test(reason));
+  if (missingSupport) return supportRule+'请重看原图，结合 reserved_space 和 frame_layout 核对第 0 秒的承托关系。若实际放不下或有遮挡仍报告 missing。';
 }
 
 export function validatePlacement(context, result) {

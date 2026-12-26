@@ -9,7 +9,7 @@ import {masterOf,rebuildScript} from './state/scripts.mjs';
 import {cliProject} from './cli-project.mjs';
 import {check,packages} from '../outline_node_v2/contracts.mjs';
 import {cases} from '../interaction_agent_node_v1/integration/cases.mjs';
-import {digest,snapshot} from '../interaction_agent_node_v1/integration/regression/replay.mjs';
+import {digest,snapshot,expectedDelivery} from '../interaction_agent_node_v1/integration/regression/replay.mjs';
 const {samples}=await snapshot();
 
 function recorded(calls,packet) {
@@ -46,7 +46,7 @@ async function conversation(id) {
   const approved=await stepOutlineTurn(session,{confirm:true,script_settings:row.style?{style_id:row.style}:{}});
   assert.equal(approved.stage,'confirmed');
   const bundle=buildFinalBundle(approved.session);
-  assert.deepEqual(bundle.script_input,row.packet);
+  assert.deepEqual(bundle.script_input,expectedDelivery(id,row).packet);
   const restored=JSON.parse(JSON.stringify(approved.session));
   assert.deepEqual(buildFinalBundle(restored),bundle);
   restored.last_result.script_input.logline='不属于批准稿的梗概';
@@ -57,7 +57,7 @@ async function conversation(id) {
 
 for (const [id,row] of Object.entries(samples)) test('工作流 V3 全量交付与忠实度审阅 · '+cases[id].label,async t=>{
   const {bundle}=await conversation(id);
-  const model=recorded(row.replies,row.packet);
+  const model=recorded(row.replies,expectedDelivery(id,row).packet);
   const runDir=await mkdtemp(join(tmpdir(),'workflow-creative-'));
   t.after(()=>rm(runDir,{recursive:true,force:true}));
   const stage=await runScriptStage(bundle,model,{runDir});

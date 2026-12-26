@@ -10,7 +10,7 @@
 node camera_setup_node_v2/cli.mjs scene_atlas_node_v2/examples/scene_package/scene.json storyboard_node_v2/examples/replay/delivery_packages/opening_camera.json runs/camera-example-v2 camera_setup_node_v2/boxes.example.json
 ```
 
-在线模式读取项目根目录 .env 的 WORKFLOW_API_URL、WORKFLOW_API_KEY 和 WORKFLOW_MODEL。--live 会将每镜指定原图和分镜数据发往配置的 HTTPS Chat Completions 服务，产生按量费用。partial 自动发送原图和实际裁剪图复核，--review 将复核扩大到其他正式取景。默认并发 2。非法坐标、取景格式错误或 exact 复核拒绝共享一次重试机会。明确不可行、网络或鉴权错误不自动重试。
+在线模式读取项目根目录 .env 的 WORKFLOW_API_URL、WORKFLOW_API_KEY 和 WORKFLOW_MODEL。--live 会将每镜指定原图和分镜数据发往配置的 HTTPS Chat Completions 服务，产生按量费用。partial 自动发送原图和实际裁剪图复核，--review 将复核扩大到其他正式取景。默认并发 2。非法坐标、取景格式错误、误把首帧道具判为底图缺失或 exact 复核拒绝共享一次纠错机会。原图缺失、鉴权失败和确实无法取景时停止。
 
 ```sh
 node camera_setup_node_v2/cli.mjs scene.json opening_camera.json out-001 --live
@@ -19,7 +19,9 @@ node camera_setup_node_v2/cli.mjs scene.json opening_camera.json out-002 --live 
 
 scene.json 使用场景图集 V2 包，相对路径必须指向包内文件。opening_camera.json 按镜号索引，自动读取同目录 first_frame.json 和 shot_spec.json，有则按镜号附带首帧、运镜及动作。不要跨场混装。默认按镜号自然排序。上游旧 transition_to_next 不覆盖本节点的判定。
 
-手工框可用单镜 crop_box 或独立 boxes.json，均为原图整数像素对象 {x,y,width,height}，要求严格 16:9。手工框优先，不自动修改。未指定 --live 且缺少框时仅生成 preview。视觉模型使用另一套内部协议，见 [系统提示词](prompts/system.txt)。相对坐标先换算成像素，围绕框中心扩展为 16:9，边界处平移或舍去不足一组 16×9 的余量。明显偏离画幅的框要求重试。地标框可以跨出画面，程序检查数值合法性，实际语义由模型判断，建议首轮使用复核。
+制作画幅默认为 `16:9`。竖屏和方形传 `--aspect=9:16` 或 `--aspect=1:1`，程序接口使用 `aspectRatio`。工作流从定稿的制作设置取值。手工框可用单镜 `crop_box` 或独立 `boxes.json`，均为原图整数像素对象 `{x,y,width,height}`，必须符合目标比例。手工框优先，程序不会自动修改。缺少框且未指定 `--live` 时仅生成预览。
+
+视觉模型使用另一套内部协议，见[系统提示词](prompts/system.txt)。相对坐标先换算成像素，围绕框中心扩展为目标比例，在边界处平移或舍去不足一组的余量。明显偏离画幅的框要求重试。地标框可以跨出画面，程序检查数值合法性，实际构图仍需复核。
 
 ## 程序接口
 
@@ -50,13 +52,17 @@ const results = await runCameraSetup({
 - 全部成功才发布 camera_setup.json。每个镜号仅包含相对路径 camera_image 和 transition，表示到下一镜的关系，场末为 null。
 - crop-log.json 记录尝试、原因、坐标、像素框、几何指标和状态，仅供内部排查。部分成功时不得跳过失败镜头拼接。退出码 0 全部成功，2 待补输入，1 运行错误。
 
-同地点、同一源文件才比较几何。中心距离按较小框宽高分别归一化后取欧氏距离，要求 ≤0.40，宽度倍率 ≤1.80，交集占较小框 ≥50%。明确切镜优先，固定机位允许 1% 的位移与倍率误差。运镜文字仅作关键词辅助，无法可靠识别所有叙事跳跃，请使用 forceCuts 标注明确切点。
+同地点、同一源文件才比较几何。中心距离按较小框宽高分别归一化后取欧氏距离，要求 ≤0.40，宽度倍率 ≤1.80，交集占较小框 ≥50%。固定机位额外要求中心距离 ≤0.03、宽度倍率 ≤1.04，给轻微裁剪偏差留出余量。阈值为经验值，可在[边界测试](transition.test.mjs)中核对。
+
+`forceCuts` 和明确的后续切镜优先。「切到远景后固定」描述本镜开场，「不变焦」仍按固定机位处理。文字识别依靠关键词，分镜与实际意图有差异时可在工作台逐镜覆盖。运行时 `transition_analysis` 保存判定原因和可计算的几何指标，便于核对首帧是否沿用前镜。
 
 ## 离线验证
 
 在本目录执行 npm test 和 npm run stress。压力测试使用仓库内六份历史分镜和原图，注入模拟坐标，验证 45 镜文件交付及 38 对衔接。模拟结果不能用来评估模型取景质量。
 
 ## 视觉取景分级
+
+分镜、取景和复核共用[底图规则](../shared/storyboard/plate.mjs)。固定地标须有原图依据，人物、随车船移动的部件和剧情道具需要预留空间。旧分镜把部件误列为必留项时，结合首帧道具名称与状态判断是否值得重看。仅在获得有效裁剪框并完成像素校验后才能交付。复核意见不会改写原始分镜。
 
 有明确 first_frame.content 时，取景参考完整动作，复核独立检查开场构图、站位、关键道具和活动空间。复核请求不传后续运镜、动作序列或前一次模型的偏差说明，后续表演风险保留在部分匹配警告中。缺少首帧描述时沿用完整分镜复核。
 

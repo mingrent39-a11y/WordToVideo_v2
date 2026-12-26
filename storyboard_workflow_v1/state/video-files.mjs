@@ -1,8 +1,9 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { closeSync, constants, copyFileSync, fsyncSync, linkSync, mkdirSync, openSync,
+import { closeSync, constants, copyFileSync, fsyncSync, mkdirSync, openSync,
   readSync, realpathSync, statSync, unlinkSync } from 'node:fs';
 import { dirname, join, sep } from 'node:path';
 import { conflict, objectPath } from './manager.mjs';
+import {installObject} from './object-files.mjs';
 
 const type = 'video/mp4';
 const verified = new Map();
@@ -54,11 +55,12 @@ export function storeVideo(root, source) {
     // 独立副本确保修改旧导出文件不会破坏历史。
     copyFileSync(source,tmp,constants.COPYFILE_EXCL | constants.COPYFILE_FICLONE);
     try {
-      const fd=openSync(tmp,'r');
+      // Windows 的 fsync 需要可写句柄。只打开临时副本，不截断内容。
+      const fd=openSync(tmp,process.platform==='win32'?'r+':'r');
       try { fsyncSync(fd); } finally { closeSync(fd); }
       if (fileHash(tmp)!==sha) throw conflict('视频复制期间发生变化');
-      try { linkSync(tmp,path); } catch (e) { if (e.code!=='EEXIST') throw e; }
-    } finally { unlinkSync(tmp); }
+    } catch (error) { unlinkSync(tmp); throw error; }
+    installObject(tmp,path);
     if (!checkedVideo(root,sha)) throw conflict('视频对象校验失败');
   }
   return {sha,bytes,type,role:'video'};

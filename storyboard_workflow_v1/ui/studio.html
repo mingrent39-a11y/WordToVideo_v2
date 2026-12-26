@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>WordToVideo · 制作现场</title>
+  <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/usage.css">
+  <script src="/usage.js" defer></script>
+  <script type="module" src="/studio.mjs"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a href="/studio" class="brand" aria-label="WordToVideo 制作现场首页">
+      <svg viewBox="0 0 36 36" width="34" height="34" fill="none" aria-hidden="true">
+        <rect width="36" height="36" rx="10" fill="#154c3c"/>
+        <path d="m7 12 6 14 5-11 5 11 6-14" stroke="#f3ffba" stroke-width="3.2" stroke-linejoin="round"/>
+        <circle cx="18" cy="8" r="2.3" fill="#f3ffba"/>
+      </svg>WordToVideo
+    </a>
+    <span class="section-name">制作现场</span>
+    <div class="tools">
+      <span id="mode" class="mode">连接本机</span>
+      <select id="projects" aria-label="切换或新建项目"><option>项目列表</option></select>
+      <a class="minor" href="/?projects=1" id="workbench">完整工作台 ↗</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div id="notice" role="alert" hidden></div>
+  <div class="title-line">
+    <div><div class="overline" id="eyebrow">VIDEO AGENT</div><h1 id="title">载入项目</h1></div>
+    <div class="project-actions">
+      <span id="session"></span>
+      <button type="button" id="talk" aria-haspopup="dialog" aria-controls="talkDialog">讲解提纲</button>
+      <button type="button" id="refresh" aria-label="刷新项目状态" title="从服务器刷新项目状态">
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8a7 7 0 1 0-.4 5M17 3v5h-5"/></svg>刷新
+      </button>
+      <button type="button" id="new" hidden>＋ 新建演示</button>
+    </div>
+  </div>
+  <section class="hero" aria-label="项目监看和下一步">
+    <figure>
+      <div class="screen" id="screen"></div>
+      <figcaption><span id="mediaKind">画面预览</span><span id="spec"></span></figcaption>
+    </figure>
+    <article class="cue" id="cue" aria-live="polite" aria-busy="true">
+      <div class="kicker"><i></i><span id="step">项目状态</span></div>
+      <h2 id="headline">正在读取工作流</h2>
+      <p id="detail"></p>
+      <div id="excerpt"></div>
+      <div class="actions" id="actions"></div>
+      <p class="hint" id="hint"></p>
+    </article>
+  </section>
+  <section class="graph-card" aria-labelledby="flow-title">
+    <div class="section-head">
+      <h2 id="flow-title">制作流程 <span>LangGraph</span></h2>
+      <div class="legend">
+        <span data-tone="done">完成</span><span data-tone="reused">复用</span>
+        <span data-tone="waiting">待审核</span><span data-tone="failed">失败 / 退回</span>
+      </div>
+    </div>
+    <div class="scroll" id="flowScroll">
+      <div id="graph"><svg id="edges" aria-hidden="true"></svg><div id="nodes"></div></div>
+    </div>
+    <div class="graph-foot">
+      <span id="thread">选择节点，查看输入、输出与实际结果</span>
+      <div><button id="eventsLink">执行记录</button><button id="costLink">调用成本</button></div>
+    </div>
+  </section>
+  <section class="inspector" id="inspect" aria-label="节点和运行详情">
+    <div class="tabs" role="group" aria-label="详情">
+      <button data-tab="node" aria-pressed="true">节点详情</button>
+      <button data-tab="events" aria-pressed="false">执行记录</button>
+      <button data-tab="usage" aria-pressed="false">调用成本 <span id="count">0</span></button>
+      <span id="summary"></span>
+    </div>
+    <div id="panel"></div>
+  </section>
+  <footer><span>WordToVideo · 本机工作流</span><span id="footer-note"></span></footer>
+</main>
+<dialog id="talkDialog" aria-labelledby="talkTitle">
+  <div class="overline">PRESENTER NOTES</div>
+  <h2 id="talkTitle">这一页怎么讲</h2>
+  <div id="talkContent"></div>
+  <form method="dialog" class="actions"><button class="primary">返回现场</button></form>
+</dialog>
+<dialog id="returnDialog" aria-label="退回当前镜头">
+  <form id="returnForm">
+    <div class="overline">VIDEO REVIEW</div>
+    <h2>退回当前镜头</h2>
+    <label for="reason">需要再次核对的内容</label>
+    <textarea id="reason" rows="3" maxlength="500" required>请复核挥手次数和句尾口型。</textarea>
+    <p>本次退回会锁定正式导出，保留原片和处理意见。</p>
+    <div class="actions"><button type="button" id="cancelReturn">取消</button><button class="primary" type="submit">确认退回</button></div>
+  </form>
+</dialog>
+<noscript>请启用 JavaScript 后打开本地演示页面。</noscript>
+</body>
+</html>

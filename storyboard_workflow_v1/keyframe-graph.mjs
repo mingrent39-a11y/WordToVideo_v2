@@ -100,7 +100,7 @@ export async function executeFrameBatch({shots, dependencies = new Map(), contin
 }
 
 const Frame = Annotation.Root({
-  requested:Annotation(), selected:Annotation(), status:Annotation(), widened:Annotation(),
+  requested:Annotation(), selected:Annotation(), status:Annotation(), widened:Annotation(), next:Annotation(),
 });
 
 function selectRoute({requested}, {original, reference, editable, repair, crop}) {
@@ -111,30 +111,53 @@ function selectRoute({requested}, {original, reference, editable, repair, crop})
   return crop && !repair ? 'C' : 'D';
 }
 
-// 单镜每次最多放宽一次取景。仅在明确缺少画内主体时触发，网关错误没有回到生图的边。
-export async function executeFrameRoute({requested, prepare, inspect, crop, render, canWiden, widen}) {
-  let result;
+// Only a successful render reaches review. Transport failures never enter the correction loop.
+export async function executeFrameRoute({requested, prepare, inspect, crop, render, canWiden, widen, review}) {
+  let result,adjustment,reason;
   const graph = new StateGraph(Frame)
     .addNode('check_inputs',async () => {
       result = await prepare();
       return {status:result?.status ?? 'ready'};
     })
-    .addNode('choose_route',async state => ({selected:selectRoute(state,await inspect())}))
+    .addNode('choose_route',async state => {
+      const facts=await inspect();
+      return {selected:adjustment?.route ?? selectRoute(state,facts)};
+    })
     .addNode('crop_reference',async () => ({selected:await crop() ? 'C' : 'D'}))
-    .addNode('widen_camera',async () => ({widened:await widen()}))
+    .addNode('review',async ({selected,widened})=>{
+      adjustment=await review(result,selected);
+      if(!adjustment)return {next:END};
+      if(adjustment.widen)return {next:!widened && canWiden(result,true)?'widen_camera':END};
+      return {next:'choose_route'};
+    })
+    .addNode('widen_camera',async () => {
+      reason=result.issue || '视觉审核确认当前构图容纳不下必入画主体';
+      let widened;
+      try { widened=await widen(); }
+      catch(error) {
+        if(!review || result.status!=='succeeded') throw error;
+        // A missing source or failed local crop must not discard an already rendered candidate.
+        result={status:'needs_reframe',stage:'reframe',issue:'放宽机位失败 · '+error.message};
+        return {widened:false};
+      }
+      if(widened)adjustment={widen:true,feedback:adjustment?.feedback};
+      return {widened};
+    })
     .addEdge(START,'check_inputs')
     .addConditionalEdges('check_inputs',s=>s.status==='ready' ? 'choose_route' : END,['choose_route',END])
     .addConditionalEdges('choose_route',s=>s.selected==='C' ? 'crop_reference' : s.selected,
       ['A','B','crop_reference','D','D1','D2','repair'])
     .addConditionalEdges('crop_reference',s=>s.selected,['C','D'])
+    .addConditionalEdges('review',s=>s.next,['choose_route','widen_camera',END])
     .addConditionalEdges('widen_camera',s=>s.widened ? 'choose_route' : END,['choose_route',END]);
   for (const route of ['A','B','C','D','D1','D2','repair']) {
     graph.addNode(route,async ({widened}) => {
-      const current = await render(route);
-      result = widened ? {...current,reframe_reason:result.issue} : current;
+      const current = await render(route,adjustment);
+      result = widened ? {...current,reframe_reason:reason} : current;
       return {status:result.status};
-    }).addConditionalEdges(route,s=>!s.widened && s.status==='needs_reframe' && canWiden(result)
-      ? 'widen_camera' : END,['widen_camera',END]);
+    }).addConditionalEdges(route,s=>s.status==='succeeded' && review ? 'review' :
+      !s.widened && s.status==='needs_reframe' && canWiden(result)
+      ? 'widen_camera' : END,['review','widen_camera',END]);
   }
   await graph.compile({name:'keyframe-route',checkpointer:false}).invoke({requested,widened:false});
   return result;

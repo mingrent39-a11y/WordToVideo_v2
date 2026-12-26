@@ -1,6 +1,7 @@
 import {isDeepStrictEqual as equal} from 'node:util';
 import {object,text,inspectReadiness} from './contracts.mjs';
 import {beatText} from './quality.mjs';
+import {beatCast} from '../shared/creative-cast.mjs';
 
 // Only load the receiver's input contract. No model, workflow or execution entry point.
 async function receiver() {
@@ -93,6 +94,9 @@ export async function prepareScriptHandoff(session,settings={}) {
     return {report};
   }
   if (!report.needs_style) report.settings.style_id=packet.visual_style.style_id;
+  for (const [id,{missing}] of beatCast(packet)) {
+    if (missing.length) warnings.push(id+' 摘要或台词涉及未关联的已登记人物 '+missing.join('、')+'，请核对本段人物。');
+  }
   const mentioned=[];
   for (const kind of ['characters','locations','props']) for (const asset of packet[kind]) {
     if (asset.visibility!=='mentioned_only') continue;
@@ -101,6 +105,8 @@ export async function prepareScriptHandoff(session,settings={}) {
       warnings.push('根据文字说明将「'+asset.name+'」按仅提及处理，不安排出镜。');
   }
   report.preview={
+    requirement_checks:s.versions.at(-1)?.requirement_checks??[],
+    production_settings:packet.production_settings??{},
     title:packet.creative_brief.title,logline:packet.logline,beat_count:packet.story_beats.length,
     character_count:packet.characters.length,location_count:packet.locations.length,prop_count:packet.props.length,
     locked_count:packet.locked_dialogue.length,narration_count:packet.story_beats.filter(b=>b.narration).length,
@@ -108,6 +114,14 @@ export async function prepareScriptHandoff(session,settings={}) {
     timing:packet.timing,visual_style:report.needs_style?null:packet.visual_style
   };
   report.preflight_ok=issues.every(issue=>issue===pending);
+  if(!report.needs_style) {
+    try {
+      const {previewAtlas}=await import('../scene_atlas_node_v2/node.mjs');
+      report.preview.atlas=await previewAtlas(packet);
+    } catch {
+      warnings.push('暂时无法预检场景图集，仍可完成大纲和剧本。请在分镜前核对图集。');
+    }
+  }
   report.ready=approved && report.preflight_ok && !report.needs_style;
   // A preview must never return a consumable package for an unapproved draft.
   return report.ready?{report,script_input:packet}:{report};

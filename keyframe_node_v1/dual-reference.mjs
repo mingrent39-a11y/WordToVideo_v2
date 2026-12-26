@@ -1,9 +1,11 @@
 import {execFile} from 'node:child_process';
+import {python} from './python.mjs';
 import {promisify} from 'node:util';
 import {fileURLToPath} from 'node:url';
 import {randomUUID} from 'node:crypto';
 import {mkdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import {ratioUnits} from '../shared/creative-fields.mjs';
 
 export function dualContext(variant, shot, previous, current) {
   const a=previous?.meta,b=current?.meta;
@@ -61,12 +63,15 @@ export function dualSummary(result){
 }
 
 const run=promisify(execFile);
-export async function attachLayout(plan,placement,dir){
+export async function attachLayout(plan,placement,dir,aspectRatio){
   if(!placement.placements.length)return;
   const path=resolve(dir,'layout-'+randomUUID()+'.png');
   await mkdir(dir,{recursive:true});
   const boxes=placement.placements.map(({bbox,head_center})=>[bbox,head_center]);
-  await run('python3',['-B',fileURLToPath(new URL('./dual_layout.py',import.meta.url)),path,JSON.stringify(boxes)],{timeout:15000});
+  const [x,y]=ratioUnits(aspectRatio);
+  const unit=Math.floor(1280/Math.max(x,y));
+  await run(python,['-B',fileURLToPath(new URL('./dual_layout.py',import.meta.url)),path,JSON.stringify(boxes),
+    String(x*unit),String(y*unit)],{timeout:15000});
   const number=plan.roles.length+1;
   plan.roles.push({role:'layout',image_number:number,image:path});
   plan.context.reference_roles.push({role:'layout',image_number:number,subject:'本镜人物位置示意图',

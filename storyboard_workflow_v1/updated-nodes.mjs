@@ -9,10 +9,13 @@ import {isCreativeInput} from '../script_node_v2/input.mjs';
 import {runScript,assemble as validateScriptDraft,restoreSceneLocations} from '../script_node_v2/node.mjs';
 import {NodeFailure} from '../shared/node-issue.mjs';
 import {prepareActionInput} from '../action_sequence_node_v3/input.mjs';
+import {sceneBudgets} from '../action_sequence_node_v3/timing.mjs';
 import {runSkillStoryboard} from '../storyboard_node_v2/skills.mjs';
 import {runStoryboard} from '../storyboard_node_v2/node.mjs';
 import {recoverInference,correctedModel} from './graph-recovery.mjs';
 import {cleanIssueMessage} from '../shared/agent-error-log.mjs';
+import {sceneBindings,sceneContexts,actionView} from './scene-context.mjs';
+import {previewAtlas} from '../scene_atlas_node_v2/node.mjs';
 
 export function newSession({source_text='',session_id='outline-'+randomUUID().slice(0,8),outline_engine}={}) {
   if(outline_engine!==undefined && ![creativeNode,'outline_node_v2'].includes(outline_engine))
@@ -59,13 +62,17 @@ function locationFor(scene,locations) {
   return location;
 }
 
-export function scriptViews(master,packages) {
+export function scriptViews(master,packages,packet,review,savedBindings) {
+  const scene_bindings=sceneBindings(packet,master,review,savedBindings);
+  const contexts=sceneContexts(packet,master,scene_bindings);
   const jobs=prepareActionInput(packages.action_input);
+  const budgets=sceneBudgets(packet,scene_bindings,jobs);
   const scenes=jobs.map(({sceneKey:id})=>({id,...master[id],location:locationFor(master[id],master.locations),
-    characters:master.characters,props:master.props}));
+    characters:master.characters,props:master.props,...(contexts && {scene_context:contexts[id]})}));
   const script={...master,script_outline:master.logline,scenes,packages};
-  const action_inputs=jobs.map((job,i)=>({...job,scene:scenes[i]}));
-  return {script,scene_plan:scenes,action_inputs};
+  const action_inputs=jobs.map((job,i)=>({...job,scene:scenes[i],...budgets.get(job.sceneKey),
+    ...(contexts && {input:actionView(job,contexts[job.sceneKey],packet)})}));
+  return {script,scene_plan:scenes,action_inputs,...(contexts && {scene_bindings,scene_contexts:contexts})};
 }
 
 export async function scriptStage(input,model,{runDir,checkpoint,onEvent=()=>{},autoRepair=true,maxAttempts=2}) {
@@ -97,7 +104,12 @@ export async function scriptStage(input,model,{runDir,checkpoint,onEvent=()=>{},
     throw Error('剧本尚未通过大纲忠实度审阅，请重新生成');
   const {script:master,packages}=result;
   if(saved) restoreSceneLocations(master);
-  const views=scriptViews(master,packages);
+  const views=scriptViews(master,packages,input.script_input,result.outline_review);
+  if(creative && !views.scene_bindings)throw Error('大纲与场次映射缺失或乱序，请重新核对剧本');
+  if(creative) {
+    try {views.atlas_preview=await previewAtlas(packages.scene_input);}
+    catch {views.atlas_preview={status:'unavailable',selections:[]};}
+  }
   if(runDir){
     const dir=join(runDir,'02_script','delivery_packages');
     await mkdir(dir,{recursive:true});
@@ -105,6 +117,7 @@ export async function scriptStage(input,model,{runDir,checkpoint,onEvent=()=>{},
     await save(join(runDir,'01_script_input.json'),input.script_input);
     if(input.direction_spec) await save(join(runDir,'01_direction_spec.json'),input.direction_spec);
     await save(join(runDir,'02_script','script.json'),master);
+    if(views.scene_contexts)await save(join(runDir,'02_script','scene_contexts.json'),views.scene_contexts);
     for (const key of ['outline_review','fidelity_review']) if(result[key])
       await save(join(runDir,'02_script',key+'.json'),result[key]);
     for(const [key,packet] of Object.entries(packages)) await save(join(dir,key+'.json'),packet);
@@ -118,6 +131,7 @@ export async function scriptStage(input,model,{runDir,checkpoint,onEvent=()=>{},
 export function storyboardInput(scene,script,action,direction_spec,media) {
   const images=media.scene_hashes_by_location?.[scene.location.id];
   return {scene_id:scene.id,location_id:scene.location.id,art_input:script.packages.art_input,
+    ...(scene.scene_context && {scene_context:structuredClone(scene.scene_context)}),
     action_output:{[scene.id]:{action_sequence:action.action_sequence}},
     atlas:{bindings:media.scene_views_by_location,...(images && {image_hashes:images})},direction_spec:direction_spec ?? undefined};
 }

@@ -23,6 +23,28 @@ async function reviewVideoFrames(ids, sessionId, { requestJson, mediaUrl, resume
   approve.textContent = resume===shots.length?'确认并续查':waiting.length?'请先核对任务':'通过并提交 ' + shots.length + ' 镜';
   notice.textContent = '正在加载参考图…';
   list.replaceChildren();
+  const production=preview.production_review;
+  if(production){
+    const panel=document.createElement('section');
+    const summary=document.createElement('h3');
+    summary.textContent=['全片复核',production.aspect_ratio,production.audio_mode==='silent'?'全片静音':
+      production.generate_audio===false?'视频生成关闭音频':'音频按制作设置',
+      production.complete?'预计 '+production.duration_sec+' 秒':'时长待核对'].filter(Boolean).join(' · ');
+    panel.append(summary);
+    for(const text of production.warnings){
+      const line=document.createElement('p');
+      line.textContent=text;
+      panel.append(line);
+    }
+    for(const [i,b] of production.beats.entries()){
+      if(!b.narration && !b.subtitle)continue;
+      const line=document.createElement('p');
+      line.textContent=['第 '+(i+1)+' 段',b.start_sec!=null?b.start_sec+'–'+b.end_sec+' 秒':'时间待定',
+        b.subtitle && '字幕「'+b.subtitle+'」',b.narration && '旁白「'+b.narration+'」'].filter(Boolean).join(' · ');
+      panel.append(line);
+    }
+    list.append(panel);
+  }
   const images = [];
   for (const shot of shots) {
     const row = document.createElement('section');

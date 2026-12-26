@@ -3,7 +3,7 @@ import { adaptNode, visualResult, artIssues } from './node-result.mjs';
 import { nodeIssue } from '../shared/node-issue.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -398,6 +398,34 @@ test('断点续跑：同步模型和图片请求没有回执时停止自动提�
     const cp=store.stages('x');
     await assert.rejects(guardedModel(settings,cp,'script').complete({input:'demo'}),/停止自动重发/);
     await assert.rejects(imageGuard(cp,'art')('mike','图片请求'),/停止自动重发/);
+  } finally {store.close();}
+});
+
+test('首帧回执丢失，切换线程、改提示词或全量改单镜都不得自动重发',async t=>{
+  const dir=await tempRun(t);
+  const store=new SQLiteCheckpointer(dir);
+  const frame=(thread,restart=false)=>imageGuard(store.stages(thread),'keyframe',undefined,{restart});
+  const a=['shot_a','keyframe-','first_frame'];
+  const b=['shot_b','keyframe-','first_frame'];
+  try {
+    const jobs=await Promise.allSettled([frame('full')(a,'原请求'),frame('single')(a,'新请求')]);
+    assert.equal(jobs.filter(j=>j.status==='fulfilled').length,1);
+    assert.equal(jobs.find(j=>j.status==='rejected').reason.code,'SUBMISSION_UNKNOWN');
+    await (await frame('next')(b,'另一镜')).reject();
+    await assert.rejects(frame('other')(a,'改提示词'),{code:'SUBMISSION_UNKNOWN'});
+    await (await frame('explicit-rejected',true)(a,'人工重开')).reject();
+    await assert.rejects(frame('still-pending')(a,'自动继续'),{code:'SUBMISSION_UNKNOWN'});
+    const file_path=join(dir,'paid.png');
+    await writeFile(file_path,'paid');
+    const reopened=await frame('explicit',true)(a,'已核对');
+    await reopened.complete({file_path,status:'succeeded'});
+    assert.equal((await frame('explicit')(a,'已核对')).result.file_path,file_path);
+    // Reusing a previously rejected thread creates a *new* claim. Old
+    // successful receipts must never clear this later pending request.
+    const retry=await frame('explicit-rejected')(a,'改稿后重试');
+    await assert.rejects(frame('other')(a,'并发重试'),{code:'SUBMISSION_UNKNOWN'});
+    await retry.reject();
+    await (await frame('future')(a,'后续新修改')).reject();
   } finally {store.close();}
 });
 

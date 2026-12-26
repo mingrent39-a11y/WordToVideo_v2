@@ -1,7 +1,8 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { DatabaseSync } from 'node:sqlite';
 import { createHash, randomUUID } from 'node:crypto';
-import { closeSync, existsSync, fsyncSync, linkSync, mkdirSync, openSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { closeSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import {installObject} from './object-files.mjs';
 import { dirname, join, resolve } from 'node:path';
 
 const schema = readFileSync(new URL('./schema.sql', import.meta.url), 'utf8');
@@ -22,10 +23,10 @@ export function storeObject(root, bytes, type = 'application/json') {
     mkdirSync(dirname(path), {recursive:true});
     const fd = openSync(tmp, 'wx', 0o600);
     try {
-      writeFileSync(fd, bytes);
-      fsyncSync(fd);
-      try { linkSync(tmp, path); } catch (e) { if (e.code !== 'EEXIST') throw e; }
-    } finally { closeSync(fd); unlinkSync(tmp); }
+      try { writeFileSync(fd, bytes); fsyncSync(fd); }
+      finally { closeSync(fd); }
+    } catch (error) { unlinkSync(tmp); throw error; }
+    installObject(tmp,path);
   }
   if (hash(readFileSync(path)) !== sha) throw Error('对象损坏 ' + sha);
   return {sha, bytes:Buffer.byteLength(bytes), type};

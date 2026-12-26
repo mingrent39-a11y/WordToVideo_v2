@@ -1,8 +1,10 @@
 import { NodeFailure } from '../shared/node-issue.mjs';
+import {trackRequest,recordModelUsage} from '../shared/model-usage.mjs';
 import {createVision} from '../camera_setup_node_v2/vision.mjs';
 import '../shared/project-env.mjs';
 import { unwrapJsonFence } from '../shared/unwrap-json-fence.mjs';
 import { actionModelSettings } from '../action_sequence_node_v3/model-settings.mjs';
+import {interactionTransport,readChatStream} from '../shared/chat-stream.mjs';
 import {checkEndpoint, defaultImageKey, imageUrl, publicUrl, resolveHttpsUrl, sharedTextKey, textUrl, validateModelChange} from './model-endpoints.mjs';
 export { unwrapJsonFence };
 
@@ -35,62 +37,6 @@ function gatewayConnectionError(endpoint, error, timeoutMs, signal, phase = '响
   // fetch 在 TypeError 的 cause 中提供连接错误码。响应开始后的错误不能当作未送达。
   if(phase==='响应头' && !signal.aborted && error.name!=='AbortError')failure.code=code;
   return failure;
-}
-
-async function readChatStream(response, key, onContent) {
-  if (!response.body) throw new Error('模型网关返回了空的流式响应');
-  const stream = response.body.pipeThrough(new TextDecoderStream());
-  let buffer = '';
-  let dataLines = [];
-  let content = '';
-  let finishReason = null;
-  let completionTokens = null;
-
-  async function readEvent() {
-    if (!dataLines.length) return false;
-    const data = dataLines.join('\n');
-    dataLines = [];
-    if (data.trim() === '[DONE]') return true;
-    let event;
-    try { event = JSON.parse(data); }
-    catch { throw new Error('模型网关返回了无效的流式事件'); }
-    if (event?.error) {
-      const message = event.error.message;
-      throw new Error(typeof message === 'string'
-        ? '网关流式响应报错：' + message.replaceAll(key, '[已隐藏]').slice(0, 500)
-        : '网关流式响应报错');
-    }
-    const choice = event?.choices?.find(item => item.index === 0) || event?.choices?.[0];
-    if (Number.isInteger(event?.usage?.completion_tokens)) completionTokens = event.usage.completion_tokens;
-    const delta = choice?.delta?.content;
-    if (typeof delta === 'string' && delta.length) {
-      if (!content) await onContent?.();
-      content += delta;
-    }
-    if (choice?.finish_reason) finishReason = choice.finish_reason;
-    return false;
-  }
-
-  function readLine(line) {
-    if (line.endsWith('\r')) line = line.slice(0, -1);
-    if (!line) return readEvent();
-    if (line.startsWith('data:')) dataLines.push(line.slice(5).replace(/^ /, ''));
-    return false;
-  }
-
-  for await (const chunk of stream) {
-    buffer += chunk;
-    let newline;
-    while ((newline = buffer.indexOf('\n')) >= 0) {
-      const line = buffer.slice(0, newline);
-      buffer = buffer.slice(newline + 1);
-      if (await readLine(line)) return { content, finishReason, completionTokens };
-    }
-  }
-  if ((buffer && await readLine(buffer)) || await readEvent() || finishReason) {
-    return { content, finishReason, completionTokens };
-  }
-  throw new Error('模型网关流式响应提前中断，未收到结束标记');
 }
 
 function formatFeedback(feedback) {
@@ -153,7 +99,8 @@ export function createChatJsonModel({
       const progress = (phase) => onProgress?.({ phase, elapsed_ms: Date.now() - startedAt });
       let response;
       try {
-        response = await fetchImpl(endpoint, {
+        const kind = multimodal?.some?.(item => item.type === 'image_url') ? 'vision' : 'text';
+        response = await trackRequest({kind,model}, () => fetchImpl(endpoint, {
           method: 'POST',
           redirect: 'error',
           signal,
@@ -163,7 +110,7 @@ export function createChatJsonModel({
             ...(stream && { accept: 'text/event-stream, application/json' }),
           },
           body: payload,
-        });
+        }));
       } catch (error) {
         throw gatewayConnectionError(endpoint, error, timeoutMs, signal, '响应头', Date.now() - startedAt);
       }
@@ -172,15 +119,23 @@ export function createChatJsonModel({
       let finishReason;
       let completionTokens;
       let data;
-      if (response.ok && stream && response.headers.get('content-type')?.includes('text/event-stream')) {
-        await progress('headers');
+      if (response.ok && stream && response.headers?.get('content-type')?.includes('text/event-stream')) {
         let gotContent = false;
         try {
+          await progress('headers');
           ({ content, finishReason, completionTokens } = await readChatStream(response, key, () => {
             gotContent = true;
             return progress('content');
+          }, event => {
+            // 服务可能把 token 数和费用分两帧发送。只合并账单字段，不保留分片正文。
+            const {usage,cost,total_cost,cost_usd,currency}=event;
+            data={...data,usage:{...data?.usage,...usage},
+              ...(cost!=null&&{cost}),...(total_cost!=null&&{total_cost}),
+              ...(cost_usd!=null&&{cost_usd}),...(currency!=null&&{currency})};
           }));
+          recordModelUsage(response,data ?? {});
         } catch (error) {
+          recordModelUsage(response,data,false);
           if (signal.aborted || error.cause?.code) {
             throw gatewayConnectionError(endpoint, error, timeoutMs, signal, gotContent ? '流式响应读取' : '首段模型内容');
           }
@@ -189,7 +144,9 @@ export function createChatJsonModel({
       } else {
         try {
           data = await response.json();
+          recordModelUsage(response,data);
         } catch (error) {
+          recordModelUsage(response,null);
           if (error.name === 'TimeoutError' || signal.reason?.name === 'TimeoutError' || error.cause?.code) {
             throw gatewayConnectionError(endpoint, error, timeoutMs, signal, '响应正文');
           }
@@ -283,11 +240,29 @@ function imageSettings(env, ov, prefix) {
   };
 }
 
+// 手动生成场景候选只需要工作台文本与生图两组配置，避免初始化无关制作节点。
+export function createSceneImageModels(env=process.env,ov={},fetchImpl=fetch) {
+  const {sharedKey,sharedUrl,sharedModel}=workflowModelSettings(env,ov);
+  const imageConfig=imageSettings(env,ov,'WORKFLOW_IMAGE');
+  if(!sharedKey || !sharedModel || !imageConfig.apiKey)
+    throw new NodeFailure('CONFIG_INVALID','请在工作台配置文本模型、文本密钥和生图密钥',{statusCode:400});
+  const model=createChatJsonModel({
+    key:sharedKey,model:sharedModel,endpoint:resolveHttpsUrl(sharedUrl,'WORKFLOW_API_URL'),
+    responseFormat:'json_object',fetchImpl,
+  });
+  return {model,imageConfig:{...imageConfig,fetchImpl}};
+}
+
 export function createKeyframeConfig(env = process.env, ov = {}) {
   const shared = workflowModelSettings(env, ov);
   const text = nodeTextSettings(env, 'KEYFRAME_TEXT', shared);
   return {
     ...imageSettings(env, ov, 'KEYFRAME'),
+    frameQuality: {
+      enabled:env.KEYFRAME_QUALITY_ENABLED!=='0',
+      maxImages:env.KEYFRAME_MAX_IMAGES || 2,
+      targetPasses:env.KEYFRAME_TARGET_PASSES || 1,
+    },
     textApiKey: text.key,
     textApiUrl: text.url,
     textModel: pickNonEmpty(env.KEYFRAME_TEXT_MODEL, ov.storyboard_model, env.STORYBOARD_MODEL, shared.sharedModel),
@@ -358,7 +333,7 @@ export function createWorkflowModels(env = process.env, overrides = {}) {
     cameraVision: request => createVision({WORKFLOW_MODEL:sharedModel,WORKFLOW_API_URL:sharedUrl,WORKFLOW_API_KEY:sharedKey})(request),
     interactionModel:{
       ...pick(env.INTERACTION_API_KEY || env.INTERACTION_API_URL?'INTERACTION':'OUTLINE',
-        'INTERACTION_MODEL',ov.outline_updater_model,env.OUTLINE_UPDATER_MODEL || outlineDefault,0.55),
+        'INTERACTION_MODEL',ov.outline_updater_model,env.OUTLINE_UPDATER_MODEL || outlineDefault,0.55,interactionTransport(env)),
       jsonMode:env.INTERACTION_JSON_MODE!=='off',
     },
     outlineUpdaterModel: pick('OUTLINE', 'OUTLINE_UPDATER_MODEL', ov.outline_updater_model, outlineDefault, 0.25),
@@ -417,6 +392,8 @@ export function inspectWorkflowConfig(env = process.env, overrides = {}) {
     configured = true;
     models = {
       interaction: m.interactionModel.model,
+      interaction_timeout_seconds: m.interactionModel.timeoutMs / 1000,
+      interaction_stream: m.interactionModel.stream,
       outline_updater: m.outlineUpdaterModel.model,
       outline_guide: m.outlineGuideModel.model,
       script: m.scriptModel.model,
@@ -428,6 +405,7 @@ export function inspectWorkflowConfig(env = process.env, overrides = {}) {
       storyboard_reasoning_effort: m.storyboardModel.reasoningEffort,
       art: m.artConfig.model || 'doubao-seedream-5-0-lite-260128',
       keyframe: m.keyframeConfig.model || 'doubao-seedream-5-0-lite-260128',
+      keyframe_quality:m.keyframeConfig.frameQuality,
       image_configured: [m.artConfig, m.keyframeConfig].every(config => Boolean(config.apiKey)),
     };
   } catch (err) {

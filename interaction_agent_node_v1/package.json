@@ -6,7 +6,7 @@
   "engines": { "node": ">=22.16" },
   "exports": "./node.mjs",
   "scripts": {
-    "test": "node --test test.mjs web.test.mjs workflow.test.mjs quality.test.mjs guidance.test.mjs conversation.test.mjs script-handoff.test.mjs preflight.test.mjs",
+    "test": "node --test test.mjs web.test.mjs workflow.test.mjs quality.test.mjs guidance.test.mjs conversation.test.mjs script-handoff.test.mjs preflight.test.mjs requirements.test.mjs",
     "test:script": "node --test script-handoff.test.mjs",
     "test:integration": "node --test integration/test.mjs integration/regression/test.mjs && node integration/regression/report.mjs --check",
     "test:workflow": "node --test workflow.test.mjs",

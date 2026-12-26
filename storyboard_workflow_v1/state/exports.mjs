@@ -1,14 +1,11 @@
-import {copyFile,mkdir,rename,rm,writeFile} from 'node:fs/promises';
+import {copyFile,mkdir,rm,writeFile} from 'node:fs/promises';
+import {publishFile,saveJson} from '../../shared/atomic-json.mjs';
 import {join} from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {masterOf} from './scripts.mjs';
 import {VIEW_DIRECTIONS} from '../../scene_atlas_node_v2/library/types.mjs';
 
-export async function saveJson(filePath, value) {
-  const tmpPath = `${filePath}.${randomUUID()}.tmp`;
-  await writeFile(tmpPath, JSON.stringify(value, null, 2) + '\n', { flag: 'wx' });
-  await rename(tmpPath, filePath);
-}
+export {saveJson};
 
 export async function exportScript(directory,stage) {
   if(!stage?.script_scope || !stage.revision_id) return;
@@ -17,7 +14,7 @@ export async function exportScript(directory,stage) {
   if(stage.script_input) await saveJson(join(directory,'01_script_input.json'),stage.script_input);
   if(stage.direction_spec) await saveJson(join(directory,'01_direction_spec.json'),stage.direction_spec);
   await saveJson(join(folder,'script.json'),masterOf(stage));
-  if(stage.script_input?.schema_version===3) for(const key of ['outline_review','fidelity_review']) {
+  if(stage.script_input?.schema_version===3) for(const key of ['outline_review','fidelity_review','scene_contexts']) {
     const file=join(folder,key+'.json');
     if(stage[key]) await saveJson(file,stage[key]);
     else await rm(file,{force:true});
@@ -48,7 +45,7 @@ export async function exportBoard(directory,stage) {
   const file=join(directory,'05_final_storyboard_sheet.md');
   const tmp=file+'.'+randomUUID()+'.tmp';
   await writeFile(tmp,stage.storyboard_markdown,'utf8');
-  await rename(tmp,file);
+  await publishFile(tmp,file);
 }
 
 export async function exportAtlas(directory,stage) {
@@ -64,7 +61,7 @@ export async function exportAtlas(directory,stage) {
       const target=join(dir,view.direction+'.png');
       const tmp=target+'.'+randomUUID()+'.tmp';
       await copyFile(view.image,tmp);
-      await rename(tmp,target);
+      await publishFile(tmp,target);
     }
     await saveJson(stage.sceneFile,stage.scene);
   }

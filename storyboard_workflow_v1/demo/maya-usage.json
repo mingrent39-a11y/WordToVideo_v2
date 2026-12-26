@@ -1,0 +1,68 @@
+{
+  "2": {
+    "prompt_tokens": 4954,
+    "completion_tokens": 183,
+    "cost": 0.0514066,
+    "currency": "CNY"
+  },
+  "3": {
+    "prompt_tokens": 728,
+    "completion_tokens": 590,
+    "cost": 0.0322222,
+    "currency": "CNY"
+  },
+  "4": {
+    "prompt_tokens": 2387,
+    "completion_tokens": 90,
+    "cost": 0.0248492,
+    "currency": "CNY"
+  },
+  "5": {
+    "prompt_tokens": 11523,
+    "completion_tokens": 1003,
+    "cost": 0.1448758,
+    "currency": "CNY"
+  },
+  "6": {
+    "prompt_tokens": 269,
+    "completion_tokens": 1077,
+    "cost": 0.146,
+    "currency": "CNY"
+  },
+  "7": {
+    "prompt_tokens": 4700,
+    "completion_tokens": 264,
+    "cost": 0.0527352,
+    "currency": "CNY"
+  },
+  "8": {
+    "prompt_tokens": 3619,
+    "completion_tokens": 493,
+    "cost": 0.05329,
+    "currency": "CNY"
+  },
+  "9": {
+    "prompt_tokens": 6657,
+    "completion_tokens": 163,
+    "cost": 0.0654518,
+    "currency": "CNY"
+  },
+  "10": {
+    "prompt_tokens": 1370,
+    "completion_tokens": 146,
+    "cost": 0.018396,
+    "currency": "CNY"
+  },
+  "11": {
+    "prompt_tokens": 344,
+    "completion_tokens": 1077,
+    "cost": 0.146,
+    "currency": "CNY"
+  },
+  "12": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "cost": 4.0852552,
+    "currency": "CNY"
+  }
+}

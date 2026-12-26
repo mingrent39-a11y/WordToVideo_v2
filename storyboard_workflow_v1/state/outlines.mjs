@@ -71,6 +71,9 @@ export function restoreOutline(ws,command,preview,transitions={}) {
   session.turn_count=session.last_result.turn_number=n;
   if(!isCreative(session)) session.node_state.turn_number=n;
   session.last_result.change_summary='恢复第 '+versionTurn+' 轮大纲';
+  // Keep the project's transcript while the agent resumes the selected version's memory.
+  if(isCreative(session)) session.history=[...ws.session.history,
+    {turn:n,role:'system',event:session.last_result.change_summary}];
   return commitOutline(ws,session,command,preview,transitions);
 }
 

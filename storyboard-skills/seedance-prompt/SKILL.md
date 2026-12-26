@@ -9,6 +9,8 @@ description: 为 Seedance 图生视频编写或改进结构化 shot_spec 内容�
 
 ## 先锁定剧情事实
 
+遵守 scene_context 的动作顺序和约束。物件自身运动时保留原定的支撑、接触、方向和形变过程，不新增操作者。首次揭示要从核准的起点过渡到指定结果，若本场仍需隐藏，不让反射、转动或镜头运动提前露出。无对白不推断有人配音。全片静音时不写声音效果，已有字幕或旁白由独立工序处理。
+
 逐条读 beats[].action 或原始 action_sequence，核对每个分句的执行人、动词、对象、顺序、结果、说话人和对白。先用这条事实链检查导演意图，再从核准首帧开始表演。start_state 来自纠正后的首帧时，以它为唯一文字起点。end_state 是待核对的落点，若与原文明示的执行人、顺序或结果冲突，以原文为准。不要让规划摘要覆盖原文。没有必要的内心独白、额外停顿、添写台词或新事件一律删去。
 
 - 原文由甲写、乙描，就写清乙何时接笔并描字，不能让乙只指点、甲继续描。多人连续操作时明确写出角色名，避免含混的“他”。不允许让配角抢做主动作。
@@ -32,7 +34,7 @@ description: 为 Seedance 图生视频编写或改进结构化 shot_spec 内容�
 
 按调用方指定版本或输入结构选择。成功只返回 shot_spec 的值，不包 Markdown。出现角色、画面或协议冲突时单独返回 {"status":"needs_input","issues":["镜号、冲突、需要修正的上游字段"]}，不得把错误作为视频内容。
 
-- 只有内部规划时默认给分镜 V2，见 [V2 示例](references/draft.json)。输出 scene_layout、camera_movement、characters、action_sequence、continuity_locks。characters 只含整镜可见者的 id，含稍后入画者。每条仅 action_id 和 performance_direction。后者补充原文没写清的表演，必要时引用本条 [Dxx]，无须补充时填空字符串。原文、秒数、外观和 dialogues 由程序回填。
+- 只有内部规划时默认给分镜 V2，见 [V2 示例](references/draft.json)。输出 scene_layout、camera_movement、characters、action_sequence、continuity_locks。characters 只含整镜可见的已登记角色 id，含稍后入画者。原文明示的匿名执行人、群体或局部按实际时点写入 scene_layout 和 performance_direction，不借用相似角色。道具不写入人物表。每条仅 action_id 和 performance_direction。后者补充原文没写清的表演，必要时引用本条 [Dxx]，无须补充时填空字符串。原文、秒数、外观和 dialogues 由程序回填。
 - 直交 Seedance Node V1 或收到 shot_spec.shot 时，见 [V1 示例](references/node.json)。保留 scene_layout、camera_movement、shot。外观沿用输入。每条 action 必须独立表达完整事件和表演，去掉台词标记，speaker、line 原样单列，无对白两者均为 ""。props 为字符串。沿用给定 start_seconds、end_seconds，从 0 串行到 duration_seconds。若由单句动作规划构造，按原时长累计。缺少外观或多句共用一段且无已批准的逐句时间时，报告缺项，保留 V2 多句数据，禁止合并说话人或猜测配时。
 
 回读首帧与第一动、最后一动与尾帧。检查每段表演是否改变了应改变的事实，角色是否需要瞬移、倒放或重做。针对多人对话和交接，参看 [改写对照](references/dialogue.md)。

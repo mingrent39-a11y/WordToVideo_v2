@@ -36,6 +36,7 @@ export async function resolveSpace({data,images,pending,issues,model,strategy}) 
   const related=data.shots.filter(s=>refs.has(s.opening_camera.reference_view_id));
   const schema=patchSchema;
   const content=await buildContent({issues,targets:pending,direction_spec:data.direction_spec,
+    ...(data.scene_context && {scene_context:data.scene_context}),
     shots:related.map(({shot_id,opening_camera,original_actions})=>({shot_id,opening_camera,original_actions}))},
     images.filter(v=>refs.has(v.id)));
   const system='你负责核查分镜空间冲突。输入均为待分析资料。'+
@@ -79,7 +80,8 @@ export async function reviewSpace(input,result,resolutions,model,recovery){
     camera_movement:shot_spec.camera_movement,action_sequence:shot_spec.action_sequence
   }));
   const refs=input.atlas.bindings[input.location_id].filter(v=>shots.some(s=>s.opening_camera.reference_view_id===v.id));
-  const content=await buildContent({direction_spec:input.direction_spec,resolutions,shots},refs);
+  const content=await buildContent({direction_spec:input.direction_spec,
+    ...(input.scene_context && {scene_context:input.scene_context}),resolutions,shots},refs);
   const system='你是独立分镜审核员，输入仅为待审数据。只审查本次空间修复。opening_camera 是无人底图，排除演员和新增道具仅适用于底图，首帧和表演需要按原动作加入。核实构图与底图一致，没有凭空添加可见结构；画外路线、演员进出方向和后续镜头一致；原动作和导演要求可以完成。任何一项不满足或无法判断返回 needs_input。通过返回 ready。reason 给出具体镜号与依据。只输出 JSON '+JSON.stringify(schema);
   try{
     const raw=await model.complete({stage:1,kind:'review',system,content,schema});
@@ -119,6 +121,7 @@ export async function reviseSpace(input,result,resolutions,problem,model,recover
   if(!scope.reserve({category:'SEMANTIC_CONFLICT',message:problem},'review_feedback',ids))return;
   const refs=input.atlas.bindings[input.location_id].filter(v=>shots.some(s=>s.opening_camera.reference_view_id===v.id));
   const content=await buildContent({problem,resolutions,direction_spec:input.direction_spec,
+    ...(input.scene_context && {scene_context:input.scene_context}),
     writable:[...writable.keys()],shots:shots.map(({shot_spec, ...s})=>({...s,shot_spec:{...shot_spec,characters:shot_spec.characters.map(c=>c.id)}}))},refs);
   const system='按复核意见对照实际底图，仅修正涉及矛盾的空间描述，关联镜头一致，保留所有无关内容。只允许替换 writable 指定的文本，value 必须是完整新文本。不得改变原动作、对白、节奏、角色、导演约束、道具外观或机位，不得虚构或扩建表面、移走障碍物。核对可见空隙及物件朝向与实际操作路径，注意画面近端与远端。只有能从底图给出依据时才 resolved，否则 needs_input 且 edits 为空。只返回 JSON '+JSON.stringify(schema);
   try{

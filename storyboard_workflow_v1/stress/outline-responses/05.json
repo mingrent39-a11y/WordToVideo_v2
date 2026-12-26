@@ -1,0 +1,286 @@
+{
+  "intent": "edit",
+  "reply": "已按四段各10秒起草：球从阿岚左侧进场，经阿川击地一次到阿禾，再由绕向篮下的小满碰板入网，阿岚接住落球收在篮下，全程同一进攻方向、球衣不换、只有球场环境声。结尾接住落球正好能接回开头的运球，形成“球没停下”的循环感。",
+  "notes": [
+    {
+      "topic": "主题",
+      "kind": "preference",
+      "summary": "篮球训练短片，片名《别让球停下》",
+      "quote": "拍一条篮球训练短片《别让球停下》",
+      "strength": "must",
+      "targets": [
+        "brief.theme",
+        "outline.title"
+      ]
+    },
+    {
+      "topic": "画风",
+      "kind": "preference",
+      "summary": "3d动漫风，横屏16:9",
+      "quote": "3d动漫风，横屏 16:9",
+      "strength": "must",
+      "targets": [
+        "outline.visual_style",
+        "brief.aspect_ratio"
+      ]
+    },
+    {
+      "topic": "时长",
+      "kind": "preference",
+      "summary": "总40秒，四段各10秒",
+      "quote": "40 秒，四段各 10 秒",
+      "strength": "must",
+      "targets": [
+        "brief.target_duration_sec",
+        "outline.story_beats[b1]",
+        "outline.story_beats[b2]",
+        "outline.story_beats[b3]",
+        "outline.story_beats[b4]"
+      ]
+    },
+    {
+      "topic": "角色",
+      "kind": "preference",
+      "summary": "只有四名队员和一个橙色篮球，球衣颜色全程不换",
+      "quote": "只有四名队员和一个橙色篮球",
+      "strength": "must",
+      "targets": [
+        "outline.constraints[k1]",
+        "outline.constraints[k2]"
+      ]
+    },
+    {
+      "topic": "对白",
+      "kind": "preference",
+      "summary": "无替补、观众、对白、字幕、旁白，只留球场环境声",
+      "quote": "不加替补、观众、对白、字幕或旁白，只留球场环境声",
+      "strength": "must",
+      "targets": [
+        "brief.dialogue_mode",
+        "brief.max_subtitle_hanzi",
+        "brief.max_narration_hanzi",
+        "outline.constraints[k1]",
+        "outline.constraints[k5]",
+        "outline.constraints[k6]"
+      ]
+    },
+    {
+      "topic": "创作目标",
+      "kind": "preference",
+      "summary": "每次交接拍清传出、飞行、接住，并保持进攻方向",
+      "quote": "交接要拍清传出、飞行和接住，保持进攻方向",
+      "strength": "must",
+      "targets": [
+        "outline.constraints[k3]",
+        "outline.constraints[k4]"
+      ]
+    }
+  ],
+  "patch": {
+    "brief": {
+      "theme": "篮球训练短片《别让球停下》：四人一次不间断的传接配合",
+      "goal": "用四段连续传接呈现球始终不停、进攻方向不变的团队配合",
+      "format": "3D动漫短片",
+      "tone": "专注、流畅、有节奏感",
+      "language": "中文",
+      "aspect_ratio": "16:9",
+      "target_duration_sec": 40,
+      "dialogue_mode": "none",
+      "max_subtitle_hanzi": 0,
+      "max_narration_hanzi": 0
+    },
+    "outline": {
+      "title": "别让球停下",
+      "logline": "阿岚左侧运球进场胸前传给阿川，阿川击地一次交给阿禾，阿禾传给绕向篮下的小满，小满上篮碰板入网，阿岚在篮下接住落球，球全程没有停下。",
+      "visual_style": "3d动漫风",
+      "camera_feel": "横屏跟随球路平移，始终朝向同一侧篮筐，交接时留出传出到接住的完整空间",
+      "characters": {
+        "upsert": [
+          {
+            "id": "c1",
+            "name": "阿岚",
+            "description": "红色球衣队员，从左侧发起进攻，结尾在篮下接住落球",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "c2",
+            "name": "阿川",
+            "description": "蓝色球衣队员，站中路，负责击地传球",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "c3",
+            "name": "阿禾",
+            "description": "绿色球衣队员，站右侧，接球后传给切入的小满",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "c4",
+            "name": "小满",
+            "description": "黄色球衣队员，从阿禾身后绕向篮下完成上篮",
+            "visibility": "on_screen"
+          }
+        ]
+      },
+      "locations": {
+        "upsert": [
+          {
+            "id": "l1",
+            "name": "篮球场",
+            "description": "四人训练的空场，篮筐位于进攻方向的同一侧，无观众席人物"
+          }
+        ]
+      },
+      "props": {
+        "upsert": [
+          {
+            "id": "p1",
+            "name": "橙色篮球",
+            "description": "全片唯一的球，橙色，依次经四人之手"
+          }
+        ]
+      },
+      "story_beats": {
+        "upsert": [
+          {
+            "id": "b1",
+            "summary": "阿岚从球场左侧运球进场，在三分线外收球，双手胸前传球给中路的阿川，球平直飞过，阿川双手接住球。",
+            "purpose": "让观众看清进攻起点和第一次完整交接，确认球只有一个、方向朝向右侧篮筐。",
+            "duration_sec": 10,
+            "entity_ids": [
+              "c1",
+              "c2",
+              "p1",
+              "l1"
+            ],
+            "action_order": [
+              "运球进场",
+              "胸前传球",
+              "阿川双手接住球"
+            ]
+          },
+          {
+            "id": "b2",
+            "summary": "阿川持球压低重心，向右侧击地传球，球在地面只触地一次弹起，右侧的阿禾伸手接住球。",
+            "purpose": "用一次干净的击地传递把球从中路交到右侧，球速不中断。",
+            "duration_sec": 10,
+            "entity_ids": [
+              "c2",
+              "c3",
+              "p1",
+              "l1"
+            ],
+            "action_order": [
+              "击地传球",
+              "只触地一次",
+              "阿禾伸手接住球"
+            ]
+          },
+          {
+            "id": "b3",
+            "summary": "小满从阿禾身后绕出，沿底线跑向篮下，阿禾顺势将球传给跑动中的小满，小满在篮下侧前方接住球。",
+            "purpose": "让无球跑动带出空位，观众看到传球是跟着人走而不是停下等人。",
+            "duration_sec": 10,
+            "entity_ids": [
+              "c3",
+              "c4",
+              "p1",
+              "l1"
+            ],
+            "action_order": [
+              "从阿禾身后绕出",
+              "将球传给跑动中的小满",
+              "小满在篮下侧前方接住球"
+            ]
+          },
+          {
+            "id": "b4",
+            "summary": "小满接球后两步起跳上篮，球擦碰篮板后落入篮网，阿岚跟进到篮下，双手接住落下的球。",
+            "purpose": "完成得分并让球立刻回到发起者手里，呼应开头，球始终没有停下。",
+            "duration_sec": 10,
+            "entity_ids": [
+              "c4",
+              "c1",
+              "p1",
+              "l1"
+            ],
+            "action_order": [
+              "起跳上篮",
+              "落入篮网",
+              "双手接住落下的球"
+            ]
+          }
+        ]
+      },
+      "constraints": {
+        "upsert": [
+          {
+            "id": "k1",
+            "text": "全片画面只出现阿岚、阿川、阿禾、小满四名队员和一个橙色篮球，不加替补、观众、教练或任何其他人物，也不出现第二个球。",
+            "kind": "content",
+            "entity_ids": [
+              "c1",
+              "c2",
+              "c3",
+              "c4",
+              "p1"
+            ]
+          },
+          {
+            "id": "k2",
+            "text": "球衣颜色全程不变：阿岚红色、阿川蓝色、阿禾绿色、小满黄色，不换装、不换号码配色。",
+            "kind": "continuity",
+            "entity_ids": [
+              "c1",
+              "c2",
+              "c3",
+              "c4"
+            ]
+          },
+          {
+            "id": "k3",
+            "text": "四段保持同一进攻方向，始终朝同一侧篮筐推进，不出现反向进攻或换筐。",
+            "kind": "order"
+          },
+          {
+            "id": "k4",
+            "text": "每次交接都要完整呈现传出、球在空中飞行、接住三个可见动作，不用剪辑省略中间过程。",
+            "kind": "visibility",
+            "entity_ids": [
+              "p1"
+            ]
+          },
+          {
+            "id": "k5",
+            "text": "全片无对白、无旁白，只保留球场环境声：运球声、球鞋摩擦、球触地、擦板与入网声。",
+            "kind": "audio"
+          },
+          {
+            "id": "k6",
+            "text": "全片不出现任何字幕或屏幕文字。",
+            "kind": "text"
+          },
+          {
+            "id": "k7",
+            "text": "击地传球时球在地面只触地一次，随后直接被阿禾接住。",
+            "kind": "continuity",
+            "beat_id": "b2",
+            "entity_ids": [
+              "p1",
+              "c2",
+              "c3"
+            ]
+          }
+        ]
+      },
+      "suggestions": {
+        "upsert": [
+          {
+            "id": "s1",
+            "text": "结尾阿岚接住落球后可自然低头准备下一次运球，暗示训练循环，与片名呼应；如不需要可去掉。"
+          }
+        ]
+      }
+    }
+  }
+}

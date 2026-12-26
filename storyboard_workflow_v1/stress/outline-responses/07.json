@@ -1,0 +1,302 @@
+{
+  "intent": "edit",
+  "reply": "按你的三段节拍出稿了：教室空座位前的鞠躬被小袁一句点破，走廊两声突掌把「时机不对」变成身体反应，舞台上掌声终于落在他直起身之后——空座位从教室呼应到剧场，掌声迟到才对。两句原话逐字放进对白槽，全片无旁白无字幕，掌声只作现场声。",
+  "patch": {
+    "brief": {
+      "theme": "校园戏剧节拍轻喜剧《迟到的掌声》",
+      "goal": "让观众看懂掌声的时机才是关键：早一拍让人缩肩，等他直起身再响，鞠躬才算完成",
+      "format": "三段式3D动画短片",
+      "tone": "轻喜剧，温和克制的笑点",
+      "language": "中文",
+      "target_duration_sec": 36,
+      "aspect_ratio": "16:9",
+      "dialogue_mode": "allowed",
+      "dialogue_count": 2,
+      "max_subtitle_hanzi": 0,
+      "max_narration_hanzi": 0
+    },
+    "outline": {
+      "title": "迟到的掌声",
+      "logline": "小何对着空座位练鞠躬总被说差点什么，走廊里两声突掌让他缩肩，舞台上他直起身后才等到搭档的热烈掌声。",
+      "visual_style": "3d动漫风",
+      "camera_feel": "以中景固定机位为主，走廊段轻微横移跟随两人，舞台段留出空观众席的纵深",
+      "story_beats": {
+        "upsert": [
+          {
+            "id": "b1",
+            "summary": "教室里座位空着，小何穿蓝外套走到讲台前，对着空座位练习鞠躬，起身时衣角还在晃。小袁穿白外套靠在门边看完，开口点出他还缺了点什么。小何愣住，低头看自己的手，又试着弯了一次腰。",
+            "purpose": "让观众看到鞠躬做完了却没有回应，缺口被搭档一句话点明",
+            "duration_sec": 12,
+            "entity_ids": [
+              "c1",
+              "c2",
+              "l1",
+              "p1"
+            ],
+            "dialogue_slots": [
+              {
+                "speaker_id": "c2",
+                "text": "你还差点什么。"
+              }
+            ]
+          },
+          {
+            "id": "b2",
+            "summary": "两人并肩经过教学楼走廊，脚步声在空走廊里回响。小袁突然停下，转向小何拍两下手，掌声短促干脆。小何吓得一缩肩，蓝外套领口跟着一抖。小袁看着他笑，小何摸摸后颈，两人继续往前走。",
+            "purpose": "让观众用身体反应明白：掌声来得太早，只会打断人",
+            "duration_sec": 12,
+            "entity_ids": [
+              "c1",
+              "c2",
+              "l2"
+            ],
+            "action_order": [
+              "突然停下",
+              "拍两下手",
+              "一缩肩"
+            ],
+            "dialogue_slots": []
+          },
+          {
+            "id": "b3",
+            "summary": "舞台上，空荡的观众席正对小何。他站定，郑重鞠躬，停一拍后直起身。小袁站在台侧，等他直起身才热烈鼓掌，掌声在空剧场里荡开。小何听见掌声，笑着朝小袁点头。",
+            "purpose": "让观众看到掌声落在直起身之后，练习终于对上节拍",
+            "duration_sec": 12,
+            "entity_ids": [
+              "c1",
+              "c2",
+              "l3"
+            ],
+            "action_order": [
+              "郑重鞠躬",
+              "直起身",
+              "热烈鼓掌"
+            ],
+            "dialogue_slots": [
+              {
+                "speaker_id": "c1",
+                "text": "这次刚好。",
+                "after_action": "热烈鼓掌"
+              }
+            ]
+          }
+        ],
+        "order": [
+          "b1",
+          "b2",
+          "b3"
+        ]
+      },
+      "characters": {
+        "upsert": [
+          {
+            "id": "c1",
+            "name": "小何",
+            "description": "演员，穿蓝外套，认真但节拍总差一点",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "c2",
+            "name": "小袁",
+            "description": "搭档，穿白外套，用掌声给提示",
+            "visibility": "on_screen"
+          }
+        ]
+      },
+      "locations": {
+        "upsert": [
+          {
+            "id": "l1",
+            "name": "教室",
+            "description": "课后空教室，整排空座位对着讲台",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "l2",
+            "name": "教学楼走廊",
+            "description": "长走廊，侧窗光，空无他人",
+            "visibility": "on_screen"
+          },
+          {
+            "id": "l3",
+            "name": "舞台",
+            "description": "学校剧场舞台，台下观众席空着，与教室空座位呼应",
+            "visibility": "on_screen"
+          }
+        ]
+      },
+      "props": {
+        "upsert": [
+          {
+            "id": "p1",
+            "name": "空座椅",
+            "description": "教室里成排的空座位，充当小何练习时的观众",
+            "visibility": "on_screen"
+          }
+        ]
+      },
+      "constraints": {
+        "upsert": [
+          {
+            "id": "k1",
+            "text": "全片只有小何与小袁两人出镜，不得出现老师、同学、观众或任何群演；走廊与剧场观众席保持空无一人。",
+            "kind": "content",
+            "entity_ids": [
+              "c1",
+              "c2"
+            ]
+          },
+          {
+            "id": "k2",
+            "text": "服装三段不变：小何蓝外套，小袁白外套。",
+            "kind": "continuity",
+            "entity_ids": [
+              "c1",
+              "c2"
+            ]
+          },
+          {
+            "id": "k3",
+            "text": "全片只有两句中文对白，按先后为小袁「你还差点什么。」（第一段）与小何「这次刚好。」（第三段），逐字保留，不增删改写，不加任何其他台词。",
+            "kind": "text",
+            "entity_ids": [
+              "c1",
+              "c2"
+            ]
+          },
+          {
+            "id": "k4",
+            "text": "全片无旁白、无解说。",
+            "kind": "audio"
+          },
+          {
+            "id": "k5",
+            "text": "全片无字幕、无屏幕文字。",
+            "kind": "text"
+          },
+          {
+            "id": "k6",
+            "text": "第二段小袁的掌声恰好两下，短促突兀，在小何缩肩之前发出。",
+            "kind": "order",
+            "beat_id": "b2",
+            "entity_ids": [
+              "c2",
+              "c1"
+            ]
+          },
+          {
+            "id": "k7",
+            "text": "第三段掌声必须在小何直起身之后才开始，鞠躬过程中保持安静；掌声热烈持续。",
+            "kind": "order",
+            "beat_id": "b3",
+            "entity_ids": [
+              "c1",
+              "c2"
+            ]
+          },
+          {
+            "id": "k8",
+            "text": "地点顺序固定为教室、教学楼走廊、舞台，每段12秒，合计36秒。",
+            "kind": "timing"
+          }
+        ]
+      },
+      "suggestions": {
+        "upsert": [
+          {
+            "id": "g1",
+            "text": "声音只用现场声：脚步声、两下干掌、剧场里的持续掌声，不加配乐，让掌声的时机差自己说话。"
+          },
+          {
+            "id": "g2",
+            "text": "色调建议教室暖黄、走廊冷白、舞台追光，三段光感递进但不改3d动漫风。"
+          },
+          {
+            "id": "g3",
+            "text": "第一段与第三段用相近机位拍空座位与空观众席，方便观众回看这处呼应。"
+          }
+        ]
+      }
+    }
+  },
+  "notes": [
+    {
+      "topic": "时长",
+      "kind": "preference",
+      "summary": "全片36秒，三段各12秒",
+      "quote": "36 秒",
+      "strength": "must",
+      "targets": [
+        "brief.target_duration_sec",
+        "outline.story_beats[b1]",
+        "outline.story_beats[b2]",
+        "outline.story_beats[b3]"
+      ]
+    },
+    {
+      "topic": "形式",
+      "kind": "preference",
+      "summary": "横屏16:9",
+      "quote": "横屏 16:9",
+      "strength": "must",
+      "targets": [
+        "brief.aspect_ratio"
+      ]
+    },
+    {
+      "topic": "画风",
+      "kind": "preference",
+      "summary": "3d动漫风",
+      "quote": "3d动漫风",
+      "strength": "must",
+      "targets": [
+        "outline.visual_style"
+      ]
+    },
+    {
+      "topic": "角色",
+      "kind": "preference",
+      "summary": "只有小何（蓝外套）与小袁（白外套）两人出镜",
+      "quote": "演员小何穿蓝外套，搭档小袁穿白外套，只有这两人",
+      "strength": "must",
+      "targets": [
+        "outline.constraints[k1]",
+        "outline.constraints[k2]"
+      ]
+    },
+    {
+      "topic": "对白",
+      "kind": "preference",
+      "summary": "仅保留两句中文原话，无其他台词、旁白、字幕",
+      "quote": "保留这两句中文原话，无其他台词、旁白或字幕",
+      "strength": "must",
+      "targets": [
+        "brief.dialogue_count",
+        "outline.constraints[k3]",
+        "outline.constraints[k4]",
+        "outline.constraints[k5]"
+      ]
+    },
+    {
+      "topic": "结构",
+      "kind": "preference",
+      "summary": "三个地点依次为教室、教学楼走廊、舞台",
+      "quote": "三个地点依次是教室、教学楼走廊、舞台",
+      "strength": "must",
+      "targets": [
+        "outline.constraints[k8]"
+      ]
+    },
+    {
+      "topic": "关键动作",
+      "kind": "preference",
+      "summary": "第三段掌声必须等小何直起身后才响",
+      "quote": "小袁等他直起身才热烈鼓掌",
+      "strength": "must",
+      "targets": [
+        "outline.constraints[k7]",
+        "outline.story_beats[b3]"
+      ]
+    }
+  ]
+}

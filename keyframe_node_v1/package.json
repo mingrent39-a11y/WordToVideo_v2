@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node --test test.mjs" },
+  "scripts": { "test": "node --test test.mjs ../shared/image-rate.test.mjs" },
   "dependencies": {
     "undici": "7.25.0"
   }

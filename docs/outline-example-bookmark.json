@@ -1,0 +1,68 @@
+{
+  "brief": {
+    "theme": "月牙书签",
+    "goal": "让观众看懂书签如何标记读到的那一页，最后才看清书签上的图案。",
+    "audience": "喜欢睡前阅读的人",
+    "format": "产品短片",
+    "tone": "安静、轻巧",
+    "language": "中文",
+    "target_duration_sec": 12,
+    "aspect_ratio": "16:9",
+    "audio_mode": "silent",
+    "dialogue_mode": "none",
+    "max_narration_hanzi": 0,
+    "max_subtitle_hanzi": 8
+  },
+  "outline": {
+    "title": "下次从这里开始",
+    "logline": "蓝色书签滑入书页，书合上又在同一页打开，书签翻面露出月牙。",
+    "visual_style": "3D 动漫风，暖色灯光，蓝色书签与米白书页形成对比。",
+    "camera_feel": "固定视角，让观众看清书签和页角的位置关系。",
+    "characters": [],
+    "locations": [
+      {"id": "library", "name": "图书馆", "description": "阅读区的桌面", "visibility": "on_screen"}
+    ],
+    "props": [
+      {"id": "bookmark", "name": "蓝色书签", "description": "窄长纸书签，背面纯蓝，正面印有一枚银色月牙。", "visibility": "on_screen"},
+      {"id": "book", "name": "精装书", "description": "深棕封面，打开处的右页有一幅松树插图。", "visibility": "on_screen"}
+    ],
+    "story_beats": [
+      {
+        "id": "b1",
+        "purpose": "让观众看清书签标记的是有松树插图的一页。",
+        "summary": "图书馆桌上的精装书摊开在松树插图这一页。蓝色书签纯蓝背面朝上，滑进这一页靠近书脊的位置，顶端露在书页外。",
+        "duration_sec": 4,
+        "entity_ids": ["library", "book", "bookmark"]
+      },
+      {
+        "id": "b2",
+        "purpose": "通过合书再打开，证明书签能帮人找回同一页。",
+        "summary": "精装书合拢，蓝色书签的顶端仍露在页外。精装书沿书签所在处重新打开，右页仍是松树插图，书签背面朝上。",
+        "duration_sec": 4,
+        "entity_ids": ["library", "book", "bookmark"],
+        "action_order": ["精装书合拢", "重新打开"]
+      },
+      {
+        "id": "b3",
+        "purpose": "最后揭示书签正面图案，收束到下次继续阅读。",
+        "summary": "蓝色书签原地翻面，露出正面的银色月牙，随后静止在松树插图旁。",
+        "duration_sec": 4,
+        "entity_ids": ["library", "book", "bookmark"],
+        "action_order": ["蓝色书签原地翻面"],
+        "reveal_terms": ["银色月牙"],
+        "reveal_after": "蓝色书签原地翻面",
+        "subtitle": "下次，从这里开始。"
+      }
+    ],
+    "constraints": [
+      {"id": "k1", "kind": "visibility", "text": "全片用定格动画表现物件自行移动，不出现人物、手或人影。"},
+      {"id": "k2", "kind": "audio", "text": "全片静音，禁用对白、旁白、音乐、环境声和音效。"},
+      {"id": "k3", "beat_id": "b1", "kind": "visibility", "entity_ids": ["bookmark"], "text": "蓝色书签背面朝上，滑动时不可翻面。"},
+      {"id": "k4", "beat_id": "b2", "kind": "visibility", "entity_ids": ["bookmark","book"], "text": "合书和重新打开时均不得露出书签的正面图案。"},
+      {"id": "k5", "beat_id": "b3", "kind": "text", "text": "只在末段显示指定字幕，标点也要保留。", "required_text": "下次，从这里开始。"}
+    ],
+    "open_questions": [],
+    "suggestions": []
+  },
+  "locked_dialogue": []
+}

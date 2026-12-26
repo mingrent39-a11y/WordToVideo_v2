@@ -1,6 +1,7 @@
 import { isDeepStrictEqual as equal } from 'node:util';
-import { buildPackages, restoreSceneLocations } from '../../script_node_v2/node.mjs';
+import { buildPackages, checkCreativeEdit, restoreSceneLocations } from '../../script_node_v2/node.mjs';
 import { scriptViews } from '../updated-nodes.mjs';
+import {sameActionBudget} from '../../action_sequence_node_v3/timing.mjs';
 import { conflict, hash } from './manager.mjs';
 import { actionDiff, actionManifest, resolveActions, syncActionShots, validateActions } from './actions.mjs';
 import { artSlot } from './art.mjs';
@@ -18,7 +19,7 @@ export function masterOf(stage) {
 }
 
 // 母版是唯一可编辑的数据。派发包、场次、对白索引都由它重新生成。
-export function rebuildScript(stage,master) {
+export function rebuildScript(stage,master,{validateEdit=true}={}) {
   try {
     const packages=buildPackages(master);
     const ids=new Set();
@@ -30,7 +31,7 @@ export function rebuildScript(stage,master) {
         names.add(name);
       }
     }
-    const views=scriptViews(master,packages);
+    const views=scriptViews(master,packages,stage.script_input,stage.outline_review,stage.scene_bindings);
     const speakers=new Set(master.characters.map(c=>c.name));
     for(const {id,script} of views.scene_plan) {
       for(const row of script.split(/\r?\n/)) {
@@ -46,23 +47,31 @@ export function rebuildScript(stage,master) {
       ? ['预计 '+seconds+' 秒，目标 '+range.min_sec+'–'+range.max_sec+' 秒'] : [];
     const result={...stage,...views,packages,seconds,warnings};
     if(stage.script_input?.schema_version===3) {
+      if(!views.scene_bindings)warnings.push('场次结构已变，段落关联待复核。当前只应用全片限制，请重新从大纲生成分场以恢复关联。');
       // 新进程恢复时 stage 只有 scope 和元数据。审核记录由 resolveScript 从所选版本读取。
       if(stage.script && equal(masterOf(stage),master)) result.warnings=stage.warnings??warnings;
       else {
+        if(validateEdit && stage.script && views.scene_bindings)
+          warnings.push(...checkCreativeEdit(stage.script_input,master,views.scene_bindings,stage.visibility_changes));
+        if(stage.script && !equal(stage.packages?.scene_input,packages.scene_input))delete result.atlas_preview;
         delete result.fidelity_review;
         delete result.outline_review;
         warnings.push('剧本已修改，当前版本未通过自动忠实度复核。');
       }
     }
     return result;
-  } catch(e) { fail(e.message); }
+  } catch(e) {
+    if (e.issues?.some(issue=>issue.problem?.includes('关键动作缺失或乱序')))
+      fail(e.message+'。如需替换已定稿的动作，请先修改大纲中对应段落的动作顺序并重新定稿。');
+    fail(e.message);
+  }
 }
 
 export function saveScript(store,ws,stage,base,requestId,label) {
-  const {node_id,model,script_input,direction_spec,duration_ms,visibility_changes,warnings,outline_review,fidelity_review}=stage;
+  const {node_id,model,script_input,direction_spec,duration_ms,visibility_changes,warnings,outline_review,fidelity_review,scene_bindings}=stage;
   const master=masterOf(stage);
   const data={master,label,meta:{node_id,model,script_input,direction_spec,duration_ms,visibility_changes,warnings,
-    outline_review,fidelity_review}};
+    outline_review,fidelity_review,scene_bindings}};
   const inputHash=digest(script_input??null);
   const item={slot:scriptSlot(ws),kind:'script_master',entityIds:[],inputHash,outputHash:digest(master),
     data,assets:[],dependencies:[{source:'outline',selector:'script_input',hash:inputHash,purpose:'generation'}]};
@@ -73,7 +82,7 @@ export function resolveScript(store,ws,snapshot) {
   const id=snapshot.selections[scriptSlot(ws)];
   if(!id) fail('剧本版本不属于当前项目范围');
   const {data,version}=store.getRevision(id);
-  const next=rebuildScript({...ws.script_stage,...data.meta},data.master);
+  const next=rebuildScript({...ws.script_stage,outline_review:undefined,scene_bindings:undefined,...data.meta},data.master,{validateEdit:false});
   return {...next,warnings:data.meta.warnings??next.warnings,outline_review:data.meta.outline_review,
     fidelity_review:data.meta.fidelity_review,version,revision_id:id,publication_id:snapshot.id};
 }
@@ -138,11 +147,13 @@ export function reconcileActions(previous,next,sources,impact) {
     const id=job.sceneKey;
     const current=actionFor(previous,id);
     const old=previous?.action_inputs.find(s=>s.sceneKey===id);
-    if(current?.status==='ready' && equal(old.input,job.input)) return current;
+    const sameBudget=sameActionBudget(old,job);
+    if(current?.status==='ready' && sameBudget && equal(old?.input,job.input) && equal(old?.lines,job.lines)) return current;
     const input=job.input[id],prior=old?.input?.[id];
     const reordered=old && job.lines.some((d,i)=>d.line!==old.lines[i]?.line) &&
       equal(job.lines.map(d=>d.line).sort(),old.lines.map(d=>d.line).sort());
-    if(!reordered && current?.status==='ready' && prior && job.input.logline===old.input.logline &&
+    if(!reordered && sameBudget && current?.status==='ready' && prior && job.input.logline===old.input.logline &&
+        equal(old.input.scene_context,job.input.scene_context) &&
         prior.estimated_duration_sec===input.estimated_duration_sec && skeleton(prior.script)===skeleton(input.script)) {
       const updated=structuredClone(current);
       const changed=new Map(job.lines.filter((d,i)=>!equal(d,old.lines[i])).map(d=>[d.id,d]));
@@ -160,7 +171,8 @@ export function reconcileActions(previous,next,sources,impact) {
       if(!equal(source.master[id]?.script,job.scene.script) || source.master.logline!==job.input.logline ||
           source.master[id]?.estimated_duration_sec!==input.estimated_duration_sec) continue;
       const saved=actionFor(source.actions,id);
-      if(saved?.status==='ready') {
+      const priorJob=source.actions?.action_inputs?.find(s=>s.sceneKey===id);
+      if(saved?.status==='ready' && sameActionBudget(priorJob,job) && equal(priorJob?.input?.scene_context,job.input.scene_context)) {
         impact.restored_actions.push(id);
         return saved;
       }
@@ -260,7 +272,7 @@ function recoverScene(plan,sources,after,action,atlas,id) {
     if(!saved || saved.manifest.pending_script?.[id]) continue;
     const input=saved.manifest.storyboard_inputs?.find(s=>s.scene_id===id);
     if(!input || !equal(input.action_output?.[id]?.action_sequence,action.action_sequence) ||
-        !equal(input.direction_spec,after.direction_spec) ||
+        !equal(input.direction_spec,after.direction_spec) || !equal(input.scene_context,after.scene_contexts?.[id]) ||
         !equal(layout(input.atlas?.bindings?.[location]),layout(atlas?.bindings?.[location]))) continue;
     const items=saved.items.filter(s=>s.scene_id===id);
     if(!items.length || items.some(item=>!validSubjects(item.raw,after.script,source.master))) continue;
@@ -289,7 +301,7 @@ export function reconcileBoard(board,before,after,actions,impact,sources,atlas) 
     const units=input?.action_output?.[id];
     const current=actionFor(actions,id);
     const compatible=next && !source.atlas && !source.added && equal(source.direction,after.direction_spec) && equal(source.style,after.script.visual_style) &&
-      equal(source.location,next.location) && source.logline===after.script.logline &&
+      equal(source.location,next.location) && equal(input?.scene_context,next.scene_context) && source.logline===after.script.logline &&
       source.scene.estimated_duration_sec===next.estimated_duration_sec && skeleton(source.scene.script)===skeleton(next.script) &&
       current?.status==='ready' && units && plan.items.filter(s=>s.scene_id===id)
         .every(s=>validSubjects(s.raw,next,scene));

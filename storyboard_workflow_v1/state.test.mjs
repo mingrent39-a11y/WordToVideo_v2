@@ -1,11 +1,12 @@
 import {dashboard} from './state/dashboard.mjs';
+import {childReady} from './test-support/child-ready.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtemp,mkdir,readFile,realpath,rename,rm,writeFile} from 'node:fs/promises';
 import {execFileSync,spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
+import {join,sep} from 'node:path';
 import {setTimeout as pause} from 'node:timers/promises';
 import {StateManager,withPublicationBase} from './state/manager.mjs';
 import {copyProject} from './state/copy-project.mjs';
@@ -83,6 +84,59 @@ test('重画候选、影响预览、采用、回滚和备份恢复', async t=>{
   assert.deepEqual(await readFile(copy.keyframe_stage.results[1].first_frame_image),red);
   assert.ok(copy.camera_fallback_stage.results[0].camera_base_image.startsWith(clone.run_dir));
 });
+test('审核记录随版本保留同轮图片，选中图片在审核后被替换则拒绝发布',async t=>{
+  const {ws,root}=await fixture(t);
+  const prepared=prepareFrames(ws);
+  const file=join(root,'new.png'),other=join(root,'other.png');
+  await writeFile(other,white);
+  const shot={shot_id:'B',status:'succeeded',...frameFields(file),quality_review:{status:'pass',selected:2,attempts:[
+    {index:1,image:other,route:'A',status:'fail',score:42},
+    {index:2,image:file,route:'repair',status:'pass',score:96,image_sha:'0'.repeat(64)},
+  ]}};
+  const result={...ws.keyframe_stage,shot_attempts:[shot]};
+  assert.throws(()=>finishFrames(ws,prepared,result,{requestId:'replaced'}),/与送审内容不一致/);
+  assert.equal(frameHistory(ws,'B').revisions.length,1);
+  const {createHash}=await import('node:crypto');
+  shot.quality_review.attempts[1].image_sha=createHash('sha256').update(red).digest('hex');
+  finishFrames(ws,prepared,result,{requestId:'approved'});
+  await writeFile(other,blue);
+  const [version]=frameHistory(ws,'B').revisions;
+  assert.equal(version.comparisons.length,1);
+  assert.equal(version.comparisons[0].score,42);
+  assert.deepEqual(await readFile(version.comparisons[0].path),white);
+  assert.deepEqual(await readFile(version.path),red);
+  assert.equal(ws.keyframe_stage.results[1].quality_review.attempts[1].image,version.path);
+});
+test('未通过审核的连续候选在前镜换图后失效，人工确认也不能沿用旧依据',async t=>{
+  const {ws,root}=await fixture(t);
+  ws.storyboard_stage.storyboard_sheet.shots[1].transition_to_next='continuous';
+  const prepared=prepareFrames(ws);
+  const image=join(root,'new.png');
+  const pending={shot_id:'C',status:'needs_review',...frameFields(null),candidate_image:image,
+    quality_review:{status:'needs_review',previous_shot_id:'B',selected:1,attempts:[{image,status:'fail',index:1}]},
+    continuity_reference_shot_id:'B',continuity_reference_image:ws.keyframe_stage.results[1].first_frame_image};
+  finishFrames(ws,prepared,{...ws.keyframe_stage,shot_attempts:[pending]},{requestId:'pending-c'});
+  const {revisions,selected,base_id}=frameHistory(ws,'C');
+  assert.equal(revisions[0].requires_review,true);
+  assert.equal(revisions[1].id,selected);
+  const change={base_id,shot_id:'C',request_id:'choose-c',revision_id:revisions[0].id,confirm_review:true};
+  assert.doesNotThrow(()=>changeFrames(ws,change,true));
+  const previous=ws.storyboard_stage.storyboard_sheet.shots[1];
+  previous.shot_spec=structuredClone(previous.shot_spec);
+  const action=previous.shot_spec.shot.action_sequence[0];
+  action.dialogues=[{line:'只改对白'}];
+  assert.doesNotThrow(()=>changeFrames(ws,change,true));
+  const before=action.action;
+  action.action='从窗边走到门口';
+  assert.throws(()=>changeFrames(ws,change,true),/生成依据已经改变/);
+  action.action=before;
+  assert.doesNotThrow(()=>changeFrames(ws,change,true));
+  const replacement=generate(ws,'replace-b',false);
+  assert.ok(Object.values(replacement.pending_reviews).includes(revisions[0].id));
+  for(const preview of [true,false])
+    assert.throws(()=>changeFrames(ws,{...change,base_id:replacement.publication_id},preview),/生成依据已经改变/);
+  assert.equal(frameHistory(ws,'C').selected,selected);
+});
 test('从空库批量生成，失败保留当前版本，JSON 落后时按已提交的 HEAD 恢复',async t=>{
   const {ws,root}=await fixture(t);
   const initial=ws.keyframe_stage;
@@ -159,6 +213,17 @@ async function serve(parent,fn,env={}) {
         const color=data.content.some(c=>c.image_url?.url?.endsWith(process.env.TEST_PNG))?'red':'blue';
         return Response.json({task_id:(process.env.TEST_TASK_PREFIX||'')+color+'-'+count});
       }
+      if(data.messages?.[0].content.startsWith('首帧成图审核')) {
+        const paired=JSON.parse(data.messages[1].content[0].text).previous;
+        const checks={identity:'pass',pose:'pass',props:'pass',layout:'pass',background:'pass',framing:'pass',concealment:'pass',
+          ...(paired && {continuity:'pass'})};
+        if(process.env.TEST_QUALITY_FAIL){
+          checks.identity='fail';
+          return Response.json({choices:[{message:{content:JSON.stringify({score:38,checks,
+            issues:[{check:'identity',evidence:'主角衣服画错',fix:'对齐人物参考图'}]})}}]});
+        }
+        return Response.json({choices:[{message:{content:JSON.stringify({score:95,checks,issues:[]})}}]});
+      }
       if(data.messages && process.env.TEST_ART_PLAN) return Response.json({
         choices:[{message:{content:process.env.TEST_ART_PLAN}}]});
       if(data.messages) return Response.json({choices:[{message:{content:JSON.stringify({
@@ -179,10 +244,12 @@ async function serve(parent,fn,env={}) {
       SEEDANCE_ENDPOINT:'https://offline-video.invalid/tasks',SEEDANCE_STATUS_ENDPOINT_TEMPLATE:'https://offline-video.invalid/{task_id}',
       SEEDANCE_TRANSCODE_DELIVERY:'false',AGENT_NODE_LOG_DISABLE:'1',LANGSMITH_TRACING:'false',LANGCHAIN_TRACING_V2:'false',...env}});
   try {
-    const [port]=await once(child,'message',{signal:AbortSignal.timeout(8000)});
+    const port=await childReady(child);
     return await fn(async(path,body,status=200)=>{
-      const response=await fetch('http://127.0.0.1:'+port+'/api/'+path,body?{method:'POST',
-        headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{});
+      // 有些步骤会同步运行 CLI 或重启服务，避免复用已被服务端空闲计时器回收的连接。
+      const response=await fetch('http://127.0.0.1:'+port+'/api/'+path,{
+        headers:{'content-type':'application/json',connection:'close'},
+        ...(body && {method:'POST',body:JSON.stringify(body)})});
       const result=await response.json();
       assert.equal(response.status,status,JSON.stringify(result).slice(0,1500));
       return result;
@@ -246,6 +313,54 @@ test('工作台跨进程全链路：真实 Keyframe 节点重画、采用、重�
     assert.deepEqual(await readFile(ws.keyframe_stage.results[1].first_frame_image),blue);
     assert.equal((await request(history.replace(sid,clone.session_id))).revisions.length,2);
     await preview(request,clone.session_id,blue);
+  });
+});
+
+test('首帧审核失败后重启仍需人工确认，采用前不交付，回滚不丢失原图', {timeout:45000},async t=>{
+  const {parent,root,ws}=await fixture(t);
+  ws.keyframe_stage.results=ws.keyframe_stage.results.filter(f=>f.shot_id!=='B');
+  ws.keyframe_stage.all_ready=false;
+  ws.seedance_stage=null;
+  await writeFile(join(root,'workspace_state.json'),JSON.stringify(ws));
+  const history='keyframes/history?session_id='+sid+'&shot_id=B';
+  let change;
+  await serve(parent,async request=>{
+    const job=await request('node/keyframe/shot',{session_id:sid,shot_id:'B',request_id:'pending-review',
+      model_config:{api_key:'test',model:'offline',api_url:'https://example.invalid/v1/chat/completions',
+        image_api_key:'test',image_model:'doubao-seedream-5-0-lite-260128',image_api_url:'https://example.invalid/v1/images/generations'}});
+    let state;
+    do {
+      await pause(50);
+      state=await request('node/status?session_id='+sid+'&job_id='+job.job_id);
+    }while(state.status==='running');
+    assert.equal(state.status,'failed',state.error);
+    const a=state.result.shot_attempt;
+    assert.equal(a.status,'needs_review',state.error);
+    assert.equal(a.reference_frames,null);
+    assert.deepEqual(a.quality_review.attempts.map(row=>row.route),['A','repair']);
+    const h=await request(history);
+    assert.equal(h.revisions.length,1);
+    assert.equal(h.revisions[0].requires_review,true);
+    assert.equal(h.selected,null);
+    change={session_id:sid,base_id:h.base_id,shot_id:'B',revision_id:h.revisions[0].id,request_id:'manual-review'};
+  },{TEST_QUALITY_FAIL:'1',KEYFRAME_MAX_IMAGES:'2',KEYFRAME_QUALITY_ENABLED:'1'});
+  await serve(parent,async request=>{
+    const saved=await request('session/state?session_id='+sid);
+    assert.equal(saved.keyframe_stage.results.find(f=>f.shot_id==='B').status,'needs_review');
+    await request('node/seedance',{session_id:sid,shot_ids:['B'],dry_run:true},400);
+    await request('keyframes/impact',change);
+    await request('keyframes/publish',change,409);
+    const accepted=await request('keyframes/publish',{...change,confirm_review:true});
+    const b=accepted.keyframe_stage.results.find(f=>f.shot_id==='B');
+    assert.equal(b.status,'succeeded');
+    assert.equal(b.quality_review.status,'manual_pass');
+    assert.deepEqual(await readFile(b.first_frame_image),red);
+    assert.equal((await request(history)).selected,change.revision_id);
+    assert.equal((await request('node/seedance',{session_id:sid,shot_ids:['B'],dry_run:true})).status,'preview_only');
+  });
+  await serve(parent,async request=>{
+    const saved=await request('session/state?session_id='+sid);
+    assert.equal(saved.keyframe_stage.results.find(f=>f.shot_id==='B').quality_review.status,'manual_pass');
   });
 });
 
@@ -340,7 +455,7 @@ test('Seedance 首尾帧版本闭环：并发交付、自动恢复、参数隔�
     const reset=await request('node/seedance/prompt',{session_id,shot_id:'A',prompt:null});
     const a=byId(reset.seedance_stage,'A');
     assert.equal(a.revision_id,byId(updated,'A').revision_id);
-    assert.ok((await realpath(a.video.file_path)).startsWith(clone.run_dir+'/'));
+    assert.ok((await realpath(a.video.file_path)).startsWith(clone.run_dir+sep));
     assert.deepEqual(await readFile(a.video.file_path),clipRed);
     await writeFile(a.video.file_path,'damaged');
     assert.equal((await history(request,'A',session_id)).revisions[1].status,'missing');
@@ -685,7 +800,7 @@ test('Art Asset 单项重画、采用、出片、重启后回滚与复制，再�
     assert.equal(item(redo.keyframe_stage,'B').revision_id,newFrame);
     assert.equal(item(redo.seedance_stage,'A').revision_id,item(second,'A').revision_id);
     assert.deepEqual(await readFile(item(redo.seedance_stage,'B').video.file_path),clipRed);
-    assert.ok((await realpath(redo.art_stage.characters[0].image)).startsWith(clone.run_dir+'/'));
+    assert.ok((await realpath(redo.art_stage.characters[0].image)).startsWith(clone.run_dir+sep));
     assert.deepEqual(cameras(redo.camera_fallback_stage),originalCameras);
   });
 });
@@ -887,7 +1002,7 @@ test('Scene Atlas 单视角换图 → 机位 → 首帧 → 视频，跨进程�
     const session_id=clone.session_id;
     const h=await request(history(session_id));
     assert.equal(h.selected,oldView);
-    for(const revision of h.revisions) assert.ok((await realpath(revision.path)).startsWith(clone.run_dir+'/'));
+    for(const revision of h.revisions) assert.ok((await realpath(revision.path)).startsWith(clone.run_dir+sep));
     const redo=await request('atlas-views/publish',{session_id,...view,base_id:h.base_id,revision_id:newView,request_id:'redo-view'});
     assert.equal(item(redo.camera_fallback_stage,'B').revision_id,newCamera);
     assert.equal(item(redo.keyframe_stage,'B').revision_id,newFrame);
@@ -1632,7 +1747,7 @@ async function publishedProject(t) {
   } finally {db.close();}
 }
 
-test('九节点联合验收：大纲变更后复制，原项目离线时恢复旧定稿和全部已发布视频', {timeout:30000},async t=>{
+test('九节点联合验收：大纲变更后复制，原项目离线时恢复旧定稿和全部已发布视频', {timeout:90000},async t=>{
   const {root,parent,outline,selections}=await publishedProject(t);
   await serve(parent,async request=>{
     const body={session_id:sid,model_config:{api_key:'offline',model:'offline'}};
@@ -1671,7 +1786,7 @@ test('九节点联合验收：大纲变更后复制，原项目离线时恢复�
     assert.equal(state.seedance_stage.all_ready,true);
     assert.equal(state.seedance_stage.results.length,4);
     for(const shot of state.seedance_stage.results) {
-      assert.ok((await realpath(shot.video.file_path)).startsWith(run_dir+'/'));
+      assert.ok((await realpath(shot.video.file_path)).startsWith(run_dir+sep));
       assert.deepEqual(await readFile(shot.video.file_path),clipBlue);
     }
   });

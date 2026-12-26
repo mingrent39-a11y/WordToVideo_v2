@@ -44,7 +44,7 @@ export const STYLE_ORDER = Object.keys(ATLAS_STYLES);
 export const PLANNED_STYLES = STYLE_ORDER.filter(id => ATLAS_STYLES[id].status === 'planned');
 
 export function getStyle(id) {
-  return ATLAS_STYLES[id] || null;
+  return Object.hasOwn(ATLAS_STYLES,id)?ATLAS_STYLES[id]:null;
 }
 
 export function stylePrompt(id) {

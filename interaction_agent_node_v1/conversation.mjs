@@ -25,6 +25,8 @@ function commandText(user) {
 // Keep process choices apart from content constraints such as "不写对白".
 function processText(text) {
   return text.replace(/(?:不(?:必|用|需要|要)|别)(?:先|再|继续)?(?:和我|跟我)?(?:问我?|追问|提问|讨论|沟通|聊聊?|确认)(?:问题|了)?/g,'')
+    .replace(/(?:不要|别)把([^，,。！!；;？?\n]{1,24})写成([^，,。！!；;？?\n]{1,24})(?=[，,。！!；;？?\n]|$)/gu,
+      (match,source,target)=>/大纲|提纲|稿|动笔|生成|起草|写|草拟|先聊|讨论/.test(source+target)?match:'…')
     .replace(/(?:不(?:要|用|需要)?|别)(?:写|生成|出)?(?:任何|额外的?|多余的?)?(?:对白|旁白|字幕|台词|文案|分镜|脚本)/g,'');
 }
 
@@ -41,6 +43,8 @@ function deferDraft(request) {
 // Only accept directives. Asking about the process, quoting somebody or
 // requesting brainstorming/snippets is still part of discovery.
 function requestsDraft(clause) {
+  // A reference to past discussions is not a request to discuss the act of writing.
+  clause=clause.replace(/^(?:请)?(?:根据|按照|按)(?:我们)?(?:刚才|之前)?讨论(?:过)?的(?:需求|要求|内容)(?=(?:直接)?(?:生成|起草|写))/, '');
   const mention=/^(?:如果|假如|假设|要是|比如|例如|当我|当用户|举例|我准备|我打算|我自己|我会)|(?:用户|他|她|主角|角色|旁白|台词|片名)(?:会|在|想|曾经)?(?:说|是|叫|[：:])|(?:关于|讲解|学习|教我|教人|学会|知道|了解|怎么|如何|什么时候|为什么|是否|要不要|应该|会不会|你觉得|你会|我说过|讨论|考虑|还没说|没说过).{0,20}(?:生成|写|起草|出稿|出一版|出大纲)/;
   // “按刚才聊的直接生成” uses prior requirements. “刚才你就直接生成” reports past behaviour.
   const reuse=/^(?:好[的啊]?|现在)?(?:请|帮我|请你)?(?:就按|按|按照|根据|照着?)(?:我们)?(?:刚才|刚刚|上次|上一轮)/.test(clause);

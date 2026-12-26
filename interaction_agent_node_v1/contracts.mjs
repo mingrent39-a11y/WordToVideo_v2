@@ -1,6 +1,8 @@
 import {isDeepStrictEqual as equal} from 'node:util';
 import {auditDraft} from './quality.mjs';
 import {consistencyFindings} from './consistency.mjs';
+import {constraintKinds,productionFields} from '../shared/creative-fields.mjs';
+import {requirementFindings} from './requirements.mjs';
 export {auditDraft};
 
 export function ensure(ok, message) {
@@ -29,6 +31,7 @@ export function uniqueIds(ids) {
 }
 const briefFields = ['theme','goal','audience','format','tone','language','target_duration_sec','dialogue_mode'];
 const limits = ['max_subtitle_hanzi','max_narration_hanzi','dialogue_count'];
+const acceptedBrief=[...briefFields,...limits,...Object.keys(productionFields)];
 const collections = ['story_beats','characters','locations','props','constraints','open_questions','suggestions'];
 const scalars = ['title','logline','visual_style','camera_feel'];
 export function emptyDraft() {
@@ -42,8 +45,9 @@ export function emptyDraft() {
 
 function checkItem(key, row) {
   if (key === 'story_beats') {
-    object(row,['id','summary','line_ids','entity_ids','duration_sec','subtitle','narration','dialogue_slots','action_order','reveal_terms','reveal_after','forbidden_terms'],key);
+    object(row,['id','summary','purpose','line_ids','entity_ids','duration_sec','subtitle','narration','dialogue_slots','action_order','reveal_terms','reveal_after','forbidden_terms'],key);
     text(row.summary,'summary');
+    if (row.purpose!=null) text(row.purpose,'段落目的',500);
     if (row.duration_sec!=null) ensure(Number.isSafeInteger(row.duration_sec) && row.duration_sec>0,'段落时长须为正整数秒');
     for (const k of ['subtitle','narration']) if (row[k]!=null) text(row[k],k);
     for (const k of ['line_ids','entity_ids']) if (k in row) uniqueIds(row[k]);
@@ -67,7 +71,9 @@ function checkItem(key, row) {
     text(row.name,'name',100);
     if ('description' in row) text(row.description,'description');
   } else {
-    object(row,key==='constraints'?['id','text','required_text','beat_id']:['id','text'],key);
+    object(row,key==='constraints'?['id','text','required_text','beat_id','kind','entity_ids']:['id','text'],key);
+    if (row.kind!=null) ensure(constraintKinds.includes(row.kind),'未知约束类型 '+row.kind);
+    if ('entity_ids' in row) uniqueIds(row.entity_ids);
     text(row.text,key);
     if (row.required_text!=null) text(row.required_text,'required_text');
     if (row.beat_id!=null) id(row.beat_id);
@@ -78,7 +84,9 @@ function checkItem(key, row) {
 export function validateDraft(draft) {
   object(draft,['brief','outline','locked_dialogue'],'draft');
   const {brief,outline,locked_dialogue} = draft;
-  object(brief,[...briefFields,...limits],'brief');
+  object(brief,acceptedBrief,'brief');
+  for(const [k,values] of Object.entries(productionFields))
+    if(brief[k]!=null) ensure(values.includes(brief[k]),'未知制作设置 '+k);
   for (const k of limits) if (brief[k]!=null) ensure(Number.isSafeInteger(brief[k]) && brief[k]>=0,k+' 必须为非负整数');
   for (const k of briefFields) {
     if (brief[k] === null) continue;
@@ -106,6 +114,8 @@ export function validateDraft(draft) {
     seen.add(line.id);
   }
   const entities = new Set([...outline.characters,...outline.locations,...outline.props].map(r=>r.id));
+  for(const rule of outline.constraints) for(const ref of rule.entity_ids??[])
+    ensure(entities.has(ref),'约束引用未知人物、地点或道具 '+ref);
   let last = -1;
   for (const beat of outline.story_beats) {
     for (const ref of beat.entity_ids ?? []) ensure(entities.has(ref),'未知人物、地点或道具 ' + ref);
@@ -138,7 +148,7 @@ function mergeRows(key, rows, patch) {
 export function applyPatch(draft, patch) {
   object(patch,['brief','outline'],'patch');
   if ('brief' in patch) {
-    object(patch.brief,[...briefFields,...limits],'brief');
+    object(patch.brief,acceptedBrief,'brief');
     Object.assign(draft.brief,patch.brief);
   }
   if ('outline' in patch) {
@@ -155,7 +165,7 @@ export function diffDraft(before, after) {
   function check(field, a, b) {
     if (!equal(a,b)) changes.push({field,before:a ?? null,after:b ?? null});
   }
-  for (const k of [...briefFields,...limits]) check('brief.'+k,before.brief[k],after.brief[k]);
+  for (const k of acceptedBrief) check('brief.'+k,before.brief[k],after.brief[k]);
   for (const k of scalars) check(k,before.outline[k],after.outline[k]);
   for (const k of collections) {
     const a = new Map(before.outline[k].map(r=>[r.id,r]));
@@ -169,7 +179,7 @@ export function diffDraft(before, after) {
 
 export function inspectReadiness(session) {
   const audit = auditDraft(session.draft);
-  for (const finding of consistencyFindings(session)) {
+  for (const finding of [...consistencyFindings(session),...requirementFindings(session)]) {
     audit.findings.push(finding);
     if (finding.severity==='error') audit.issues.push(finding.message);
     else audit.warnings.push(finding.message);

@@ -5,7 +5,7 @@
   "exports": "./node.mjs",
   "engines": {"node": ">=22"},
   "scripts": {
-    "test": "node test.mjs && node workflow.test.mjs",
+    "test": "node --test test.mjs workflow.test.mjs plate.test.mjs transition.test.mjs",
     "stress": "cd .. && node camera_setup_node_v2/stress.mjs --mock"
   }
 }

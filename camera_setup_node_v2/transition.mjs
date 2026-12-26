@@ -1,3 +1,14 @@
+// "切到远景后固定" describes how this shot opens. Only an outgoing cut can
+// override a continuous transition. Ignore negative instructions such as 不变焦.
+function motionIntent(text) {
+  const motion=text.trim()
+    .replace(/^(?:(?:本镜|镜头|画面|开场|开头|起幅|先|从上镜)\s*)*(?:硬切|跳切|切)(?:至|到)(?=[^，。；,;]{1,20}后)/,'')
+    .replace(/(?:禁止|避免|严禁|没有|无需|无|不(?:得|要|能|可|再|做|作|允许|进行)?)\s*(?:任何|突然|快速|大幅|镜头|光学|数字)*(?:硬切|跳切|时间跳跃|切至|切到|推近|推进|拉远|摇摄|横移|平移|变焦)(?:[、或和](?:硬切|跳切|推近|推进|拉远|摇摄|横移|平移|变焦))*/g,'');
+  const fixed=/固定|锁定|静止|机位不动/.test(motion);
+  const move=/推近|推进|拉远|摇摄|变焦|(?:镜头|摄影机|机位|沿光轴|画面|随后|开始)[^，。；：]{0,10}(?:横移|平移)|^(?:缓慢|匀速)?(?:平移|横移)/.test(motion);
+  return {cut:/硬切|跳切|时间跳跃|切至|切到/.test(motion),fixed:fixed&&!move};
+}
+
 // Compare final pixel crops only after every shot has been rendered.
 export function compare(a,b){
   if(!b)return {transition:null,reason:'场末'};
@@ -13,10 +24,11 @@ export function compare(a,b){
   const overlap=(x,u,y,v)=>Math.max(0,Math.min(x+u,y+v)-Math.max(x,y));
   const overlap_ratio=overlap(p.x,p.width,q.x,q.width)*overlap(p.y,p.height,q.y,q.height)/(w*h);
   const metrics={center_offset,zoom_ratio,overlap_ratio};
-  const motion=a.movement||'';
-  if(a.forceCut||/硬切|跳切|时间跳跃|切至|切到/.test(motion))return {...cut('明确切镜'),...metrics};
-  if(/固定|锁定|静止/.test(motion)&&!/(推近|推进|拉远|摇摄|横移|平移|变焦)/.test(motion)
-    &&(center_offset>0.01||zoom_ratio>1.01))return {...cut('固定机位构图变化'),...metrics};
+  const motion=motionIntent(a.movement||'');
+  if(a.forceCut||motion.cut)return {...cut('明确切镜'),...metrics};
+  // Allow slight crop jitter, but keep the fixed-camera tolerance well below a real pan or zoom.
+  if(motion.fixed && (center_offset>0.03 || zoom_ratio>1.04))
+    return {...cut('固定机位构图变化'),...metrics};
   const ok=center_offset<=0.4&&zoom_ratio<=1.8&&overlap_ratio>=0.5;
   return {transition:ok?'continuous':'cut',reason:ok?'同图且差异在阈值内':'取景变化过大',...metrics};
 }

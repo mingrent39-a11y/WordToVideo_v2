@@ -1,0 +1,12 @@
+{
+  "name": "scene-image-node-v1",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./node.mjs",
+  "engines": {"node": ">=22.16.0"},
+  "scripts": {
+    "test": "node --test test.mjs",
+    "demo": "node cli.mjs examples/input.json --preview examples/design.json"
+  }
+}

@@ -9,6 +9,7 @@ function normalizeShots(sheet) {
     const spec = shot.video_spec;
     return { ...shot, duration_seconds: spec.duration_sec, shot_spec: {
       ...spec, scene_layout: shot.shot_spec?.scene_layout ?? spec.scene_layout,
+      ...(shot.video_locks?.length && {continuity_locks:[...new Set([...spec.continuity_locks,...shot.video_locks])]}),
       camera_movement: shot.shot_spec?.camera_movement ?? spec.camera_movement
     } };
   });

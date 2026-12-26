@@ -29,7 +29,7 @@ export function validateActions(stage) {
         d.speaker!==lines[i].speaker || typeof d.line!=='string' || !d.line.trim()))
       fail('请保留对白编号、顺序和说话人，台词不能为空');
     try {
-      const checked=assemble({lines:edited},sequence.map(({action,duration_sec})=>({action,duration_sec})));
+      const checked=assemble({lines:edited,input:stage.action_inputs[i].input},sequence.map(({action,duration_sec})=>({action,duration_sec})));
       if(!equal(checked.action_sequence,sequence)) fail('动作编号或台词标记与动作不匹配');
     } catch(e) {fail(sceneKey+' '+e.message);}
   }
@@ -46,7 +46,7 @@ export function saveActions(store,ws,stage,base,requestId,label) {
       const current=base.selections[slot];
       if(!current || store.getRevision(current).output_hash!==outputHash) {
         const job=stage.action_inputs.find(s=>s.sceneKey===scene.scene_id);
-        const inputHash=digest({input:job.input,lines:job.lines});
+        const inputHash=digest({input:job.input,lines:job.lines,target_duration_sec:job.target_duration_sec});
         const source=ws.script_stage?.script_scope?'script/'+ws.script_stage.script_scope+'/master':'script/'+scene.scene_id;
         items.push({slot,kind:'action',entityIds:[scene.scene_id,unit.action_id],inputHash,outputHash,
           data:unit,assets:[],dependencies:[{source,revision:base.selections[source],selector:'action_input/'+scene.scene_id,

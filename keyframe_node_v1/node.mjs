@@ -1,13 +1,15 @@
 import { nodeIssue, NodeFailure } from '../shared/node-issue.mjs';
+import {trackRequest,readModelJson} from '../shared/model-usage.mjs';
 import {attachLayout} from './dual-reference.mjs';
 import { readFile, stat } from 'node:fs/promises';
 import { checkFrameLimits } from '../seedance生成节点/seedance-node-v1/frame-limits.mjs';
+import {ratioUnits} from '../shared/creative-fields.mjs';
 import { frameFields, normalizeKeyframeInput } from './handoff.mjs';
 import { recordNodeIssues, withNodeErrorLog } from '../shared/agent-error-log.mjs';
 import { Agent } from 'undici';
 import { generateSeedreamImage, previewSeedreamRequest, readReference } from '../shared/seedream.mjs';
 import { fieldsFromPlacement, prepareKeyframe, previewFields } from './prompt.mjs';
-import { placementFromVisibleAnchors, placementMessages, preparePlacement, validatePlacement } from './placement.mjs';
+import { placementFeedback, placementFromVisibleAnchors, placementMessages, preparePlacement, validatePlacement } from './placement.mjs';
 
 const frameLimits = JSON.parse(await readFile(
   new URL('../seedance生成节点/seedance-node-v1/config.newapi.example.json', import.meta.url), 'utf8'));
@@ -84,20 +86,26 @@ function visionClient(config) {
   }
 
   return async messages => {
-    const response = await fetchImpl(endpoint.href, {
+    const response = await trackRequest({kind:'vision',model:visionModel},()=>fetchImpl(endpoint.href, {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey.trim()}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ model: visionModel, messages }),
       signal: AbortSignal.timeout(KEYFRAME_REQUEST_TIMEOUT_MS),
       dispatcher: keyframeDispatcher,
       redirect: 'error',
-    });
+    }));
     if (!response.ok) {
       await response.body?.cancel().catch(() => {});
       throw Object.assign(new Error(`视觉模型 HTTP ${response.status}`), { status: response.status });
     }
-    return (await response.json())?.choices?.[0]?.message?.content;
+    const data=await readModelJson(response);
+    return data?.choices?.[0]?.message?.content;
   };
+}
+
+// Construct the client only when an uncached request is actually made.
+export function keyframeReviewModel(config) {
+  return {model:config.visionModel ?? config.textModel, complete:messages=>visionClient(config)(messages)};
 }
 
 export const reviewContinuousFrames = withNodeErrorLog(import.meta.url, async function reviewContinuousFrames(entry, config) {
@@ -188,7 +196,11 @@ async function resolvePlacement(context, imageRef, config, input) {
       throw new Error(`看图摆位请求失败（${error.cause?.code || error.name}）`, { cause: error });
     }
     try {
-      return validatePlacement(context, JSON.parse(unwrapJsonFence(raw)));
+      const placement=validatePlacement(context, JSON.parse(unwrapJsonFence(raw)));
+      const hint=attempt===1 && attempt<maxTextAttempts && placementFeedback(context,placement);
+      if(!hint)return placement;
+      feedback=hint;
+      previous=raw;
     } catch (error) {
       feedback = error instanceof SyntaxError ? '看图摆位模型未返回有效 JSON' : error.message;
       const position = error instanceof SyntaxError ? error.message.match(/at position (\d+)/)?.[1] : undefined;
@@ -223,7 +235,7 @@ export const compileKeyframePrompt = withNodeErrorLog(import.meta.url, async fun
   const placement = await planPlacement(input, initial, preparePlacement(input, initial), config);
   if (placement.status !== 'ready') throw new Error(placementIssue(placement));
   const plan = prepareKeyframe(input, placement.placements, placement.visible_props);
-  if (input.edit_reference?.dual?.variant === 'D2') await attachLayout(plan,placement,config.outputDir ?? 'runs/keyframes');
+  if (input.edit_reference?.dual?.variant === 'D2') await attachLayout(plan,placement,config.outputDir ?? 'runs/keyframes',config.aspectRatio);
   return fieldsFromPlacement(plan, placement);
 });
 
@@ -255,7 +267,7 @@ export const createKeyframe = withNodeErrorLog(import.meta.url, async function c
       return { ...failure, status: placement.status, issue: placementIssue(placement), placement_plan: placement };
     }
     plan = prepareKeyframe(input, placement.placements, placement.visible_props);
-    if (context.dual?.variant === 'D2') await attachLayout(plan,placement,config.outputDir ?? 'runs/keyframes');
+    if (context.dual?.variant === 'D2') await attachLayout(plan,placement,config.outputDir ?? 'runs/keyframes',config.aspectRatio);
     promptFields = fieldsFromPlacement(plan, placement);
   } catch (error) {
     return { ...failure, status: 'failed', issue: error.message, error: nodeIssue(error,{shot_id}), ...(placement && { placement_plan: placement }) };
@@ -282,6 +294,13 @@ export const createKeyframe = withNodeErrorLog(import.meta.url, async function c
     const [width, height] = (result.image_size || '').split('x').map(Number);
     const file = await stat(result.file_path);
     checkFrameLimits({ width, height, bytes: file.size }, { ...frameLimits, ...config.frameLimits });
+    if (config.aspectRatio) {
+      const [x,y]=ratioUnits(config.aspectRatio);
+      // Providers can round the short edge to a whole pixel. A different
+      // composition must stay a candidate instead of entering the video plan.
+      if (Math.abs(width*y-height*x)>Math.max(x,y))
+        throw Error('实际首帧 '+result.image_size+' 与定稿画幅 '+config.aspectRatio+' 不符，请核对候选图');
+    }
   } catch (error) {
     return { ...failure, status: 'failed', stage: 'delivery', issue: '首帧无法交付 Seedance：' + error.message,
       candidate_image: result.file_path, image_size: result.image_size, placement_plan: placement, prompt_fields: promptFields };

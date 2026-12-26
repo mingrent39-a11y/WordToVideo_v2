@@ -3,6 +3,8 @@ import {check, packages} from '../outline_node_v2/contracts.mjs';
 import {readArtCharacters} from '../script_node_v2/contracts.mjs';
 import {VIEW_DIRECTIONS} from '../scene_atlas_node_v2/library/types.mjs';
 import {checkSceneViews} from '../shared/storyboard/opening-camera.mjs';
+import {sceneCast} from './subjects.mjs';
+import {verifyActionContext,verifyFirstFrame,verifyPerformance} from '../shared/scene-guards.mjs';
 
 const string = {type:'string'};
 const text = {...string, pattern:'\\S'};
@@ -94,6 +96,7 @@ export function validateInput(input) {
     }
   }
   unique(ids,'台词编号');
+  verifyActionContext(input.scene_context,actions);
   const views=atlas?.bindings?.[location_id];
   const errors=checkSceneViews(views);
   if (errors.length) throw Error(location_id+' '+errors.join('，'));
@@ -102,7 +105,7 @@ export function validateInput(input) {
   }
   for (const v of views) check(text,v.image,v.id+'.image');
   unique(views.map(v=>v.image),'视图文件');
-  return {actions,views,characters};
+  return {actions,views,characters:sceneCast(characters,input.scene_context,actions)};
 }
 
 export function validateDraft(input,draft) {
@@ -122,10 +125,12 @@ export function validateDraft(input,draft) {
     if (c.location_id!==input.location_id || !views.some(x=>x.id===c.reference_view_id)) fail('地点或视图不属于当前图集');
     checkCamera(c,t,shots[i+1],fail);
     checkCast(f,v,fail,cast);
+    verifyFirstFrame(input.scene_context,f,actions.slice(0,cursor));
     let seconds=0;
     for (const part of v.action_sequence) {
       const a=actions[cursor++];
       if (a?.action_id!==part.action_id) fail('动作顺序错误，应为 '+(a?.action_id??'结束'));
+      verifyPerformance(input.scene_context,part.performance_direction,a,actions.slice(0,cursor-1));
       for (const [,id] of part.performance_direction.matchAll(/\[(D\d+)\]/g))
         if (!a.dialogues.some(d=>d.id===id)) fail(a.action_id+' 引用了其他台词 '+id);
       seconds+=a.duration_sec;

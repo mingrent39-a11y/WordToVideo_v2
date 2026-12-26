@@ -61,7 +61,8 @@ export function defaultImageKey(env, url) {
 export function validateModelChange(env, current, next, changes) {
   for (const [url, key, label, defaults] of [
     ['api_url','api_key','文本网关',[textUrl(env)]],
-    ['image_api_url','image_api_key','生图网关',['ART_ASSET','KEYFRAME'].map(p => imageUrl(env,p) || DEFAULT_IMAGE_URL)],
+    ['image_api_url','image_api_key','生图网关',['ART_ASSET','KEYFRAME',...(env.WORKFLOW_IMAGE_API_KEY?['WORKFLOW_IMAGE']:[])]
+      .map(p => imageUrl(env,p) || DEFAULT_IMAGE_URL)],
   ]) {
     const clearedKey = current[key] && !next[key];
     if (next[url] === current[url] && !clearedKey) continue;

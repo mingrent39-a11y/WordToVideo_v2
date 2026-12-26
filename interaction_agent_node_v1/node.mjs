@@ -4,12 +4,14 @@ import {isDeepStrictEqual as equal} from 'node:util';
 import {ensure, object, text, id, list, emptyDraft, validateDraft, applyPatch, diffDraft, inspectReadiness} from './contracts.mjs';
 import {editScope,enforceScope} from './scope.mjs';
 import {consult, remember} from './agent.mjs';
+import {alignQuotedDialogue} from './quoted-dialogue.mjs';
 import {reviewDraft,reviewReply,carryReview} from './review.mjs';
 import {topicKey} from './memory.mjs';
 import {turnMode,conversationPhase,looksLikeOutline,withoutDraftPrompt} from './conversation.mjs';
 import {saveGuidance,resumeQuestion,inspectGuidance} from './guidance.mjs';
 import {prepareScriptHandoff} from './script-handoff.mjs';
 import {buildWorkflowInput} from './handoff.mjs';
+import {linkRequirements,preserveExclusions,updateRequirements,validateRequirements} from './requirements.mjs';
 
 export {inspectReadiness};
 export {conversationPhase};
@@ -18,7 +20,7 @@ export {inspectHandoff,buildDownstreamPackages,buildWorkflowInput,validateWorkfl
 export {creativeMemory} from './memory.mjs';
 export function createSession() {
   return {schema_version:1,session_id:randomUUID(),turn_number:0,revision:0,approved_revision:null,
-    draft:emptyDraft(),sources:[],messages:[],versions:[],proposals:[],decisions:[],preferences:[]};
+    draft:emptyDraft(),sources:[],messages:[],versions:[],proposals:[],decisions:[],preferences:[],requirement_checks:[]};
 }
 
 export function validateSession(s) {
@@ -26,6 +28,7 @@ export function validateSession(s) {
     s.revision === s.versions.length,'会话格式或版本错误');
   validateDraft(s.draft);
   ensure(equal(s.draft,s.versions.at(-1)?.draft ?? emptyDraft()),'草稿与版本记录不一致');
+  validateRequirements(s);
   ensure(s.approved_revision === null || (s.approved_revision > 0 && s.approved_revision <= s.revision),'确认版本无效');
   ensure(equal(s.draft.locked_dialogue,s.sources.flatMap(linesFor)),'锁定台词与材料不一致');
   return s;
@@ -190,6 +193,8 @@ function saveTurn(s, before, user, reply, action, guideOptions) {
   }
   s.messages.push({turn,user,reply,action,changed,revision:s.revision,
     offered:s.proposals.filter(p=>p.turn === turn)});
+  updateRequirements(s,guideOptions?.addedRules);
+  if(changes.length) s.versions.at(-1).requirement_checks=structuredClone(s.requirement_checks.filter(c=>c.status!=='superseded'));
   const readiness = inspectReadiness(s);
   if (readiness.stage!=='approved') delete s.script_delivery;
   const guidance=saveGuidance(s,readiness,guideOptions);
@@ -329,6 +334,8 @@ async function applyTurn(previous, input, model, options = {}) {
           notes:result.notes,selected:result.selected,rejected:result.rejected};
       }
       ensure(!discuss || result.intent === 'discuss','本轮仅讨论，拒绝修改');
+      ensure(mode!=='compose' || result.intent==='edit',
+        '用户已要求生成第一版大纲，请直接返回 intent=edit 以及包含梗概和内容段落的完整 patch，无需再次确认');
       ensure(!explicit.length || discuss || result.intent === 'edit','未正确处理用户选择');
       // Validation and one possible correction must start from the same clean snapshot.
       const next=structuredClone(s);
@@ -336,14 +343,21 @@ async function applyTurn(previous, input, model, options = {}) {
       if (result.intent === 'edit') {
         ensure(result.patch || result.selected?.length || explicit.length,'缺少修改内容');
         if (result.patch) applyPatch(next.draft,result.patch);
+        if (model?.correctInvalidOutput===true && mode==='compose' && !scope && !before.outline.story_beats.length)
+          alignQuotedDialogue(next.draft,user);
         if (mode==='compose') ensure(next.draft.outline.logline && next.draft.outline.story_beats.length,
           '第一版大纲需要完整的梗概和内容段落，请同时填写 outline.logline 与 story_beats');
       }
       const synced=enforceScope(before,next.draft,scope,user);
       remember(next,result,user,selectionIds,next.turn_number+1);
+      if(scope?.beat) for(const p of next.preferences) if(p.turn===next.turn_number+1) p.scope_beat=scope.beat;
+      if(result.intent==='edit')linkRequirements(next,result.requirement_links,scope);
+      const addedRules=result.intent==='edit'?preserveExclusions(next,user,scope):[];
+      validateDraft(next.draft);
       const suffix=synced?.length?'\n已按你的原句同步关联的创作限制。':'';
-      return saveTurn(next,before,user,result.reply+suffix,result.intent,
-        {follow_up:result.follow_up,scope,discussOnly:strict || defer,mode});
+      const added=addedRules?.length?'\n已将以下原话补入创作限制，请核对。「'+addedRules.map(r=>r.text).join('」「')+'」':'';
+      return saveTurn(next,before,user,result.reply+suffix+added,result.intent,
+        {follow_up:result.follow_up,scope,discussOnly:strict || defer,mode,addedRules});
     });
   }
   const synced=enforceScope(before,s.draft,scope,user);

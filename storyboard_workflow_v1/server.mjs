@@ -5,11 +5,13 @@ import {localTarget, startLocalWorkflow, runWorkflow, interactionState} from './
 import {startWorkbenchJob} from './workbench-job.mjs';
 import {runBatchJob,planBatch,reuseModels} from './batch-job.mjs';
 import {dashboard} from './state/dashboard.mjs';
+import {usageReport} from './state/usage.mjs';
+import {replayMode} from './demo/mode.mjs';
 import {createDirectorService} from './director-service.mjs';
 import {createDirectorRuntime} from './director-runtime.mjs';
 import {createDirectorTools,directorCatalog} from './director-tools.mjs';
 import {publicResult} from './director-state.mjs';
-import {jobCheckpoint} from './state/checkpointer.mjs';
+import {jobCheckpoint,readStages} from './state/checkpointer.mjs';
 import {guardedCameraVision,guardedModel,imageGuard} from './state/model-calls.mjs';
 import {pendingTasks,resolveTask,guardedVideoNode} from './state/paid-tasks.mjs';
 import {NodeError as VideoError} from '../seedance生成节点/seedance-node-v1/core.mjs';
@@ -28,7 +30,7 @@ import { createServer } from 'node:http';
 import { createReadStream, existsSync } from 'node:fs';
 import { createHash, randomUUID } from 'node:crypto';
 import { rm, mkdir, readFile, readdir, realpath, stat } from 'node:fs/promises';
-import { basename, dirname, extname, isAbsolute, join, relative, resolve } from 'node:path';
+import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { buildActionInputs } from './compat/script/node.mjs';
@@ -40,18 +42,21 @@ import {
   runStoryboardStage,
   stepOutlineTurn,
 } from './pipeline.mjs';
-import { createWorkflowModels, inspectWorkflowConfig, createDirectorModel } from './gateway.mjs';
+import { createWorkflowModels, inspectWorkflowConfig, createDirectorModel, createSceneImageModels } from './gateway.mjs';
+import {listSceneImages,startSceneImage,adoptSceneImage} from './scene-images.mjs';
 import {creativeNode,isCreative,creativeStart,localOutlineAction} from './creative-outline.mjs';
 import {isCreativeInput} from '../script_node_v2/input.mjs';
 import {validateModelChange, validateMediaEndpoints} from './model-endpoints.mjs';
 import { recordWorkflowNodeIssues } from '../shared/agent-error-log.mjs';
 import { validateKeyframeRoute, artFailure, attachVisualResults, keyframeRepairRevisions, restoreSavedKeyframes, runArtStage, atlasMedia, matchSceneAtlas, runCameraFallbackStage, runKeyframeStage } from './visual-stages.mjs';
 import { ATLAS_STYLES } from '../scene_atlas_node_v2/library/styles.mjs';
-import { loadAtlasIndex, resolveAtlasPath } from '../scene_atlas_node_v2/library/node.mjs';
+import { ATLAS_DIR,loadAtlasIndex, resolveAtlasPath } from '../scene_atlas_node_v2/library/node.mjs';
+import {importLocalAtlas} from '../scene_atlas_node_v2/library/local-atlas.mjs';
 import { SCENE_TYPES, VIEW_DIRECTIONS } from '../scene_atlas_node_v2/library/types.mjs';
 import { buildRequest as buildSeedanceRequest, createClient, filterPlan, SeedanceNode } from '../seedance生成节点/seedance-node-v1/core.mjs';
 import { LocalRuntime as SeedanceRuntime, httpTransport as seedanceTransport } from '../seedance生成节点/seedance-node-v1/runtime-node.mjs';
 import { loadVideoOptions,seedanceConfig,planVideos } from './seedance-plan.mjs';
+import {productionVideoConfig,productionReview} from './production-review.mjs';
 import { buildRequest as buildV2Request, createNode as createVideoNode } from '../seedance生成节点/seedance-node-v2/node.mjs';
 import { readModeOverrides, readPromptOverrides, validateVideoDuration, VIDEO_DURATIONS_FILE, VIDEO_MODES_FILE } from '../seedance生成节点/seedance-node-v1/sequence.mjs';
 
@@ -93,12 +98,12 @@ const exportedAtlases = new WeakMap();
 const exportedScripts=new WeakMap();
 const exportedActions=new WeakMap();
 const exportedBoards=new WeakMap();
-function saveWorkspace(ws, publishFrames = false) {
+function saveWorkspace(ws, publishFrames = false, workflowJob = ws.workflow_job) {
   const snapshot = {
     run_dir: ws.run_dir,
     turn_count: ws.session.turn_count,
     updated_at: new Date().toISOString(),
-    workflow_job: ws.workflow_job,
+    workflow_job: workflowJob,
     workflow_receipts: ws.workflow_receipts,
     latest_job: ws.latest_job,
     art_job: ws.art_job,
@@ -185,7 +190,7 @@ function checkStage(ws, body, owner, sid, node) {
     throw requestError(409,'请先确认当前大纲并完成对应剧本');
   if (!owner && node !== 'atlas') {
     const repair=node==='storyboard' ? storyboardRepairAllowed(body,owner) :
-      ['script','action_sequence'].includes(node) ? body.auto_repair!==false : undefined;
+      ['script','action_sequence','keyframe'].includes(node) ? body.auto_repair!==false : undefined;
     const replay = existingJob(ws, body.request_id, body[localScope],repair);
     if (replay) return {response:replay};
   }
@@ -393,7 +398,8 @@ async function bornAt(directory, file) {
 
 async function savedSessions(sid,readOnly=false) {
   const roots = new Set([runRoot]);
-  for (const parent of new Set([dirname(runRoot), dirname(defaultRunRoot), process.cwd()])) {
+  // 回放只枚举自身的隔离目录，禁止自动发现或迁移正式项目的旧版目录。
+  for (const parent of replayMode ? [] : new Set([dirname(runRoot), dirname(defaultRunRoot), process.cwd()])) {
     for (const name of await directories(parent)) {
       if (name.startsWith('workflow-run-')) roots.add(join(parent, name));
     }
@@ -573,12 +579,12 @@ async function restoreWorkspace(sid,{readOnly=false}={}) {
   return ws;
 }
 
-async function readBodyJson(req) {
+async function readBodyJson(req,limitMB=4) {
   const chunks = [];
   let size = 0;
   for await (const chunk of req) {
     size += chunk.length;
-    if (size > 4 * 1024 * 1024) throw requestError(413, '请求体过大（超过 4MB）');
+    if (size > limitMB * 1024 * 1024) throw requestError(413, '请求体过大（超过 '+limitMB+'MB）');
     chunks.push(chunk);
   }
   const raw = Buffer.concat(chunks).toString('utf8').trim();
@@ -609,9 +615,11 @@ function sendJson(res, status, data) {
   res.end(JSON.stringify(data));
 }
 
+const stageFingerprint=(job,input)=>createHash('sha256').update(JSON.stringify([job.node,job.model,input])).digest('hex');
+
 async function beginJob(ws, job, requestId, input, includeVisual, invalidates = invalidatedStages[job.node], restart=false) {
   if (!ws) {jobs.set(job.job_id,job);return;}
-  const fingerprint = createHash('sha256').update(JSON.stringify([job.node, job.model, input])).digest('hex');
+  const fingerprint = stageFingerprint(job,input);
   const slot = jobSlot(job.node);
   const previous = ws[slot];
   // 主图重算可能先执行另一个节点，latest_job 不一定仍是本次待恢复的步骤。
@@ -775,7 +783,7 @@ async function persistOutlineTurn(directory, session, turnResult, details) {
 function recordStageEvent(job,owner,ev) {
   const event={timestamp:new Date().toISOString(),...ev,message:formatEventMessage(ev)};
   job.events.push(event);
-  if(owner && ['graph_retry','graph_correction','graph_recovery_done','scene_repair','scene_repair_step','scene_repair_done','art_plan_retry'].includes(ev.type)) {
+  if(owner && ['graph_retry','graph_correction','graph_recovery_done','scene_repair','scene_repair_step','scene_repair_done','art_plan_retry','frame_review_start','frame_review_done'].includes(ev.type)) {
     const node=ev.node ?? (ev.type==='art_plan_retry'?'art':'storyboard');
     owner.events.push({...event,node});
     owner.current_stage=node;
@@ -784,6 +792,11 @@ function recordStageEvent(job,owner,ev) {
 
 function formatEventMessage(ev) {
   switch (ev.type) {
+    case 'frame_review_start':
+      return ev.shot_id+' · 审核第 '+ev.index+' 张首帧 · '+ev.route;
+    case 'frame_review_done':
+      return ev.shot_id+' · '+({pass:'审核通过',fail:'画面需修正',uncertain:'待人工复核',error:'审核未完成'}[ev.status])
+        +(ev.score==null?'':' · '+ev.score+' 分');
     case 'script_review':
       return ev.task==='repair_script'?'按大纲修订场次 '+ev.scene_ids.join('、'):'逐段核对大纲与剧本';
     case 'delivery_check':
@@ -926,9 +939,19 @@ const uiAssets = {
   '/art-library.js': ['art-library.js', 'text/javascript'],
   '/art-library.css': ['art-library.css', 'text/css'],
   '/workflow': ['index.html', 'text/html'],
+  '/studio': ['studio.html','text/html'],
+  '/studio.css': ['studio.css','text/css'],
+  '/studio.mjs': ['studio.mjs','text/javascript'],
+  '/studio-state.mjs': ['studio-state.mjs','text/javascript'],
+  '/catalog.mjs': ['catalog.mjs','text/javascript'],
+  '/usage.js': ['usage.js','text/javascript'],
+  '/usage.css': ['usage.css','text/css'],
+  '/demo/client.mjs': ['../demo/client.mjs','text/javascript'],
+  '/demo/story.mjs': ['../demo/story.mjs','text/javascript'],
   '/workbench.css': ['workbench.css', 'text/css'],
   '/creative.css': ['creative.css', 'text/css'],
   '/creative.js': ['creative.js', 'text/javascript'],
+  '/scene-images.js': ['scene-images.js', 'text/javascript'],
   '/frame-review.js': ['frame-review.js', 'text/javascript'],
   '/workbench.js': ['workbench.js', 'text/javascript'],
   '/execution.js': ['execution.js', 'text/javascript'],
@@ -940,6 +963,25 @@ const uiAssets = {
 };
 const atlasImageRoot = fileURLToPath(new URL('../scene_atlas_node_v2/library/images/', import.meta.url));
 const oldAtlasRoot = fileURLToPath(new URL('../scene_atlas_v1/images/', import.meta.url));
+
+async function projectSceneImages(operation,body) {
+  const ws=await restoreWorkspace(body.session_id || '');
+  if(!ws) throw requestError(404,'找不到项目');
+  if(needsScript(ws)) throw requestError(409,'大纲已变化，请先更新剧本');
+  if(operation==='list')return listSceneImages(ws,body);
+  const check=()=>checkStage(ws,body,undefined,ws.session_id,'atlas');
+  check();
+  if(operation==='generate')
+    return startSceneImage(ws,body,()=>createSceneImageModels(process.env,getEffectiveConfig()));
+  const [settings,transitions]=await Promise.all([videoOptions(ws.run_dir),readTransitionOverrides(ws.run_dir)]);
+  return adoptSceneImage(ws,body,{check,async publish(stage,id){
+    bindVideoSettings(ws,settings);
+    const invalidated=finishAtlas(ws,stage,transitions,[id]);
+    await saveWorkspace(ws,true);
+    return {invalidated,atlas_stage:ws.atlas_stage,storyboard_stage:ws.storyboard_stage,
+      camera_fallback_stage:ws.camera_fallback_stage,keyframe_stage:ws.keyframe_stage,seedance_stage:ws.seedance_stage};
+  }});
+}
 
 async function applyProjectAtlas(body, apply, owner) {
   const ws = await restoreWorkspace(body.session_id || '');
@@ -1218,6 +1260,16 @@ async function startStoryboard(body, owner) {
   const repairBase=script.packages && job.auto_repair ? sceneRepairBase(ws) : null;
   if (owner) job.workflow_id = owner.job_id;
   else Object.assign(job,{engine:'langgraph',target:body[localScope]});
+  // A transport error after completing a scene can leave the initial draft
+  // behind its checkpoints. On an explicit retry of the unfinished draft,
+  // carry over only complete scenes. Never transfer pending model calls.
+  const previous=ws?.latest_job;
+  const retryDraft=body.restart===true && !sceneId && ws?.storyboard_stage?.scene_draft &&
+    !ws.storyboard_stage.all_ready && script.packages && previous?.node==='storyboard' &&
+    ['failed','interrupted'].includes(previous.status) && previous.checkpoint_format==='sqlite' &&
+    previous.checkpoint_id && previous.fingerprint===stageFingerprint(job,stageInput);
+  const completedDraft=retryDraft ? readStages(jobRunDir,'job/'+previous.checkpoint_id,
+    script.scenes.map((_,i)=>'scene-'+String(i+1).padStart(3,'0'))) : undefined;
   const checkpoint = await beginJob(ws, job, body.request_id, sceneId ? {sceneId,stageInput} : stageInput, body.include_visual ?? useAtlas, [],body.restart);
   const run = () => runStoryboardStage(
     stageInput,
@@ -1231,7 +1283,7 @@ async function startStoryboard(body, owner) {
         (ws?.storyboard_stage?.pending_script || ws?.storyboard_stage?.scene_draft) && !ws.storyboard_stage.all_ready)
         ? ws.storyboard_stage.storyboard_results.filter(s=>s.status==='ready' && !body[localScope]?.scene_ids?.includes(s.scene_id)) : undefined,
       runDir: sceneId || repairBase || ws?.storyboard_stage?.board_scope || ws?.storyboard_stage?.all_ready ? join(jobRunDir,'staging','storyboard',jobId) : jobRunDir,
-      checkpoint,
+      checkpoint,completedDraft,
       maxAttempts: body.max_attempts ?? 2,
       onEvent:ev=>recordStageEvent(job,owner,ev),
     },
@@ -1370,6 +1422,7 @@ async function startVisual(body, stage, owner) {
     visual_style: art.visual_style,
     downstream_bindings: { ...art.downstream_bindings, scene_views_by_location: atlas.bindings },
   } : null;
+  if(stage==='keyframe')job.auto_repair=owner?.auto_repair ?? (body.auto_repair!==false);
   const scenes = stage === 'keyframe' ? (sheet.scenes || []).map(({ shots, ...scene }) => scene) : undefined;
   const keyframeRoutes = stage === 'keyframe' ? ws.storyboard_stage.keyframe_routes ?? {} : {};
   const routeC = stage === 'keyframe' && body.route_c === true;
@@ -1378,7 +1431,9 @@ async function startVisual(body, stage, owner) {
     : [sheet.shots, frameAssets?.downstream_bindings ?? atlas.bindings, ...(camera ? [cameraSource, camera.results, 'visual-placement-v7', frameAssets.visual_style, models.keyframeConfig.size, placement, scenes, videoModes, ...(routeC ? ['route-c-v1'] : []), ...(Object.keys(keyframeRoutes).length ? [keyframeRoutes] : []), Boolean(repairOnly), shotIds.length ? shotIds : undefined,
       models.keyframeSceneModel?.model,
       models.keyframeConfig.visionModel ?? models.keyframeConfig.textModel,
-      models.keyframeConfig.visionApiUrl ?? models.keyframeConfig.textApiUrl] : []),
+      models.keyframeConfig.visionApiUrl ?? models.keyframeConfig.textApiUrl,
+      models.keyframeConfig.frameQuality,owner?.auto_repair ?? body.auto_repair ?? true,
+      ...(!owner && shotIds.length && body.new_candidates===true ? ['redraw',body.request_id??jobId] : [])] : []),
       ...(stage === 'camera_fallback' ? [atlas.sceneFile || atlas.scene ? 'camera_setup_node_v2' : 'frontal-seat-framing',shotIds] : []),
       ...(framingPlan ? [framingPlan] : [])];
   const invalidates = shotIds.length || repairOnly ? [] : [...invalidatedStages[stage]];
@@ -1387,7 +1442,7 @@ async function startVisual(body, stage, owner) {
   if (owner) job.workflow_id = owner.job_id;
   else Object.assign(job,{engine:'langgraph',target:body[localScope]});
   const checkpoint = await beginJob(ws, job, body.request_id, stageInput, true, invalidates,body.restart);
-  if(stage==='art' || stage==='keyframe') models[config].imageGuard=imageGuard(checkpoint,stage);
+  if(stage==='art' || stage==='keyframe') models[config].imageGuard=imageGuard(checkpoint,stage,undefined,{restart:body.restart});
   if(stage==='keyframe') models.keyframeSceneModel=guardedModel(models.keyframeSceneModel,checkpoint,'scene');
   const concurrency = stage === 'keyframe' ? keyframeConcurrency(body.concurrency) : undefined;
   const options = {
@@ -1395,7 +1450,8 @@ async function startVisual(body, stage, owner) {
     logContext: job,
     ...(stage==='camera_fallback' && {managedFrames:true,vision:models && guardedCameraVision(models,checkpoint,{restart:body.restart}),
       ...(shotIds.length && {onlyShotIds:new Set(shotIds)})}),
-    ...(stage === 'keyframe' && { managedFrames:true, atlasViews:atlas.view_versions, cameraSource, videoModes, routeC, keyframeRoutes, ...(shotIds.length && { onlyShotIds: new Set(shotIds) }),
+    ...(stage === 'keyframe' && { managedFrames:true, atlasViews:atlas.view_versions, cameraSource, videoModes, routeC, keyframeRoutes,
+      autoRepair:owner?.auto_repair ?? body.auto_repair, restart:body.restart, ...(shotIds.length && { onlyShotIds: new Set(shotIds) }),
       ...(concurrency && { concurrency }) }),
     ...(repairIds.length && { repairRevisions, rerun: new Set(repairOnly ? pendingRepairs : repairIds) }),
     onEvent:ev=>recordStageEvent(job,owner,ev),
@@ -1663,7 +1719,7 @@ async function prepareVideoRequest(body) {
   if(replay) return {response:replay};
   const blocked=runningConflict(ws.session_id);
   if(blocked) throw requestError(409,blocked);
-  const config = seedanceConfig();
+  const config = productionVideoConfig(seedanceConfig(),ws.script_stage?.script_input);
   let plan;
   try {
     const options = await videoOptions(ws.run_dir,config);
@@ -1674,6 +1730,7 @@ async function prepareVideoRequest(body) {
   } catch (error) {
     throw requestError(400,error.message);
   }
+  const production_review=productionReview(ws.script_stage,sheet,plan,config);
   if (requested.length) {
     const selected = filterPlan(plan, requested);
     if (selected.unknown.length) {
@@ -1711,6 +1768,7 @@ async function prepareVideoRequest(body) {
   }
   // 只持久化输入摘要。相同素材换发布、切换网关或更改交付参数都要求重新审核。
   const binding={target,base_id:framePublication??null,turn:ws.session.turn_count,
+    ...(production_review && {production_review}),
     shot_ids:plan.shots.map(e=>e.shot_id),frameDigest,
     provider:[config.protocol,config.tasks_url,config.status_url],
     requests:plan.shots.map(e=>framePublication ? videoRequest(e,ws.keyframe_stage,config)?.input_fingerprint :
@@ -1728,6 +1786,7 @@ async function prepareVideoRequest(body) {
     };
     const review=await runWorkflow(null,null,{review:{ws,binding,decision:'preview',review_id:body.resume_review_id}});
     return {response:{ status: 'preview_only', review_id:review.review_id,review,model: config.model, run_dir: ws.run_dir, summary: plan.summary,
+      ...(production_review && {production_review}),
       shots: await Promise.all(plan.shots.map(async entry => ({ shot_id: entry.shot_id, mode: entry.mode, reason: entry.reason,recovery:await recovery(entry),
         first_frame: entry.first_frame, last_frame: entry.last_frame, prompt_source: entry.prompt_source,
         duration_seconds: entry.duration_seconds, duration_source: entry.duration_source,
@@ -1770,6 +1829,8 @@ export const server = createServer(async (req, res) => {
         ))) {
       return sendJson(res, 403, {error:'请从本地工作台访问'});
     }
+    if(!replayMode && req.headers['x-wtv-replay']==='1')
+      return sendJson(res,409,{error:'演示向导不能在正式服务上执行操作，请打开离线服务。'});
     const sessionId = url.searchParams.get('session');
     if(url.pathname.startsWith('/api/director/')) {
       try {
@@ -1804,6 +1865,16 @@ export const server = createServer(async (req, res) => {
       }
     }
 
+    if (replayMode && req.method === 'GET' && url.pathname === '/demo/poster.png') {
+      const {still} = await import('./demo/transport.mjs');
+      res.writeHead(200, {'content-type':'image/png','cache-control':'private, max-age=3600'});
+      res.end(await readFile(still));
+      return;
+    }
+    if (req.method === 'GET' && url.pathname === '/' && replayMode && !sessionId && !url.searchParams.has('projects')) {
+      res.writeHead(302,{location:'/studio','cache-control':'no-store'}).end();
+      return;
+    }
     if (req.method === 'GET' && url.pathname === '/' && sessionPattern.test(sessionId || '')) {
       res.writeHead(302, { location: '/workflow?session=' + sessionId, 'cache-control': 'no-store' });
       res.end();
@@ -1828,6 +1899,22 @@ export const server = createServer(async (req, res) => {
       return;
     }
 
+    if(req.method==='GET' && url.pathname==='/api/scene-images') {
+      return sendJson(res,200,await projectSceneImages('list',Object.fromEntries(url.searchParams)));
+    }
+    if(req.method==='POST' && ['/api/scene-images/generate','/api/scene-images/adopt'].includes(url.pathname)) {
+      if(replayMode) throw requestError(409,'离线演示只使用固定图集，不生成或写入共用图集。');
+      if(!/^application\/json\b/i.test(req.headers['content-type']??'')) throw requestError(415,'请使用 JSON 提交场景图请求');
+      const operation=url.pathname.split('/').at(-1);
+      return sendJson(res,operation==='generate'?202:200,await projectSceneImages(operation,await readBodyJson(req,0.05)));
+    }
+    if(req.method==='POST' && url.pathname==='/api/scene-atlases/import') {
+      if(replayMode) throw requestError(409,'离线演示不会改动正式图集库。');
+      if(!/^application\/json\b/i.test(req.headers['content-type']??''))throw requestError(415,'请使用 JSON 提交四视图');
+      const input=await readBodyJson(req,55);
+      const entry=await importLocalAtlas(input,{atlasDir:ATLAS_DIR});
+      return sendJson(res,201,{atlas_id:entry.atlas_id,name:entry.name});
+    }
     // 与流水线共用磁盘索引；浏览图集不依赖项目或大纲状态。
     if (req.method === 'GET' && url.pathname === '/api/scene-atlases') {
       const index = await loadAtlasIndex();
@@ -1835,7 +1922,7 @@ export const server = createServer(async (req, res) => {
         entries: index.entries.filter(entry => entry.status === 'ready').map(entry => ({
           atlas_id: entry.atlas_id,
           name: entry.name || entry.label || entry.variant,
-          location: SCENE_TYPES[entry.scene_type].label,
+          location: entry.custom_name??SCENE_TYPES[entry.scene_type].label,
           scene_type: entry.scene_type,
           style: entry.style,
           style_name: entry.style_name || ATLAS_STYLES[entry.style].label,
@@ -1879,11 +1966,13 @@ export const server = createServer(async (req, res) => {
 
     if (req.method === 'GET' && url.pathname === '/api/health') {
       const status = inspectWorkflowConfig(process.env, runtimeConfig);
-      sendJson(res, 200, { ok: true, ...status, run_dir: runRoot, workflow_nodes:workflowNodes });
+      sendJson(res, 200, { ok: true, replay:replayMode, ...(replayMode && {demo_faults:process.env.WTV_DEMO_FAULTS!=='0'}),
+        ...status, run_dir: runRoot, workflow_nodes:workflowNodes,manual_nodes:['scene_image_node_v1'] });
       return;
     }
 
     if (req.method === 'POST' && url.pathname === '/api/config') {
+      if (replayMode) throw requestError(409,'离线演示不接受真实网关配置。');
       const body = await readBodyJson(req);
       const allowedKeys = [
         'api_key',
@@ -1911,7 +2000,7 @@ export const server = createServer(async (req, res) => {
       validateModelChange(process.env, runtimeConfig, next, body);
       runtimeConfig = next;
       const status = inspectWorkflowConfig(process.env, runtimeConfig);
-      sendJson(res, 200, { ok: true, ...status, run_dir: runRoot, workflow_nodes:workflowNodes });
+      sendJson(res, 200, { ok: true, ...status, run_dir: runRoot, workflow_nodes:workflowNodes,manual_nodes:['scene_image_node_v1'] });
       return;
     }
 
@@ -1959,6 +2048,25 @@ export const server = createServer(async (req, res) => {
       return;
     }
 
+    if (req.method === 'GET' && url.pathname === '/api/session/delivery') {
+      const sid = url.searchParams.get('session_id');
+      if(!sessionPattern.test(sid)) throw requestError(400,'请检查项目编号');
+      const ws = await restoreWorkspace(sid,{readOnly:true});
+      if (!ws) throw requestError(404,'找不到对应会话状态');
+      return sendJson(res,200,await deliverMovie(ws,'status'));
+    }
+
+    if (req.method === 'GET' && url.pathname === '/api/session/usage') {
+      const sid = url.searchParams.get('session_id');
+      const limit = Number(url.searchParams.get('limit') ?? 50);
+      const offset = Number(url.searchParams.get('offset') ?? 0);
+      if (!sessionPattern.test(sid) || !Number.isSafeInteger(limit) || limit<1 || limit>500 ||
+          !Number.isSafeInteger(offset) || offset<0) throw requestError(400,'请检查项目编号或分页参数');
+      const ws = await restoreWorkspace(sid,{readOnly:true});
+      if (!ws) throw requestError(404,'找不到对应会话状态');
+      return sendJson(res,200,usageReport(ws.run_dir,{job:url.searchParams.get('job_id'),limit,offset}));
+    }
+
     if (req.method === 'GET' && ['/api/session/state','/api/session/dashboard'].includes(url.pathname)) {
       const sid = url.searchParams.get('session_id') || '';
       const ws = await restoreWorkspace(sid);
@@ -1967,7 +2075,7 @@ export const server = createServer(async (req, res) => {
         return;
       }
       if (url.pathname === '/api/session/dashboard')
-        return sendJson(res,200,dashboard(ws,outlineRequests.has(sid)));
+        return sendJson(res,200,{...dashboard(ws,outlineRequests.has(sid)),usage:usageReport(ws.run_dir)});
       const pending = ws.pending_outline;
       const project = await readSavedJson(ws.run_dir, 'project.json');
       const transitionOverrides = await readTransitionOverrides(ws.run_dir);
@@ -2100,7 +2208,7 @@ export const server = createServer(async (req, res) => {
       const path = url.searchParams.get('path') || '';
       const within = (root, file) => {
         const rel = relative(root, file);
-        return rel && rel !== '..' && !rel.startsWith('../') && !isAbsolute(rel);
+        return rel && rel !== '..' && !rel.startsWith('..' + sep) && !isAbsolute(rel);
       };
       const roots = [runRoot, atlasImageRoot, ...Array.from(workspaces.values(), ws => ws.run_dir)];
       // 历史项目可能保存了迁移前的绝对路径。只映射到现有图库，仍执行下方的真实路径检查。
@@ -2140,11 +2248,14 @@ export const server = createServer(async (req, res) => {
       const total = info.size;
       const headers = { 'content-type': mime, 'accept-ranges': 'bytes', ...(movie && {'cache-control':'no-store'}) };
       const match = /^bytes=(\d*)-(\d*)$/.exec(String(req.headers.range || '').trim());
-      if (match && (match[1] !== '' || match[2] !== '') && total > 0) {
-        let start = match[1] === '' ? total - Number(match[2]) : Number(match[1]);
-        let end = match[2] === '' ? total - 1 : Number(match[2]);
-        start = Math.max(0, Math.min(start, total - 1));
-        end = Math.max(start, Math.min(end, total - 1));
+      if (match && (match[1] !== '' || match[2] !== '')) {
+        const suffix = match[1] === '';
+        const start = suffix ? Math.max(0,total-Number(match[2])) : Number(match[1]);
+        const end = suffix || match[2] === '' ? total-1 : Math.min(total-1,Number(match[2]));
+        if (start>end || start>=total) {
+          res.writeHead(416,{...headers,'content-range':'bytes */'+total}).end();
+          return;
+        }
         res.writeHead(206, {
           ...headers,
           'content-range': `bytes ${start}-${end}/${total}`,
@@ -2157,7 +2268,10 @@ export const server = createServer(async (req, res) => {
         return;
       }
       res.writeHead(200, { ...headers, 'content-length': total });
-      res.end(await readFile(file));
+      const stream = createReadStream(file);
+      stream.on('error', () => res.destroy());
+      res.on('close', () => stream.destroy());
+      stream.pipe(res);
       return;
     }
 
@@ -2403,7 +2517,7 @@ export const server = createServer(async (req, res) => {
       const ws=await restoreWorkspace(body.session_id||'');
       if(!ws) return sendJson(res,404,{error:'找不到项目'});
       if(rejectRunningJob(res,ws.session_id)) return;
-      const config=seedanceConfig();
+      const config=productionVideoConfig(seedanceConfig(),ws.script_stage?.script_input);
       return sendJson(res,200,await runWorkflow(null,null,{receipt:{ws,body,resolve:()=>resolveTask(ws,body,config)}}));
     }
 
@@ -2530,7 +2644,7 @@ export const server = createServer(async (req, res) => {
                 await runtime.init();
                 node=new SeedanceNode(config,createClient(config,seedanceTransport),runtime);
               }
-              const context={shot:entry.shot_id,request:inputs.get(entry.shot_id),reviewId,baseId,config,group,
+              const context={shot:entry.shot_id,seconds:entry.duration_seconds,request:inputs.get(entry.shot_id),reviewId,baseId,config,group,
                 requestId:body.request_id||jobId};
               tasks.set(entry.shot_id,context);
               try {
@@ -2727,7 +2841,7 @@ export const server = createServer(async (req, res) => {
     sendJson(res, 404, { error: 'Not Found' });
   } catch (error) {
     console.error(`[${new Date().toLocaleTimeString()}] 请求处理失败 (${req.method} ${req.url}):`, error.message);
-    sendJson(res, [400,404,409,413].includes(error.statusCode) ? error.statusCode : 500, { error: error.message || '服务器内部错误', errors: [nodeIssue(error)], ...(error.delivery && {delivery:error.delivery}) });
+    sendJson(res, [400,404,409,413,415].includes(error.statusCode) ? error.statusCode : 500, { error: error.message || '服务器内部错误', errors: [nodeIssue(error)], ...(error.delivery && {delivery:error.delivery}) });
   }
 });
 

@@ -28,6 +28,7 @@ import {
   isSceneType,
 } from './types.mjs';
 import { ATLAS_STYLES, STYLE_ORDER, getStyle } from './styles.mjs';
+import {isCustomEntry,localEntries,normalizePlace} from './local-atlas.mjs';
 
 export const ATLAS_DIR = dirname(fileURLToPath(import.meta.url));
 export const INDEX_PATH = join(ATLAS_DIR, 'index.json');
@@ -51,7 +52,7 @@ export function validateIndex(index) {
     if (typeof entry.atlas_id !== 'string' || !entry.atlas_id.trim()) fail(`${p}.atlas_id 不能为空`);
     if (seen.has(entry.atlas_id)) fail(`${p}.atlas_id 重复：${entry.atlas_id}`);
     seen.add(entry.atlas_id);
-    if (!isSceneType(entry.scene_type)) fail(`${p}.scene_type「${entry.scene_type}」不在 12 套模板内`);
+    if (!isSceneType(entry.scene_type) && !isCustomEntry(entry)) fail(`${p}.scene_type「${entry.scene_type}」未登记`);
     if (!getStyle(entry.style)) fail(`${p}.style「${entry.style}」未在 styles.mjs 中定义`);
     if (typeof entry.variant !== 'string' || !entry.variant.trim()) fail(`${p}.variant 不能为空`);
     if (!VALID_STATUS.has(entry.status)) fail(`${p}.status 必须是 ready / planned / disabled`);
@@ -69,7 +70,9 @@ export function validateIndex(index) {
 
 export async function loadAtlasIndex({ atlasDir = ATLAS_DIR } = {}) {
   const raw = await readFile(join(atlasDir, 'index.json'), 'utf8');
-  return validateIndex(JSON.parse(raw));
+  const index=validateIndex(JSON.parse(raw));
+  index.entries.push(...localEntries(atlasDir));
+  return validateIndex(index);
 }
 
 /** 把索引里的相对路径解析成绝对路径（相对 scene_atlas_node_v2/library/ 目录）。 */
@@ -101,6 +104,7 @@ function pickVariant(entries, variant) {
     const exact = entries.find(entry => entry.variant === variant);
     if (exact) return exact;
   }
+  if(entries.length>1 && entries.every(e=>e.custom_name))return null;
   return entries.find(entry => entry.default) || entries[0];
 }
 
@@ -167,14 +171,16 @@ export const resolveSceneAtlas = withNodeErrorLog(import.meta.url, async functio
 
   for (const location of locations) {
     const locationId = locationIdOf(location);
-    const sceneType = location?.type ?? location?.scene_type ?? null;
+    const localType=location?.name && index.entries.find(e=>e.custom_name &&
+      normalizePlace(e.custom_name)===normalizePlace(location.name))?.scene_type;
+    const sceneType = location?.type ?? location?.scene_type ?? localType ?? null;
     if (!locationId) {
       unmatched.push({ location_id: null, name: location?.name ?? null, type: sceneType, reason: 'missing_location_id' });
       continue;
     }
     const selectedId = atlasByLocation && Object.hasOwn(atlasByLocation, locationId)
       ? atlasByLocation[locationId] : undefined;
-    if (selectedId === undefined && !isSceneType(sceneType)) {
+    if (selectedId === undefined && !isSceneType(sceneType) && (!localType || localType!==sceneType)) {
       unmatched.push({
         location_id: locationId,
         name: location?.name ?? null,

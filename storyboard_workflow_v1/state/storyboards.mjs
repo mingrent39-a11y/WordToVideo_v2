@@ -1,6 +1,6 @@
 import { actionScope, actionSlot } from './actions.mjs';
 import { isDeepStrictEqual } from 'node:util';
-import { assembleStoryboardSheet, renderStoryboardMarkdown } from '../pipeline.mjs';
+import { assembleStoryboardSheet, renderStoryboardMarkdown } from '../storyboard-sheet.mjs';
 import { buildPackages } from '../../storyboard_node_v2/node.mjs';
 import { validateKeyframeRoute } from '../visual-stages.mjs';
 import { conflict, hash } from './manager.mjs';
@@ -51,7 +51,12 @@ export function materialize(ws,{manifest:m,items},versions={}) {
     return result;
   });
   // 两版都沿用工作台现有的组表逻辑，手动调整后镜号不再随数组位置改变。
-  const assembled=assembleStoryboardSheet({script:{packages:true,scenes:scenes.map(s=>({...s,id:s.scene_id}))},
+  // 场次摘要不保存 V3 上下文。按原场次 ID 还原画幅、首帧遮挡和揭示条件。
+  const contexts=new Map((storyboard_inputs??[]).filter(input=>input?.scene_context)
+    .map(input=>[input.scene_id,input.scene_context]));
+  const assembled=assembleStoryboardSheet({script:{packages:true,scenes:scenes.map(s=>({
+    ...s,id:s.scene_id,scene_context:contexts.get(s.scene_id)??s.scene_context,
+  }))},
     action_results:[],storyboard_results});
   const shots=assembled.shots;
   for(const [i,s] of shots.entries()) s.raw_shot_id=items[i].raw_shot_id;
@@ -115,6 +120,7 @@ export function saveBoard(store,ws,plan,base,requestId,label) {
       }
       add('script/'+item.scene_id,'scene',[input.scene_script,input.location,input.spatial_context,input.art_input]);
       add('outline','direction_spec',[input.direction_spec,input.shot_constraints]);
+      if(input.scene_context)add('outline','scene_context/'+item.scene_id,input.scene_context);
       const views=(input.atlas?.bindings??input.scene_views_by_location)?.[item.raw.opening_camera?.location_id];
       if(views) add(atlasManifest(ws),'layout',views.map(({id,angle,adjacent_view_ids})=>[id,angle,adjacent_view_ids]),
         base.selections[atlasManifest(ws)]);

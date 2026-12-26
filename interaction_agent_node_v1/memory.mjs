@@ -78,7 +78,7 @@ export function recall(messages,query,explicit=false) {
 export function context(s,user) {
   const {facts,goal,theme,preferences}=creativeMemory(s);
   const {issues,warnings}=inspectReadiness(s);
-  const allowedNotes = preferences.slice(-40);
+  const allowedNotes = preferences.slice(-40).map(({target_hashes,...note})=>note);
   const recent=s.messages.slice(-8);
   const old=s.messages.slice(0,-8);
   // Bound history and material previews independently. Full content stays on disk.
@@ -91,6 +91,8 @@ export function context(s,user) {
     validation:{issues,warnings},
     versions:s.versions.slice(-10).map(({revision,turn,changed})=>({revision,turn,changed})),
     preferences:allowedNotes,proposals:s.proposals,decisions:s.decisions.slice(-20).map(p=>({...p,description:clip(p.description,250)})),
+    requirement_checks:(s.requirement_checks??[]).filter(c=>c.status!=='superseded' && c.strength==='must')
+      .map(({id,topic,quote,source_turn,status,targets})=>({id,topic,quote,source_turn,status,targets})),
     opening:old.length ? clip(s.messages.find(m=>!['source','manual'].includes(m.action))?.user,1400) : null,
     recent:recent.map(compactMessage),recalled:recall(old,user),sources
   };
@@ -128,10 +130,16 @@ function evidence(notes,user) {
   return valid;
 }
 
-export function recordPreferences(s,notes,user,turn) {
+export function recordPreferences(s,notes,user,turn,links=[]) {
   if (acknowledgementOnly(user)) return;
+  // A technical relink must not retire the very ID being linked. A real
+  // revision/forget still supersedes it, and linkRequirements rejects stale IDs.
+  if (links.length && /(?:省略|不要(?:新增|填写|输出)|不填)\s*notes|(?:勿|不要|不许)新增或替换(?:任何)?(?:历史)?偏好/i.test(user)) return;
+  const linked=new Set(links.map(l=>l.id));
   for (const note of evidence(notes,user)) {
     const topic=topicKey(note.topic);
+    if (note.kind!=='forget' && s.requirement_checks?.some(c=>linked.has(c.id) && c.status!=='superseded' &&
+      c.topic===topic && c.quote===note.quote && s.preferences.some(p=>p.topic===topic && p.turn===c.source_turn && p.kind===note.kind))) continue;
     s.preferences=s.preferences.filter(p=>topicKey(p.topic)!==topic &&
       !(p.quote===note.quote && p.kind===note.kind && p.summary===note.summary));
     if (note.kind!=='forget') s.preferences.push({...note,topic,turn});

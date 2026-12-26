@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import {withUsageNode} from '../shared/model-usage.mjs';
 import { deliveredFrame } from '../keyframe_node_v1/handoff.mjs';
 import { nodeIssue, NodeFailure } from '../shared/node-issue.mjs';
 
@@ -71,7 +72,7 @@ export function adaptNode(nodeId, channel, execute, { onEvent, onNodeResult, del
     });
     let result, failure;
     try {
-      const output = await execute(state);
+      const output = await withUsageNode(nodeId,()=>execute(state));
       result = build(output);
       if (result.status === 'succeeded' && deliverySchema) {
         const parsed = deliverySchema.safeParse(result.data);

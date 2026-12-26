@@ -17,6 +17,7 @@
 #execution .mode-toggle {border:0;padding-left:0;font-size:13px}
 #execution input {margin:0}
 #execution>p,.run-foot,#runTrace {font-size:13px;color:var(--muted);line-height:1.6;margin:5px 0}
+#runGraph[hidden] {display:none}
 #runGraph {
   display:grid; position:relative; isolation:isolate; gap:16px clamp(20px,3cqw,45px);align-items:center;
   grid-template-areas:"script action storyboard . keyframe publish" "script atlas . camera keyframe publish" "script art art art keyframe publish";

@@ -673,7 +673,7 @@ test(artFails ? '工作流：美术仍在运行时完成分镜与机位，美术
       assert.deepEqual(storyboardInput.scene_views_by_location.park_bench.map(view => view.id), viewIds);
       assert.equal(grids.length, 0);
       assert.equal(pipelineRes.art_result.locations.length, 0);
-      assert.ok(pipelineRes.atlas_stage.bindings.park_bench[0].image.endsWith('/scene_atlas_node_v2/library/images/公园+3d动漫风/01-正面.png'));
+      assert.ok(pipelineRes.atlas_stage.bindings.park_bench[0].image.endsWith(join('/scene_atlas_node_v2/library/images/公园+3d动漫风/01-正面.png')));
       assert.equal(pipelineRes.storyboard_sheet.scenes[0].shots[0].media.camera_setup.status, 'succeeded');
       assert.ok(storyboardInput.scene_views_by_location.park_bench.every(view => !('image' in view)));
       assert.match(storyboardInput.spatial_context, /场景图集布局.*喷泉/);
@@ -821,7 +821,7 @@ test('直接传 script_input + direction_spec 时保留结构化字段，机位�
   assert.equal(res.storyboard_sheet.meta.total_shots, 1);
   const { camera_setup, keyframe } = res.storyboard_sheet.shots[0].media;
   assert.equal(camera_setup.status, 'succeeded');
-  assert.match(camera_setup.meta.source_image, /scene_atlas_node_v2\/library/);
+  assert.match(camera_setup.meta.source_image, /scene_atlas_node_v2[\\/]library/);
   assert.equal(keyframe, null);
 });
 

@@ -2,6 +2,10 @@
 
 说出创意、补充参考材料或锁定原句，与灵稿讨论需求并修改大纲。确认后可单独生成剧本，也可继续生成分镜、首帧和视频。
 
+**先看一次完整演示。** 双击根目录 [start_demo_windows.bat](../start_demo_windows.bat)，或在本目录运行 `npm run demo:studio`，打开 [本地制作现场](http://127.0.0.1:3793/studio)。离线示例使用历史样片和固定应答，网页包含逐步讲稿、节点输入输出、执行记录与费用。`npm run demo:verify` 可自动验证三次跨进程恢复及 MP4 导出。
+
+[演示讲稿](../docs/demo-guide.md) · [节点契约](../docs/node-contracts.md) · [技术指南](../docs/technical-guide.md) · [仓库审查](../docs/repository-review.md) · [结构清单](../docs/code-inventory.md)
+
 [导演 Agent](DIRECTOR.md)可读取项目状态，根据自然语言目标调用九个业务节点。工作台顶部提供「只讨论」「先确认计划」「自主执行」。默认先确认计划，大纲定稿、视频提交和逐镜审核由用户操作。
 
 新项目使用以下节点。已有 V1、V2 大纲会话保留原有执行路径，旧生成结果无需迁移。
@@ -10,6 +14,8 @@
 flowchart LR
   interaction_agent_node_v1 -->|用户确认 V3| script_node_v2
   script_node_v2 --> action_sequence_node_v3 & scene_atlas_node_v2 & art_asset_node_v1
+  script_node_v2 -. 手动选择地点 .-> scene_image_node_v1
+  scene_image_node_v1 -. 预览后采用 .-> scene_atlas_node_v2
   action_sequence_node_v3 & scene_atlas_node_v2 --> storyboard_node_v2
   storyboard_node_v2 & scene_atlas_node_v2 --> camera_setup_node_v2
   storyboard_node_v2 & camera_setup_node_v2 & art_asset_node_v1 --> keyframe_node_v1
@@ -170,6 +176,8 @@ WORKFLOW_ENABLE_MEDIA=1 zsh connect.sh --project ./workflow-data/outline-1122334
 
 ## 场景图集与美术资产
 
+要为一个地点生成新布景，在「场景图集」里选择地点，点击「生成场景图 / 查看候选」。手动生成后可查看原图、对调方向、修改地标说明。明确采用后才导入本机图集并更新该地点的版本，保留其他地点的选择。该节点只接受手动请求，自动匹配和导演计划不会触发生成。参阅[场景图节点的输入输出、配置和 HTTP 接口](../scene_image_node_v1/README.md)。
+
 剧本确定出镜地点后，场景图集按地点选择已入库的四视图。分镜直接接收视角 ID、相邻关系和图集中的视角说明。机位使用同一组图片。视频生产过程不再推导场景布局、套用空间模板或输出布局清单。镜头中的 `scene_layout` 仍用于描述该镜的可见画面。
 
 工作台通过 `POST /api/node/atlas` 将选择保存到项目的 `atlas_stage`。可在「场景图集」手动选择，也可在运行分镜时自动匹配。未命中时需为对应地点补选图集。`POST /api/scene-preview` 只预览。单张换图保留原分镜的空间说明，仅按实际使用的视角追踪失效。整套重新匹配会覆盖单张选择。若视角说明或相邻关系变化，工作台将清空当前分镜及下游选择，保留人物和道具。关闭画面生成时，分镜仍会读取四视图。
@@ -197,6 +205,7 @@ Web 工作台默认将新项目保存到 `storyboard_workflow_v1/workflow-data/<
 | `01_outline_bundle.json` | 当前定稿交付包，草稿状态撤回 |
 | `01_script_input.json` | 当前已发布剧本采用的输入包，新项目使用 V3 |
 | `01_scene_atlas/` | 分批保存 scene.json 和各地点四视图 |
+| `scene_image_candidates/` | 按地点保存手动生成的原图、四视图候选和已采用的说明修订 |
 | `02_script/` | 剧本母版 `script.json` 和三份 `delivery_packages/` 交付包 |
 | `02_script/outline_review.json`、`02_script/fidelity_review.json` | 当前已审核剧本的段落映射、旁白字幕、审阅与修订记录 |
 | `03_actions/` | 逐场动作序列输入与结果 |

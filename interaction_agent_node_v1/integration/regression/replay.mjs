@@ -13,6 +13,21 @@ export const digest=o=>createHash('sha256').update(JSON.stringify(o)).digest('he
 const read=async path=>JSON.parse(await readFile(new URL(path,import.meta.url),'utf8'));
 export const snapshot=()=>read('./snapshot.json');
 
+// The historical writer still replays its exact recorded packet. New conversations
+// also preserve these two previously dropped user quotes, with stable IDs.
+export function expectedDelivery(id,row) {
+  const {doc,packet}=structuredClone({doc:row.doc,packet:row.packet});
+  if(id==='repair') {
+    const exclusions=[
+      {id:'r1_8bf4017aaf',text:'不要车站',kind:'content'},
+      {id:'r1_9034d02f83',text:'也不要照片',kind:'content'}
+    ];
+    doc.outline.constraints.push(...exclusions);
+    packet.constraints.push(...exclusions);
+  }
+  return {doc,packet};
+}
+
 function player(calls,packet) {
   let cursor=0;
   return {
@@ -54,8 +69,9 @@ export async function replayChat(id,row) {
   assert(final.script_handoff.ready);
   model.end();
   assert.deepEqual(actions,row.actions);
-  assert.deepEqual(session.draft,{brief:row.doc.brief,outline:row.doc.outline,locked_dialogue:row.doc.locked_dialogue});
-  assert.deepEqual(final.script_input,row.packet);
+  const {doc,packet}=expectedDelivery(id,row);
+  assert.deepEqual(session.draft,{brief:doc.brief,outline:doc.outline,locked_dialogue:doc.locked_dialogue});
+  assert.deepEqual(final.script_input,packet);
   return session;
 }
 
